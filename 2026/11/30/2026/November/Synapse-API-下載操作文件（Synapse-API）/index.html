@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="本文件說明如何透過 Python 的 synapseclient 與 synapseutils 套件，從 Synapse 平台自動同步下載 BTCV（Beyond The Cranial Vault）腹部 CT 資料集（Entity ID：syn3376386）。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Synapse API 下載操作文件">
+<meta property="og:url" content="https://leonicehot.github.io/2026/11/30/2026/November/Synapse-API-%E4%B8%8B%E8%BC%89%E6%93%8D%E4%BD%9C%E6%96%87%E4%BB%B6%EF%BC%88Synapse-API%EF%BC%89/index.html">
+<meta property="og:site_name" content="利醬の休憩房">
+<meta property="og:description" content="本文件說明如何透過 Python 的 synapseclient 與 synapseutils 套件，從 Synapse 平台自動同步下載 BTCV（Beyond The Cranial Vault）腹部 CT 資料集（Entity ID：syn3376386）。">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-11-30T11:41:38.000Z">
+<meta property="article:modified_time" content="2026-11-30T11:48:37.175Z">
+<meta property="article:author" content="利醬">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://leonicehot.github.io/2026/11/30/2026/November/Synapse-API-%E4%B8%8B%E8%BC%89%E6%93%8D%E4%BD%9C%E6%96%87%E4%BB%B6%EF%BC%88Synapse-API%EF%BC%89/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2026/11/30/2026/November/Synapse-API-%E4%B8%8B%E8%BC%89%E6%93%8D%E4%BD%9C%E6%96%87%E4%BB%B6%EF%BC%88Synapse-API%EF%BC%89/","path":"2026/11/30/2026/November/Synapse-API-下載操作文件（Synapse-API）/","title":"Synapse API 下載操作文件"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>Synapse API 下載操作文件 | 利醬の休憩房</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜尋" role="button">
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">利醬の休憩房</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切換導航欄" role="button">
+  </div>
+</div>
+
+
+
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目錄
+        </li>
+        <li class="sidebar-nav-overview">
+          本站概要
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#synapse"><span class="nav-number">1.</span> <span class="nav-text">Synapse</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A0%B8%E5%BF%83%E7%89%B9%E8%89%B2%E8%88%87%E5%8A%9F%E8%83%BD"><span class="nav-number">1.1.</span> <span class="nav-text">核心特色與功能</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E4%BA%8B%E5%89%8D%E6%BA%96%E5%82%99"><span class="nav-number">2.</span> <span class="nav-text">一、事前準備</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8F%96%E5%BE%97%E8%B3%87%E6%96%99%E9%9B%86%E5%AD%98%E5%8F%96%E6%AC%8A%E9%99%90"><span class="nav-number">2.1.</span> <span class="nav-text">1. 取得資料集存取權限</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%BB%BA%E7%AB%8B-personal-access-tokenpat"><span class="nav-number">2.2.</span> <span class="nav-text">2. 建立 Personal Access
+Token（PAT）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%89%E8%A3%9D-python-%E5%A5%97%E4%BB%B6"><span class="nav-number">2.3.</span> <span class="nav-text">3. 安裝 Python 套件</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E4%B8%8B%E8%BC%89%E8%85%B3%E6%9C%AC"><span class="nav-number">3.</span> <span class="nav-text">二、下載腳本</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%A8%AD%E5%AE%9A%E7%92%B0%E5%A2%83%E8%AE%8A%E6%95%B8windows-powershell-%E7%AF%84%E4%BE%8B"><span class="nav-number">3.1.</span> <span class="nav-text">設定環境變數（Windows
+PowerShell 範例）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#python-%E4%B8%8B%E8%BC%89%E7%A8%8B%E5%BC%8F%E7%A2%BCdownload_btcv.py"><span class="nav-number">3.2.</span> <span class="nav-text">Python
+下載程式碼（download_btcv.py）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E9%97%9C%E9%8D%B5%E5%8F%83%E6%95%B8%E8%AA%AA%E6%98%8E"><span class="nav-number">4.</span> <span class="nav-text">三、關鍵參數說明</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E5%9F%B7%E8%A1%8C%E8%88%87%E4%B8%8B%E8%BC%89%E9%A9%97%E8%AD%89"><span class="nav-number">5.</span> <span class="nav-text">四、執行與下載驗證</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9F%B7%E8%A1%8C%E8%85%B3%E6%9C%AC"><span class="nav-number">5.1.</span> <span class="nav-text">1. 執行腳本</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AA%A2%E6%9F%A5%E4%B8%8B%E8%BC%89%E7%B5%90%E6%9E%9C"><span class="nav-number">5.2.</span> <span class="nav-text">2. 檢查下載結果</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E5%AE%89%E5%85%A8%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A0%85%E8%88%87%E5%B8%B8%E8%A6%8B%E5%95%8F%E9%A1%8C"><span class="nav-number">6.</span> <span class="nav-text">五、安全注意事項與常見問題</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">利醬</p>
+  <div class="site-description" itemprop="description">本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，持續探索前沿知識。</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">181</span>
+          <span class="site-state-item-name">文章</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">65</span>
+        <span class="site-state-item-name">分類</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">2</span>
+        <span class="site-state-item-name">標籤</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/leonIceHot" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;leonIceHot" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:chwang128@outlook.com" title="E-Mail → mailto:chwang128@outlook.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://www.cake.me/hj098128" title="Cake → https:&#x2F;&#x2F;www.cake.me&#x2F;hj098128" rel="noopener me" target="_blank"><i class="fa fa-coffee fa-fw"></i>Cake</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://orcid.org/0009-0007-3151-7714" title="ORCID → https:&#x2F;&#x2F;orcid.org&#x2F;0009-0007-3151-7714" rel="noopener me" target="_blank"><i class="fab fa-orcid fa-fw"></i>ORCID</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://scholar.google.com/citations?user=Wpa0FKAAAAAJ&hl=zh-TW" title="Google Scholar → https:&#x2F;&#x2F;scholar.google.com&#x2F;citations?user&#x3D;Wpa0FKAAAAAJ&amp;hl&#x3D;zh-TW" rel="noopener me" target="_blank"><i class="fab fa-google fa-fw"></i>Google Scholar</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://ieeexplore.ieee.org/author/792408471929812" title="IEEE → https:&#x2F;&#x2F;ieeexplore.ieee.org&#x2F;author&#x2F;792408471929812" rel="noopener me" target="_blank"><i class="fab fa-ieee fa-fw"></i>IEEE</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-TW">
+    <link itemprop="mainEntityOfPage" href="https://leonicehot.github.io/2026/11/30/2026/November/Synapse-API-%E4%B8%8B%E8%BC%89%E6%93%8D%E4%BD%9C%E6%96%87%E4%BB%B6%EF%BC%88Synapse-API%EF%BC%89/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="利醬">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="利醬の休憩房">
+      <meta itemprop="description" content="本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，持續探索前沿知識。">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="Synapse API 下載操作文件 | 利醬の休憩房">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          Synapse API 下載操作文件
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">發表於</span>
+      
+
+      <time title="創建時間：2026-11-30 19:41:38 / 修改時間：19:48:37" itemprop="dateCreated datePublished" datetime="2026-11-30T19:41:38+08:00">2026-11-30</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分類於</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/" itemprop="url" rel="index"><span itemprop="name">Computer Science</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/Artificial-Intelligence/" itemprop="url" rel="index"><span itemprop="name">Artificial Intelligence</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/Artificial-Intelligence/Computer-Vision/" itemprop="url" rel="index"><span itemprop="name">Computer Vision</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/Artificial-Intelligence/Computer-Vision/Medical-Image-Processing/" itemprop="url" rel="index"><span itemprop="name">Medical Image Processing</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="文章字數">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">文章字數：</span>
+      <span>2.3k</span>
+    </span>
+    <span class="post-meta-item" title="所需閱讀時間">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
+      <span>4 分鐘</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>本文件說明如何透過 Python 的 <code>synapseclient</code> 與
+<code>synapseutils</code> 套件，從 Synapse 平台自動同步下載
+<strong>BTCV（Beyond The Cranial Vault）腹部 CT 資料集</strong>（Entity
+ID：<code>syn3376386</code>）。 <span id="more"></span></p>
+<hr>
+<h2 id="synapse">Synapse</h2>
+<p><strong>Synapse</strong>（<a target="_blank" rel="noopener" href="https://www.synapse.org/">synapse.org</a>）是由非營利研究機構
+<strong>Sage Bionetworks</strong>
+開發與營運的開源科學協作與生醫資料託管平台，廣泛用於生物醫學、基因體學與醫學影像領域的資料共享、競賽舉辦與研究重現。</p>
+<h3 id="核心特色與功能">核心特色與功能</h3>
+<ul>
+<li><strong>生醫資料與競賽樞紐：</strong>
+託管大量公開與受控管的大型生醫資料集，同時是許多國際頂尖基準競賽（如
+<strong>MICCAI</strong> 醫學影像挑戰賽中的 BTCV、BraTS，以及
+<strong>DREAM Challenges</strong>）的官方資料發布與評測平台。</li>
+<li><strong>嚴謹的資料治理與權限控管（Governance）：</strong>
+針對涉及病患隱私或倫理規範的臨床資料，提供分級存取機制（如簽署使用條款
+Conditions for Use、申請加入研究團隊或提交 IRB
+審查），確保資料合規使用。</li>
+<li><strong>版本控制與可重現性（Provenance）：</strong>
+平台上的每個專案、資料夾與檔案皆配有唯一的 <strong>Synapse
+ID</strong>（例如 <code>syn3193805</code>）與版本紀錄，並支援核發
+<strong>DOI</strong>，方便學術論文精準引用與追蹤實驗來源。</li>
+<li><strong>多元程式化存取介面：</strong> 除了網頁端瀏覽外，提供官方的
+<strong>Python（<code>synapseclient</code>）</strong>、<strong>R</strong>
+與 <strong>CLI（命令列）</strong> 工具，搭配 <strong>Personal Access
+Token（PAT）</strong>
+即可批次同步大量資料，並支援斷點續傳與本地快取。</li>
+<li><strong>協作與文件整合：</strong> 內建 Wiki
+頁面、討論區與表格（Tables）功能，方便資料發布者撰寫資料集規格、標註說明與基線教學。</li>
+</ul>
+<p>在醫學影像 AI 研究中，Synapse 常與 Grand Challenges、TCIA、Zenodo
+並列為最重要的標準資料來源之一；下載前通常只需註冊免費帳號、完成對應競賽或資料集的條款同意，即可透過網頁或
+Python API 取得原始影像。</p>
+<h2 id="一事前準備">一、事前準備</h2>
+<h3 id="取得資料集存取權限">1. 取得資料集存取權限</h3>
+<p>在執行程式下載之前，必須先透過瀏覽器完成以下步驟，否則 API
+會回傳權限不足錯誤： 1. 前往 <a target="_blank" rel="noopener" href="https://www.synapse.org/">Synapse.org</a> 註冊並登入帳號。 2. 開啟
+BTCV 專案主頁：<a target="_blank" rel="noopener" href="https://www.synapse.org/Synapse:syn3193805">Synapse:
+syn3193805</a>。 3. 點選加入競賽（<strong>Join the
+Challenge</strong>）並同意資料使用條款（<strong>Conditions for
+Use</strong>）。</p>
+<h3 id="建立-personal-access-tokenpat">2. 建立 Personal Access
+Token（PAT）</h3>
+<ol type="1">
+<li>點擊右上角個人頭像，進入 <strong>Account Settings</strong> &gt;
+<strong>Personal Access Tokens</strong>。</li>
+<li>點擊 <strong>Create New Token</strong>，輸入自訂名稱（例如
+<code>btcv-download</code>）。</li>
+<li>在權限（Scopes）中勾選 <strong>View</strong> 與
+<strong>Download</strong>（基於最小權限原則，下載用途不需要勾選
+<code>Modify</code>）。</li>
+<li>建立後立即複製產生的 Token
+字串妥善保存（關閉視窗後將無法再次檢視）。</li>
+</ol>
+<h3 id="安裝-python-套件">3. 安裝 Python 套件</h3>
+<p>在終端機或虛擬環境中執行：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pip install synapseclient</span><br></pre></td></tr></table></figure>
+<blockquote>
+<p>註：<code>synapseutils</code> 為 <code>synapseclient</code>
+內建模組，無需另外安裝。</p>
+</blockquote>
+<hr>
+<h2 id="二下載腳本">二、下載腳本</h2>
+<p>為避免金鑰外洩，建議優先透過<strong>環境變數</strong>讀取
+Token，不要將真實 Token 直接寫死在程式碼或上傳至 Git 儲存庫。</p>
+<h3 id="設定環境變數windows-powershell-範例">設定環境變數（Windows
+PowerShell 範例）</h3>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="variable">$env:SYNAPSE_AUTH_TOKEN</span> = <span class="string">&quot;YOUR_SYNAPSE_AUTH_TOKEN&quot;</span></span><br></pre></td></tr></table></figure>
+<h3 id="python-下載程式碼download_btcv.py">Python
+下載程式碼（<code>download_btcv.py</code>）</h3>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> os</span><br><span class="line"><span class="keyword">import</span> synapseclient</span><br><span class="line"><span class="keyword">import</span> synapseutils</span><br><span class="line"></span><br><span class="line"><span class="comment"># 1. 初始化並登入 Synapse</span></span><br><span class="line">syn = synapseclient.Synapse()</span><br><span class="line"></span><br><span class="line"><span class="comment"># 建議從環境變數讀取 Token；若僅於本機臨時測試，亦可替換下方預設字串</span></span><br><span class="line">token = os.environ.get(<span class="string">&quot;SYNAPSE_AUTH_TOKEN&quot;</span>, <span class="string">&quot;YOUR_SYNAPSE_AUTH_TOKEN&quot;</span>)</span><br><span class="line">syn.login(authToken=token)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. 指定本地儲存路徑（Windows 請加上 r 避免反斜線跳脫；Linux 可改為 &quot;/path/to/save&quot;）</span></span><br><span class="line">save_path = <span class="string">r&quot;H:\我的雲端硬碟\實驗資料\Organ\Dataset\BTCV\Abdomen&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 3. 同步下載 BTCV Abdomen 資料夾 (syn3376386)</span></span><br><span class="line">files = synapseutils.syncFromSynapse(</span><br><span class="line">    syn,</span><br><span class="line">    entity=<span class="string">&quot;syn3376386&quot;</span>,</span><br><span class="line">    path=save_path,</span><br><span class="line">    ifcollision=<span class="string">&quot;keep.local&quot;</span>  <span class="comment"># 若本地已有同名檔案則保留，避免重複下載</span></span><br><span class="line">)</span><br><span class="line"></span><br><span class="line"><span class="built_in">print</span>(<span class="string">f&quot;同步完成，共處理 <span class="subst">&#123;<span class="built_in">len</span>(files)&#125;</span> 個檔案。&quot;</span>)</span><br></pre></td></tr></table></figure>
+<hr>
+<h2 id="三關鍵參數說明">三、關鍵參數說明</h2>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">參數名稱</th>
+<th style="text-align: left;">設定值</th>
+<th style="text-align: left;">說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>authToken</code></td>
+<td style="text-align: left;">Synapse PAT 字串</td>
+<td style="text-align: left;">個人存取權杖，用於驗證帳號身分與下載權限。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>entity</code></td>
+<td style="text-align: left;"><code>"syn3376386"</code></td>
+<td style="text-align: left;">BTCV 專案底下 <strong>Abdomen</strong>
+資料夾的 Synapse Entity ID。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>path</code></td>
+<td style="text-align: left;">本地目錄路徑</td>
+<td style="text-align: left;">指定檔案下載後的儲存位置，若資料夾不存在會自動建立。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ifcollision</code></td>
+<td style="text-align: left;"><code>"keep.local"</code></td>
+<td style="text-align: left;">當目標路徑已存在同名檔案時的處理策略：<br>•
+<code>keep.local</code>：保留本地檔（支援斷點續傳／跳過已下載檔案）<br>•
+<code>overwrite.local</code>：強制覆蓋本地檔<br>•
+<code>keep.both</code>：兩者皆保留並重新命名</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="四執行與下載驗證">四、執行與下載驗證</h2>
+<h3 id="執行腳本">1. 執行腳本</h3>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">python download_btcv.py</span><br></pre></td></tr></table></figure>
+<h3 id="檢查下載結果">2. 檢查下載結果</h3>
+<p>下載完成後，前往指定目錄（<code>H:\我的雲端硬碟\實驗資料\Organ\Dataset\BTCV\Abdomen</code>）確認：
+* 目錄內應包含 <code>RawData.zip</code>（或已展開的
+<code>Training</code> / <code>Testing</code> 資料夾）。 *
+解壓縮後，<code>Training/img/</code> 內應有 30 例腹部 CT
+影像（<code>img0001.nii.gz</code> ~
+<code>img0040.nii.gz</code>），<code>Training/label/</code> 內有對應的
+30 例標註檔。 * 可抽查任一筆影像確認維度約為
+<code>(512, 512, 85~198)</code>，且最小 HU 值約為
+<code>-1024</code>。</p>
+<hr>
+<h2 id="五安全注意事項與常見問題">五、安全注意事項與常見問題</h2>
+<ol type="1">
+<li><strong>Token 安全性管理</strong>
+<ul>
+<li>切勿將含有真實 Token 的腳本截圖、公開分享或提交至 GitHub。</li>
+<li>若 Token 不慎外洩，請立即至 Synapse 的 <strong>Personal Access
+Tokens</strong> 頁面將該 Token 撤銷（Revoke）並重新產生。</li>
+</ul></li>
+<li><strong>出現 <code>403 Forbidden</code> 或權限錯誤</strong>
+<ul>
+<li>請確認帳號是否已在網頁端完成 <code>syn3193805</code>
+的競賽加入流程與使用條款勾選。</li>
+<li>確認建立 Token 時有勾選 <code>View</code> 與
+<code>Download</code>。</li>
+</ul></li>
+<li><strong>寫入雲端硬碟磁碟機（如
+<code>H:\我的雲端硬碟</code>）速度緩慢或中斷</strong>
+<ul>
+<li>Google Drive
+串流硬碟在寫入大檔案或大量小檔案時可能出現同步延遲或檔案鎖定。若遇到寫入錯誤，建議先將
+<code>save_path</code> 改為本機硬碟（例如
+<code>D:\Dataset\BTCV\Abdomen</code>），下載解壓完成後再移動至雲端硬碟。</li>
+</ul></li>
+</ol>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/11/30/2026/November/Windows-%E7%92%B0%E5%A2%83%E5%AE%89%E8%A3%9D%E8%88%87%E5%BE%9E%E5%8E%9F%E5%A7%8B%E7%A2%BC%E5%BB%BA%E7%BD%AE-Pearl-%E5%8D%80%E5%A1%8A%E9%8F%88%E7%AF%80%E9%BB%9E/" rel="prev" title="Windows 環境安裝與從原始碼建置 Pearl 區塊鏈節點">
+                  <i class="fa fa-angle-left"></i> Windows 環境安裝與從原始碼建置 Pearl 區塊鏈節點
+                </a>
+            </div>
+            <div class="post-nav-item">
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">利醬</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="總字數">488k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="所需總閱讀時間">14:47</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="回到頂端">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>
