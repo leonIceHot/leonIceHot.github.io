@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="Google 目前未提供官方的 Linux 桌面版客戶端，但在 Linux 上存取 Google Drive 主要有四種成熟方案，可依照使用環境（桌面或伺服器）與同步需求選擇：          方案 適合對象 存取方式 優缺點     GNOME 線上帳號 Ubuntu &#x2F; Fedora 等桌面使用者 檔案管理員直接掛載 內建免安裝、設定最快；檔案以">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Linux 上存取 Google Drive 主要有四種成熟方案">
+<meta property="og:url" content="https://leonicehot.github.io/2026/12/01/2026/November/Linux-%E4%B8%8A%E5%AD%98%E5%8F%96-Google-Drive-%E4%B8%BB%E8%A6%81%E6%9C%89%E5%9B%9B%E7%A8%AE%E6%88%90%E7%86%9F%E6%96%B9%E6%A1%88/index.html">
+<meta property="og:site_name" content="利醬の休憩房">
+<meta property="og:description" content="Google 目前未提供官方的 Linux 桌面版客戶端，但在 Linux 上存取 Google Drive 主要有四種成熟方案，可依照使用環境（桌面或伺服器）與同步需求選擇：          方案 適合對象 存取方式 優缺點     GNOME 線上帳號 Ubuntu &#x2F; Fedora 等桌面使用者 檔案管理員直接掛載 內建免安裝、設定最快；檔案以">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-01T09:05:20.000Z">
+<meta property="article:modified_time" content="2026-12-01T09:07:09.138Z">
+<meta property="article:author" content="利醬">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://leonicehot.github.io/2026/12/01/2026/November/Linux-%E4%B8%8A%E5%AD%98%E5%8F%96-Google-Drive-%E4%B8%BB%E8%A6%81%E6%9C%89%E5%9B%9B%E7%A8%AE%E6%88%90%E7%86%9F%E6%96%B9%E6%A1%88/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2026/12/01/2026/November/Linux-%E4%B8%8A%E5%AD%98%E5%8F%96-Google-Drive-%E4%B8%BB%E8%A6%81%E6%9C%89%E5%9B%9B%E7%A8%AE%E6%88%90%E7%86%9F%E6%96%B9%E6%A1%88/","path":"2026/12/01/2026/November/Linux-上存取-Google-Drive-主要有四種成熟方案/","title":"Linux 上存取 Google Drive 主要有四種成熟方案"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>Linux 上存取 Google Drive 主要有四種成熟方案 | 利醬の休憩房</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜尋" role="button">
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">利醬の休憩房</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切換導航欄" role="button">
+  </div>
+</div>
+
+
+
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目錄
+        </li>
+        <li class="sidebar-nav-overview">
+          本站概要
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%A1%8C%E9%9D%A2%E7%92%B0%E5%A2%83%E6%9C%80%E7%9C%81%E4%BA%8B%E5%85%A7%E5%BB%BA%E5%B8%B3%E8%99%9F%E6%95%B4%E5%90%88"><span class="nav-number">1.</span> <span class="nav-text">1. 桌面環境最省事：內建帳號整合</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%9C%80%E7%A9%A9%E5%AE%9A%E4%B8%94%E9%80%9A%E7%94%A8%E4%BD%BF%E7%94%A8-rclone"><span class="nav-number">2.</span> <span class="nav-text">2. 最穩定且通用：使用
+rclone</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%9C%80%E8%A6%81%E9%9B%A2%E7%B7%9A%E9%9B%99%E5%90%91%E5%90%8C%E6%AD%A5celeste-%E6%88%96-insync"><span class="nav-number">3.</span> <span class="nav-text">3. 需要離線雙向同步：Celeste
+或 Insync</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">利醬</p>
+  <div class="site-description" itemprop="description">本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，持續探索前沿知識。</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">183</span>
+          <span class="site-state-item-name">文章</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">65</span>
+        <span class="site-state-item-name">分類</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">2</span>
+        <span class="site-state-item-name">標籤</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/leonIceHot" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;leonIceHot" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:chwang128@outlook.com" title="E-Mail → mailto:chwang128@outlook.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://www.cake.me/hj098128" title="Cake → https:&#x2F;&#x2F;www.cake.me&#x2F;hj098128" rel="noopener me" target="_blank"><i class="fa fa-coffee fa-fw"></i>Cake</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://orcid.org/0009-0007-3151-7714" title="ORCID → https:&#x2F;&#x2F;orcid.org&#x2F;0009-0007-3151-7714" rel="noopener me" target="_blank"><i class="fab fa-orcid fa-fw"></i>ORCID</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://scholar.google.com/citations?user=Wpa0FKAAAAAJ&hl=zh-TW" title="Google Scholar → https:&#x2F;&#x2F;scholar.google.com&#x2F;citations?user&#x3D;Wpa0FKAAAAAJ&amp;hl&#x3D;zh-TW" rel="noopener me" target="_blank"><i class="fab fa-google fa-fw"></i>Google Scholar</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://ieeexplore.ieee.org/author/792408471929812" title="IEEE → https:&#x2F;&#x2F;ieeexplore.ieee.org&#x2F;author&#x2F;792408471929812" rel="noopener me" target="_blank"><i class="fab fa-ieee fa-fw"></i>IEEE</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-TW">
+    <link itemprop="mainEntityOfPage" href="https://leonicehot.github.io/2026/12/01/2026/November/Linux-%E4%B8%8A%E5%AD%98%E5%8F%96-Google-Drive-%E4%B8%BB%E8%A6%81%E6%9C%89%E5%9B%9B%E7%A8%AE%E6%88%90%E7%86%9F%E6%96%B9%E6%A1%88/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="利醬">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="利醬の休憩房">
+      <meta itemprop="description" content="本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，持續探索前沿知識。">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="Linux 上存取 Google Drive 主要有四種成熟方案 | 利醬の休憩房">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          Linux 上存取 Google Drive 主要有四種成熟方案
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">發表於</span>
+      
+
+      <time title="創建時間：2026-12-01 17:05:20 / 修改時間：17:07:09" itemprop="dateCreated datePublished" datetime="2026-12-01T17:05:20+08:00">2026-12-01</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分類於</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/" itemprop="url" rel="index"><span itemprop="name">Computer Science</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/Operating-System/" itemprop="url" rel="index"><span itemprop="name">Operating System</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/Operating-System/Linux/" itemprop="url" rel="index"><span itemprop="name">Linux</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="文章字數">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">文章字數：</span>
+      <span>1.3k</span>
+    </span>
+    <span class="post-meta-item" title="所需閱讀時間">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
+      <span>2 分鐘</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>Google 目前未提供官方的 Linux 桌面版客戶端，但在 Linux 上存取 Google
+Drive
+主要有四種成熟方案，可依照使用環境（桌面或伺服器）與同步需求選擇：</p>
+<table>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr>
+<th>方案</th>
+<th>適合對象</th>
+<th>存取方式</th>
+<th>優缺點</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GNOME 線上帳號</strong></td>
+<td>Ubuntu / Fedora 等桌面使用者</td>
+<td>檔案管理員直接掛載</td>
+<td>內建免安裝、設定最快；檔案以虛擬路徑掛載，速度較慢且無離線同步。</td>
+</tr>
+<tr>
+<td><strong>rclone</strong></td>
+<td>進階使用者、伺服器、腳本自動化</td>
+<td>指令列同步或 FUSE 掛載</td>
+<td>穩定度最高、支援加密與排程；需透過終端機設定。</td>
+</tr>
+<tr>
+<td><strong>Celeste</strong></td>
+<td>需要免費 GUI 雙向同步的桌面使用者</td>
+<td>圖形介面雙向同步</td>
+<td>開源免費、底層採用 rclone，支援離線存取；偶有大型目錄同步延遲。</td>
+</tr>
+<tr>
+<td><strong>Insync</strong></td>
+<td>重度依賴本機雙向同步的工作者</td>
+<td>圖形介面雙向同步</td>
+<td>最接近官方體驗、支援多帳號與 Google Docs 轉換；為付費軟體。</td>
+</tr>
+</tbody>
+</table>
+<span id="more"></span>
+<hr>
+<h2 id="桌面環境最省事內建帳號整合">1. 桌面環境最省事：內建帳號整合</h2>
+<ul>
+<li><strong>GNOME（Ubuntu、Fedora 預設）：</strong> 開啟
+<strong>設定（Settings）</strong> → <strong>線上帳號（Online
+Accounts）</strong> → 選擇 <strong>Google</strong>
+登入並授權「檔案（Files）」。完成後，Google Drive
+會直接出現在檔案管理員左側欄。</li>
+<li><strong>KDE Plasma：</strong> 安裝 <code>kio-gdrive</code> 套件（如
+<code>sudo apt install kio-gdrive</code>），接著在
+<strong>系統設定</strong> → <strong>線上帳號</strong> 新增 Google
+帳號，即可於 Dolphin 檔案管理員的「網路」中開啟。</li>
+</ul>
+<hr>
+<h2 id="最穩定且通用使用-rclone">2. 最穩定且通用：使用
+<code>rclone</code></h2>
+<p>若需要穩定的檔案傳輸、背景掛載或無圖形介面（SSH
+伺服器）操作，<code>rclone</code> 是首選。</p>
+<ol type="1">
+<li><strong>安裝 rclone</strong> <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> apt update &amp;&amp; <span class="built_in">sudo</span> apt install rclone fuse3</span><br><span class="line"></span><br></pre></td></tr></table></figure></li>
+</ol>
+<p><em>(若系統套件庫版本過舊，可使用官方腳本：<code>curl [https://rclone.org/install.sh](https://rclone.org/install.sh) | sudo bash</code>)</em>
+2. <strong>設定 Google Drive 連線</strong> <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">rclone config</span><br><span class="line"></span><br></pre></td></tr></table></figure></p>
+<p>依序操作：輸入 <code>n</code> 新增遠端 → 命名（例如
+<code>gdrive</code>）→ 選擇 <code>drive</code>（Google Drive）→
+<code>client_id</code> 與 <code>client_secret</code> 直接按 Enter 跳過 →
+權限選 <code>1</code>（完整存取）→ 依指示透過瀏覽器完成 OAuth
+授權（若在純文字伺服器上，需搭配另一台有瀏覽器的電腦執行
+<code>rclone authorize "drive"</code>）。 3.
+<strong>掛載為本機資料夾（可像一般硬碟讀寫）</strong> <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">mkdir</span> -p ~/GoogleDrive</span><br><span class="line">rclone mount gdrive: ~/GoogleDrive --vfs-cache-mode writes --daemon</span><br><span class="line"></span><br></pre></td></tr></table></figure></p>
+<ul>
+<li><code>--vfs-cache-mode writes</code>：開啟寫入快取，避免部分應用程式直接編輯雲端檔案時報錯。</li>
+<li><code>--daemon</code>：於背景執行。若要卸載，執行
+<code>fusermount -u ~/GoogleDrive</code>。</li>
+</ul>
+<ol start="4" type="1">
+<li><strong>單純備份或同步（不掛載）</strong> <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 將本機資料夾單向同步至雲端</span></span><br><span class="line">rclone <span class="built_in">sync</span> ~/local_folder gdrive:backup_folder -P</span><br><span class="line"></span><br></pre></td></tr></table></figure></li>
+</ol>
+<hr>
+<h2 id="需要離線雙向同步celeste-或-insync">3. 需要離線雙向同步：Celeste
+或 Insync</h2>
+<p>若習慣像 Windows 版 Google Drive
+那樣將檔案完整下載至本機、離線編輯並自動雙向同步：</p>
+<ul>
+<li><strong>免費開源：</strong> 透過 Flatpak 安裝
+<strong>Celeste</strong>（<code>flatpak install flathub com.hunterwittenborn.Celeste</code>），圖形化設定同步資料夾即可。</li>
+<li><strong>商業付費：</strong> <strong>Insync</strong> 提供
+<code>.deb</code>、<code>.rpm</code>
+與各主流發行版套件庫，對大量小檔案與 Google Docs
+格式轉換的相容性最佳。</li>
+</ul>
+<p>如果方便的話，可以分享你目前使用的 Linux 發行版（例如 Ubuntu、Arch
+或無介面伺服器），我可以提供更精確的開機自動掛載（systemd）設定。</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/11/30/2026/November/Synapse-API-%E4%B8%8B%E8%BC%89%E6%93%8D%E4%BD%9C%E6%96%87%E4%BB%B6%EF%BC%88Synapse-API%EF%BC%89/" rel="prev" title="Synapse API 下載操作文件">
+                  <i class="fa fa-angle-left"></i> Synapse API 下載操作文件
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2026/12/02/2026/November/%E8%A6%8F%E6%A0%BC%E9%A9%85%E5%8B%95%E9%96%8B%E7%99%BC/" rel="next" title="規格驅動開發">
+                  規格驅動開發 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">利醬</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="總字數">490k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="所需總閱讀時間">14:51</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="回到頂端">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

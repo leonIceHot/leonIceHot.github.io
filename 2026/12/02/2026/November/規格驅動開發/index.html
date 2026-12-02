@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="規格驅動開發（Spec-Driven Development，簡稱 SDD）是一種「先定義清楚規格，再撰寫或生成程式碼」的軟體開發方法論。在 AI 輔助開發普及後，SDD 的核心目標從單純的團隊溝通，轉變為消除 Vibe Coding（憑感覺寫程式）的不確定性——將規格文件作為單一事實來源，用來約束 AI 產出符合預期、可維護且可驗證的程式碼。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="規格驅動開發">
+<meta property="og:url" content="https://leonicehot.github.io/2026/12/02/2026/November/%E8%A6%8F%E6%A0%BC%E9%A9%85%E5%8B%95%E9%96%8B%E7%99%BC/index.html">
+<meta property="og:site_name" content="利醬の休憩房">
+<meta property="og:description" content="規格驅動開發（Spec-Driven Development，簡稱 SDD）是一種「先定義清楚規格，再撰寫或生成程式碼」的軟體開發方法論。在 AI 輔助開發普及後，SDD 的核心目標從單純的團隊溝通，轉變為消除 Vibe Coding（憑感覺寫程式）的不確定性——將規格文件作為單一事實來源，用來約束 AI 產出符合預期、可維護且可驗證的程式碼。">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-02T05:06:45.000Z">
+<meta property="article:modified_time" content="2026-12-02T05:09:31.398Z">
+<meta property="article:author" content="利醬">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://leonicehot.github.io/2026/12/02/2026/November/%E8%A6%8F%E6%A0%BC%E9%A9%85%E5%8B%95%E9%96%8B%E7%99%BC/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2026/12/02/2026/November/%E8%A6%8F%E6%A0%BC%E9%A9%85%E5%8B%95%E9%96%8B%E7%99%BC/","path":"2026/12/02/2026/November/規格驅動開發/","title":"規格驅動開發"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>規格驅動開發 | 利醬の休憩房</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜尋" role="button">
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">利醬の休憩房</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切換導航欄" role="button">
+  </div>
+</div>
+
+
+
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目錄
+        </li>
+        <li class="sidebar-nav-overview">
+          本站概要
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%A0%B8%E5%BF%83%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%A8%8B"><span class="nav-number">1.</span> <span class="nav-text">核心工作流程</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E7%A8%AE%E5%AF%A6%E8%B8%90%E5%B1%A4%E7%B4%9A"><span class="nav-number">2.</span> <span class="nav-text">三種實踐層級</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E5%B7%A5%E5%85%B7%E8%88%87%E5%AF%A6%E5%8B%99%E6%AC%8A%E8%A1%A1"><span class="nav-number">3.</span> <span class="nav-text">常見工具與實務權衡</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">利醬</p>
+  <div class="site-description" itemprop="description">本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，持續探索前沿知識。</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">183</span>
+          <span class="site-state-item-name">文章</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">65</span>
+        <span class="site-state-item-name">分類</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">2</span>
+        <span class="site-state-item-name">標籤</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/leonIceHot" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;leonIceHot" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:chwang128@outlook.com" title="E-Mail → mailto:chwang128@outlook.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://www.cake.me/hj098128" title="Cake → https:&#x2F;&#x2F;www.cake.me&#x2F;hj098128" rel="noopener me" target="_blank"><i class="fa fa-coffee fa-fw"></i>Cake</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://orcid.org/0009-0007-3151-7714" title="ORCID → https:&#x2F;&#x2F;orcid.org&#x2F;0009-0007-3151-7714" rel="noopener me" target="_blank"><i class="fab fa-orcid fa-fw"></i>ORCID</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://scholar.google.com/citations?user=Wpa0FKAAAAAJ&hl=zh-TW" title="Google Scholar → https:&#x2F;&#x2F;scholar.google.com&#x2F;citations?user&#x3D;Wpa0FKAAAAAJ&amp;hl&#x3D;zh-TW" rel="noopener me" target="_blank"><i class="fab fa-google fa-fw"></i>Google Scholar</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://ieeexplore.ieee.org/author/792408471929812" title="IEEE → https:&#x2F;&#x2F;ieeexplore.ieee.org&#x2F;author&#x2F;792408471929812" rel="noopener me" target="_blank"><i class="fab fa-ieee fa-fw"></i>IEEE</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-TW">
+    <link itemprop="mainEntityOfPage" href="https://leonicehot.github.io/2026/12/02/2026/November/%E8%A6%8F%E6%A0%BC%E9%A9%85%E5%8B%95%E9%96%8B%E7%99%BC/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="利醬">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="利醬の休憩房">
+      <meta itemprop="description" content="本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，持續探索前沿知識。">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="規格驅動開發 | 利醬の休憩房">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          規格驅動開發
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">發表於</span>
+      
+
+      <time title="創建時間：2026-12-02 13:06:45 / 修改時間：13:09:31" itemprop="dateCreated datePublished" datetime="2026-12-02T13:06:45+08:00">2026-12-02</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分類於</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Software-Engineering/" itemprop="url" rel="index"><span itemprop="name">Software Engineering</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Software-Engineering/Software-Architecture/" itemprop="url" rel="index"><span itemprop="name">Software Architecture</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="文章字數">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">文章字數：</span>
+      <span>1k</span>
+    </span>
+    <span class="post-meta-item" title="所需閱讀時間">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
+      <span>2 分鐘</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p><strong>規格驅動開發（Spec-Driven Development，簡稱
+SDD）</strong>是一種「先定義清楚規格，再撰寫或生成程式碼」的軟體開發方法論。在
+AI 輔助開發普及後，SDD 的核心目標從單純的團隊溝通，轉變為<strong>消除
+Vibe
+Coding（憑感覺寫程式）的不確定性</strong>——將規格文件作為單一事實來源，用來約束
+AI 產出符合預期、可維護且可驗證的程式碼。 <span id="more"></span></p>
+<h2 id="核心工作流程">核心工作流程</h2>
+<p>以業界常見的 GitHub Spec Kit 或 OpenSpec 工作流為例，SDD
+通常將開發拆解為以下階段：</p>
+<ol type="1">
+<li><strong>原則（Constitution）：</strong>
+定義專案不可違背的高層次規範，例如效能門檻、架構限制或必備的測試標準。</li>
+<li><strong>規格（Specify）：</strong> 聚焦於 <strong>What &amp;
+Why</strong>。詳細描述使用者故事、預期行為、邊界條件（Edge
+Cases）與驗收標準，不涉及實作細節。</li>
+<li><strong>技術規劃（Plan / Design）：</strong> 聚焦於
+<strong>How</strong>。決定技術選型、資料模型、API 介面與系統架構。</li>
+<li><strong>任務拆解（Tasks）：</strong>
+將規格與設計拆分為按優先順序排列的具體步驟清單。</li>
+<li><strong>實作與驗收（Implement &amp; Verify）：</strong> 由 AI
+或工程師依序實作，最後回頭對照規格與自動化測試進行核對。</li>
+</ol>
+<h2 id="三種實踐層級">三種實踐層級</h2>
+<p>根據 Martin Fowler 團隊的整理，SDD
+依團隊對規格的依賴程度分為三個層級：</p>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th>層級</th>
+<th>運作方式</th>
+<th>適合場景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Spec-first（規格優先）</strong></td>
+<td>開發前先寫規格引導 AI 產出程式碼，任務完成後不強制維護規格。</td>
+<td>剛導入 SDD 的團隊、一次性功能開發。</td>
+</tr>
+<tr>
+<td><strong>Spec-anchored（規格錨定）</strong></td>
+<td>規格與程式碼同步演進；修改功能時先改規格，再調整程式，通常搭配自動化測試確保同步。</td>
+<td>多人協作專案、需要長期維護的中大型系統。</td>
+</tr>
+<tr>
+<td><strong>Spec-as-source（規格即原始碼）</strong></td>
+<td>人類只編輯規格，程式碼完全由工具或 AI
+自動生成，不直接手動修改原始碼。</td>
+<td>高度標準化、對 AI 生成管線與驗證機制極具信心的團隊。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="常見工具與實務權衡">常見工具與實務權衡</h2>
+<p>目前常見的 SDD 工具與框架包括 <strong>GitHub Spec
+Kit</strong>、<strong>OpenSpec</strong> 與 <strong>BMAD</strong>
+等，多數做法是將規格文件直接存放在程式碼儲存庫（Repo）中，讓 AI
+開發工具能直接讀取並追蹤版本。</p>
+<ul>
+<li><strong>主要優勢：</strong> 減少 AI
+因指令模糊而自行腦補（幻覺）的風險、降低長期開發的「上下文漂移」與技術債，並讓跨端（前端、後端、測試）對「完成」有一致標準。</li>
+<li><strong>潛在成本：</strong>
+撰寫與維護規格需要前期時間；若是極小的介面微調或快速原型驗證，硬套完整流程反而會產生過多文件負擔。實務上建議依任務規模彈性調整，既有專案則可從新功能開始漸進式導入，或利用
+AI 與既有測試檔逆向補齊核心規格。</li>
+</ul>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/12/01/2026/November/Linux-%E4%B8%8A%E5%AD%98%E5%8F%96-Google-Drive-%E4%B8%BB%E8%A6%81%E6%9C%89%E5%9B%9B%E7%A8%AE%E6%88%90%E7%86%9F%E6%96%B9%E6%A1%88/" rel="prev" title="Linux 上存取 Google Drive 主要有四種成熟方案">
+                  <i class="fa fa-angle-left"></i> Linux 上存取 Google Drive 主要有四種成熟方案
+                </a>
+            </div>
+            <div class="post-nav-item">
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">利醬</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="總字數">490k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="所需總閱讀時間">14:51</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="回到頂端">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>
