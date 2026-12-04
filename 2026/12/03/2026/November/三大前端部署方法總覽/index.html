@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="統整三大前端部署方法的完整比較表、操作步驟與適用情境：">
+<meta property="og:type" content="article">
+<meta property="og:title" content="三大前端部署方法總覽 (Hosting)">
+<meta property="og:url" content="https://leonicehot.github.io/2026/12/03/2026/November/%E4%B8%89%E5%A4%A7%E5%89%8D%E7%AB%AF%E9%83%A8%E7%BD%B2%E6%96%B9%E6%B3%95%E7%B8%BD%E8%A6%BD/index.html">
+<meta property="og:site_name" content="利醬の休憩房">
+<meta property="og:description" content="統整三大前端部署方法的完整比較表、操作步驟與適用情境：">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-03T06:40:57.000Z">
+<meta property="article:modified_time" content="2026-12-03T06:44:56.227Z">
+<meta property="article:author" content="利醬">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://leonicehot.github.io/2026/12/03/2026/November/%E4%B8%89%E5%A4%A7%E5%89%8D%E7%AB%AF%E9%83%A8%E7%BD%B2%E6%96%B9%E6%B3%95%E7%B8%BD%E8%A6%BD/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2026/12/03/2026/November/%E4%B8%89%E5%A4%A7%E5%89%8D%E7%AB%AF%E9%83%A8%E7%BD%B2%E6%96%B9%E6%B3%95%E7%B8%BD%E8%A6%BD/","path":"2026/12/03/2026/November/三大前端部署方法總覽/","title":"三大前端部署方法總覽 (Hosting)"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>三大前端部署方法總覽 (Hosting) | 利醬の休憩房</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜尋" role="button">
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">利醬の休憩房</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切換導航欄" role="button">
+  </div>
+</div>
+
+
+
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目錄
+        </li>
+        <li class="sidebar-nav-overview">
+          本站概要
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%80%E4%B8%89%E5%A4%A7%E5%89%8D%E7%AB%AF%E9%83%A8%E7%BD%B2%E6%96%B9%E6%B3%95%E7%B8%BD%E8%A6%BD%E6%AF%94%E8%BC%83"><span class="nav-number">1.</span> <span class="nav-text">一、三大前端部署方法總覽比較</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%BA%8C%E5%90%84%E6%96%B9%E6%B3%95%E6%BF%83%E7%B8%AE%E5%AF%A6%E4%BD%9C%E6%B8%85%E5%96%AE"><span class="nav-number">2.</span> <span class="nav-text">二、各方法濃縮實作清單</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%96%B9%E6%B3%95%E4%B8%80lovable-%E5%85%A7%E5%BB%BA%E4%B8%80%E9%8D%B5%E7%99%BC%E5%B8%83%E6%9C%80%E5%BF%AB%E6%B8%AC%E8%A9%A6%E4%B8%8A%E7%B7%9A"><span class="nav-number">2.1.</span> <span class="nav-text">方法一：Lovable
+內建一鍵發布（最快測試上線）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%96%B9%E6%B3%95%E4%BA%8Cgithub-cloudflare-pages%E6%AD%A3%E5%BC%8F%E9%96%8B%E5%BA%97%E6%9C%80%E6%8E%A8%E8%96%A6"><span class="nav-number">2.2.</span> <span class="nav-text">方法二：GitHub +
+Cloudflare Pages（正式開店最推薦）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%96%B9%E6%B3%95%E4%B8%89firebase-hostinggoogle-%E6%A9%9F%E6%88%BF%E8%A8%97%E7%AE%A1"><span class="nav-number">2.3.</span> <span class="nav-text">方法三：Firebase
+Hosting（Google 機房託管）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E7%9C%81%E6%99%82%E5%AF%A6%E6%88%B0%E5%BB%BA%E8%AD%B0%E8%88%87%E4%B8%8A%E7%B7%9A%E5%85%B1%E5%90%8C%E5%BF%85%E5%81%9A%E4%BA%8B%E9%A0%85"><span class="nav-number">2.4.</span> <span class="nav-text">三、省時實戰建議與上線共同必做事項</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">利醬</p>
+  <div class="site-description" itemprop="description">本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，持續探索前沿知識。</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">184</span>
+          <span class="site-state-item-name">文章</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">65</span>
+        <span class="site-state-item-name">分類</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">2</span>
+        <span class="site-state-item-name">標籤</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/leonIceHot" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;leonIceHot" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:chwang128@outlook.com" title="E-Mail → mailto:chwang128@outlook.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://www.cake.me/hj098128" title="Cake → https:&#x2F;&#x2F;www.cake.me&#x2F;hj098128" rel="noopener me" target="_blank"><i class="fa fa-coffee fa-fw"></i>Cake</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://orcid.org/0009-0007-3151-7714" title="ORCID → https:&#x2F;&#x2F;orcid.org&#x2F;0009-0007-3151-7714" rel="noopener me" target="_blank"><i class="fab fa-orcid fa-fw"></i>ORCID</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://scholar.google.com/citations?user=Wpa0FKAAAAAJ&hl=zh-TW" title="Google Scholar → https:&#x2F;&#x2F;scholar.google.com&#x2F;citations?user&#x3D;Wpa0FKAAAAAJ&amp;hl&#x3D;zh-TW" rel="noopener me" target="_blank"><i class="fab fa-google fa-fw"></i>Google Scholar</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://ieeexplore.ieee.org/author/792408471929812" title="IEEE → https:&#x2F;&#x2F;ieeexplore.ieee.org&#x2F;author&#x2F;792408471929812" rel="noopener me" target="_blank"><i class="fab fa-ieee fa-fw"></i>IEEE</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-TW">
+    <link itemprop="mainEntityOfPage" href="https://leonicehot.github.io/2026/12/03/2026/November/%E4%B8%89%E5%A4%A7%E5%89%8D%E7%AB%AF%E9%83%A8%E7%BD%B2%E6%96%B9%E6%B3%95%E7%B8%BD%E8%A6%BD/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="利醬">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="利醬の休憩房">
+      <meta itemprop="description" content="本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，持續探索前沿知識。">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="三大前端部署方法總覽 (Hosting) | 利醬の休憩房">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          三大前端部署方法總覽 (Hosting)
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">發表於</span>
+      
+
+      <time title="創建時間：2026-12-03 14:40:57 / 修改時間：14:44:56" itemprop="dateCreated datePublished" datetime="2026-12-03T14:40:57+08:00">2026-12-03</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分類於</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Software-Engineering/" itemprop="url" rel="index"><span itemprop="name">Software Engineering</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Software-Engineering/Web-Development/" itemprop="url" rel="index"><span itemprop="name">Web Development</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="文章字數">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">文章字數：</span>
+      <span>1.8k</span>
+    </span>
+    <span class="post-meta-item" title="所需閱讀時間">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
+      <span>3 分鐘</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>統整三大前端部署方法的完整比較表、操作步驟與適用情境：
+<span id="more"></span></p>
+<h1 id="一三大前端部署方法總覽比較">一、三大前端部署方法總覽比較</h1>
+<table>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr>
+<th>比較項目</th>
+<th>方法一：Lovable 內建發布</th>
+<th>方法二：GitHub + Cloudflare Pages（最推薦）</th>
+<th>方法三：Firebase Hosting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>託管費用</strong></td>
+<td>預設 <code>.lovable.app</code> 免費；綁定自訂網域需維持
+<strong>Lovable Pro 訂閱（約 $20 美金/月）</strong></td>
+<td><strong>完全免費</strong>（即使取消 Lovable
+訂閱，網站依然永久運作）</td>
+<td><strong>免費版可用</strong>（超過流量上限需綁卡升級 Blaze
+按量計費）</td>
+</tr>
+<tr>
+<td><strong>免費流量限制</strong></td>
+<td>依訂閱方案額度計算</td>
+<td><strong>無上限</strong>（靜態網頁頻寬永久免費，不怕促銷爆流量）</td>
+<td><strong>每日 360 MB / 每月 10 GB</strong>（超額會暫時停站，升級後每
+GB $0.15 美金）</td>
+</tr>
+<tr>
+<td><strong>自訂網域 &amp; SSL</strong></td>
+<td>付費版支援（自動配發憑證）</td>
+<td><strong>免費支援</strong>（自動配發憑證）</td>
+<td><strong>免費支援</strong>（自動配發 Google 憑證）</td>
+</tr>
+<tr>
+<td><strong>操作難度</strong></td>
+<td>★☆☆☆☆（點一下按鈕即完成）</td>
+<td>★★☆☆☆（網頁點選綁定 GitHub 即可）</td>
+<td>★★★☆☆（需開終端機打指令或設 GitHub Actions）</td>
+</tr>
+<tr>
+<td><strong>後續更新方式</strong></td>
+<td>每次改完需手動點 <strong>Publish changes</strong></td>
+<td>Lovable 一修改完，<strong>全自動同步重新發布</strong></td>
+<td>需手動跑指令部署，或額外設定自動腳本</td>
+</tr>
+<tr>
+<td><strong>最推薦情境</strong></td>
+<td>開發初期快速給別人看預覽、測試綠界串接</td>
+<td><strong>正式營運首選</strong>：台灣連線極快、零固定月費、免維護</td>
+<td>習慣 Google 雲端生態系、具備終端機操作習慣者</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h1 id="二各方法濃縮實作清單">二、各方法濃縮實作清單</h1>
+<h2 id="方法一lovable-內建一鍵發布最快測試上線">方法一：Lovable
+內建一鍵發布（最快測試上線）</h2>
+<p>適合還在調整版面、測試購物車流程，還沒打算脫離 Lovable
+編輯器的階段：</p>
+<ol type="1">
+<li>點擊 Lovable 右上角的 <strong>Publish</strong> 按鈕，權限設為
+<strong>Public</strong> 即獲得公開測試網址。</li>
+<li>若要綁定專屬網域（需付費方案），進入 <code>Settings → Domains</code>
+點選 <strong>Connect existing domain</strong>，依指示到網域商填入 DNS
+紀錄即可。</li>
+<li>日後透過對話修改網站後，記得再按一次 <strong>Publish
+changes</strong> 才會更新到線上。</li>
+</ol>
+<h2 id="方法二github-cloudflare-pages正式開店最推薦">方法二：GitHub +
+Cloudflare Pages（正式開店最推薦）</h2>
+<p>將網站獨立託管在全球 CDN
+上，省下每月平台費，且不怕促銷活動流量衝高：</p>
+<ol type="1">
+<li><strong>同步 GitHub</strong>：點擊 Lovable 右上角 GitHub
+圖示，授權建立並同步專案倉庫。</li>
+<li><strong>防呆路由設定</strong>：在 Lovable
+對話輸入：<code>請在 public/_redirects 新增一行 /* /index.html 200</code>，避免重新整理
+<code>/admin</code> 或商品頁出現 404。</li>
+<li><strong>匯入 Cloudflare</strong>：登入 Cloudflare 後台 →
+<code>Workers &amp; Pages</code> → <code>Create</code> →
+<code>Pages</code> → 匯入剛剛的 GitHub 專案。</li>
+<li><strong>填寫建置參數</strong>：Framework 選 <code>Vite</code>、Build
+command 填 <code>npm run build</code>、Output directory 填
+<code>dist</code>，並在環境變數填入 <code>VITE_SUPABASE_URL</code> 與
+<code>VITE_SUPABASE_PUBLISHABLE_KEY</code>（或
+<code>ANON_KEY</code>），按下 <strong>Save and Deploy</strong>
+即完成。</li>
+</ol>
+<h2 id="方法三firebase-hostinggoogle-機房託管">方法三：Firebase
+Hosting（Google 機房託管）</h2>
+<p>適合偏好 Google 服務且熟悉指令列（如 Ubuntu 終端機）的開發者：</p>
+<ol type="1">
+<li><p><strong>建立專案與設定檔</strong>：到 Firebase Console
+新增專案（維持免費 Spark 方案）；請 Lovable 在根目錄建立
+<code>firebase.json</code>（設定 <code>public</code> 為
+<code>dist</code>，並將所有路徑 <code>**</code> rewrite 至
+<code>/index.html</code>）。</p></li>
+<li><p><strong>同步並下載程式碼</strong>：從 Lovable 同步至 GitHub
+後，<code>git clone</code> 到電腦端，建立 <code>.env.production</code>
+填入 Supabase 連線網址與公開金鑰。</p></li>
+<li><p><strong>終端機打包與部署</strong>： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">npm install &amp;&amp; npm run build</span><br><span class="line">npm install -g firebase-tools</span><br><span class="line">firebase login</span><br><span class="line">firebase use --add</span><br><span class="line">firebase deploy --only hosting</span><br><span class="line"></span><br></pre></td></tr></table></figure></p></li>
+<li><p>部署完成即取得 <code>.web.app</code> 網址，亦可進 Firebase
+後台免費綁定自訂網域（若想免除手動打指令，後續可補設 GitHub Actions
+自動部署）。</p></li>
+</ol>
+<hr>
+<h2 id="三省時實戰建議與上線共同必做事項">三、省時實戰建議與上線共同必做事項</h2>
+<p>實務上最順暢的路線是「開發期先用方法一測試，正式上線前轉移到方法二」——兩者完全不衝突。</p>
+<p>無論你最後選哪一個方法，只要<strong>換了新的正式網址</strong>，最後一定要記得去
+<strong>Supabase 後台</strong>改這兩個地方，網站才不會壞掉：</p>
+<ol type="1">
+<li><strong><code>Authentication → URL Configuration</code></strong>：把
+<code>Site URL</code> 改成新網址，並在 <code>Redirect URLs</code> 加上
+<code>https://你的新網址/**</code>（確保會員登入正常跳轉）。</li>
+<li><strong><code>Edge Functions → Secrets</code></strong>：把
+<code>FRONTEND_URL</code>
+更新為新網址（確保綠界刷卡與超商選門市後能正確跳回你的網站）。</li>
+</ol>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/12/02/2026/November/%E8%A6%8F%E6%A0%BC%E9%A9%85%E5%8B%95%E9%96%8B%E7%99%BC/" rel="prev" title="規格驅動開發">
+                  <i class="fa fa-angle-left"></i> 規格驅動開發
+                </a>
+            </div>
+            <div class="post-nav-item">
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">利醬</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="總字數">494k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="所需總閱讀時間">14:58</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="回到頂端">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>
