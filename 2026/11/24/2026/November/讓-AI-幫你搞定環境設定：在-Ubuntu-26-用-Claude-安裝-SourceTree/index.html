@@ -21,28 +21,29 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="以下步驟已在 Ubuntu 26.04 搭配 Wine 10.0 與 SourceTree Enterprise 3.4.33 實測成功。整個流程預計需要約 30–40 分鐘，其中大部分時間會花在安裝 .NET 上。">
+    <meta name="description" content="在 Linux 上透過 Wine 安裝 Windows 軟體往往充滿各種環境相依性的坑。以下步驟是透過 Claude 協助排錯與整理，並已在 Ubuntu 26.04 搭配 Wine 10.0 與 Sourcetree Enterprise 3.4.33 實測成功的完整流程。整個過程預計需要約 30–40 分鐘，其中大部分時間會花在安裝 .NET 上。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="讓 AI 幫你搞定環境設定：在 Ubuntu 26 用 Claude 安裝 SourceTree">
+<meta property="og:title" content="讓 AI 幫你搞定環境設定：在 Ubuntu 26.04 用 Claude 安裝 Sourcetree">
 <meta property="og:url" content="https://leonicehot.github.io/2026/11/24/2026/November/%E8%AE%93-AI-%E5%B9%AB%E4%BD%A0%E6%90%9E%E5%AE%9A%E7%92%B0%E5%A2%83%E8%A8%AD%E5%AE%9A%EF%BC%9A%E5%9C%A8-Ubuntu-26-%E7%94%A8-Claude-%E5%AE%89%E8%A3%9D-SourceTree/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="以下步驟已在 Ubuntu 26.04 搭配 Wine 10.0 與 SourceTree Enterprise 3.4.33 實測成功。整個流程預計需要約 30–40 分鐘，其中大部分時間會花在安裝 .NET 上。">
+<meta property="og:description" content="在 Linux 上透過 Wine 安裝 Windows 軟體往往充滿各種環境相依性的坑。以下步驟是透過 Claude 協助排錯與整理，並已在 Ubuntu 26.04 搭配 Wine 10.0 與 Sourcetree Enterprise 3.4.33 實測成功的完整流程。整個過程預計需要約 30–40 分鐘，其中大部分時間會花在安裝 .NET 上。">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-11-24T12:43:50.000Z">
-<meta property="article:modified_time" content="2026-12-05T09:13:19.798Z">
+<meta property="article:modified_time" content="2026-12-05T13:03:42.286Z">
 <meta property="article:author" content="利醬">
-<meta property="article:tag" content="Ubuntu">
-<meta property="article:tag" content="Claude">
+<meta property="article:tag" content="Claude Code">
+<meta property="article:tag" content="Ubuntu 26.04 LTS">
+<meta property="article:tag" content="Sourcetree">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2026/11/24/2026/November/%E8%AE%93-AI-%E5%B9%AB%E4%BD%A0%E6%90%9E%E5%AE%9A%E7%92%B0%E5%A2%83%E8%A8%AD%E5%AE%9A%EF%BC%9A%E5%9C%A8-Ubuntu-26-%E7%94%A8-Claude-%E5%AE%89%E8%A3%9D-SourceTree/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2026/11/24/2026/November/%E8%AE%93-AI-%E5%B9%AB%E4%BD%A0%E6%90%9E%E5%AE%9A%E7%92%B0%E5%A2%83%E8%A8%AD%E5%AE%9A%EF%BC%9A%E5%9C%A8-Ubuntu-26-%E7%94%A8-Claude-%E5%AE%89%E8%A3%9D-SourceTree/","path":"2026/11/24/2026/November/讓-AI-幫你搞定環境設定：在-Ubuntu-26-用-Claude-安裝-SourceTree/","title":"讓 AI 幫你搞定環境設定：在 Ubuntu 26 用 Claude 安裝 SourceTree"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2026/11/24/2026/November/%E8%AE%93-AI-%E5%B9%AB%E4%BD%A0%E6%90%9E%E5%AE%9A%E7%92%B0%E5%A2%83%E8%A8%AD%E5%AE%9A%EF%BC%9A%E5%9C%A8-Ubuntu-26-%E7%94%A8-Claude-%E5%AE%89%E8%A3%9D-SourceTree/","path":"2026/11/24/2026/November/讓-AI-幫你搞定環境設定：在-Ubuntu-26-用-Claude-安裝-SourceTree/","title":"讓 AI 幫你搞定環境設定：在 Ubuntu 26.04 用 Claude 安裝 Sourcetree"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>讓 AI 幫你搞定環境設定：在 Ubuntu 26 用 Claude 安裝 SourceTree | 利醬の休憩房</title>
+<title>讓 AI 幫你搞定環境設定：在 Ubuntu 26.04 用 Claude 安裝 Sourcetree | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -147,10 +148,10 @@
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
             <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-1%E5%AE%89%E8%A3%9D-wine32-%E4%BD%8D%E5%85%83%E8%88%87-64-%E4%BD%8D%E5%85%83"><span class="nav-number">1.</span> <span class="nav-text">步驟 1：安裝 Wine（32 位元與
-64 位元）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-2%E7%82%BA-sourcetree-%E5%BB%BA%E7%AB%8B%E7%8D%A8%E7%AB%8B%E7%9A%84-wine-%E7%92%B0%E5%A2%83"><span class="nav-number">2.</span> <span class="nav-text">步驟 2：為 SourceTree
+64 位元）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-2%E7%82%BA-sourcetree-%E5%BB%BA%E7%AB%8B%E7%8D%A8%E7%AB%8B%E7%9A%84-wine-%E7%92%B0%E5%A2%83"><span class="nav-number">2.</span> <span class="nav-text">步驟 2：為 Sourcetree
 建立獨立的 Wine 環境</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-3%E5%AE%89%E8%A3%9D-.net-framework-4.8-%E8%88%87-windows-%E5%AD%97%E5%9E%8B"><span class="nav-number">3.</span> <span class="nav-text">步驟 3：安裝 .NET
-Framework 4.8 與 Windows 字型</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-4%E4%B8%8B%E8%BC%89-sourcetree-%E5%AE%89%E8%A3%9D%E6%AA%94"><span class="nav-number">4.</span> <span class="nav-text">步驟 4：下載 SourceTree
-安裝檔</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-5%E5%AE%89%E8%A3%9D-sourcetree"><span class="nav-number">5.</span> <span class="nav-text">步驟 5：安裝 SourceTree</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-6%E5%95%9F%E5%8B%95-sourcetree"><span class="nav-number">6.</span> <span class="nav-text">步驟 6：啟動 SourceTree</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-7%E5%88%9D%E6%AC%A1%E5%95%9F%E5%8B%95%E8%A8%AD%E5%AE%9A"><span class="nav-number">7.</span> <span class="nav-text">步驟 7：初次啟動設定</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8-sourcetree"><span class="nav-number">8.</span> <span class="nav-text">使用 SourceTree</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%A7%BB%E9%99%A4%E5%AE%89%E8%A3%9D"><span class="nav-number">9.</span> <span class="nav-text">移除安裝</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%96%91%E9%9B%A3%E6%8E%92%E8%A7%A3"><span class="nav-number">10.</span> <span class="nav-text">疑難排解</span></a></li></ol></div>
+Framework 4.8 與 Windows 字型</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-4%E4%B8%8B%E8%BC%89-sourcetree-%E5%AE%89%E8%A3%9D%E6%AA%94"><span class="nav-number">4.</span> <span class="nav-text">步驟 4：下載 Sourcetree
+安裝檔</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-5%E5%AE%89%E8%A3%9D-sourcetree"><span class="nav-number">5.</span> <span class="nav-text">步驟 5：安裝 Sourcetree</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-6%E5%95%9F%E5%8B%95-sourcetree"><span class="nav-number">6.</span> <span class="nav-text">步驟 6：啟動 Sourcetree</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-7%E5%88%9D%E6%AC%A1%E5%95%9F%E5%8B%95%E8%A8%AD%E5%AE%9A"><span class="nav-number">7.</span> <span class="nav-text">步驟 7：初次啟動設定</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8-sourcetree"><span class="nav-number">8.</span> <span class="nav-text">使用 Sourcetree</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%A7%BB%E9%99%A4%E5%AE%89%E8%A3%9D"><span class="nav-number">9.</span> <span class="nav-text">移除安裝</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%96%91%E9%9B%A3%E6%8E%92%E8%A7%A3"><span class="nav-number">10.</span> <span class="nav-text">疑難排解</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -174,7 +175,7 @@ Framework 4.8 與 Windows 字型</span></a></li><li class="nav-item nav-level-2"
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">22</span>
+        <span class="site-state-item-count">25</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -231,12 +232,12 @@ Framework 4.8 與 Windows 字型</span></a></li><li class="nav-item nav-level-2"
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="讓 AI 幫你搞定環境設定：在 Ubuntu 26 用 Claude 安裝 SourceTree | 利醬の休憩房">
+      <meta itemprop="name" content="讓 AI 幫你搞定環境設定：在 Ubuntu 26.04 用 Claude 安裝 Sourcetree | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          讓 AI 幫你搞定環境設定：在 Ubuntu 26 用 Claude 安裝 SourceTree
+          讓 AI 幫你搞定環境設定：在 Ubuntu 26.04 用 Claude 安裝 Sourcetree
         </h1>
 
         <div class="post-meta-container">
@@ -254,7 +255,7 @@ Framework 4.8 與 Windows 字型</span></a></li><li class="nav-item nav-level-2"
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-05 17:13:19" itemprop="dateModified" datetime="2026-12-05T17:13:19+08:00">2026-12-05</time>
+      <time title="修改時間：2026-12-05 21:03:42" itemprop="dateModified" datetime="2026-12-05T21:03:42+08:00">2026-12-05</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -281,14 +282,14 @@ Framework 4.8 與 Windows 字型</span></a></li><li class="nav-item nav-level-2"
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>1.4k</span>
+      <span>1.5k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>2 分鐘</span>
+      <span>3 分鐘</span>
     </span>
 </div>
 
@@ -298,45 +299,49 @@ Framework 4.8 與 Windows 字型</span></a></li><li class="nav-item nav-level-2"
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>以下步驟已在 Ubuntu 26.04 搭配 Wine 10.0 與 SourceTree Enterprise
-3.4.33 實測成功。整個流程預計需要約 30–40 分鐘，其中大部分時間會花在安裝
-.NET 上。</p>
+    <div class="post-body" itemprop="articleBody"><p>在 Linux 上透過 Wine 安裝 Windows
+軟體往往充滿各種環境相依性的坑。以下步驟是透過 <strong>Claude</strong>
+協助排錯與整理，並已在 <strong>Ubuntu 26.04</strong> 搭配 <strong>Wine
+10.0</strong> 與 <strong>Sourcetree Enterprise 3.4.33</strong>
+實測成功的完整流程。整個過程預計需要約 30–40
+分鐘，其中大部分時間會花在安裝 .NET 上。</p>
 <span id="more"></span>
 <h2 id="步驟-1安裝-wine32-位元與-64-位元">步驟 1：安裝 Wine（32 位元與
 64 位元）</h2>
-<p>開啟終端機（Ctrl+Alt+T）並執行以下指令：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> dpkg --add-architecture i386</span><br><span class="line"><span class="built_in">sudo</span> apt update</span><br><span class="line"><span class="built_in">sudo</span> apt install -y wine wine64 wine32:i386 winetricks cabextract</span><br></pre></td></tr></table></figure>
+<p>開啟終端機（Ctrl+Alt+T）並執行以下指令（順便安裝後續下載所需的
+<code>curl</code>）：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> dpkg --add-architecture i386</span><br><span class="line"><span class="built_in">sudo</span> apt update</span><br><span class="line"><span class="built_in">sudo</span> apt install -y wine wine64 wine32:i386 winetricks cabextract curl</span><br></pre></td></tr></table></figure>
 <p>確認是否安裝成功：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">wine --version          <span class="comment"># 應該會顯示 wine-10.0 或更新版本</span></span><br></pre></td></tr></table></figure>
 <blockquote>
 <p><strong>重要提醒：</strong> 請務必安裝 <code>wine64</code>
-套件。如果缺少它，Wine 會建立 32 位元環境，導致 SourceTree
+套件。如果缺少它，Wine 會建立 32 位元環境，導致 Sourcetree
 無法安裝。</p>
 </blockquote>
-<h2 id="步驟-2為-sourcetree-建立獨立的-wine-環境">步驟 2：為 SourceTree
+<h2 id="步驟-2為-sourcetree-建立獨立的-wine-環境">步驟 2：為 Sourcetree
 建立獨立的 Wine 環境</h2>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">export</span> WINEPREFIX=<span class="variable">$HOME</span>/.wine-sourcetree</span><br><span class="line"><span class="built_in">export</span> WINEARCH=win64</span><br><span class="line">wineboot --init</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">export</span> WINEPREFIX=<span class="variable">$HOME</span>/.wine-Sourcetree</span><br><span class="line"><span class="built_in">export</span> WINEARCH=win64</span><br><span class="line">wineboot --init</span><br></pre></td></tr></table></figure>
 <p>確認環境是否為 64 位元：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">grep -m1 <span class="string">&#x27;#arch&#x27;</span> ~/.wine-sourcetree/system.reg    <span class="comment"># 必須顯示：#arch=win64</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">grep -m1 <span class="string">&#x27;#arch&#x27;</span> ~/.wine-Sourcetree/system.reg    <span class="comment"># 必須顯示：#arch=win64</span></span><br></pre></td></tr></table></figure>
 <h2 id="步驟-3安裝-.net-framework-4.8-與-windows-字型">步驟 3：安裝 .NET
 Framework 4.8 與 Windows 字型</h2>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">export</span> WINEPREFIX=<span class="variable">$HOME</span>/.wine-sourcetree</span><br><span class="line">winetricks -q dotnet48 corefonts</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">export</span> WINEPREFIX=<span class="variable">$HOME</span>/.wine-Sourcetree</span><br><span class="line">winetricks -q dotnet48 corefonts</span><br></pre></td></tr></table></figure>
 <ul>
 <li>這個步驟需要 <strong>10–20 分鐘</strong>，系統會依序安裝 .NET
 4.0、4.5，最後才是 4.8。</li>
 <li>在編譯函式庫的過程中，畫面看起來可能會像當機一樣卡住，這是正常現象，請勿關閉視窗。</li>
 </ul>
 <p>確認是否安裝成功：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">grep -A8 -F <span class="string">&#x27;[Software\\Microsoft\\NET Framework Setup\\NDP\\v4\\Full]&#x27;</span> \</span><br><span class="line">  ~/.wine-sourcetree/system.reg | grep <span class="string">&#x27;&quot;Version&quot;&#x27;</span></span><br><span class="line"><span class="comment"># 應該會顯示：&quot;Version&quot;=&quot;4.8.03761&quot;</span></span><br></pre></td></tr></table></figure>
-<h2 id="步驟-4下載-sourcetree-安裝檔">步驟 4：下載 SourceTree
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">grep -A8 -F <span class="string">&#x27;[Software\\Microsoft\\NET Framework Setup\\NDP\\v4\\Full]&#x27;</span> \</span><br><span class="line">  ~/.wine-Sourcetree/system.reg | grep <span class="string">&#x27;&quot;Version&quot;&#x27;</span></span><br><span class="line"><span class="comment"># 應該會顯示：&quot;Version&quot;=&quot;4.8.03761&quot;</span></span><br></pre></td></tr></table></figure>
+<h2 id="步驟-4下載-sourcetree-安裝檔">步驟 4：下載 Sourcetree
 安裝檔</h2>
 <p>請使用 <strong>Enterprise <code>.msi</code></strong> 安裝檔。一般的
-<code>SourceTreeSetup.exe</code> 在 Wine 環境下通常會安裝失敗。</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">mkdir</span> -p ~/Downloads/sourcetree-installer</span><br><span class="line"><span class="built_in">cd</span> ~/Downloads/sourcetree-installer</span><br><span class="line">curl -fLO https://product-downloads.atlassian.com/software/sourcetree/windows/ga/SourcetreeEnterpriseSetup_3.4.33.msi</span><br></pre></td></tr></table></figure>
-<p>（最新版本可至 https://www.sourcetreeapp.com/download-archives
-查詢。）</p>
-<h2 id="步驟-5安裝-sourcetree">步驟 5：安裝 SourceTree</h2>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">export</span> WINEPREFIX=<span class="variable">$HOME</span>/.wine-sourcetree</span><br><span class="line">winecfg -v win10</span><br><span class="line">wine msiexec /i ~/Downloads/sourcetree-installer/SourcetreeEnterpriseSetup_3.4.33.msi</span><br></pre></td></tr></table></figure>
+<code>SourcetreeSetup.exe</code> 在 Wine 環境下通常會安裝失敗。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">mkdir</span> -p ~/Downloads/Sourcetree-installer</span><br><span class="line"><span class="built_in">cd</span> ~/Downloads/Sourcetree-installer</span><br><span class="line">curl -fLO https://product-downloads.atlassian.com/software/Sourcetree/windows/ga/SourcetreeEnterpriseSetup_3.4.33.msi</span><br></pre></td></tr></table></figure>
+<p>（最新版本可至 <a target="_blank" rel="noopener" href="https://www.Sourcetreeapp.com/download-archives">Sourcetree
+官方封存下載頁</a> 查詢。）</p>
+<h2 id="步驟-5安裝-sourcetree">步驟 5：安裝 Sourcetree</h2>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">export</span> WINEPREFIX=<span class="variable">$HOME</span>/.wine-Sourcetree</span><br><span class="line">winecfg -v win10</span><br><span class="line">wine msiexec /i ~/Downloads/Sourcetree-installer/SourcetreeEnterpriseSetup_3.4.33.msi</span><br></pre></td></tr></table></figure>
 <p>接著會跳出安裝視窗：</p>
 <ol type="1">
 <li>勾選同意授權合約（License agreement）。</li>
@@ -346,16 +351,16 @@ Framework 4.8 與 Windows 字型</h2>
 </ol>
 <blockquote>
 <p>請勿使用靜默安裝參數 <code>/qn</code>。這會跳過授權條款畫面，導致
-SourceTree 實際上沒有被安裝進去。</p>
+Sourcetree 實際上沒有被安裝進去。</p>
 </blockquote>
 <p>確認是否安裝成功：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">ls</span> ~/.wine-sourcetree/drive_c/<span class="string">&quot;Program Files (x86)&quot;</span>/Atlassian/<span class="string">&quot;Sourcetree Enterprise&quot;</span>/SourceTree.exe</span><br></pre></td></tr></table></figure>
-<h2 id="步驟-6啟動-sourcetree">步驟 6：啟動 SourceTree</h2>
-<p>安裝程式會自動將 SourceTree 加入應用程式選單。按下 <strong>Super
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">ls</span> ~/.wine-Sourcetree/drive_c/<span class="string">&quot;Program Files (x86)&quot;</span>/Atlassian/<span class="string">&quot;Sourcetree Enterprise&quot;</span>/Sourcetree.exe</span><br></pre></td></tr></table></figure>
+<h2 id="步驟-6啟動-sourcetree">步驟 6：啟動 Sourcetree</h2>
+<p>安裝程式會自動將 Sourcetree 加入應用程式選單。按下 <strong>Super
 鍵（Windows 鍵）</strong> 並輸入 <strong>「Sourcetree
 Enterprise」</strong> 即可啟動。</p>
 <p>或者直接透過終端機啟動：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> ~/.wine-sourcetree/drive_c/<span class="string">&quot;Program Files (x86)&quot;</span>/Atlassian/<span class="string">&quot;Sourcetree Enterprise&quot;</span></span><br><span class="line">WINEPREFIX=<span class="variable">$HOME</span>/.wine-sourcetree wine SourceTree.exe</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> ~/.wine-Sourcetree/drive_c/<span class="string">&quot;Program Files (x86)&quot;</span>/Atlassian/<span class="string">&quot;Sourcetree Enterprise&quot;</span></span><br><span class="line">WINEPREFIX=<span class="variable">$HOME</span>/.wine-Sourcetree wine Sourcetree.exe</span><br></pre></td></tr></table></figure>
 <h2 id="步驟-7初次啟動設定">步驟 7：初次啟動設定</h2>
 <table>
 <colgroup>
@@ -386,7 +391,12 @@ Mercurial）</strong></td>
 </tr>
 </tbody>
 </table>
-<h2 id="使用-sourcetree">使用 SourceTree</h2>
+<blockquote>
+<p><strong>效能小提醒：</strong> 在 Wine 底下運作內建的 Windows 版 Git
+時，處理大型 Repo 的速度可能會比原生 Linux Git
+稍慢一些，屬於正常現象。</p>
+</blockquote>
+<h2 id="使用-sourcetree">使用 Sourcetree</h2>
 <ul>
 <li><strong>開啟專案：</strong> 你的 Linux 檔案位於
 <strong><code>Z:</code> 磁碟機</strong>。例如
@@ -397,7 +407,7 @@ Mercurial）</strong></td>
 新增帳號，並使用個人存取權杖（Personal Access Token）取代密碼登入。</li>
 </ul>
 <h2 id="移除安裝">移除安裝</h2>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">rm</span> -rf ~/.wine-sourcetree</span><br><span class="line"><span class="built_in">rm</span> -f ~/.local/share/applications/wine/Programs/<span class="string">&quot;Sourcetree Enterprise.desktop&quot;</span></span><br><span class="line"><span class="built_in">rm</span> -rf ~/Downloads/sourcetree-installer</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">rm</span> -rf ~/.wine-Sourcetree</span><br><span class="line">find ~/.local/share/applications/wine -iname <span class="string">&quot;*Sourcetree*&quot;</span> -delete</span><br><span class="line"><span class="built_in">rm</span> -rf ~/Downloads/Sourcetree-installer</span><br></pre></td></tr></table></figure>
 <h2 id="疑難排解">疑難排解</h2>
 <table>
 <colgroup>
@@ -419,7 +429,7 @@ Mercurial）</strong></td>
 <tr>
 <td>建立出來的 Wine 環境是 32 位元</td>
 <td>安裝 <code>wine64</code>，刪除
-<code>~/.wine-sourcetree</code>，然後重新執行步驟 2。</td>
+<code>~/.wine-Sourcetree</code>，然後重新執行步驟 2。</td>
 </tr>
 <tr>
 <td>安裝程式顯示成功，但實際上什麼都沒裝</td>
@@ -441,8 +451,9 @@ Mercurial）</strong></td>
 
     <footer class="post-footer">
           <div class="post-tags">
-              <a href="/tags/Ubuntu/" rel="tag"># Ubuntu</a>
-              <a href="/tags/Claude/" rel="tag"># Claude</a>
+              <a href="/tags/Claude-Code/" rel="tag"># Claude Code</a>
+              <a href="/tags/Ubuntu-26-04-LTS/" rel="tag"># Ubuntu 26.04 LTS</a>
+              <a href="/tags/Sourcetree/" rel="tag"># Sourcetree</a>
           </div>
 
         
