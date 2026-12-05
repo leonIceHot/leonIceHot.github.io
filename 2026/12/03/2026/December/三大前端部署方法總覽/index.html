@@ -23,24 +23,29 @@
 
     <meta name="description" content="統整三大前端部署方法的完整比較表、操作步驟與適用情境：">
 <meta property="og:type" content="article">
-<meta property="og:title" content="三大前端部署方法總覽 (Hosting)">
-<meta property="og:url" content="https://leonicehot.github.io/2026/12/03/2026/November/%E4%B8%89%E5%A4%A7%E5%89%8D%E7%AB%AF%E9%83%A8%E7%BD%B2%E6%96%B9%E6%B3%95%E7%B8%BD%E8%A6%BD/index.html">
+<meta property="og:title" content="Lovable 專案部署指南：三大前端託管方法比較與實戰 (Hosting)">
+<meta property="og:url" content="https://leonicehot.github.io/2026/12/03/2026/December/%E4%B8%89%E5%A4%A7%E5%89%8D%E7%AB%AF%E9%83%A8%E7%BD%B2%E6%96%B9%E6%B3%95%E7%B8%BD%E8%A6%BD/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
 <meta property="og:description" content="統整三大前端部署方法的完整比較表、操作步驟與適用情境：">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-03T06:40:57.000Z">
-<meta property="article:modified_time" content="2026-12-03T06:44:56.227Z">
+<meta property="article:modified_time" content="2026-12-05T08:54:43.377Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="Lovable">
+<meta property="article:tag" content="Cloudflare Pages">
+<meta property="article:tag" content="Firebase Hosting">
+<meta property="article:tag" content="Supabase">
+<meta property="article:tag" content="Frontend">
 <meta name="twitter:card" content="summary">
 
 
-<link rel="canonical" href="https://leonicehot.github.io/2026/12/03/2026/November/%E4%B8%89%E5%A4%A7%E5%89%8D%E7%AB%AF%E9%83%A8%E7%BD%B2%E6%96%B9%E6%B3%95%E7%B8%BD%E8%A6%BD/">
+<link rel="canonical" href="https://leonicehot.github.io/2026/12/03/2026/December/%E4%B8%89%E5%A4%A7%E5%89%8D%E7%AB%AF%E9%83%A8%E7%BD%B2%E6%96%B9%E6%B3%95%E7%B8%BD%E8%A6%BD/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2026/12/03/2026/November/%E4%B8%89%E5%A4%A7%E5%89%8D%E7%AB%AF%E9%83%A8%E7%BD%B2%E6%96%B9%E6%B3%95%E7%B8%BD%E8%A6%BD/","path":"2026/12/03/2026/November/三大前端部署方法總覽/","title":"三大前端部署方法總覽 (Hosting)"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2026/12/03/2026/December/%E4%B8%89%E5%A4%A7%E5%89%8D%E7%AB%AF%E9%83%A8%E7%BD%B2%E6%96%B9%E6%B3%95%E7%B8%BD%E8%A6%BD/","path":"2026/12/03/2026/December/三大前端部署方法總覽/","title":"Lovable 專案部署指南：三大前端託管方法比較與實戰 (Hosting)"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>三大前端部署方法總覽 (Hosting) | 利醬の休憩房</title>
+<title>Lovable 專案部署指南：三大前端託管方法比較與實戰 (Hosting) | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -144,10 +149,10 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%80%E4%B8%89%E5%A4%A7%E5%89%8D%E7%AB%AF%E9%83%A8%E7%BD%B2%E6%96%B9%E6%B3%95%E7%B8%BD%E8%A6%BD%E6%AF%94%E8%BC%83"><span class="nav-number">1.</span> <span class="nav-text">一、三大前端部署方法總覽比較</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%BA%8C%E5%90%84%E6%96%B9%E6%B3%95%E6%BF%83%E7%B8%AE%E5%AF%A6%E4%BD%9C%E6%B8%85%E5%96%AE"><span class="nav-number">2.</span> <span class="nav-text">二、各方法濃縮實作清單</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%96%B9%E6%B3%95%E4%B8%80lovable-%E5%85%A7%E5%BB%BA%E4%B8%80%E9%8D%B5%E7%99%BC%E5%B8%83%E6%9C%80%E5%BF%AB%E6%B8%AC%E8%A9%A6%E4%B8%8A%E7%B7%9A"><span class="nav-number">2.1.</span> <span class="nav-text">方法一：Lovable
-內建一鍵發布（最快測試上線）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%96%B9%E6%B3%95%E4%BA%8Cgithub-cloudflare-pages%E6%AD%A3%E5%BC%8F%E9%96%8B%E5%BA%97%E6%9C%80%E6%8E%A8%E8%96%A6"><span class="nav-number">2.2.</span> <span class="nav-text">方法二：GitHub +
-Cloudflare Pages（正式開店最推薦）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%96%B9%E6%B3%95%E4%B8%89firebase-hostinggoogle-%E6%A9%9F%E6%88%BF%E8%A8%97%E7%AE%A1"><span class="nav-number">2.3.</span> <span class="nav-text">方法三：Firebase
-Hosting（Google 機房託管）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E7%9C%81%E6%99%82%E5%AF%A6%E6%88%B0%E5%BB%BA%E8%AD%B0%E8%88%87%E4%B8%8A%E7%B7%9A%E5%85%B1%E5%90%8C%E5%BF%85%E5%81%9A%E4%BA%8B%E9%A0%85"><span class="nav-number">2.4.</span> <span class="nav-text">三、省時實戰建議與上線共同必做事項</span></a></li></ol></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E4%B8%89%E5%A4%A7%E5%89%8D%E7%AB%AF%E9%83%A8%E7%BD%B2%E6%96%B9%E6%B3%95%E7%B8%BD%E8%A6%BD%E6%AF%94%E8%BC%83"><span class="nav-number">1.</span> <span class="nav-text">一、三大前端部署方法總覽比較</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E5%90%84%E6%96%B9%E6%B3%95%E6%BF%83%E7%B8%AE%E5%AF%A6%E4%BD%9C%E6%B8%85%E5%96%AE"><span class="nav-number">2.</span> <span class="nav-text">二、各方法濃縮實作清單</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%B9%E6%B3%95%E4%B8%80lovable-%E5%85%A7%E5%BB%BA%E4%B8%80%E9%8D%B5%E7%99%BC%E5%B8%83%E6%9C%80%E5%BF%AB%E6%B8%AC%E8%A9%A6%E4%B8%8A%E7%B7%9A"><span class="nav-number">2.1.</span> <span class="nav-text">方法一：Lovable
+內建一鍵發布（最快測試上線）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%B9%E6%B3%95%E4%BA%8Cgithub-cloudflare-pages%E6%AD%A3%E5%BC%8F%E9%96%8B%E5%BA%97%E6%9C%80%E6%8E%A8%E8%96%A6"><span class="nav-number">2.2.</span> <span class="nav-text">方法二：GitHub +
+Cloudflare Pages（正式開店最推薦）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%B9%E6%B3%95%E4%B8%89firebase-hostinggoogle-%E6%A9%9F%E6%88%BF%E8%A8%97%E7%AE%A1"><span class="nav-number">2.3.</span> <span class="nav-text">方法三：Firebase
+Hosting（Google 機房託管）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E7%9C%81%E6%99%82%E5%AF%A6%E6%88%B0%E5%BB%BA%E8%AD%B0%E8%88%87%E4%B8%8A%E7%B7%9A%E5%85%B1%E5%90%8C%E5%BF%85%E5%81%9A%E4%BA%8B%E9%A0%85"><span class="nav-number">3.</span> <span class="nav-text">三、省時實戰建議與上線共同必做事項</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -171,7 +176,7 @@ Hosting（Google 機房託管）</span></a></li><li class="nav-item nav-level-2"
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">7</span>
+        <span class="site-state-item-count">22</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -215,7 +220,7 @@ Hosting（Google 機房託管）</span></a></li><li class="nav-item nav-level-2"
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-TW">
-    <link itemprop="mainEntityOfPage" href="https://leonicehot.github.io/2026/12/03/2026/November/%E4%B8%89%E5%A4%A7%E5%89%8D%E7%AB%AF%E9%83%A8%E7%BD%B2%E6%96%B9%E6%B3%95%E7%B8%BD%E8%A6%BD/">
+    <link itemprop="mainEntityOfPage" href="https://leonicehot.github.io/2026/12/03/2026/December/%E4%B8%89%E5%A4%A7%E5%89%8D%E7%AB%AF%E9%83%A8%E7%BD%B2%E6%96%B9%E6%B3%95%E7%B8%BD%E8%A6%BD/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -228,12 +233,12 @@ Hosting（Google 機房託管）</span></a></li><li class="nav-item nav-level-2"
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="三大前端部署方法總覽 (Hosting) | 利醬の休憩房">
+      <meta itemprop="name" content="Lovable 專案部署指南：三大前端託管方法比較與實戰 (Hosting) | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          三大前端部署方法總覽 (Hosting)
+          Lovable 專案部署指南：三大前端託管方法比較與實戰 (Hosting)
         </h1>
 
         <div class="post-meta-container">
@@ -243,9 +248,15 @@ Hosting（Google 機房託管）</span></a></li><li class="nav-item nav-level-2"
         <i class="far fa-calendar"></i>
       </span>
       <span class="post-meta-item-text">發表於</span>
-      
 
-      <time title="創建時間：2026-12-03 14:40:57 / 修改時間：14:44:56" itemprop="dateCreated datePublished" datetime="2026-12-03T14:40:57+08:00">2026-12-03</time>
+      <time title="創建時間：2026-12-03 14:40:57" itemprop="dateCreated datePublished" datetime="2026-12-03T14:40:57+08:00">2026-12-03</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新於</span>
+      <time title="修改時間：2026-12-05 16:54:43" itemprop="dateModified" datetime="2026-12-05T16:54:43+08:00">2026-12-05</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -268,14 +279,14 @@ Hosting（Google 機房託管）</span></a></li><li class="nav-item nav-level-2"
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>1.8k</span>
+      <span>1.9k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>3 分鐘</span>
+      <span>4 分鐘</span>
     </span>
 </div>
 
@@ -287,7 +298,11 @@ Hosting（Google 機房託管）</span></a></li><li class="nav-item nav-level-2"
     
     <div class="post-body" itemprop="articleBody"><p>統整三大前端部署方法的完整比較表、操作步驟與適用情境：
 <span id="more"></span></p>
-<h1 id="一三大前端部署方法總覽比較">一、三大前端部署方法總覽比較</h1>
+<blockquote>
+<p>本文以 <strong>Lovable</strong> 開發、搭配 <strong>Supabase</strong>
+後端與<strong>綠界金流</strong>的專案為例，整理三種最常見的前端託管部署方案。</p>
+</blockquote>
+<h2 id="一三大前端部署方法總覽比較">一、三大前端部署方法總覽比較</h2>
 <table>
 <colgroup>
 <col style="width: 25%">
@@ -316,7 +331,8 @@ Hosting（Google 機房託管）</span></a></li><li class="nav-item nav-level-2"
 <tr>
 <td><strong>免費流量限制</strong></td>
 <td>依訂閱方案額度計算</td>
-<td><strong>無上限</strong>（靜態網頁頻寬永久免費，不怕促銷爆流量）</td>
+<td><strong>無上限</strong>（靜態網頁頻寬永久免費，不怕促銷爆流量；惟免費版每月上限
+500 次自動建置）</td>
 <td><strong>每日 360 MB / 每月 10 GB</strong>（超額會暫時停站，升級後每
 GB $0.15 美金）</td>
 </tr>
@@ -347,9 +363,9 @@ GB $0.15 美金）</td>
 </tbody>
 </table>
 <hr>
-<h1 id="二各方法濃縮實作清單">二、各方法濃縮實作清單</h1>
-<h2 id="方法一lovable-內建一鍵發布最快測試上線">方法一：Lovable
-內建一鍵發布（最快測試上線）</h2>
+<h2 id="二各方法濃縮實作清單">二、各方法濃縮實作清單</h2>
+<h3 id="方法一lovable-內建一鍵發布最快測試上線">方法一：Lovable
+內建一鍵發布（最快測試上線）</h3>
 <p>適合還在調整版面、測試購物車流程，還沒打算脫離 Lovable
 編輯器的階段：</p>
 <ol type="1">
@@ -361,8 +377,8 @@ GB $0.15 美金）</td>
 <li>日後透過對話修改網站後，記得再按一次 <strong>Publish
 changes</strong> 才會更新到線上。</li>
 </ol>
-<h2 id="方法二github-cloudflare-pages正式開店最推薦">方法二：GitHub +
-Cloudflare Pages（正式開店最推薦）</h2>
+<h3 id="方法二github-cloudflare-pages正式開店最推薦">方法二：GitHub +
+Cloudflare Pages（正式開店最推薦）</h3>
 <p>將網站獨立託管在全球 CDN
 上，省下每月平台費，且不怕促銷活動流量衝高：</p>
 <ol type="1">
@@ -381,22 +397,26 @@ command 填 <code>npm run build</code>、Output directory 填
 <code>ANON_KEY</code>），按下 <strong>Save and Deploy</strong>
 即完成。</li>
 </ol>
-<h2 id="方法三firebase-hostinggoogle-機房託管">方法三：Firebase
-Hosting（Google 機房託管）</h2>
+<h3 id="方法三firebase-hostinggoogle-機房託管">方法三：Firebase
+Hosting（Google 機房託管）</h3>
 <p>適合偏好 Google 服務且熟悉指令列（如 Ubuntu 終端機）的開發者：</p>
 <ol type="1">
-<li><p><strong>建立專案與設定檔</strong>：到 Firebase Console
+<li><strong>建立專案與設定檔</strong>：到 Firebase Console
 新增專案（維持免費 Spark 方案）；請 Lovable 在根目錄建立
 <code>firebase.json</code>（設定 <code>public</code> 為
 <code>dist</code>，並將所有路徑 <code>**</code> rewrite 至
-<code>/index.html</code>）。</p></li>
-<li><p><strong>同步並下載程式碼</strong>：從 Lovable 同步至 GitHub
+<code>/index.html</code>）。</li>
+<li><strong>同步並下載程式碼</strong>：從 Lovable 同步至 GitHub
 後，<code>git clone</code> 到電腦端，建立 <code>.env.production</code>
-填入 Supabase 連線網址與公開金鑰。</p></li>
-<li><p><strong>終端機打包與部署</strong>： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">npm install &amp;&amp; npm run build</span><br><span class="line">npm install -g firebase-tools</span><br><span class="line">firebase login</span><br><span class="line">firebase use --add</span><br><span class="line">firebase deploy --only hosting</span><br><span class="line"></span><br></pre></td></tr></table></figure></p></li>
-<li><p>部署完成即取得 <code>.web.app</code> 網址，亦可進 Firebase
+填入 Supabase 連線網址與公開金鑰（建議確認 <code>.gitignore</code>
+有排除 <code>.env.*</code>，避免日後誤推上 GitHub）。</li>
+<li><strong>終端機打包與部署</strong>：</li>
+</ol>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">npm install &amp;&amp; npm run build</span><br><span class="line">npm install -g firebase-tools</span><br><span class="line">firebase login</span><br><span class="line">firebase use --add</span><br><span class="line">firebase deploy --only hosting</span><br></pre></td></tr></table></figure>
+<ol start="4" type="1">
+<li>部署完成即取得 <code>.web.app</code> 網址，亦可進 Firebase
 後台免費綁定自訂網域（若想免除手動打指令，後續可補設 GitHub Actions
-自動部署）。</p></li>
+自動部署）。</li>
 </ol>
 <hr>
 <h2 id="三省時實戰建議與上線共同必做事項">三、省時實戰建議與上線共同必做事項</h2>
@@ -419,17 +439,24 @@ Hosting（Google 機房託管）</h2>
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Lovable/" rel="tag"># Lovable</a>
+              <a href="/tags/Cloudflare-Pages/" rel="tag"># Cloudflare Pages</a>
+              <a href="/tags/Firebase-Hosting/" rel="tag"># Firebase Hosting</a>
+              <a href="/tags/Supabase/" rel="tag"># Supabase</a>
+              <a href="/tags/Frontend/" rel="tag"># Frontend</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2026/12/02/2026/November/%E8%A6%8F%E6%A0%BC%E9%A9%85%E5%8B%95%E9%96%8B%E7%99%BC/" rel="prev" title="規格驅動開發">
+                <a href="/2026/12/02/2026/December/%E8%A6%8F%E6%A0%BC%E9%A9%85%E5%8B%95%E9%96%8B%E7%99%BC/" rel="prev" title="規格驅動開發">
                   <i class="fa fa-angle-left"></i> 規格驅動開發
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2026/12/05/2026/November/%E8%87%AA%E7%84%B6%E8%AA%9E%E8%A8%80%E6%9F%A5%E8%B3%87%E6%96%99%E5%BA%AB%E6%80%8E%E9%BA%BC%E9%81%B8%EF%BC%9F-6-%E6%AC%BE%E4%B8%BB%E6%B5%81%E9%96%8B%E6%BA%90%E6%9B%BF%E4%BB%A3%E6%96%B9%E6%A1%88%E6%AF%94%E8%BC%83/" rel="next" title="自然語言查資料庫怎麼選？6 款主流開源替代方案比較">
+                <a href="/2026/12/05/2026/December/%E8%87%AA%E7%84%B6%E8%AA%9E%E8%A8%80%E6%9F%A5%E8%B3%87%E6%96%99%E5%BA%AB%E6%80%8E%E9%BA%BC%E9%81%B8%EF%BC%9F-6-%E6%AC%BE%E4%B8%BB%E6%B5%81%E9%96%8B%E6%BA%90%E6%9B%BF%E4%BB%A3%E6%96%B9%E6%A1%88%E6%AF%94%E8%BC%83/" rel="next" title="自然語言查資料庫怎麼選？6 款主流開源替代方案比較">
                   自然語言查資料庫怎麼選？6 款主流開源替代方案比較 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
@@ -468,7 +495,7 @@ Hosting（Google 機房託管）</h2>
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">15:02</span>
+    <span title="所需總閱讀時間">15:01</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動
