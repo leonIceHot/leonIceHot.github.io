@@ -21,15 +21,15 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="完整解析 On-Device AI（裝置端推論）的核心架構、與雲端 AI 的權衡比較、模型壓縮與硬體加速技術，並整理 LiteRT、ExecuTorch、ONNX Runtime 與 AI PC NPU 等最新開源生態資源。">
+    <meta name="description" content="完整解析 On-Device AI（裝置端推論）的核心架構、與雲端 AI 的權衡比較、模型壓縮與硬體加速技術，並整理 LiteRT、ExecuTorch、ONNX Runtime 與 AI PC NPU 等最新開源生態資源。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="On-Device AI（裝置端 AI）核心概念、關鍵技術與主流框架總覽">
 <meta property="og:url" content="https://leonicehot.github.io/2026/01/07/2026/January/On-Device/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="完整解析 On-Device AI（裝置端推論）的核心架構、與雲端 AI 的權衡比較、模型壓縮與硬體加速技術，並整理 LiteRT、ExecuTorch、ONNX Runtime 與 AI PC NPU 等最新開源生態資源。">
+<meta property="og:description" content="完整解析 On-Device AI（裝置端推論）的核心架構、與雲端 AI 的權衡比較、模型壓縮與硬體加速技術，並整理 LiteRT、ExecuTorch、ONNX Runtime 與 AI PC NPU 等最新開源生態資源。">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-01-07T05:59:47.000Z">
-<meta property="article:modified_time" content="2026-12-06T15:39:19.820Z">
+<meta property="article:modified_time" content="2026-12-06T16:27:11.711Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="Edge AI">
 <meta property="article:tag" content="On-Device AI">
@@ -240,7 +240,7 @@ AI PC NPU 推論引擎</span></a></li><li class="nav-item nav-level-3"><a class=
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
       <meta itemprop="name" content="On-Device AI（裝置端 AI）核心概念、關鍵技術與主流框架總覽 | 利醬の休憩房">
-      <meta itemprop="description" content="完整解析 On-Device AI（裝置端推論）的核心架構、與雲端 AI 的權衡比較、模型壓縮與硬體加速技術，並整理 LiteRT、ExecuTorch、ONNX Runtime 與 AI PC NPU 等最新開源生態資源。">
+      <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
@@ -262,7 +262,7 @@ AI PC NPU 推論引擎</span></a></li><li class="nav-item nav-level-3"><a class=
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-06 23:39:19" itemprop="dateModified" datetime="2026-12-06T23:39:19+08:00">2026-12-06</time>
+      <time title="修改時間：2026-12-07 00:27:11" itemprop="dateModified" datetime="2026-12-07T00:27:11+08:00">2026-12-07</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -289,25 +289,31 @@ AI PC NPU 推論引擎</span></a></li><li class="nav-item nav-level-3"><a class=
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>3.5k</span>
+      <span>3.6k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>6 分鐘</span>
+      <span>7 分鐘</span>
     </span>
 </div>
 
-            <div class="post-description">完整解析 On-Device AI（裝置端推論）的核心架構、與雲端 AI 的權衡比較、模型壓縮與硬體加速技術，並整理 LiteRT、ExecuTorch、ONNX Runtime 與 AI PC NPU 等最新開源生態資源。</div>
         </div>
       </header>
 
     
     
     
-    <div class="post-body" itemprop="articleBody"><p><strong>On-Device AI（裝置端人工智慧）</strong> 指的是將
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>完整解析 On-Device AI（裝置端推論）的核心架構、與雲端 AI
+的權衡比較、模型壓縮與硬體加速技術，並整理 LiteRT、ExecuTorch、ONNX
+Runtime 與 AI PC NPU 等最新開源生態資源。</p>
+</blockquote>
+<span id="more"></span>
+<hr>
+<p><strong>On-Device AI（裝置端人工智慧）</strong> 指的是將
 AI／機器學習模型的<strong>推論（Inference）</strong>——甚至部分輕量微調——直接部署在<strong>終端裝置本地</strong>執行，而非將原始資料上傳至遠端雲端伺服器處理。</p>
 <p>常見的終端載體涵蓋：</p>
 <ul>
@@ -317,7 +323,6 @@ AI／機器學習模型的<strong>推論（Inference）</strong>——甚至部�
 <li>邊緣運算（Edge Computing）主機與攝影機</li>
 <li>自駕車、無人機與機器人等嵌入式系統</li>
 </ul>
-<span id="more"></span>
 <h2 id="核心概念雲端-ai-vs.-on-device-ai">1. 核心概念：雲端 AI
 vs. On-Device AI</h2>
 <p>在傳統的<strong>雲端
@@ -599,13 +604,13 @@ on On-Device AI Models</em>. ACM Computing Surveys, 57(9), 1–39.</li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">524k</span>
+    <span title="總字數">525k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">15:53</span>
+    <span title="所需總閱讀時間">15:55</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

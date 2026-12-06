@@ -21,15 +21,15 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="深入淺出介紹 Edge AI 核心壓縮技術「模型量化（Model Quantization）」，涵蓋三大優勢、線性量化與反量化數學原理、PTQ 與 QAT 差異，以及 FP32、FP16、INT8、INT4 到 INT2 的完整格式選型指南。">
+    <meta name="description" content="深入淺出介紹 Edge AI 核心壓縮技術「模型量化（Model Quantization）」，涵蓋三大優勢、線性量化與反量化數學原理、PTQ 與 QAT 差異，以及 FP32、FP16、INT8、INT4 到 INT2 的完整格式選型指南。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="模型量化（Model Quantization）完整指南：數學原理、PTQ&#x2F;QAT 與資料格式解析">
 <meta property="og:url" content="https://leonicehot.github.io/2026/04/09/2026/April/Model-Quantization/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="深入淺出介紹 Edge AI 核心壓縮技術「模型量化（Model Quantization）」，涵蓋三大優勢、線性量化與反量化數學原理、PTQ 與 QAT 差異，以及 FP32、FP16、INT8、INT4 到 INT2 的完整格式選型指南。">
+<meta property="og:description" content="深入淺出介紹 Edge AI 核心壓縮技術「模型量化（Model Quantization）」，涵蓋三大優勢、線性量化與反量化數學原理、PTQ 與 QAT 差異，以及 FP32、FP16、INT8、INT4 到 INT2 的完整格式選型指南。">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-04-09T14:09:18.000Z">
-<meta property="article:modified_time" content="2026-12-06T15:47:00.250Z">
+<meta property="article:modified_time" content="2026-12-06T16:17:37.796Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="Model Quantization">
 <meta property="article:tag" content="Edge AI">
@@ -349,7 +349,7 @@ mjx-container[display="true"] + br {
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
       <meta itemprop="name" content="模型量化（Model Quantization）完整指南：數學原理、PTQ&#x2F;QAT 與資料格式解析 | 利醬の休憩房">
-      <meta itemprop="description" content="深入淺出介紹 Edge AI 核心壓縮技術「模型量化（Model Quantization）」，涵蓋三大優勢、線性量化與反量化數學原理、PTQ 與 QAT 差異，以及 FP32、FP16、INT8、INT4 到 INT2 的完整格式選型指南。">
+      <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
@@ -371,7 +371,7 @@ mjx-container[display="true"] + br {
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-06 23:47:00" itemprop="dateModified" datetime="2026-12-06T23:47:00+08:00">2026-12-06</time>
+      <time title="修改時間：2026-12-07 00:17:37" itemprop="dateModified" datetime="2026-12-07T00:17:37+08:00">2026-12-07</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -398,7 +398,7 @@ mjx-container[display="true"] + br {
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>5.2k</span>
+      <span>5.4k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
@@ -409,20 +409,23 @@ mjx-container[display="true"] + br {
     </span>
 </div>
 
-            <div class="post-description">深入淺出介紹 Edge AI 核心壓縮技術「模型量化（Model Quantization）」，涵蓋三大優勢、線性量化與反量化數學原理、PTQ 與 QAT 差異，以及 FP32、FP16、INT8、INT4 到 INT2 的完整格式選型指南。</div>
         </div>
       </header>
 
     
     
     
-    <div class="post-body" itemprop="articleBody"><p><strong>模型量化（Model Quantization）</strong> 是邊緣運算（Edge
+    <div class="post-body" itemprop="articleBody"><p>深入淺出介紹 Edge AI 核心壓縮技術「模型量化（Model
+Quantization）」，涵蓋三大優勢、線性量化與反量化數學原理、PTQ 與 QAT
+差異，以及 FP32、FP16、INT8、INT4 到 INT2 的完整格式選型指南。
+<span id="more"></span></p>
+<hr>
+<p><strong>模型量化（Model Quantization）</strong> 是邊緣運算（Edge
 AI）與裝置端推論（On-Device
 Inference）中最核心的模型壓縮與最佳化技術之一。</p>
 <p>簡單來說，量化就是<strong>將神經網路中的高精度數值（通常是 32
 位元浮點數 FP32）轉換為低精度數值（例如 8 位元整數 INT8 或 4 位元整數
 INT4）的過程</strong>。這就像把一張未壓縮的高解析度全彩圖片轉換為精簡色盤格式：雖然畫質（模型精度）會產生極微小的損失，但檔案體積會大幅縮小，載入與推論速度也會顯著提升。</p>
-<span id="more"></span>
 <h2 id="為什麼需要模型量化三大核心優勢">1.
 為什麼需要模型量化？（三大核心優勢）</h2>
 <p>在手機、物聯網裝置與邊緣運算平台上部署模型時（例如透過
@@ -742,13 +745,13 @@ Computer Vision (ICCV)</em>, 5624–5633.</li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">524k</span>
+    <span title="總字數">525k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">15:53</span>
+    <span title="所需總閱讀時間">15:55</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

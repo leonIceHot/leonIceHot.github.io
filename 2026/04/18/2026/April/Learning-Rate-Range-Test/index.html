@@ -21,15 +21,15 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="詳解 Leslie Smith 提出的 Learning Rate Range Test 原理，提供 PyTorch Lightning 與純 PyTorch（torch-lr-finder）完整可執行範例、Loss–LR 曲線選點法則與常見異常排查表。">
+    <meta name="description" content="學習率（Learning Rate, LR）是訓練深度學習模型時最關鍵的超參數：設太小收斂極慢，設太大則容易梯度爆炸。lr_find() 是一套自動尋找合適學習率區間的工具，其理論基礎來自 Leslie N. Smith 提出的 Learning Rate Range Test（學習率範圍測試）。本文從數學原理出發，提供 PyTorch Lightning 與 純 PyTorch（">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Learning Rate Range Test 與 lr_find() 完整實戰教學">
 <meta property="og:url" content="https://leonicehot.github.io/2026/04/18/2026/April/Learning-Rate-Range-Test/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="詳解 Leslie Smith 提出的 Learning Rate Range Test 原理，提供 PyTorch Lightning 與純 PyTorch（torch-lr-finder）完整可執行範例、Loss–LR 曲線選點法則與常見異常排查表。">
+<meta property="og:description" content="學習率（Learning Rate, LR）是訓練深度學習模型時最關鍵的超參數：設太小收斂極慢，設太大則容易梯度爆炸。lr_find() 是一套自動尋找合適學習率區間的工具，其理論基礎來自 Leslie N. Smith 提出的 Learning Rate Range Test（學習率範圍測試）。本文從數學原理出發，提供 PyTorch Lightning 與 純 PyTorch（">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-04-18T08:23:41.000Z">
-<meta property="article:modified_time" content="2026-12-06T15:45:19.164Z">
+<meta property="article:modified_time" content="2026-12-06T16:12:27.965Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="Learning Rate">
 <meta property="article:tag" content="LR Finder">
@@ -347,7 +347,7 @@ mjx-container[display="true"] + br {
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
       <meta itemprop="name" content="Learning Rate Range Test 與 lr_find() 完整實戰教學 | 利醬の休憩房">
-      <meta itemprop="description" content="詳解 Leslie Smith 提出的 Learning Rate Range Test 原理，提供 PyTorch Lightning 與純 PyTorch（torch-lr-finder）完整可執行範例、Loss–LR 曲線選點法則與常見異常排查表。">
+      <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
@@ -369,7 +369,7 @@ mjx-container[display="true"] + br {
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-06 23:45:19" itemprop="dateModified" datetime="2026-12-06T23:45:19+08:00">2026-12-06</time>
+      <time title="修改時間：2026-12-07 00:12:27" itemprop="dateModified" datetime="2026-12-07T00:12:27+08:00">2026-12-07</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -407,20 +407,22 @@ mjx-container[display="true"] + br {
     </span>
 </div>
 
-            <div class="post-description">詳解 Leslie Smith 提出的 Learning Rate Range Test 原理，提供 PyTorch Lightning 與純 PyTorch（torch-lr-finder）完整可執行範例、Loss–LR 曲線選點法則與常見異常排查表。</div>
         </div>
       </header>
 
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>學習率（Learning Rate,
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>學習率（Learning Rate,
 LR）是訓練深度學習模型時最關鍵的超參數：設太小收斂極慢，設太大則容易梯度爆炸。<strong><code>lr_find()</code></strong>
 是一套自動尋找合適學習率區間的工具，其理論基礎來自 <strong>Leslie N.
-Smith 提出的 Learning Rate Range Test（學習率範圍測試）</strong>。</p>
-<p>本文從數學原理出發，提供 <strong>PyTorch Lightning</strong> 與
-<strong>純 PyTorch（<code>torch-lr-finder</code>）</strong>
+Smith 提出的 Learning Rate Range
+Test（學習率範圍測試）</strong>。本文從數學原理出發，提供
+<strong>PyTorch Lightning</strong> 與 <strong>純
+PyTorch（<code>torch-lr-finder</code>）</strong>
 兩種完整實作範例，並整理曲線判讀法則與常見問題排查指南。</p>
+</blockquote>
 <span id="more"></span>
 <h2 id="基本原理">1. 基本原理</h2>
 <p>Learning Rate Range Test
@@ -679,13 +681,13 @@ Lightning Official Docs – Learning Rate Finder
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">524k</span>
+    <span title="總字數">525k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">15:53</span>
+    <span title="所需總閱讀時間">15:55</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

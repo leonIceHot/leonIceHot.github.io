@@ -21,15 +21,15 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="YOLO26 針對邊緣裝置部署、推論速度與小物件偵測進行了全面架構革新，其五大關鍵增強功能如下：  移除分佈焦點損失（Distribution Focal Loss, DFL）：簡化邊界框迴歸流程，提升推論效率與跨硬體匯出相容性。 端到端無 NMS 推論（NMS-Free）：消除後處理瓶頸，實現更低延遲、更精簡的部署流程。 ProgLoss 與 STAL：透過漸進式損失平衡與小目標">
+    <meta name="description" content="YOLO26 針對邊緣裝置部署、推論速度與小物件偵測進行了全面架構革新，其五大關鍵增強功能如下：本文將結合數學原理與 Ultralytics 原始碼，逐一拆解上述核心設計。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="YOLO26 核心架構與原始碼深度解析">
 <meta property="og:url" content="https://leonicehot.github.io/2026/01/24/2026/January/YOLO26/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="YOLO26 針對邊緣裝置部署、推論速度與小物件偵測進行了全面架構革新，其五大關鍵增強功能如下：  移除分佈焦點損失（Distribution Focal Loss, DFL）：簡化邊界框迴歸流程，提升推論效率與跨硬體匯出相容性。 端到端無 NMS 推論（NMS-Free）：消除後處理瓶頸，實現更低延遲、更精簡的部署流程。 ProgLoss 與 STAL：透過漸進式損失平衡與小目標">
+<meta property="og:description" content="YOLO26 針對邊緣裝置部署、推論速度與小物件偵測進行了全面架構革新，其五大關鍵增強功能如下：本文將結合數學原理與 Ultralytics 原始碼，逐一拆解上述核心設計。">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-01-24T06:51:50.000Z">
-<meta property="article:modified_time" content="2026-12-06T15:30:42.600Z">
+<meta property="article:modified_time" content="2026-12-06T16:23:19.380Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="YOLO26">
 <meta property="article:tag" content="Object Detection">
@@ -377,7 +377,7 @@ SGD？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href=
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-06 23:30:42" itemprop="dateModified" datetime="2026-12-06T23:30:42+08:00">2026-12-06</time>
+      <time title="修改時間：2026-12-07 00:23:19" itemprop="dateModified" datetime="2026-12-07T00:23:19+08:00">2026-12-07</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -421,8 +421,13 @@ SGD？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href=
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>YOLO26
-針對邊緣裝置部署、推論速度與小物件偵測進行了全面架構革新，其五大關鍵增強功能如下：</p>
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>YOLO26
+針對邊緣裝置部署、推論速度與小物件偵測進行了全面架構革新，其五大關鍵增強功能如下：本文將結合數學原理與
+Ultralytics 原始碼，逐一拆解上述核心設計。</p>
+</blockquote>
+<span id="more"></span>
+<hr>
 <ol type="1">
 <li><strong>移除分佈焦點損失（Distribution Focal Loss,
 DFL）</strong>：簡化邊界框迴歸流程，提升推論效率與跨硬體匯出相容性。</li>
@@ -436,8 +441,6 @@ STAL</strong>：透過漸進式損失平衡與小目標感知標籤分配，提�
 YOLOv12，在 Nano 模式下，CPU 推論時間最多可減少
 <strong>43%</strong>。</li>
 </ol>
-<p>本文將結合數學原理與 Ultralytics 原始碼，逐一拆解上述核心設計。</p>
-<span id="more"></span>
 <h2 id="從-dfl-到直接迴歸為什麼-yolo26-移除-dfl">1. 從 DFL
 到直接迴歸：為什麼 YOLO26 移除 DFL？</h2>
 <h3 id="回顧什麼是-distribution-focal-loss-dfl">1.1 回顧：什麼是
@@ -786,13 +789,13 @@ TAL 實作原始碼 (<code>ultralytics/utils/tal.py</code>)</a></li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">524k</span>
+    <span title="總字數">525k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">15:53</span>
+    <span title="所需總閱讀時間">15:55</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動
