@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
+  <link rel="preload" href="/css/main.css" as="style">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#ffffff">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="對單卡高階工作站（如單張 RTX 5090 搭配 CPU 雙挖）的個人礦工而言，小幣種（如 Pearl &#x2F; PRL）通常無法在台灣本土交易所（如 MAX）直接交易。礦工必須在「省手續費但流程繁瑣」與「透過礦池中轉自動換匯但負擔點差」之間做取捨。本分析旨在以實際月收規模量化兩條出金路線的真實成本，評估礦池中轉服務在單卡規模下是否划算。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="礦池中轉手續費分析：Kryptex 自動換匯與 MAX 交易所出金成本實測">
+<meta property="og:url" content="https://leonicehot.github.io/2026/12/06/2026/December/%E7%A4%A6%E6%B1%A0%E4%B8%AD%E8%BD%89%E6%89%8B%E7%BA%8C%E8%B2%BB%E5%88%86%E6%9E%90/index.html">
+<meta property="og:site_name" content="利醬の休憩房">
+<meta property="og:description" content="對單卡高階工作站（如單張 RTX 5090 搭配 CPU 雙挖）的個人礦工而言，小幣種（如 Pearl &#x2F; PRL）通常無法在台灣本土交易所（如 MAX）直接交易。礦工必須在「省手續費但流程繁瑣」與「透過礦池中轉自動換匯但負擔點差」之間做取捨。本分析旨在以實際月收規模量化兩條出金路線的真實成本，評估礦池中轉服務在單卡規模下是否划算。">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-06T14:54:49.000Z">
+<meta property="article:modified_time" content="2026-12-06T15:23:22.526Z">
+<meta property="article:author" content="利醬">
+<meta property="article:tag" content="RTX 5090">
+<meta property="article:tag" content="Pearl (PRL)">
+<meta property="article:tag" content="Kryptex">
+<meta property="article:tag" content="MAX 交易所">
+<meta property="article:tag" content="USDT">
+<meta property="article:tag" content="BEP-20">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://leonicehot.github.io/2026/12/06/2026/December/%E7%A4%A6%E6%B1%A0%E4%B8%AD%E8%BD%89%E6%89%8B%E7%BA%8C%E8%B2%BB%E5%88%86%E6%9E%90/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2026/12/06/2026/December/%E7%A4%A6%E6%B1%A0%E4%B8%AD%E8%BD%89%E6%89%8B%E7%BA%8C%E8%B2%BB%E5%88%86%E6%9E%90/","path":"2026/12/06/2026/December/礦池中轉手續費分析/","title":"礦池中轉手續費分析：Kryptex 自動換匯與 MAX 交易所出金成本實測"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>礦池中轉手續費分析：Kryptex 自動換匯與 MAX 交易所出金成本實測 | 利醬の休憩房</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"dark"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.1/mermaid.min.js","integrity":"sha256-BmQmdWDS8X2OTbrwELWK366LV6escyWhHHe0XCTU/Hk="}}</script>
+  <script src="/js/third-party/tags/mermaid.js" defer></script>
+
+
+
+
+
+  
+
+
+
+
+<meta name="color-scheme" content="light dark">
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<script type="speculationrules">
+{
+  "prefetch": [
+    {
+      "tag": "blog-prefetch",
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "selector_matches": "[rel~=nofollow]" } },
+          { "not": { "selector_matches": ".do-not-prefetch" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ]
+}
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜尋" role="button">
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">利醬の休憩房</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切換導航欄" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首頁</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分類</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>歸檔</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目錄
+        </li>
+        <li class="sidebar-nav-overview">
+          本站概要
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E6%B8%AC%E8%A9%A6%E7%92%B0%E5%A2%83%E8%88%87%E8%A8%88%E7%AE%97%E5%9F%BA%E6%BA%96"><span class="nav-number">1.</span> <span class="nav-text">一、測試環境與計算基準</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E7%9B%AE%E5%89%8D%E7%9B%88%E5%88%A9%E8%83%BD%E5%8A%9B%E8%88%87%E6%B7%A8%E5%88%A9%E8%A9%A6%E7%AE%97"><span class="nav-number">2.</span> <span class="nav-text">二、目前盈利能力與淨利試算</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E6%90%AD%E9%85%8D%E7%A4%A6%E6%B1%A0%E4%B8%AD%E8%BD%89%E6%9C%8D%E5%8B%99%E6%89%8B%E7%BA%8C%E8%B2%BB%E5%88%92%E5%BE%97%E4%BE%86%E5%97%8E"><span class="nav-number">3.</span> <span class="nav-text">三、搭配礦池中轉服務：手續費划得來嗎？</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%84%E9%A0%85%E8%B2%BB%E7%94%A8%E6%8B%86%E8%A7%A3"><span class="nav-number">3.1.</span> <span class="nav-text">1. 各項費用拆解</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B7%AF%E7%B7%9A%E6%88%90%E6%9C%AC%E5%B0%8D%E7%85%A7%E4%BB%A5%E6%9C%88%E6%94%B6-155.6-usdt-%E8%A8%88%E7%AE%97"><span class="nav-number">3.2.</span> <span class="nav-text">2. 路線成本對照（以月收
+155.6 USDT 計算）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9Bkryptex-%E5%B8%B3%E8%99%9F%E8%BD%89%E5%9B%9E-max-%E4%BA%A4%E6%98%93%E6%89%80%E5%87%BA%E9%87%91%E5%8F%B0%E5%B9%A3%E5%AE%8C%E6%95%B4%E6%B5%81%E7%A8%8B"><span class="nav-number">4.</span> <span class="nav-text">四、Kryptex
+帳號轉回 MAX 交易所（出金台幣）完整流程</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%8C%E6%95%B4%E6%93%8D%E4%BD%9C-4-%E6%AD%A5%E9%A9%9F"><span class="nav-number">4.1.</span> <span class="nav-text">1. 完整操作 4 步驟</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%95%B4%E8%B6%9F%E8%BD%89%E5%9B%9E%E5%8F%B0%E5%B9%A3%E7%9A%84%E5%87%BA%E9%87%91%E6%89%8B%E7%BA%8C%E8%B2%BB%E8%A9%A6%E7%AE%97"><span class="nav-number">4.2.</span> <span class="nav-text">2.
+整趟轉回台幣的出金手續費試算</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E7%A2%BA%E4%BF%9D%E6%9C%80%E5%88%92%E7%AE%97%E8%88%87%E5%AE%89%E5%85%A8%E7%9A%84%E5%87%BA%E9%87%91%E5%AE%88%E5%89%87"><span class="nav-number">5.</span> <span class="nav-text">五、確保「最划算與安全」的出金守則</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">利醬</p>
+  <div class="site-description" itemprop="description">本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，動手玩科學、品味技術細節，持續探索前沿知識。</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">190</span>
+          <span class="site-state-item-name">文章</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">67</span>
+        <span class="site-state-item-name">分類</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">129</span>
+        <span class="site-state-item-name">標籤</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/leonIceHot" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;leonIceHot" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:chwang128@outlook.com" title="E-Mail → mailto:chwang128@outlook.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://www.cake.me/hj098128" title="Cake → https:&#x2F;&#x2F;www.cake.me&#x2F;hj098128" rel="noopener me" target="_blank"><i class="fa fa-coffee fa-fw"></i>Cake</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://scholar.google.com/citations?user=Wpa0FKAAAAAJ&hl=zh-TW" title="Google Scholar → https:&#x2F;&#x2F;scholar.google.com&#x2F;citations?user&#x3D;Wpa0FKAAAAAJ&amp;hl&#x3D;zh-TW" rel="noopener me" target="_blank"><i class="fa fa-graduation-cap fa-fw"></i>Google Scholar</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://ieeexplore.ieee.org/author/792408471929812" title="IEEE → https:&#x2F;&#x2F;ieeexplore.ieee.org&#x2F;author&#x2F;792408471929812" rel="noopener me" target="_blank"><i class="fa fa-graduation-cap fa-fw"></i>IEEE</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-TW">
+    <link itemprop="mainEntityOfPage" href="https://leonicehot.github.io/2026/12/06/2026/December/%E7%A4%A6%E6%B1%A0%E4%B8%AD%E8%BD%89%E6%89%8B%E7%BA%8C%E8%B2%BB%E5%88%86%E6%9E%90/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="利醬">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="利醬の休憩房">
+      <meta itemprop="description" content="本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，動手玩科學、品味技術細節，持續探索前沿知識。">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="礦池中轉手續費分析：Kryptex 自動換匯與 MAX 交易所出金成本實測 | 利醬の休憩房">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          礦池中轉手續費分析：Kryptex 自動換匯與 MAX 交易所出金成本實測
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">發表於</span>
+      
+
+      <time title="創建時間：2026-12-06 22:54:49 / 修改時間：23:23:22" itemprop="dateCreated datePublished" datetime="2026-12-06T22:54:49+08:00">2026-12-06</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分類於</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/" itemprop="url" rel="index"><span itemprop="name">Computer Science</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/Web3/" itemprop="url" rel="index"><span itemprop="name">Web3</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="文章字數">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">文章字數：</span>
+      <span>2.4k</span>
+    </span>
+    <span class="post-meta-item" title="所需閱讀時間">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
+      <span>4 分鐘</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>對單卡高階工作站（如單張 RTX 5090 搭配 CPU
+雙挖）的個人礦工而言，小幣種（如 Pearl /
+PRL）通常無法在台灣本土交易所（如
+MAX）直接交易。礦工必須在「省手續費但流程繁瑣」與「透過礦池中轉自動換匯但負擔點差」之間做取捨。本分析旨在以實際月收規模量化兩條出金路線的真實成本，評估礦池中轉服務在單卡規模下是否划算。</p>
+</blockquote>
+<span id="more"></span>
+<h2 id="一測試環境與計算基準">一、測試環境與計算基準</h2>
+<ul>
+<li><strong>硬體配置</strong>：Intel Core Ultra 7 265K（18 執行緒）＋
+NVIDIA GeForce RTX 5090（功耗限制 420W，溫控上限 80°C）</li>
+<li><strong>運行環境</strong>：Ubuntu Linux ＋
+<code>SRBMiner-MULTI</code></li>
+<li><strong>挖礦組合</strong>：GPU 挖 Pearl (PRL) ＋ CPU 挖 Monero
+(XMR)</li>
+<li><strong>礦池與中轉</strong>：Kryptex
+官方香港節點（<code>prl-hk</code> / <code>xmr-hk</code>）＋ Kryptex
+帳號自動換匯出金</li>
+<li><strong>匯率基準</strong>：1 CNY ≈ 4.96 TWD、1 USDT ≈ 32.5 TWD</li>
+</ul>
+<h2 id="二目前盈利能力與淨利試算">二、目前盈利能力與淨利試算</h2>
+<p>依據 Kryptex 後台實測顯示數據（<strong>￥1,019.48／月 ·
+￥32.89／天</strong>）：</p>
+<table>
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">項目</th>
+<th style="text-align: left;">人民幣 (CNY)</th>
+<th style="text-align: left;">新台幣 (TWD)</th>
+<th style="text-align: left;">美元穩定幣 (USDT)</th>
+<th style="text-align: left;">備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>每日預估毛收益</strong></td>
+<td style="text-align: left;">￥32.89</td>
+<td style="text-align: left;">約 <strong>NT$ 163</strong></td>
+<td style="text-align: left;">約 5.02 USDT</td>
+<td style="text-align: left;">隨全網算力與幣價即時浮動</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>每月預估毛收益</strong></td>
+<td style="text-align: left;">￥1,019.48</td>
+<td style="text-align: left;">約 <strong>NT$ 5,057</strong></td>
+<td style="text-align: left;">約 155.6 USDT</td>
+<td style="text-align: left;">依礦池後台月化估算，突破 NT$ 5,000</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>每月預估電費</strong></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><strong>NT$ 1,200 – 2,400</strong></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">整機 ~550W 跑滿 24h（約 396 度電，每度 NT$
+3～6）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>推估每月淨利</strong></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><strong>NT$ 2,657 – 3,857</strong></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">即使在高電價級距下，月淨利也已突破 NT$
+2,600</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="三搭配礦池中轉服務手續費划得來嗎">三、搭配礦池中轉服務：手續費划得來嗎？</h2>
+<p><strong>結論：非常划得來。</strong></p>
+<p>以目前月收約 <strong>NT$ 5,057（約 155.6 USDT）</strong>
+的單卡規模來看，使用 Kryptex
+帳號中轉（自動換匯＋出金）的額外成本佔總收益不到
+<strong>3%</strong>，比自己轉到海外交易所手動賣幣更省心、性價比最高。</p>
+<h3 id="各項費用拆解">1. 各項費用拆解</h3>
+<ul>
+<li><strong>官方網路中轉節點（<code>prl-hk</code>）：完全免費</strong>
+<ul>
+<li>僅用於降低台灣連線延遲，不收取任何額外過路費。</li>
+</ul></li>
+<li><strong>礦池抽成（Pool Fee）：3%（PRL PPS+）</strong>
+<ul>
+<li>不論挖到原生錢包還是 Kryptex 帳號都會扣除，兩者無差異。</li>
+</ul></li>
+<li><strong>自動換匯點差（Spread）：約 1%～2%</strong>
+<ul>
+<li>以月收 155.6 USDT 計算，每月點差成本約 <strong>1.6～3.1 USDT（約 NT$
+52～101）</strong>。</li>
+</ul></li>
+<li><strong>提領至台灣交易所（MAX）鏈上費：0.5
+USDT／次（BEP-20）</strong>
+<ul>
+<li>選擇低手續費網路且<strong>一個月僅提領一次</strong>，成本約
+<strong>NT$ 16</strong>。</li>
+</ul></li>
+</ul>
+<h3 id="路線成本對照以月收-155.6-usdt-計算">2. 路線成本對照（以月收
+155.6 USDT 計算）</h3>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">比較項目</th>
+<th style="text-align: left;">目前做法：Kryptex 帳號中轉</th>
+<th style="text-align: left;">替代做法：原生錢包 → 海外交易所 → MAX</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>換匯／交易損耗</strong></td>
+<td style="text-align: left;">約 1.6～3.1 USDT（自動換匯點差）</td>
+<td style="text-align: left;">約 0.3～0.6 USDT（現貨交易費
+0.2%＋滑價）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>提領鏈上費（月提一次）</strong></td>
+<td style="text-align: left;">0.5 USDT（BEP-20）</td>
+<td style="text-align: left;">約 0.5～1 USDT</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>每月額外總成本</strong></td>
+<td style="text-align: left;"><strong>約 2.1～3.6 USDT（NT$
+68～117）</strong></td>
+<td style="text-align: left;"><strong>約 0.8～1.6 USDT（NT$
+26～52）</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>實質價差</strong></td>
+<td style="text-align: left;">多花約 <strong>NT$
+42～65／月</strong></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>操作與時間成本</strong></td>
+<td style="text-align: left;"><strong>極低</strong>（全自動換匯，月底按一次提領）</td>
+<td style="text-align: left;"><strong>較高</strong>（需管理原生錢包、海外帳號、手動掛單賣幣）</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="四kryptex-帳號轉回-max-交易所出金台幣完整流程">四、Kryptex
+帳號轉回 MAX 交易所（出金台幣）完整流程</h2>
+<p>最省手續費的路線是走 <strong>USDT（BEP-20 / BNB Smart
+Chain）</strong>，從 Kryptex 提領到 MAX 後賣成台幣再出金至銀行帳戶。</p>
+<h3 id="完整操作-4-步驟">1. 完整操作 4 步驟</h3>
+<ol type="1">
+<li><strong>在 MAX 取得入金地址</strong>
+<ul>
+<li>打開 MAX App → 點選下方「錢包」→ 選擇「USDT」→ 點「接收」→ 網路選擇
+<strong>BEP-20（BSC）</strong>，複製錢包地址（入金免手續費）。</li>
+</ul></li>
+<li><strong>從 Kryptex 提領 USDT</strong>
+<ul>
+<li>登入 Kryptex 網頁後台 → 點選「申請付款（Request payment）」→ 選擇
+<strong>USDT（BEP20）</strong>。</li>
+<li>貼上剛剛複製的 MAX
+地址、輸入提領金額並完成信箱確認，通常幾分鐘內會到帳 MAX。</li>
+</ul></li>
+<li><strong>在 MAX 把 USDT 賣成台幣</strong>
+<ul>
+<li>MAX App 點「交易」→ 切換到 <code>TWD</code> 市場 → 選擇
+<strong>USDT/TWD</strong>，用限價單（掛單）或市價單賣出換成新台幣。</li>
+</ul></li>
+<li><strong>台幣提領至銀行帳戶</strong>
+<ul>
+<li>回到「錢包」→ 選擇「TWD」→「提領」→
+輸入金額並完成簡訊驗證。營業日上午 11:00 前送出，通常當天下午入帳。</li>
+</ul></li>
+</ol>
+<h3 id="整趟轉回台幣的出金手續費試算">2.
+整趟轉回台幣的出金手續費試算</h3>
+<p>以月收約 <strong>NT$ 5,057（約 155.6
+USDT）</strong>、<strong>一個月提領一次</strong>計算：</p>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">階段</th>
+<th style="text-align: left;">費用標準</th>
+<th style="text-align: left;">實付約略金額（以 155.6 USDT 計）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1. Kryptex 提領（USDT
+BEP20）</strong></td>
+<td style="text-align: left;">固定 <strong>0.5 USDT</strong>（最低提領
+1.5 USDT）</td>
+<td style="text-align: left;">約 <strong>NT$ 16</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2. MAX 收幣（入金）</strong></td>
+<td style="text-align: left;">免費</td>
+<td style="text-align: left;"><strong>NT$ 0</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3. MAX
+賣出（USDT/TWD）</strong></td>
+<td style="text-align: left;">掛單 0.05% ／ 吃單 0.15%</td>
+<td style="text-align: left;">約 <strong>NT$ 3 – 8</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4. MAX
+台幣出金到銀行</strong></td>
+<td style="text-align: left;">每筆 <strong>NT$ 30</strong>（綁遠東
+Bankee 免手續費）</td>
+<td style="text-align: left;"><strong>NT$ 30</strong>（或 NT$ 0）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>出金階段總成本</strong></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><strong>約 NT$ 49 – 54</strong>（佔比僅約
+<strong>1%</strong>）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><em>註：此表僅計算從 Kryptex 提領 USDT
+至銀行入帳台幣的「出金階段」費用；若加上第三節的自動換匯點差，整套中轉到台幣入帳的總損耗約為
+<strong>2%～3%</strong>。</em></p>
+</blockquote>
+<hr>
+<h2 id="五確保最划算與安全的出金守則">五、確保「最划算與安全」的出金守則</h2>
+<ol type="1">
+<li><strong>累積滿額再一次提領（建議每月提領一次）</strong>
+<ul>
+<li>累積至 <strong>100～155 USDT</strong>
+以上再出金，可將固定網路費（0.5 USDT）與銀行出金費（NT$ 30）的佔比壓低至
+<strong>1% 左右</strong>；避免小額頻繁提領被固定手續費吃掉利潤。</li>
+</ul></li>
+<li><strong>千萬別選 USDT TRC-20 或 ERC-20</strong>
+<ul>
+<li>Kryptex 提領 <strong>TRC-20</strong> 的手續費高達 <strong>5
+USDT</strong>（約 NT$ 163），是 BEP-20（0.5 USDT）的 10
+倍；以太坊主網（ERC-20）或比特幣主網費用更高，務必避開。</li>
+</ul></li>
+<li><strong>兩邊網路務必完全一致，首次建議小額測試</strong>
+<ul>
+<li>MAX 接收畫面選 <strong>BEP-20</strong>，Kryptex 提領就必須選
+<strong>USDT
+BEP20</strong>，否則會導致資產遺失。第一次轉帳建議先提小額（例如 2
+USDT）測試到帳無誤，之後再每個月底一次整筆提領。</li>
+</ul></li>
+</ol>
+<blockquote>
+<p><strong>免責提醒</strong>：各平台提領手續費、交易所費率與加密貨幣匯率皆可能隨市場狀況調整，實際操作前請以
+Kryptex 與 MAX 當下頁面公告為準。</p>
+</blockquote>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/RTX-5090/" rel="tag"># RTX 5090</a>
+              <a href="/tags/Pearl-PRL/" rel="tag"># Pearl (PRL)</a>
+              <a href="/tags/Kryptex/" rel="tag"># Kryptex</a>
+              <a href="/tags/MAX-%E4%BA%A4%E6%98%93%E6%89%80/" rel="tag"># MAX 交易所</a>
+              <a href="/tags/USDT/" rel="tag"># USDT</a>
+              <a href="/tags/BEP-20/" rel="tag"># BEP-20</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/12/06/2026/December/Intel-Core-Ultra-7-265K-RTX-5090-%E9%9B%99%E6%8C%96%E7%9B%88%E5%88%A9%E8%83%BD%E5%8A%9B/" rel="prev" title="Intel Core Ultra 7 265K + RTX 5090 雙挖盈利能力實測與出金成本分析">
+                  <i class="fa fa-angle-left"></i> Intel Core Ultra 7 265K + RTX 5090 雙挖盈利能力實測與出金成本分析
+                </a>
+            </div>
+            <div class="post-nav-item">
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">利醬</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="總字數">524k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="所需總閱讀時間">15:53</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="回到頂端">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<div class="mwg-scroll-progress" aria-hidden="true"></div>
+
+</body>
+</html>

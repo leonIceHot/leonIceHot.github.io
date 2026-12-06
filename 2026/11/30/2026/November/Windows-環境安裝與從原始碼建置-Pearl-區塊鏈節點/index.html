@@ -21,16 +21,23 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="本篇文獻探討了解決長久以來難題的「有益工作證明」（Proof-of-Useful-Work, 簡稱 PoUW）協議，旨在消除比特幣等傳統工作量證明（PoW）機制的巨大能源浪費。作者提出了針對人工智慧運算核心—矩陣乘法（Matrix Multiplication）的創新 PoUW 協議，允許礦工在執行實際的 AI 訓練與推理任務時同步參與區塊鏈共識，達到運算資源的雙重利用。">
+    <meta name="description" content="Pearl 是一個結合「有益工作證明」（Proof-of-Useful-Work, PoUW）共識機制的 Layer-1 區塊鏈專案，透過零知識證明驗證實際運算任務，改善傳統工作量證明（PoW）的能源消耗問題。本文整理在 Windows 原生環境下部署 Pearl 節點與錢包的兩種完整方案：包含適合一般使用的官方一鍵快速安裝，以及面向開發者與研究人員的 Go + C + Rust 跨語言">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Windows 環境安裝與從原始碼建置 Pearl 區塊鏈節點">
 <meta property="og:url" content="https://leonicehot.github.io/2026/11/30/2026/November/Windows-%E7%92%B0%E5%A2%83%E5%AE%89%E8%A3%9D%E8%88%87%E5%BE%9E%E5%8E%9F%E5%A7%8B%E7%A2%BC%E5%BB%BA%E7%BD%AE-Pearl-%E5%8D%80%E5%A1%8A%E9%8F%88%E7%AF%80%E9%BB%9E/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="本篇文獻探討了解決長久以來難題的「有益工作證明」（Proof-of-Useful-Work, 簡稱 PoUW）協議，旨在消除比特幣等傳統工作量證明（PoW）機制的巨大能源浪費。作者提出了針對人工智慧運算核心—矩陣乘法（Matrix Multiplication）的創新 PoUW 協議，允許礦工在執行實際的 AI 訓練與推理任務時同步參與區塊鏈共識，達到運算資源的雙重利用。">
+<meta property="og:description" content="Pearl 是一個結合「有益工作證明」（Proof-of-Useful-Work, PoUW）共識機制的 Layer-1 區塊鏈專案，透過零知識證明驗證實際運算任務，改善傳統工作量證明（PoW）的能源消耗問題。本文整理在 Windows 原生環境下部署 Pearl 節點與錢包的兩種完整方案：包含適合一般使用的官方一鍵快速安裝，以及面向開發者與研究人員的 Go + C + Rust 跨語言">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-11-30T06:30:01.000Z">
-<meta property="article:modified_time" content="2026-12-06T05:04:57.251Z">
+<meta property="article:modified_time" content="2026-12-06T15:28:28.676Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="Pearl">
+<meta property="article:tag" content="PRL">
+<meta property="article:tag" content="PoUW">
+<meta property="article:tag" content="Blockchain">
+<meta property="article:tag" content="Windows">
+<meta property="article:tag" content="Go">
+<meta property="article:tag" content="Rust">
 <meta name="twitter:card" content="summary">
 
 
@@ -146,11 +153,12 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#github"><span class="nav-number">1.</span> <span class="nav-text">Github</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%80%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%9D%E5%AE%98%E6%96%B9%E9%A0%90%E7%B7%A8%E8%AD%AF%E5%9F%B7%E8%A1%8C%E6%AA%94"><span class="nav-number">2.</span> <span class="nav-text">一、快速安裝（官方預編譯執行檔）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%BA%8C%E5%BE%9E%E5%8E%9F%E5%A7%8B%E7%A2%BC%E5%BB%BA%E7%BD%AEwindows-%E5%8E%9F%E7%94%9F%E7%92%B0%E5%A2%83-sop"><span class="nav-number">3.</span> <span class="nav-text">二、從原始碼建置（Windows
-原生環境 SOP）</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%89%E8%A3%9D%E5%BF%85%E8%A6%81%E5%B7%A5%E5%85%B7%E9%8F%88"><span class="nav-number">3.1.</span> <span class="nav-text">1. 安裝必要工具鏈</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%8B%E8%BC%89%E5%8E%9F%E5%A7%8B%E7%A2%BC%E9%81%BF%E5%85%8D%E6%94%BE%E5%9C%A8-system32"><span class="nav-number">3.2.</span> <span class="nav-text">2. 下載原始碼（避免放在
-System32）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%B7%A8%E8%AD%AF-libxmss.a%E6%8C%87%E5%AE%9A-git-%E7%9A%84-sh.exe"><span class="nav-number">3.3.</span> <span class="nav-text">3. 編譯
-libxmss.a（指定 Git 的 sh.exe）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%B7%A8%E8%AD%AF-rust-gnu-%E9%9D%9C%E6%85%8B%E5%87%BD%E5%BC%8F%E5%BA%AB%E4%B8%A6%E6%B8%85%E7%90%86%E5%8D%80%E6%AE%B5"><span class="nav-number">3.4.</span> <span class="nav-text">4. 編譯 Rust GNU
-靜態函式庫並清理區段</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9F%B7%E8%A1%8C%E5%AE%8C%E6%95%B4%E5%BB%BA%E7%BD%AE"><span class="nav-number">3.5.</span> <span class="nav-text">5. 執行完整建置</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%89%E5%95%9F%E5%8B%95%E8%88%87%E5%B8%B8%E7%94%A8%E6%8C%87%E4%BB%A4"><span class="nav-number">4.</span> <span class="nav-text">三、啟動與常用指令</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%9B%9B%E8%B8%A9%E5%9D%91%E8%88%87%E8%A7%A3%E6%B3%95%E9%80%9F%E6%9F%A5%E8%A1%A8"><span class="nav-number">5.</span> <span class="nav-text">四、踩坑與解法速查表</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B0%88%E6%A1%88%E5%8E%9F%E5%A7%8B%E7%A2%BC"><span class="nav-number">1.</span> <span class="nav-text">專案原始碼</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%81%A9%E7%94%A8%E6%83%85%E5%A2%83%E8%AA%AA%E6%98%8E"><span class="nav-number">2.</span> <span class="nav-text">適用情境說明</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#windows-%E5%8E%9F%E7%94%9F%E7%B7%A8%E8%AD%AF%E7%9A%84%E5%B8%B8%E8%A6%8B%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90"><span class="nav-number">3.</span> <span class="nav-text">Windows
+原生編譯的常見痛點分析</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%9D%E5%AE%98%E6%96%B9%E9%A0%90%E7%B7%A8%E8%AD%AF%E5%9F%B7%E8%A1%8C%E6%AA%94"><span class="nav-number">4.</span> <span class="nav-text">一、快速安裝（官方預編譯執行檔）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E5%BE%9E%E5%8E%9F%E5%A7%8B%E7%A2%BC%E5%BB%BA%E7%BD%AEwindows-%E5%8E%9F%E7%94%9F%E7%92%B0%E5%A2%83-sop"><span class="nav-number">5.</span> <span class="nav-text">二、從原始碼建置（Windows
+原生環境 SOP）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%89%E8%A3%9D%E5%BF%85%E8%A6%81%E5%B7%A5%E5%85%B7%E9%8F%88"><span class="nav-number">5.1.</span> <span class="nav-text">1. 安裝必要工具鏈</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%8B%E8%BC%89%E5%8E%9F%E5%A7%8B%E7%A2%BC%E9%81%BF%E5%85%8D%E6%94%BE%E5%9C%A8-system32"><span class="nav-number">5.2.</span> <span class="nav-text">2. 下載原始碼（避免放在
+System32）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%B7%A8%E8%AD%AF-libxmss.a%E6%8C%87%E5%AE%9A-git-%E7%9A%84-sh.exe"><span class="nav-number">5.3.</span> <span class="nav-text">3. 編譯
+libxmss.a（指定 Git 的 sh.exe）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%B7%A8%E8%AD%AF-rust-gnu-%E9%9D%9C%E6%85%8B%E5%87%BD%E5%BC%8F%E5%BA%AB%E4%B8%A6%E6%B8%85%E7%90%86%E5%8D%80%E6%AE%B5"><span class="nav-number">5.4.</span> <span class="nav-text">4. 編譯 Rust GNU
+靜態函式庫並清理區段</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9F%B7%E8%A1%8C%E5%AE%8C%E6%95%B4%E5%BB%BA%E7%BD%AE"><span class="nav-number">5.5.</span> <span class="nav-text">5. 執行完整建置</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E5%95%9F%E5%8B%95%E8%88%87%E5%B8%B8%E7%94%A8%E6%8C%87%E4%BB%A4"><span class="nav-number">6.</span> <span class="nav-text">三、啟動與常用指令</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E8%B8%A9%E5%9D%91%E8%88%87%E8%A7%A3%E6%B3%95%E9%80%9F%E6%9F%A5%E8%A1%A8"><span class="nav-number">7.</span> <span class="nav-text">四、踩坑與解法速查表</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -163,7 +171,7 @@ libxmss.a（指定 Git 的 sh.exe）</span></a></li><li class="nav-item nav-leve
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">188</span>
+          <span class="site-state-item-count">190</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -174,7 +182,7 @@ libxmss.a（指定 Git 的 sh.exe）</span></a></li><li class="nav-item nav-leve
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">36</span>
+        <span class="site-state-item-count">129</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -254,7 +262,7 @@ libxmss.a（指定 Git 的 sh.exe）</span></a></li><li class="nav-item nav-leve
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-06 13:04:57" itemprop="dateModified" datetime="2026-12-06T13:04:57+08:00">2026-12-06</time>
+      <time title="修改時間：2026-12-06 23:28:28" itemprop="dateModified" datetime="2026-12-06T23:28:28+08:00">2026-12-06</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -277,14 +285,14 @@ libxmss.a（指定 Git 的 sh.exe）</span></a></li><li class="nav-item nav-leve
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>1.9k</span>
+      <span>3.1k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>3 分鐘</span>
+      <span>6 分鐘</span>
     </span>
 </div>
 
@@ -294,109 +302,180 @@ libxmss.a（指定 Git 的 sh.exe）</span></a></li><li class="nav-item nav-leve
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>本篇文獻探討了解決長久以來難題的「有益工作證明」（Proof-of-Useful-Work,
-簡稱
-PoUW）協議，旨在消除比特幣等傳統工作量證明（PoW）機制的巨大能源浪費。作者提出了針對人工智慧運算核心—矩陣乘法（Matrix
-Multiplication）的創新 PoUW 協議，允許礦工在執行實際的 AI
-訓練與推理任務時同步參與區塊鏈共識，達到運算資源的雙重利用。
-<span id="more"></span></p>
+    <div class="post-body" itemprop="articleBody"><p>Pearl 是一個結合「有益工作證明」（Proof-of-Useful-Work,
+PoUW）共識機制的 Layer-1
+區塊鏈專案，透過零知識證明驗證實際運算任務，改善傳統工作量證明（PoW）的能源消耗問題。本文整理在
+Windows 原生環境下部署 Pearl
+節點與錢包的兩種完整方案：包含適合一般使用的<strong>官方一鍵快速安裝</strong>，以及面向開發者與研究人員的
+<strong>Go + C + Rust 跨語言原始碼建置 SOP</strong> 與常見排錯指南。</p>
+<span id="more"></span>
 <hr>
-<h1 id="github">Github</h1>
-<p>https://github.com/pearl-research-labs/pearl</p>
-<h1 id="一快速安裝官方預編譯執行檔">一、快速安裝（官方預編譯執行檔）</h1>
-<p>適合直接執行節點與錢包，不需自行編譯：</p>
-<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">irm</span> https://raw.githubusercontent.com/pearl<span class="literal">-research-labs</span>/pearl/master/install.ps1 | <span class="built_in">iex</span></span><br><span class="line"></span><br></pre></td></tr></table></figure>
+<h2 id="專案原始碼">專案原始碼</h2>
 <ul>
-<li><strong>執行檔位置：</strong>
-<code>C:\Users\hj098\AppData\Local\Pearl\bin\</code>（包含
-<code>pearld.exe</code>、<code>prlctl.exe</code>、<code>oyster.exe</code>、<code>oystercli.exe</code>）</li>
-<li><strong>設定檔位置：</strong>
-<code>AppData\Local\&#123;Pearld,Oyster,Prlctl&#125;\*.conf</code>（RPC
-帳號密碼會自動產生，共用憑證）</li>
-<li><strong>加入 PATH（若提示找不到指令）：</strong> <figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="variable">$env:PATH</span> = <span class="string">&quot;C:\Users\hj098\AppData\Local\Pearl\bin;<span class="variable">$env:PATH</span>&quot;</span></span><br><span class="line"></span><br></pre></td></tr></table></figure></li>
+<li><strong>官方 GitHub 儲存庫：</strong> <a target="_blank" rel="noopener" href="https://github.com/pearl-research-labs/pearl">pearl-research-labs/pearl</a></li>
 </ul>
 <hr>
-<h1 id="二從原始碼建置windows-原生環境-sop">二、從原始碼建置（Windows
-原生環境 SOP）</h1>
-<h2 id="安裝必要工具鏈">1. 安裝必要工具鏈</h2>
-<p>在 PowerShell 依序安裝 Task、Go、Rust、Make 與 MinGW-w64：</p>
-<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">winget install Task.Task</span><br><span class="line">winget install GoLang.Go</span><br><span class="line">winget install Rustlang.Rustup</span><br><span class="line">winget install GnuWin32.Make</span><br><span class="line">winget install BrechtSanders.WinLibs.POSIX.UCRT</span><br><span class="line"></span><br></pre></td></tr></table></figure>
-<p>將 <code>GnuWin32.Make</code> 加入使用者 <code>PATH</code>
-後，<strong>重開 PowerShell</strong> 驗證
-<code>task</code>、<code>go</code>、<code>cargo</code>、<code>make</code>、<code>gcc</code>
-皆能印出版本號：</p>
-<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="variable">$makePath</span> = <span class="string">&quot;C:\Program Files (x86)\GnuWin32\bin&quot;</span></span><br><span class="line"><span class="variable">$userPath</span> = [<span class="type">Environment</span>]::GetEnvironmentVariable(<span class="string">&quot;Path&quot;</span>, <span class="string">&quot;User&quot;</span>)</span><br><span class="line"><span class="keyword">if</span> (<span class="variable">$userPath</span> <span class="operator">-notlike</span> <span class="string">&quot;*<span class="variable">$makePath</span>*&quot;</span>) &#123;</span><br><span class="line">    [<span class="type">Environment</span>]::SetEnvironmentVariable(<span class="string">&quot;Path&quot;</span>, <span class="string">&quot;<span class="variable">$userPath</span>;<span class="variable">$makePath</span>&quot;</span>, <span class="string">&quot;User&quot;</span>)</span><br><span class="line">&#125;</span><br><span class="line"></span><br></pre></td></tr></table></figure>
-<h2 id="下載原始碼避免放在-system32">2. 下載原始碼（避免放在
-System32）</h2>
-<p>請放在一般使用者目錄（例如
-<code>C:\Users\hj098\pearl</code>），並初始化 Git 子模組：</p>
-<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> C:\Users\hj098</span><br><span class="line">git clone https://github.com/pearl<span class="literal">-research-labs</span>/pearl.git</span><br><span class="line"><span class="built_in">cd</span> pearl</span><br><span class="line">git submodule update <span class="literal">--init</span> <span class="literal">--recursive</span></span><br><span class="line"></span><br></pre></td></tr></table></figure>
-<h2 id="編譯-libxmss.a指定-git-的-sh.exe">3. 編譯
-<code>libxmss.a</code>（指定 Git 的 <code>sh.exe</code>）</h2>
-<p>避免 Windows 預設 <code>cmd.exe</code> 語法不相容，手動指定 Git Bash
-的 <code>sh.exe</code>：</p>
-<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> C:\Users\hj098\pearl\xmss</span><br><span class="line">make SHELL=<span class="string">&quot;C:/Program Files/Git/bin/sh.exe&quot;</span> CC=gcc CXX=g++</span><br><span class="line"></span><br></pre></td></tr></table></figure>
-<h2 id="編譯-rust-gnu-靜態函式庫並清理區段">4. 編譯 Rust GNU
-靜態函式庫並清理區段</h2>
+<h2 id="適用情境說明">適用情境說明</h2>
+<p>在 Windows 環境操作 Pearl 節點前，可依需求選擇對應的部署方式：</p>
+<ul>
+<li><strong>官方預編譯執行檔（適合一般使用者）：</strong>
+若目標僅為建立錢包、查詢鏈上資訊或運行全節點同步，直接透過官方
+PowerShell 腳本下載預編譯執行檔即可，無需安裝任何編譯器。</li>
+<li><strong>從原始碼原生建置（適合開發者與研究人員）：</strong>
+若需審計程式碼、測試 <code>master</code>
+分支最新功能或進行二次開發，則需在 Windows 本機建置完整的 Go、C 與 Rust
+混合編譯環境。此方式不依賴 WSL2 或 Docker，可直接在原生 Windows
+系統上執行與除錯。</li>
+</ul>
+<hr>
+<h2 id="windows-原生編譯的常見痛點分析">Windows
+原生編譯的常見痛點分析</h2>
+<p>由於 Pearl 核心同時整合了 <strong>Go 主程式、C
+語言後量子簽章庫（XMSS）與 Rust 零知識證明庫（zkPoW FFI）</strong>，在
+Windows 原生環境編譯時容易遇到以下 5 個底層相容性問題：</p>
+<ol type="1">
+<li><strong>System32 預設目錄觸發 WOW64 重定向：</strong>
+以系統管理員開啟終端機時預設位於
+<code>C:\WINDOWS\system32</code>，在此目錄執行 32 位元工具（如
+<code>Make</code>）會觸發路徑重定向，導致找不到
+<code>Makefile</code>。</li>
+<li><strong>Unix Makefile 語法與 <code>cmd.exe</code> 不相容：</strong>
+<code>GnuWin32 Make</code> 預設呼叫 <code>cmd.exe</code> 解析指令，執行
+Unix Shell 語法會直接報錯，必須指定使用 Git 附帶的
+<code>sh.exe</code>。</li>
+<li><strong>Rust（MSVC）與 Go CGO（GNU）ABI 衝突：</strong> Windows 版
+Rust 預設編譯為 <code>msvc</code> 目標，而 Go CGO 需要 MinGW-w64 的
+<code>gnu</code> 目標靜態庫（<code>.a</code>），兩者無法直接連結。</li>
+<li><strong>Go 安全檢查擋掉 Rust LLVM 區段：</strong> Rust 產出的
+<code>.a</code> 檔內含 <code>.llvmbc</code>、<code>.llvmcmd</code> 與
+<code>.drectve</code> 區段，會觸發 Go CGO 連結器的安全攔截，需用
+<code>objcopy</code> 移除後才能編譯。</li>
+<li><strong>產出執行檔缺少 <code>.exe</code> 副檔名：</strong>
+建置腳本預設產出無副檔名二進位檔，在 Windows 必須補上 <code>.exe</code>
+才能正常執行。</li>
+</ol>
+<hr>
+<h2 id="一快速安裝官方預編譯執行檔">一、快速安裝（官方預編譯執行檔）</h2>
+<p>適合直接執行節點與錢包，不需自行編譯：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">irm</span> [<span class="type">https</span>://<span class="type">raw.githubusercontent.com</span>/<span class="type">pearl</span>-<span class="type">research</span>-<span class="type">labs</span>/<span class="type">pearl</span>/<span class="type">master</span>/<span class="type">install.ps1</span>](https://raw.githubusercontent.com/pearl<span class="literal">-research-labs</span>/pearl/master/install.ps1) | <span class="built_in">iex</span></span><br></pre></td></tr></table></figure>
+<ul>
+<li><strong>執行檔位置：</strong>
+<code>$env:LOCALAPPDATA\Pearl\bin\</code>（包含
+<code>pearld.exe</code>、<code>prlctl.exe</code>、<code>oyster.exe</code>、<code>oystercli.exe</code>）</li>
+<li><strong>設定檔位置：</strong>
+<code>$env:LOCALAPPDATA\Pearld\</code>、<code>Oyster\</code>、<code>Prlctl\</code>
+目錄下的 <code>.conf</code> 檔（RPC 帳號密碼會自動產生並共用憑證）</li>
+<li><strong>若重新開啟終端機仍提示找不到指令，可手動將路徑加入使用者
+<code>PATH</code>：</strong></li>
+</ul>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="variable">$pearlBin</span> = <span class="string">&quot;<span class="variable">$env:LOCALAPPDATA</span>\Pearl\bin&quot;</span></span><br><span class="line"><span class="variable">$userPath</span> = [<span class="type">Environment</span>]::GetEnvironmentVariable(<span class="string">&quot;Path&quot;</span>, <span class="string">&quot;User&quot;</span>)</span><br><span class="line"><span class="keyword">if</span> (<span class="variable">$userPath</span> <span class="operator">-notlike</span> <span class="string">&quot;*<span class="variable">$pearlBin</span>*&quot;</span>) &#123;</span><br><span class="line">    [<span class="type">Environment</span>]::SetEnvironmentVariable(<span class="string">&quot;Path&quot;</span>, <span class="string">&quot;<span class="variable">$userPath</span>;<span class="variable">$pearlBin</span>&quot;</span>, <span class="string">&quot;User&quot;</span>)</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<blockquote>
+<p>執行完畢後請<strong>重開 PowerShell</strong>，輸入
+<code>pearld.exe --version</code> 確認可正常輸出版本資訊。</p>
+</blockquote>
+<hr>
+<h2 id="二從原始碼建置windows-原生環境-sop">二、從原始碼建置（Windows
+原生環境 SOP）</h2>
+<h3 id="安裝必要工具鏈">1. 安裝必要工具鏈</h3>
+<p>在 PowerShell 依序安裝 Git、Task、Go、Rust、Make 與
+MinGW-w64（WinLibs）：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">winget install Git.Git</span><br><span class="line">winget install Task.Task</span><br><span class="line">winget install GoLang.Go</span><br><span class="line">winget install Rustlang.Rustup</span><br><span class="line">winget install GnuWin32.Make</span><br><span class="line">winget install BrechtSanders.WinLibs.POSIX.UCRT</span><br></pre></td></tr></table></figure>
+<p>將 <code>GnuWin32.Make</code> 加入使用者 <code>PATH</code>：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="variable">$makePath</span> = <span class="string">&quot;C:\Program Files (x86)\GnuWin32\bin&quot;</span></span><br><span class="line"><span class="variable">$userPath</span> = [<span class="type">Environment</span>]::GetEnvironmentVariable(<span class="string">&quot;Path&quot;</span>, <span class="string">&quot;User&quot;</span>)</span><br><span class="line"><span class="keyword">if</span> (<span class="variable">$userPath</span> <span class="operator">-notlike</span> <span class="string">&quot;*<span class="variable">$makePath</span>*&quot;</span>) &#123;</span><br><span class="line">    [<span class="type">Environment</span>]::SetEnvironmentVariable(<span class="string">&quot;Path&quot;</span>, <span class="string">&quot;<span class="variable">$userPath</span>;<span class="variable">$makePath</span>&quot;</span>, <span class="string">&quot;User&quot;</span>)</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<blockquote>
+<p><strong>重要：</strong> 完成上述安裝後請<strong>關閉並重開
+PowerShell</strong>，依序執行
+<code>git --version</code>、<code>task --version</code>、<code>go version</code>、<code>cargo --version</code>、<code>make --version</code>、<code>gcc --version</code>
+與 <code>objcopy --version</code>，確認所有工具皆已納入環境變數。</p>
+</blockquote>
+<h3 id="下載原始碼避免放在-system32">2. 下載原始碼（避免放在
+System32）</h3>
+<p>切換至一般使用者目錄（<code>$env:USERPROFILE</code>），複製專案並初始化
+Git 子模組：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> <span class="variable">$env:USERPROFILE</span></span><br><span class="line">git clone [<span class="type">https</span>://<span class="type">github.com</span>/<span class="type">pearl</span>-<span class="type">research</span>-<span class="type">labs</span>/<span class="type">pearl.git</span>](https://github.com/pearl<span class="literal">-research-labs</span>/pearl.git)</span><br><span class="line"><span class="built_in">cd</span> pearl</span><br><span class="line">git submodule update <span class="literal">--init</span> <span class="literal">--recursive</span></span><br></pre></td></tr></table></figure>
+<h3 id="編譯-libxmss.a指定-git-的-sh.exe">3. 編譯
+<code>libxmss.a</code>（指定 Git 的 <code>sh.exe</code>）</h3>
+<p>為避免 Windows 預設 <code>cmd.exe</code> 解析語法失敗，編譯時手動指定
+Git Bash 的 <code>sh.exe</code>：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> <span class="string">&quot;<span class="variable">$env:USERPROFILE</span>\pearl\xmss&quot;</span></span><br><span class="line">make SHELL=<span class="string">&quot;C:/Program Files/Git/bin/sh.exe&quot;</span> CC=gcc CXX=g++</span><br></pre></td></tr></table></figure>
+<blockquote>
+<p><strong>驗證方式：</strong> 確認 <code>xmss</code> 目錄下已成功生成
+<code>libxmss.a</code> 檔案且無 <code>Error</code> 訊息。</p>
+</blockquote>
+<h3 id="編譯-rust-gnu-靜態函式庫並清理區段">4. 編譯 Rust GNU
+靜態函式庫並清理區段</h3>
 <p>Go CGO（MinGW）需要 <code>x86_64-pc-windows-gnu</code> 目標的
-<code>.a</code> 檔，且須移除 Go 擋掉的
+<code>.a</code> 檔，且須移除 Go 連結器擋掉的
 <code>.drectve</code>、<code>.llvmbc</code>、<code>.llvmcmd</code>
 區段：</p>
-<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 1. 安裝 GNU 編譯目標</span></span><br><span class="line">rustup target add x86_64<span class="literal">-pc-windows-gnu</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. 編譯 libzk_pow_ffi.a</span></span><br><span class="line"><span class="built_in">cd</span> C:\Users\hj098\pearl\zk<span class="literal">-pow</span>\bindings\go</span><br><span class="line">cargo build <span class="literal">--release</span> <span class="literal">--target</span> x86_64<span class="literal">-pc-windows-gnu</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 3. 使用 objcopy 移除不相容區段（路徑依本機 MinGW / Strawberry Perl 為準）</span></span><br><span class="line">&amp; <span class="string">&quot;C:\Strawberry\c\bin\objcopy.exe&quot;</span> `</span><br><span class="line">  <span class="literal">--remove-section</span>=.drectve `</span><br><span class="line">  <span class="literal">--remove-section</span>=.llvmbc `</span><br><span class="line">  <span class="literal">--remove-section</span>=.llvmcmd `</span><br><span class="line">  <span class="string">&quot;C:\Users\hj098\pearl\zk-pow\bindings\go\target\x86_64-pc-windows-gnu\release\libzk_pow_ffi.a&quot;</span></span><br><span class="line"></span><br></pre></td></tr></table></figure>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 1. 安裝 GNU 編譯目標</span></span><br><span class="line">rustup target add x86_64<span class="literal">-pc-windows-gnu</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. 編譯 libzk_pow_ffi.a</span></span><br><span class="line"><span class="built_in">cd</span> <span class="string">&quot;<span class="variable">$env:USERPROFILE</span>\pearl\zk-pow\bindings\go&quot;</span></span><br><span class="line">cargo build <span class="literal">--release</span> <span class="literal">--target</span> x86_64<span class="literal">-pc-windows-gnu</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 3. 使用 WinLibs 附帶的 objcopy 移除不相容區段</span></span><br><span class="line"><span class="comment"># （若本機使用 Strawberry Perl，可改用 C:\Strawberry\c\bin\objcopy.exe）</span></span><br><span class="line">objcopy `</span><br><span class="line">  <span class="literal">--remove-section</span>=.drectve `</span><br><span class="line">  <span class="literal">--remove-section</span>=.llvmbc `</span><br><span class="line">  <span class="literal">--remove-section</span>=.llvmcmd `</span><br><span class="line">  <span class="string">&quot;<span class="variable">$env:USERPROFILE</span>\pearl\zk-pow\bindings\go\target\x86_64-pc-windows-gnu\release\libzk_pow_ffi.a&quot;</span></span><br></pre></td></tr></table></figure>
 <blockquote>
-<p>未來若重新編譯 Rust，可先執行
-<code>$env:RUSTFLAGS = "-C embed-bitcode=no"</code>，減少
-<code>.llvmbc</code> 問題。</p>
+<p><strong>進階提示：</strong> 未來若需重新編譯 Rust 模組，可先執行
+<code>$env:RUSTFLAGS = "-C embed-bitcode=no"</code>，從源頭減少
+<code>.llvmbc</code> 區段產生。</p>
 </blockquote>
-<h2 id="執行完整建置">5. 執行完整建置</h2>
-<p>回到專案根目錄執行建置，產出
+<h3 id="執行完整建置">5. 執行完整建置</h3>
+<p>回到專案根目錄執行建置任務，產出
 <code>pearld</code>、<code>prlctl</code>、<code>oyster</code>、<code>oystercli</code>：</p>
-<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> C:\Users\hj098\pearl</span><br><span class="line">task build:blockchain</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> <span class="string">&quot;<span class="variable">$env:USERPROFILE</span>\pearl&quot;</span></span><br><span class="line">task build:blockchain</span><br></pre></td></tr></table></figure>
 <hr>
-<h1 id="三啟動與常用指令">三、啟動與常用指令</h1>
+<h2 id="三啟動與常用指令">三、啟動與常用指令</h2>
 <p>原始碼建置出的執行檔預設沒有 <code>.exe</code> 副檔名，在 Windows
-執行前請先補上：</p>
-<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">Rename-Item</span> <span class="literal">-Path</span> <span class="string">&quot;.\bin\pearld&quot;</span> <span class="literal">-NewName</span> <span class="string">&quot;pearld.exe&quot;</span></span><br><span class="line"><span class="built_in">Rename-Item</span> <span class="literal">-Path</span> <span class="string">&quot;.\bin\prlctl&quot;</span> <span class="literal">-NewName</span> <span class="string">&quot;prlctl.exe&quot;</span></span><br><span class="line"><span class="built_in">Rename-Item</span> <span class="literal">-Path</span> <span class="string">&quot;.\bin\oyster&quot;</span> <span class="literal">-NewName</span> <span class="string">&quot;oyster.exe&quot;</span></span><br><span class="line"><span class="built_in">Rename-Item</span> <span class="literal">-Path</span> <span class="string">&quot;.\bin\oystercli&quot;</span> <span class="literal">-NewName</span> <span class="string">&quot;oystercli.exe&quot;</span></span><br><span class="line"></span><br></pre></td></tr></table></figure>
+執行前請先在專案根目錄補上副檔名：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">Rename-Item</span> <span class="literal">-Path</span> <span class="string">&quot;.\bin\pearld&quot;</span> <span class="literal">-NewName</span> <span class="string">&quot;pearld.exe&quot;</span></span><br><span class="line"><span class="built_in">Rename-Item</span> <span class="literal">-Path</span> <span class="string">&quot;.\bin\prlctl&quot;</span> <span class="literal">-NewName</span> <span class="string">&quot;prlctl.exe&quot;</span></span><br><span class="line"><span class="built_in">Rename-Item</span> <span class="literal">-Path</span> <span class="string">&quot;.\bin\oyster&quot;</span> <span class="literal">-NewName</span> <span class="string">&quot;oyster.exe&quot;</span></span><br><span class="line"><span class="built_in">Rename-Item</span> <span class="literal">-Path</span> <span class="string">&quot;.\bin\oystercli&quot;</span> <span class="literal">-NewName</span> <span class="string">&quot;oystercli.exe&quot;</span></span><br></pre></td></tr></table></figure>
 <table>
 <colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
 </colgroup>
 <thead>
 <tr>
 <th>指令</th>
 <th>用途</th>
+<th>驗證與操作說明</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>.\bin\pearld.exe</code></td>
-<td>啟動全節點並同步區塊鏈（按 <code>Ctrl + C</code> 安全停止）</td>
+<td>啟動全節點並同步區塊鏈</td>
+<td>首次啟動若跳出 Windows
+防火牆提示請點擊「允許存取」；終端機開始印出區塊高度同步日誌即代表正常運作（按
+<code>Ctrl + C</code> 安全停止）</td>
 </tr>
 <tr>
 <td><code>.\bin\oyster.exe --create</code></td>
 <td>建立新錢包</td>
+<td>依提示設定錢包密碼後，請務必妥善備份助記詞與
+<code>$env:LOCALAPPDATA\Oyster</code> 錢包檔案</td>
 </tr>
 <tr>
 <td><code>.\bin\oyster.exe</code></td>
 <td>啟動錢包（預設 SPV 同步）</td>
+<td>需保持連線以同步最新交易與餘額</td>
 </tr>
 <tr>
 <td><code>.\bin\prlctl.exe getinfo</code></td>
 <td>查詢節點狀態</td>
+<td>需在 <code>pearld.exe</code>
+運行中執行，可檢視目前區塊高度與連線節點數</td>
 </tr>
 <tr>
 <td><code>.\bin\prlctl.exe --wallet getinfo</code></td>
 <td>查詢錢包狀態</td>
+<td>需在 <code>oyster.exe</code>
+運行中執行，可確認錢包同步進度與餘額</td>
 </tr>
 <tr>
 <td><code>.\bin\oystercli.exe</code></td>
 <td>開啟互動式錢包介面</td>
+<td>提供文字介面操作轉帳與地址查詢</td>
 </tr>
 </tbody>
 </table>
 <hr>
-<h1 id="四踩坑與解法速查表">四、踩坑與解法速查表</h1>
+<h2 id="四踩坑與解法速查表">四、踩坑與解法速查表</h2>
 <table>
 <colgroup>
 <col style="width: 33%">
@@ -414,13 +493,13 @@ System32）</h2>
 <tr>
 <td><code>"go"/"make"/"cargo": executable file not found in $PATH</code></td>
 <td>缺少編譯工具或未重開終端機</td>
-<td>用 <code>winget</code> 安裝工具並重開 PowerShell</td>
+<td>用 <code>winget</code> 安裝完整工具鏈並重開 PowerShell</td>
 </tr>
 <tr>
 <td><code>make: *** No targets specified and no makefile found</code></td>
 <td>專案放在 <code>C:\WINDOWS\system32</code> 觸發 32
 位元路徑重定向，或未下載子模組</td>
-<td>移至 <code>C:\Users\&lt;帳號&gt;\pearl</code> 並執行
+<td>移至 <code>$env:USERPROFILE\pearl</code> 並執行
 <code>git submodule update --init --recursive</code></td>
 </tr>
 <tr>
@@ -431,20 +510,20 @@ System32）</h2>
 </tr>
 <tr>
 <td><code>cannot find .../x86_64-pc-windows-gnu/release/libzk_pow_ffi.a</code></td>
-<td>Rust 預設用 MSVC 編譯，但 Go CGO 找 GNU 版 <code>.a</code></td>
-<td><code>rustup target add x86_64-pc-windows-gnu</code> 後指定
+<td>Rust 預設用 MSVC 編譯，但 Go CGO 尋找 GNU 版 <code>.a</code></td>
+<td>執行 <code>rustup target add x86_64-pc-windows-gnu</code> 後指定
 <code>--target</code> 編譯</td>
 </tr>
 <tr>
 <td><code>suspicious .drectve section size</code> /
 <code>disallowed LTO section ".llvmbc"</code></td>
 <td>Go CGO 安全檢查擋掉 Rust 靜態庫內的額外區段</td>
-<td>用 <code>objcopy.exe</code> 移除
+<td>用 <code>objcopy</code> 移除
 <code>.drectve</code>、<code>.llvmbc</code>、<code>.llvmcmd</code></td>
 </tr>
 <tr>
 <td>執行 <code>./bin/pearld</code> 跳出「選擇開啟檔案的應用程式」</td>
-<td>缺少 <code>.exe</code> 副檔名</td>
+<td>Windows 無法直接執行無副檔名的二進位檔</td>
 <td>使用 <code>Rename-Item</code> 補上 <code>.exe</code> 後執行</td>
 </tr>
 </tbody>
@@ -457,18 +536,27 @@ System32）</h2>
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Pearl/" rel="tag"># Pearl</a>
+              <a href="/tags/PRL/" rel="tag"># PRL</a>
+              <a href="/tags/PoUW/" rel="tag"># PoUW</a>
+              <a href="/tags/Blockchain/" rel="tag"># Blockchain</a>
+              <a href="/tags/Windows/" rel="tag"># Windows</a>
+              <a href="/tags/Go/" rel="tag"># Go</a>
+              <a href="/tags/Rust/" rel="tag"># Rust</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2026/11/30/2026/November/%E9%96%8B%E6%BA%90%E5%85%AC%E9%96%8B%E9%86%AB%E7%99%82%E8%B3%87%E6%96%99%E9%9B%86/" rel="prev" title="開源公開醫療資料集">
-                  <i class="fa fa-angle-left"></i> 開源公開醫療資料集
+                <a href="/2026/11/30/2026/November/%E9%96%8B%E6%BA%90%E5%85%AC%E9%96%8B%E9%86%AB%E7%99%82%E8%B3%87%E6%96%99%E9%9B%86/" rel="prev" title="開源公開醫療影像資料集總整理：BTCV、AMOS、WORD 與 TotalSegmentator v3 規格對比與選型指南">
+                  <i class="fa fa-angle-left"></i> 開源公開醫療影像資料集總整理：BTCV、AMOS、WORD 與 TotalSegmentator v3 規格對比與選型指南
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2026/11/30/2026/November/Synapse-API-%E4%B8%8B%E8%BC%89%E6%93%8D%E4%BD%9C%E6%96%87%E4%BB%B6%EF%BC%88Synapse-API%EF%BC%89/" rel="next" title="Synapse API 下載操作文件">
-                  Synapse API 下載操作文件 <i class="fa fa-angle-right"></i>
+                <a href="/2026/11/30/2026/November/Synapse-API-%E4%B8%8B%E8%BC%89%E6%93%8D%E4%BD%9C%E6%96%87%E4%BB%B6%EF%BC%88Synapse-API%EF%BC%89/" rel="next" title="Synapse API 下載操作文件：以 Python 自動同步 BTCV 腹部 CT 資料集">
+                  Synapse API 下載操作文件：以 Python 自動同步 BTCV 腹部 CT 資料集 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -500,13 +588,13 @@ System32）</h2>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">507k</span>
+    <span title="總字數">524k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">15:22</span>
+    <span title="所需總閱讀時間">15:53</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

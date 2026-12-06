@@ -21,28 +21,31 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="本文件記錄在 Ubuntu 26 環境下，透過官方原生安裝腳本安裝 Claude Code、設定環境變數（PATH）以及驗證啟動的完整流程。">
+    <meta name="description" content="完整記錄在 Ubuntu 26 環境下，透過官方原生安裝腳本安裝 Claude Code CLI、設定 PATH 環境變數、驗證執行路徑與解決 SSH 登入等常見問題的實作流程。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Ubuntu 26 安裝 Claude Code 指南">
+<meta property="og:title" content="Ubuntu 26 安裝 Claude Code CLI 完整指南（原生安裝與 PATH 設定）">
 <meta property="og:url" content="https://leonicehot.github.io/2026/11/24/2026/November/Ubuntu-26-%E5%AE%89%E8%A3%9D-Claude-Code-%E6%8C%87%E5%8D%97/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="本文件記錄在 Ubuntu 26 環境下，透過官方原生安裝腳本安裝 Claude Code、設定環境變數（PATH）以及驗證啟動的完整流程。">
+<meta property="og:description" content="完整記錄在 Ubuntu 26 環境下，透過官方原生安裝腳本安裝 Claude Code CLI、設定 PATH 環境變數、驗證執行路徑與解決 SSH 登入等常見問題的實作流程。">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-11-24T13:24:56.000Z">
-<meta property="article:modified_time" content="2026-12-05T09:18:56.442Z">
+<meta property="article:modified_time" content="2026-12-06T15:26:32.123Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="Ubuntu">
 <meta property="article:tag" content="Claude">
+<meta property="article:tag" content="Claude Code">
+<meta property="article:tag" content="Linux">
+<meta property="article:tag" content="CLI">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2026/11/24/2026/November/Ubuntu-26-%E5%AE%89%E8%A3%9D-Claude-Code-%E6%8C%87%E5%8D%97/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2026/11/24/2026/November/Ubuntu-26-%E5%AE%89%E8%A3%9D-Claude-Code-%E6%8C%87%E5%8D%97/","path":"2026/11/24/2026/November/Ubuntu-26-安裝-Claude-Code-指南/","title":"Ubuntu 26 安裝 Claude Code 指南"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2026/11/24/2026/November/Ubuntu-26-%E5%AE%89%E8%A3%9D-Claude-Code-%E6%8C%87%E5%8D%97/","path":"2026/11/24/2026/November/Ubuntu-26-安裝-Claude-Code-指南/","title":"Ubuntu 26 安裝 Claude Code CLI 完整指南（原生安裝與 PATH 設定）"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Ubuntu 26 安裝 Claude Code 指南 | 利醬の休憩房</title>
+<title>Ubuntu 26 安裝 Claude Code CLI 完整指南（原生安裝與 PATH 設定） | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -148,7 +151,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%B3%BB%E7%B5%B1%E9%9C%80%E6%B1%82%E8%88%87%E6%BA%96%E5%82%99"><span class="nav-number">1.</span> <span class="nav-text">系統需求與準備</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%89%E8%A3%9D%E6%AD%A5%E9%A9%9F-claude-code-cli"><span class="nav-number">2.</span> <span class="nav-text">安裝步驟 Claude Code CLI</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F%E4%B8%80%E5%9F%B7%E8%A1%8C%E5%AE%98%E6%96%B9%E5%AE%89%E8%A3%9D%E8%85%B3%E6%9C%AC"><span class="nav-number">2.1.</span> <span class="nav-text">步驟一：執行官方安裝腳本</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E9%A0%90%E6%9C%9F%E8%BC%B8%E5%87%BA%E7%B5%90%E6%9E%9C"><span class="nav-number">2.1.1.</span> <span class="nav-text">預期輸出結果</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F%E4%BA%8C%E8%A8%AD%E5%AE%9A%E7%92%B0%E5%A2%83%E8%AE%8A%E6%95%B8path"><span class="nav-number">2.2.</span> <span class="nav-text">步驟二：設定環境變數（PATH）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F%E4%B8%89%E9%A9%97%E8%AD%89%E5%AE%89%E8%A3%9D%E8%88%87%E5%95%9F%E5%8B%95"><span class="nav-number">2.3.</span> <span class="nav-text">步驟三：驗證安裝與啟動</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E8%B3%87%E6%BA%90"><span class="nav-number">3.</span> <span class="nav-text">參考資源</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%81%A9%E7%94%A8%E6%83%85%E5%A2%83%E8%88%87%E5%B8%B8%E8%A6%8B%E7%97%9B%E9%BB%9E"><span class="nav-number">1.</span> <span class="nav-text">適用情境與常見痛點</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%81%A9%E7%94%A8%E6%83%85%E5%A2%83"><span class="nav-number">1.1.</span> <span class="nav-text">適用情境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%89%E8%A3%9D%E9%81%8E%E7%A8%8B%E5%B8%B8%E8%A6%8B%E7%97%9B%E9%BB%9E"><span class="nav-number">1.2.</span> <span class="nav-text">安裝過程常見痛點</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%B3%BB%E7%B5%B1%E9%9C%80%E6%B1%82%E8%88%87%E6%BA%96%E5%82%99"><span class="nav-number">2.</span> <span class="nav-text">系統需求與準備</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#claude-code-cli-%E5%AE%89%E8%A3%9D%E6%AD%A5%E9%A9%9F"><span class="nav-number">3.</span> <span class="nav-text">Claude Code CLI 安裝步驟</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F%E4%B8%80%E5%9F%B7%E8%A1%8C%E5%AE%98%E6%96%B9%E5%8E%9F%E7%94%9F%E5%AE%89%E8%A3%9D%E8%85%B3%E6%9C%AC"><span class="nav-number">3.1.</span> <span class="nav-text">步驟一：執行官方原生安裝腳本</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E9%A0%90%E6%9C%9F%E8%BC%B8%E5%87%BA%E7%B5%90%E6%9E%9C"><span class="nav-number">3.1.1.</span> <span class="nav-text">預期輸出結果</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F%E4%BA%8C%E8%A8%AD%E5%AE%9A%E7%92%B0%E5%A2%83%E8%AE%8A%E6%95%B8path"><span class="nav-number">3.2.</span> <span class="nav-text">步驟二：設定環境變數（PATH）</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#bashubuntu-%E9%A0%90%E8%A8%AD"><span class="nav-number">3.2.1.</span> <span class="nav-text">Bash（Ubuntu 預設）</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#zsh"><span class="nav-number">3.2.2.</span> <span class="nav-text">Zsh</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F%E4%B8%89%E9%A9%97%E8%AD%89%E5%AE%89%E8%A3%9D%E8%88%87%E5%95%9F%E5%8B%95"><span class="nav-number">3.3.</span> <span class="nav-text">步驟三：驗證安裝與啟動</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E5%95%8F%E9%A1%8C%E8%88%87%E5%BE%8C%E7%BA%8C%E7%B6%AD%E8%AD%B7"><span class="nav-number">4.</span> <span class="nav-text">常見問題與後續維護</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E8%B3%87%E6%BA%90"><span class="nav-number">5.</span> <span class="nav-text">參考資源</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -161,7 +164,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">188</span>
+          <span class="site-state-item-count">190</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -172,7 +175,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">36</span>
+        <span class="site-state-item-count">129</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -229,12 +232,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Ubuntu 26 安裝 Claude Code 指南 | 利醬の休憩房">
-      <meta itemprop="description" content="">
+      <meta itemprop="name" content="Ubuntu 26 安裝 Claude Code CLI 完整指南（原生安裝與 PATH 設定） | 利醬の休憩房">
+      <meta itemprop="description" content="完整記錄在 Ubuntu 26 環境下，透過官方原生安裝腳本安裝 Claude Code CLI、設定 PATH 環境變數、驗證執行路徑與解決 SSH 登入等常見問題的實作流程。">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Ubuntu 26 安裝 Claude Code 指南
+          Ubuntu 26 安裝 Claude Code CLI 完整指南（原生安裝與 PATH 設定）
         </h1>
 
         <div class="post-meta-container">
@@ -252,7 +255,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-05 17:18:56" itemprop="dateModified" datetime="2026-12-05T17:18:56+08:00">2026-12-05</time>
+      <time title="修改時間：2026-12-06 23:26:32" itemprop="dateModified" datetime="2026-12-06T23:26:32+08:00">2026-12-06</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -279,17 +282,18 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>700</span>
+      <span>1.6k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>1 分鐘</span>
+      <span>3 分鐘</span>
     </span>
 </div>
 
+            <div class="post-description">完整記錄在 Ubuntu 26 環境下，透過官方原生安裝腳本安裝 Claude Code CLI、設定 PATH 環境變數、驗證執行路徑與解決 SSH 登入等常見問題的實作流程。</div>
         </div>
       </header>
 
@@ -297,54 +301,108 @@
     
     
     <div class="post-body" itemprop="articleBody"><p>本文件記錄在 <strong>Ubuntu 26</strong>
-環境下，透過官方原生安裝腳本安裝 <strong>Claude
-Code</strong>、設定環境變數（PATH）以及驗證啟動的完整流程。</p>
+環境下，透過官方原生安裝腳本安裝 <strong>Claude Code
+CLI</strong>、設定環境變數（<code>PATH</code>）以及驗證啟動的完整流程。</p>
 <span id="more"></span>
+<hr>
+<h2 id="適用情境與常見痛點">適用情境與常見痛點</h2>
+<h3 id="適用情境">適用情境</h3>
+<ul>
+<li><strong>全新 Ubuntu 工作站快速建置</strong>：不需預先安裝 Node.js 或
+nvm，直接透過官方原生單一執行檔啟用命令列 AI 開發代理。</li>
+<li><strong>遠端 Linux / GPU 伺服器 SSH
+開發</strong>：在無圖形介面（Headless）的伺服器環境中，直接於終端機內進行程式碼重構、環境除錯與自動化腳本撰寫。</li>
+<li><strong>擺脫 npm 全域套件管理</strong>：將舊版 npm
+安裝方式替換為官方原生安裝，減少系統權限與相依套件衝突。</li>
+</ul>
+<h3 id="安裝過程常見痛點">安裝過程常見痛點</h3>
+<ol type="1">
+<li><strong>安裝成功卻出現
+<code>command not found</code></strong>：腳本將執行檔放於
+<code>~/.local/bin</code>，若該目錄是首次建立，當前終端機工作階段尚未將其納入
+<code>PATH</code>。</li>
+<li><strong>Bash 與 Zsh 設定檔混淆</strong>：使用 Zsh 的環境若誤將
+<code>PATH</code> 寫入 <code>~/.bashrc</code>，設定將不會生效。</li>
+<li><strong>SSH 遠端環境無法彈出瀏覽器登入</strong>：初次執行
+<code>claude</code> 進行 OAuth
+授權時，無桌面環境需手動複製登入網址至本機瀏覽器完成驗證。</li>
+</ol>
 <hr>
 <h2 id="系統需求與準備">系統需求與準備</h2>
 <ul>
-<li><strong>作業系統</strong>：Ubuntu 26</li>
+<li><strong>作業系統</strong>：Ubuntu 26（如 Ubuntu 26.04 LTS）</li>
 <li><strong>必要工具</strong>：系統需具備 <code>curl</code> 與
-<code>bash</code>（Ubuntu 預設包含 <code>bash</code>，若缺少
-<code>curl</code> 可先執行
-<code>sudo apt update &amp;&amp; sudo apt install -y curl</code>）</li>
-<li>Claude Code on Desktop <strong>官方下載頁面</strong>：<a target="_blank" rel="noopener" href="https://claude.com/download">https://claude.com/download</a></li>
+<code>bash</code>（Ubuntu 預設已內建 <code>bash</code>；若缺少
+<code>curl</code>，請先執行下方指令安裝）： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> apt update &amp;&amp; <span class="built_in">sudo</span> apt install -y curl</span><br></pre></td></tr></table></figure></li>
+<li><strong>帳號授權</strong>：需具備支援 Claude Code 的 Claude
+訂閱帳號，或已設定帳單額度的 Anthropic Console（API）帳號。</li>
 </ul>
+<blockquote>
+<p><strong>註</strong>：採用官方原生安裝腳本（Native
+Installer）<strong>無需預先安裝 Node.js 或 npm</strong>。</p>
+</blockquote>
 <hr>
-<h2 id="安裝步驟-claude-code-cli">安裝步驟 Claude Code CLI</h2>
-<h3 id="步驟一執行官方安裝腳本">步驟一：執行官方安裝腳本</h3>
+<h2 id="claude-code-cli-安裝步驟">Claude Code CLI 安裝步驟</h2>
+<h3 id="步驟一執行官方原生安裝腳本">步驟一：執行官方原生安裝腳本</h3>
 <p>開啟終端機，輸入以下指令下載並執行 Claude Code 原生安裝程式：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl -fsSL https://claude.ai/install.sh | bash</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl -fsSL [https://claude.ai/install.sh](https://claude.ai/install.sh) | bash</span><br></pre></td></tr></table></figure>
 <h4 id="預期輸出結果">預期輸出結果</h4>
 <p>安裝完成後，終端機將顯示版本號、安裝路徑與環境設定提示：</p>
 <figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">Setting up Claude Code...</span><br><span class="line"></span><br><span class="line">✔ Claude Code successfully installed!</span><br><span class="line"></span><br><span class="line">  Version: 2.1.331</span><br><span class="line"></span><br><span class="line">  Location: ~/.local/bin/claude</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">  Next: Run claude --help to get started</span><br><span class="line"></span><br><span class="line">⚠ Setup notes:</span><br><span class="line">  ● Native installation exists but ~/.local/bin is not in your PATH. Run:</span><br><span class="line"></span><br><span class="line">    echo &#x27;export PATH=&quot;$HOME/.local/bin:$PATH&quot;&#x27; &gt;&gt; ~/.bashrc &amp;&amp; source ~/.bashrc</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">✅ Installation complete!</span><br></pre></td></tr></table></figure>
 <hr>
 <h3 id="步驟二設定環境變數path">步驟二：設定環境變數（PATH）</h3>
 <p>由於 Claude Code 預設安裝於
-<code>~/.local/bin/claude</code>，若該目錄尚未加入系統
-<code>PATH</code>，終端機將無法直接辨識 <code>claude</code>
-指令。請執行以下指令將路徑寫入 <code>~/.bashrc</code> 並立即套用：</p>
+<code>~/.local/bin/claude</code>，若該目錄尚未載入目前終端機的
+<code>PATH</code>，直接輸入 <code>claude</code>
+會顯示找不到指令。請依您使用的 Shell
+執行對應指令（<strong>僅需執行一次，避免重複寫入相同設定</strong>）：</p>
+<h4 id="bashubuntu-預設">Bash（Ubuntu 預設）</h4>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">echo</span> <span class="string">&#x27;export PATH=&quot;$HOME/.local/bin:$PATH&quot;&#x27;</span> &gt;&gt; ~/.bashrc &amp;&amp; <span class="built_in">source</span> ~/.bashrc</span><br></pre></td></tr></table></figure>
-<blockquote>
-<p><strong>提示</strong>：如果您使用的是 Zsh 而非 Bash，請將上述指令中的
-<code>~/.bashrc</code> 替換為 <code>~/.zshrc</code>。</p>
-</blockquote>
+<h4 id="zsh">Zsh</h4>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">echo</span> <span class="string">&#x27;export PATH=&quot;$HOME/.local/bin:$PATH&quot;&#x27;</span> &gt;&gt; ~/.zshrc &amp;&amp; <span class="built_in">source</span> ~/.zshrc</span><br></pre></td></tr></table></figure>
 <hr>
 <h3 id="步驟三驗證安裝與啟動">步驟三：驗證安裝與啟動</h3>
-<p>環境變數套用完成後，可透過以下指令確認安裝狀態並開始使用：</p>
+<p>環境變數套用完成後，依序執行以下指令確認安裝位置與版本狀態：</p>
 <ol type="1">
-<li><p><strong>檢查版本號</strong>（確認 <code>claude</code>
-指令已正常生效）： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">claude --version</span><br></pre></td></tr></table></figure></p></li>
+<li><p><strong>確認執行檔路徑與版本號</strong>（預期路徑應顯示
+<code>/home/&lt;使用者名稱&gt;/.local/bin/claude</code>）：
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">which</span> claude &amp;&amp; claude --version</span><br></pre></td></tr></table></figure></p></li>
 <li><p><strong>查看指令說明</strong>： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">claude --<span class="built_in">help</span></span><br></pre></td></tr></table></figure></p></li>
-<li><p><strong>啟動 Claude
-Code</strong>（首次啟動將引導完成帳號登入與授權）：
+<li><p><strong>啟動 Claude Code</strong>（建議先 <code>cd</code>
+切換至目標專案資料夾再執行；首次啟動將引導完成帳號登入與授權）：
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">claude</span><br></pre></td></tr></table></figure></p></li>
+</ol>
+<hr>
+<h2 id="常見問題與後續維護">常見問題與後續維護</h2>
+<ol type="1">
+<li><strong>SSH 遠端伺服器無法自動開啟瀏覽器登入</strong>
+<ul>
+<li>在無圖形介面的 Ubuntu 主機執行 <code>claude</code>
+時，終端機畫面會顯示一組認證網址（OAuth
+URL）。將該網址複製到<strong>本機電腦的瀏覽器</strong>完成登入授權，再將取得的驗證碼貼回終端機即可。</li>
+<li>若偏好使用 API 計費模式，亦可直接透過環境變數設定
+<code>export ANTHROPIC_API_KEY="YOUR_API_KEY"</code>。</li>
+</ul></li>
+<li><strong>曾經用 <code>npm</code> 裝過舊版，執行
+<code>which claude</code> 路徑不對</strong>
+<ul>
+<li>若 <code>which claude</code> 指向 <code>/usr/local/bin/claude</code>
+或 nvm 目錄，代表系統優先呼叫到了舊版 npm 套件。建議先執行
+<code>npm uninstall -g @anthropic-ai/claude-code</code>
+移除舊版，再重開終端機確認已切換至
+<code>~/.local/bin/claude</code>。</li>
+</ul></li>
+<li><strong>環境健檢與手動更新</strong>
+<ul>
+<li>檢查安裝狀態與環境異常： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">claude doctor</span><br></pre></td></tr></table></figure></li>
+<li>手動觸發版本更新： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">claude update</span><br></pre></td></tr></table></figure></li>
+</ul></li>
 </ol>
 <hr>
 <h2 id="參考資源">參考資源</h2>
 <ul>
-<li><strong>Claude 官方下載頁</strong>：<a target="_blank" rel="noopener" href="https://claude.com/download">https://claude.com/download</a></li>
 <li><strong>Claude Code 快速入門文件（繁體中文）</strong>：<a target="_blank" rel="noopener" href="https://code.claude.com/docs/zh-TW/quickstart">https://code.claude.com/docs/zh-TW/quickstart</a></li>
+<li><strong>Claude 官方下載頁（含桌面版與各平台資訊）</strong>：<a target="_blank" rel="noopener" href="https://claude.com/download">https://claude.com/download</a></li>
 </ul>
 
     </div>
@@ -357,6 +415,9 @@ Code</strong>（首次啟動將引導完成帳號登入與授權）：
           <div class="post-tags">
               <a href="/tags/Ubuntu/" rel="tag"># Ubuntu</a>
               <a href="/tags/Claude/" rel="tag"># Claude</a>
+              <a href="/tags/Claude-Code/" rel="tag"># Claude Code</a>
+              <a href="/tags/Linux/" rel="tag"># Linux</a>
+              <a href="/tags/CLI/" rel="tag"># CLI</a>
           </div>
 
         
@@ -368,8 +429,8 @@ Code</strong>（首次啟動將引導完成帳號登入與授權）：
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2026/11/24/2026/November/AI-%E7%94%9F%E6%88%90%E4%BB%A3%E7%A2%BC%E7%9A%84%E9%A9%97%E8%AD%89%E7%AD%96%E7%95%A5%E8%88%87%E5%AF%A6%E8%B8%90/" rel="next" title="AI 生成代碼的驗證策略與實踐">
-                  AI 生成代碼的驗證策略與實踐 <i class="fa fa-angle-right"></i>
+                <a href="/2026/11/24/2026/November/AI-%E7%94%9F%E6%88%90%E4%BB%A3%E7%A2%BC%E7%9A%84%E9%A9%97%E8%AD%89%E7%AD%96%E7%95%A5%E8%88%87%E5%AF%A6%E8%B8%90/" rel="next" title="AI 生成程式碼的驗證策略與實踐：從 Claude Code 團隊學閉環測試">
+                  AI 生成程式碼的驗證策略與實踐：從 Claude Code 團隊學閉環測試 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -401,13 +462,13 @@ Code</strong>（首次啟動將引導完成帳號登入與授權）：
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">507k</span>
+    <span title="總字數">524k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">15:22</span>
+    <span title="所需總閱讀時間">15:53</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
+  <link rel="preload" href="/css/main.css" as="style">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#ffffff">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="在兼顧硬體壽命、散熱噪音與極低維護成本（Set and Forget）的前提下，本文紀錄利用單台高階個人工作站的閒置算力進行 GPU + CPU 雙挖，並透過自動化中轉與低費率出金路線，在台灣住宅電價環境下達成穩定每月正淨利的實測數據與成本評估。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Intel Core Ultra 7 265K + RTX 5090 雙挖盈利能力實測與出金成本分析">
+<meta property="og:url" content="https://leonicehot.github.io/2026/12/06/2026/December/Intel-Core-Ultra-7-265K-RTX-5090-%E9%9B%99%E6%8C%96%E7%9B%88%E5%88%A9%E8%83%BD%E5%8A%9B/index.html">
+<meta property="og:site_name" content="利醬の休憩房">
+<meta property="og:description" content="在兼顧硬體壽命、散熱噪音與極低維護成本（Set and Forget）的前提下，本文紀錄利用單台高階個人工作站的閒置算力進行 GPU + CPU 雙挖，並透過自動化中轉與低費率出金路線，在台灣住宅電價環境下達成穩定每月正淨利的實測數據與成本評估。">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-06T14:54:12.000Z">
+<meta property="article:modified_time" content="2026-12-06T14:58:21.750Z">
+<meta property="article:author" content="利醬">
+<meta property="article:tag" content="RTX 5090">
+<meta property="article:tag" content="Core Ultra 7 265K">
+<meta property="article:tag" content="Pearl (PRL)">
+<meta property="article:tag" content="Monero (XMR)">
+<meta property="article:tag" content="Kryptex">
+<meta property="article:tag" content="MAX 交易所">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://leonicehot.github.io/2026/12/06/2026/December/Intel-Core-Ultra-7-265K-RTX-5090-%E9%9B%99%E6%8C%96%E7%9B%88%E5%88%A9%E8%83%BD%E5%8A%9B/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2026/12/06/2026/December/Intel-Core-Ultra-7-265K-RTX-5090-%E9%9B%99%E6%8C%96%E7%9B%88%E5%88%A9%E8%83%BD%E5%8A%9B/","path":"2026/12/06/2026/December/Intel-Core-Ultra-7-265K-RTX-5090-雙挖盈利能力/","title":"Intel Core Ultra 7 265K + RTX 5090 雙挖盈利能力實測與出金成本分析"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>Intel Core Ultra 7 265K + RTX 5090 雙挖盈利能力實測與出金成本分析 | 利醬の休憩房</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"dark"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.1/mermaid.min.js","integrity":"sha256-BmQmdWDS8X2OTbrwELWK366LV6escyWhHHe0XCTU/Hk="}}</script>
+  <script src="/js/third-party/tags/mermaid.js" defer></script>
+
+
+
+
+
+  
+
+
+
+
+<meta name="color-scheme" content="light dark">
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<script type="speculationrules">
+{
+  "prefetch": [
+    {
+      "tag": "blog-prefetch",
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "selector_matches": "[rel~=nofollow]" } },
+          { "not": { "selector_matches": ".do-not-prefetch" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ]
+}
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜尋" role="button">
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">利醬の休憩房</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切換導航欄" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首頁</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分類</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>歸檔</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目錄
+        </li>
+        <li class="sidebar-nav-overview">
+          本站概要
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%A1%AC%E9%AB%94%E8%88%87%E8%BB%9F%E9%AB%94%E9%85%8D%E5%82%99"><span class="nav-number">1.</span> <span class="nav-text">一、硬體與軟體配備</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E7%9B%AE%E5%89%8D%E7%9B%88%E5%88%A9%E8%83%BD%E5%8A%9B%E8%88%87%E6%B7%A8%E5%88%A9%E8%A9%A6%E7%AE%97"><span class="nav-number">2.</span> <span class="nav-text">二、目前盈利能力與淨利試算</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E6%90%AD%E9%85%8D%E7%A4%A6%E6%B1%A0%E4%B8%AD%E8%BD%89%E6%9C%8D%E5%8B%99%E6%89%8B%E7%BA%8C%E8%B2%BB%E5%88%92%E5%BE%97%E4%BE%86%E5%97%8E"><span class="nav-number">3.</span> <span class="nav-text">三、搭配礦池中轉服務：手續費划得來嗎？</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%84%E9%A0%85%E8%B2%BB%E7%94%A8%E6%8B%86%E8%A7%A3"><span class="nav-number">3.1.</span> <span class="nav-text">1. 各項費用拆解</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B7%AF%E7%B7%9A%E6%88%90%E6%9C%AC%E5%B0%8D%E7%85%A7%E4%BB%A5%E6%9C%88%E6%94%B6-155.6-usdt-%E8%A8%88%E7%AE%97"><span class="nav-number">3.2.</span> <span class="nav-text">2. 路線成本對照（以月收
+155.6 USDT 計算）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E7%A2%BA%E4%BF%9D%E6%9C%80%E5%88%92%E7%AE%97%E7%9A%84-2-%E5%80%8B%E5%87%BA%E9%87%91%E5%AE%88%E5%89%87"><span class="nav-number">4.</span> <span class="nav-text">四、確保「最划算」的 2
+個出金守則</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E5%B0%8F%E7%B5%90%E8%88%87%E6%8F%90%E9%86%92"><span class="nav-number">5.</span> <span class="nav-text">五、小結與提醒</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">利醬</p>
+  <div class="site-description" itemprop="description">本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，動手玩科學、品味技術細節，持續探索前沿知識。</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">190</span>
+          <span class="site-state-item-name">文章</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">67</span>
+        <span class="site-state-item-name">分類</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">129</span>
+        <span class="site-state-item-name">標籤</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/leonIceHot" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;leonIceHot" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:chwang128@outlook.com" title="E-Mail → mailto:chwang128@outlook.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://www.cake.me/hj098128" title="Cake → https:&#x2F;&#x2F;www.cake.me&#x2F;hj098128" rel="noopener me" target="_blank"><i class="fa fa-coffee fa-fw"></i>Cake</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://scholar.google.com/citations?user=Wpa0FKAAAAAJ&hl=zh-TW" title="Google Scholar → https:&#x2F;&#x2F;scholar.google.com&#x2F;citations?user&#x3D;Wpa0FKAAAAAJ&amp;hl&#x3D;zh-TW" rel="noopener me" target="_blank"><i class="fa fa-graduation-cap fa-fw"></i>Google Scholar</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://ieeexplore.ieee.org/author/792408471929812" title="IEEE → https:&#x2F;&#x2F;ieeexplore.ieee.org&#x2F;author&#x2F;792408471929812" rel="noopener me" target="_blank"><i class="fa fa-graduation-cap fa-fw"></i>IEEE</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-TW">
+    <link itemprop="mainEntityOfPage" href="https://leonicehot.github.io/2026/12/06/2026/December/Intel-Core-Ultra-7-265K-RTX-5090-%E9%9B%99%E6%8C%96%E7%9B%88%E5%88%A9%E8%83%BD%E5%8A%9B/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="利醬">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="利醬の休憩房">
+      <meta itemprop="description" content="本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，動手玩科學、品味技術細節，持續探索前沿知識。">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="Intel Core Ultra 7 265K + RTX 5090 雙挖盈利能力實測與出金成本分析 | 利醬の休憩房">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          Intel Core Ultra 7 265K + RTX 5090 雙挖盈利能力實測與出金成本分析
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">發表於</span>
+      
+
+      <time title="創建時間：2026-12-06 22:54:12 / 修改時間：22:58:21" itemprop="dateCreated datePublished" datetime="2026-12-06T22:54:12+08:00">2026-12-06</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分類於</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/" itemprop="url" rel="index"><span itemprop="name">Computer Science</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/Web3/" itemprop="url" rel="index"><span itemprop="name">Web3</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="文章字數">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">文章字數：</span>
+      <span>1.8k</span>
+    </span>
+    <span class="post-meta-item" title="所需閱讀時間">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
+      <span>3 分鐘</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>在兼顧硬體壽命、散熱噪音與極低維護成本（Set and
+Forget）的前提下，本文紀錄利用單台高階個人工作站的閒置算力進行 GPU + CPU
+雙挖，並透過自動化中轉與低費率出金路線，在台灣住宅電價環境下達成穩定每月正淨利的實測數據與成本評估。</p>
+<span id="more"></span>
+<h2 id="一硬體與軟體配備">一、硬體與軟體配備</h2>
+<ul>
+<li><strong>硬體配置</strong>：Intel Core Ultra 7 265K（20 核，分配 18
+執行緒挖礦）＋ NVIDIA GeForce RTX 5090（功耗限制 420W，溫控上限
+80°C）</li>
+<li><strong>運行環境</strong>：Ubuntu Linux ＋
+<code>SRBMiner-MULTI</code>（搭配 <code>tmux</code> 背景常駐）</li>
+<li><strong>挖礦組合</strong>：GPU 挖 <strong>Pearl (PRL)</strong> ＋
+CPU 挖 <strong>Monero (XMR)</strong></li>
+<li><strong>礦池與中轉</strong>：Kryptex
+官方香港節點（<code>prl-hk</code> / <code>xmr-hk</code>）＋ Kryptex
+帳號自動換匯出金</li>
+<li><strong>匯率基準</strong>：1 CNY ≈ 4.96 TWD、1 USDT ≈ 32.5 TWD</li>
+</ul>
+<h2 id="二目前盈利能力與淨利試算">二、目前盈利能力與淨利試算</h2>
+<p>依據 Kryptex 後台實測顯示數據（<strong>￥1,019.48／月 ·
+￥32.89／天</strong>）：</p>
+<table>
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">項目</th>
+<th style="text-align: left;">人民幣 (CNY)</th>
+<th style="text-align: left;">新台幣 (TWD)</th>
+<th style="text-align: left;">美元穩定幣 (USDT)</th>
+<th style="text-align: left;">備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>每日預估毛收益</strong></td>
+<td style="text-align: left;">￥32.89</td>
+<td style="text-align: left;">約 <strong>NT$ 163</strong></td>
+<td style="text-align: left;">約 5.02 USDT</td>
+<td style="text-align: left;">隨全網算力與幣價即時浮動</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>每月預估毛收益</strong></td>
+<td style="text-align: left;">￥1,019.48</td>
+<td style="text-align: left;">約 <strong>NT$ 5,057</strong></td>
+<td style="text-align: left;">約 155.6 USDT</td>
+<td style="text-align: left;">依礦池後台月化估算，突破 NT$ 5,000</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>每月預估電費</strong></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><strong>NT$ 1,200 – 2,400</strong></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">整機 ~550W 跑滿 24h（約 396 度電，每度 NT$
+3～6）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>推估每月淨利</strong></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><strong>NT$ 2,657 – 3,857</strong></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">即使在高電價級距下，月淨利也突破 NT$
+2,600</td>
+</tr>
+</tbody>
+</table>
+<h2 id="三搭配礦池中轉服務手續費划得來嗎">三、搭配礦池中轉服務：手續費划得來嗎？</h2>
+<p><strong>結論：非常划得來。</strong></p>
+<p>以目前月收約 <strong>NT$ 5,057（約 155.6 USDT）</strong>
+的單卡規模來看，使用 Kryptex
+帳號中轉（自動換匯＋出金）的額外成本佔總收益不到
+<strong>3%</strong>，相較於自行轉往海外交易所手動賣幣更省心，性價比最高。</p>
+<h3 id="各項費用拆解">1. 各項費用拆解</h3>
+<ul>
+<li><strong>官方網路中轉節點（<code>prl-hk</code>）：完全免費</strong>
+<ul>
+<li>僅用於降低台灣連線延遲，不收取任何額外過路費。</li>
+</ul></li>
+<li><strong>礦池抽成（Pool Fee）：3%（PRL PPS+）</strong>
+<ul>
+<li>不論挖到原生錢包還是 Kryptex 帳號都會扣除，兩者無差異。</li>
+</ul></li>
+<li><strong>自動換匯點差（Spread）：約 1%～2%</strong>
+<ul>
+<li>以月收 155.6 USDT 計算，每月點差成本約 <strong>1.6～3.1 USDT（約 NT$
+52～101）</strong>。</li>
+</ul></li>
+<li><strong>提領至台灣交易所（MAX）鏈上費：約 0.5～1 USDT／次</strong>
+<ul>
+<li>選擇低手續費網路（如 USDT BEP-20 固定為 0.5
+USDT）且<strong>一個月僅提領一次</strong>，成本約 <strong>NT$
+16～33</strong>。</li>
+</ul></li>
+</ul>
+<h3 id="路線成本對照以月收-155.6-usdt-計算">2. 路線成本對照（以月收
+155.6 USDT 計算）</h3>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">比較項目</th>
+<th style="text-align: left;">目前做法：Kryptex 帳號中轉</th>
+<th style="text-align: left;">替代做法：原生錢包 → 海外交易所 → MAX</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>換匯／交易損耗</strong></td>
+<td style="text-align: left;">約 1.6～3.1 USDT（自動換匯點差）</td>
+<td style="text-align: left;">約 0.3～0.6 USDT（現貨交易費
+0.2%＋滑價）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>提領鏈上費（月提一次）</strong></td>
+<td style="text-align: left;">約 0.5～1 USDT</td>
+<td style="text-align: left;">約 0.5～1 USDT</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>每月額外總成本</strong></td>
+<td style="text-align: left;"><strong>約 2.1～4.1 USDT（NT$
+68～134）</strong></td>
+<td style="text-align: left;"><strong>約 0.8～1.6 USDT（NT$
+26～52）</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>實質價差</strong></td>
+<td style="text-align: left;">多花約 <strong>NT$
+42～82／月</strong></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>操作與時間成本</strong></td>
+<td style="text-align: left;"><strong>極低</strong>（全自動換匯，月底按一次提領）</td>
+<td style="text-align: left;"><strong>較高</strong>（需管理原生錢包、海外帳號、手動掛單賣幣）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="四確保最划算的-2-個出金守則">四、確保「最划算」的 2
+個出金守則</h2>
+<ol type="1">
+<li><strong>累積滿額再一次提領（建議每月提領一次）</strong>
+<ul>
+<li>累積至 <strong>100～155 USDT</strong>
+以上再出金，可將固定網路費（0.5～1 USDT）的佔比壓低至 <strong>0.7%
+以下</strong>；避免小額頻繁提領被固定手續費吃掉利潤。</li>
+</ul></li>
+<li><strong>務必選擇低手續費網路轉入 MAX</strong>
+<ul>
+<li>優先使用 <strong>USDT（BEP-20，手續費 0.5 USDT）</strong> 或
+<strong>USDC（Polygon）</strong> 等低費率鏈，轉帳前務必確認 MAX
+入金頁面支援該網路且地址完全一致。</li>
+<li><strong>切勿</strong>選擇以太坊主網（ERC-20）、比特幣主網（BTC）或
+<strong>USDT TRC-20（Kryptex 提領費高達 5
+USDT）</strong>，以免單次提幣費吃掉數百元台幣。</li>
+</ul></li>
+</ol>
+<h2 id="五小結與提醒">五、小結與提醒</h2>
+<p>整體而言，將 RTX 5090 限電在 420W 搭配 Intel Core Ultra 7 265K
+進行雙挖，並配合 Kryptex 自動中轉與 MAX
+低費率出金，是目前單卡高階工作站在「收益、溫控壽命、省事度」三者之間相當平衡的配置。</p>
+<blockquote>
+<p><strong>免責與實務提醒</strong>：加密貨幣幣價、全網挖礦難度與台灣夏月／非夏月累進電價皆會隨時間變動，本文數據僅為當下實測紀錄，不構成任何投資建議；實際運行時請務必留意機殼散熱與電源供應器負載安全。</p>
+</blockquote>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/RTX-5090/" rel="tag"># RTX 5090</a>
+              <a href="/tags/Core-Ultra-7-265K/" rel="tag"># Core Ultra 7 265K</a>
+              <a href="/tags/Pearl-PRL/" rel="tag"># Pearl (PRL)</a>
+              <a href="/tags/Monero-XMR/" rel="tag"># Monero (XMR)</a>
+              <a href="/tags/Kryptex/" rel="tag"># Kryptex</a>
+              <a href="/tags/MAX-%E4%BA%A4%E6%98%93%E6%89%80/" rel="tag"># MAX 交易所</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/12/06/2026/December/AI-%E7%B6%B2%E9%A0%81%E7%94%9F%E6%88%90%E5%B9%B3%E5%8F%B0%E5%B7%AE%E7%95%B0%E5%88%86%E6%9E%90%E8%88%87%E5%90%84%E5%88%A5%E5%B7%A5%E5%85%B7%E4%BB%8B%E7%B4%B9/" rel="prev" title="AI 網頁生成平台差異分析與個別工具介紹">
+                  <i class="fa fa-angle-left"></i> AI 網頁生成平台差異分析與個別工具介紹
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2026/12/06/2026/December/%E7%A4%A6%E6%B1%A0%E4%B8%AD%E8%BD%89%E6%89%8B%E7%BA%8C%E8%B2%BB%E5%88%86%E6%9E%90/" rel="next" title="礦池中轉手續費分析：Kryptex 自動換匯與 MAX 交易所出金成本實測">
+                  礦池中轉手續費分析：Kryptex 自動換匯與 MAX 交易所出金成本實測 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">利醬</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="總字數">524k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="所需總閱讀時間">15:53</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="回到頂端">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<div class="mwg-scroll-progress" aria-hidden="true"></div>
+
+</body>
+</html>

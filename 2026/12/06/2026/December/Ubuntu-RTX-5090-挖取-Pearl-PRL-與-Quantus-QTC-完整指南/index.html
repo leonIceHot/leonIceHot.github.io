@@ -21,23 +21,25 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="重要觀念： 台灣 MAX 交易所 目前沒有上架 Pearl（PRL）與 Quantus（QTC），無法直接轉進 MAX 換成台幣。 強烈建議採用 路線 A（透過 Kryptex 帳號自動換匯），即可將兩種幣的收益統一累積在同一個後台，滿額直接提領 USDT 到 MAX 換台幣。">
+    <meta name="description" content="針對台灣 MAX 交易所未上架 Pearl（PRL）與 Quantus（QTC）導致無法直接變現的痛點，本文紀錄在 Ubuntu 環境下以 RTX 5090（限電 420W）搭配 SRBMiner-MULTI 進行挖礦的完整流程，並透過 Kryptex 帳號的自動換匯與餘額集中機制，讓礦工免去維護多個原生錢包與海外交易所轉帳的繁瑣步驟，在單一後台累積滿額後即可直接提領 USDT 至">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Ubuntu + RTX 5090 挖取 Pearl (PRL) 與 Quantus (QTC) 完整指南">
 <meta property="og:url" content="https://leonicehot.github.io/2026/12/06/2026/December/Ubuntu-RTX-5090-%E6%8C%96%E5%8F%96-Pearl-PRL-%E8%88%87-Quantus-QTC-%E5%AE%8C%E6%95%B4%E6%8C%87%E5%8D%97/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="重要觀念： 台灣 MAX 交易所 目前沒有上架 Pearl（PRL）與 Quantus（QTC），無法直接轉進 MAX 換成台幣。 強烈建議採用 路線 A（透過 Kryptex 帳號自動換匯），即可將兩種幣的收益統一累積在同一個後台，滿額直接提領 USDT 到 MAX 換台幣。">
+<meta property="og:description" content="針對台灣 MAX 交易所未上架 Pearl（PRL）與 Quantus（QTC）導致無法直接變現的痛點，本文紀錄在 Ubuntu 環境下以 RTX 5090（限電 420W）搭配 SRBMiner-MULTI 進行挖礦的完整流程，並透過 Kryptex 帳號的自動換匯與餘額集中機制，讓礦工免去維護多個原生錢包與海外交易所轉帳的繁瑣步驟，在單一後台累積滿額後即可直接提領 USDT 至">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-06T04:39:59.000Z">
-<meta property="article:modified_time" content="2026-12-06T05:02:34.310Z">
+<meta property="article:modified_time" content="2026-12-06T15:19:58.390Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="Ubuntu">
-<meta property="article:tag" content="RTX 5090">
-<meta property="article:tag" content="Blockchain">
-<meta property="article:tag" content="Mining">
 <meta property="article:tag" content="Pearl">
-<meta property="article:tag" content="Quantus">
+<meta property="article:tag" content="Blockchain">
+<meta property="article:tag" content="RTX 5090">
 <meta property="article:tag" content="Kryptex">
+<meta property="article:tag" content="MAX 交易所">
+<meta property="article:tag" content="SRBMiner-Multi">
+<meta property="article:tag" content="Mining">
+<meta property="article:tag" content="Quantus">
 <meta name="twitter:card" content="summary">
 
 
@@ -176,7 +178,7 @@ B：從原生錢包經國際交易所轉至 MAX</span></a></li><li class="nav-it
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">188</span>
+          <span class="site-state-item-count">190</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -187,7 +189,7 @@ B：從原生錢包經國際交易所轉至 MAX</span></a></li><li class="nav-it
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">36</span>
+        <span class="site-state-item-count">129</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -261,7 +263,7 @@ B：從原生錢包經國際交易所轉至 MAX</span></a></li><li class="nav-it
       <span class="post-meta-item-text">發表於</span>
       
 
-      <time title="創建時間：2026-12-06 12:39:59 / 修改時間：13:02:34" itemprop="dateCreated datePublished" datetime="2026-12-06T12:39:59+08:00">2026-12-06</time>
+      <time title="創建時間：2026-12-06 12:39:59 / 修改時間：23:19:58" itemprop="dateCreated datePublished" datetime="2026-12-06T12:39:59+08:00">2026-12-06</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -284,14 +286,14 @@ B：從原生錢包經國際交易所轉至 MAX</span></a></li><li class="nav-it
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>3.6k</span>
+      <span>3.8k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>6 分鐘</span>
+      <span>7 分鐘</span>
     </span>
 </div>
 
@@ -302,6 +304,15 @@ B：從原生錢包經國際交易所轉至 MAX</span></a></li><li class="nav-it
     
     
     <div class="post-body" itemprop="articleBody"><blockquote>
+<p>針對台灣 MAX 交易所未上架 Pearl（PRL）與
+Quantus（QTC）導致無法直接變現的痛點，本文紀錄在 Ubuntu 環境下以 RTX
+5090（限電 420W）搭配 <code>SRBMiner-MULTI</code>
+進行挖礦的完整流程，並透過 Kryptex
+帳號的自動換匯與餘額集中機制，讓礦工免去維護多個原生錢包與海外交易所轉帳的繁瑣步驟，在單一後台累積滿額後即可直接提領
+USDT 至 MAX 換回台幣。</p>
+</blockquote>
+<span id="more"></span>
+<blockquote>
 <p><strong>重要觀念：</strong> 台灣 <strong>MAX 交易所</strong>
 目前沒有上架 Pearl（PRL）與 Quantus（QTC），無法直接轉進 MAX
 換成台幣。<br>
@@ -309,21 +320,19 @@ B：從原生錢包經國際交易所轉至 MAX</span></a></li><li class="nav-it
 帳號自動換匯）</strong>，即可將兩種幣的收益統一累積在同一個後台，滿額直接提領
 USDT 到 MAX 換台幣。</p>
 </blockquote>
-<span id="more"></span>
-<hr>
 <h2 id="挖礦與變現流程圖">挖礦與變現流程圖</h2>
 <pre><code class="mermaid">flowchart TD
     A[Ubuntu + RTX 5090&lt;br&#x2F;&gt;SRBMiner-Multi 擇一執行&lt;br&#x2F;&gt;Quantus 或 PearlHash] --&gt; B&#123;選擇收款與變現路線&#125;
 
     %% 路線 A：Kryptex 帳號（推薦）
     B --&gt;|路線 A：最省事推薦&lt;br&#x2F;&gt;--wallet 填 Kryptex帳號&#x2F;PC01| C[Kryptex 個人後台&lt;br&#x2F;&gt;系統自動換算並統一累積餘額]
-    C --&gt;|滿 $1 美元&lt;br&#x2F;&gt;左側：付款 → 付款請求| D[選擇 USDT BEP20 或 TRC20&lt;br&#x2F;&gt;貼上 MAX 對應網路地址並信箱確認]
+    C --&gt;|滿 1.5 USDT 以上&lt;br&#x2F;&gt;左側：付款 → 付款請求| D[選擇 USDT BEP20（費率 0.5 USDT）&lt;br&#x2F;&gt;貼上 MAX 對應網路地址並信箱確認]
 
     %% 路線 B：原生錢包
     B --&gt;|路線 B：領取原生幣&lt;br&#x2F;&gt;--wallet 填 PRL 或 QTC 地址&#x2F;PC01| E[Kryptex Pool 礦池&lt;br&#x2F;&gt;PRL 滿 1 顆 &#x2F; QTC 滿 0.1 顆自動撥款]
     E --&gt; F[官方錢包&lt;br&#x2F;&gt;Pearl 或 Quantus 錢包]
     F --&gt;|轉入支援的國際交易所| G[國際交易所&lt;br&#x2F;&gt;賣成 USDT]
-    G --&gt;|提領 USDT&lt;br&#x2F;&gt;TRC-20 &#x2F; BEP-20 &#x2F; Arbitrum| H
+    G --&gt;|提領 USDT&lt;br&#x2F;&gt;BEP-20 &#x2F; Arbitrum &#x2F; Polygon| H
 
     %% 匯流至 MAX 交易所
     D --&gt;|約 30 分鐘內到帳| H[台灣 MAX 交易所&lt;br&#x2F;&gt;收到 USDT]
@@ -401,9 +410,9 @@ RTX 5090 滿載時頻繁觸發 70°C 暫停，可將 <code>70</code> 調高至
 <strong>420W</strong>（大幅降低電費與發熱），再透過 <code>tmux</code>
 建立背景工作階段：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> nvidia-smi -pm 1</span><br><span class="line"><span class="built_in">sudo</span> nvidia-smi -pl 420</span><br><span class="line">tmux new -s miner</span><br></pre></td></tr></table></figure>
-<p>進入 <code>tmux</code> 後，<strong>擇一執行</strong>你想挖的幣種： -
+<p>進入 <code>tmux</code> 後，<strong>擇一執行</strong>你想挖的幣種： *
 <strong>挖 Quantus (QTC)：</strong>
-<code>sudo ./start_qtc_kryptex.sh</code> - <strong>挖 Pearl
+<code>sudo ./start_qtc_kryptex.sh</code> * <strong>挖 Pearl
 (PRL)：</strong> <code>sudo ./start_prl_kryptex.sh</code></p>
 <ul>
 <li><strong>驗證方式：</strong> 終端機出現
@@ -471,28 +480,27 @@ Kryptex 後台直接提領 USDT 至 MAX（推薦）</h3>
 <ol type="1">
 <li><strong>確認要使用的 USDT 網路</strong>
 <ul>
-<li>建議選擇 <strong>USDT BEP20</strong>（走 BNB Smart Chain，手續費僅
-<code>0.5 USDT</code>）；若想用波場鏈也可改選 <strong>USDT
-TRC20</strong>。</li>
+<li>強烈建議選擇 <strong>USDT BEP20</strong>（走 BNB Smart
+Chain，手續費僅 <code>0.5 USDT</code>）；<strong>請避開 USDT
+TRC20</strong>（Kryptex 提領費高達 <code>5 USDT</code>，為 BEP20 的 10
+倍）。</li>
 <li><em>驗證方式：</em> 確認右側卡片的「網路」欄位顯示為
-<code>BNB Smart Chain (BEP20)</code>（或你所選的網路）。</li>
+<code>BNB Smart Chain (BEP20)</code>。</li>
 </ul></li>
 <li><strong>在 MAX App 複製相同網路的 USDT 地址</strong>
 <ul>
-<li>打開 <strong>MAX App → 錢包 → USDT → 接收</strong>。</li>
-<li>Kryptex 選 <strong>USDT BEP20</strong>，MAX 務必選 <strong>BSC
-(BEP20)</strong>（<code>0x</code> 開頭）；Kryptex 選 <strong>USDT
-TRC20</strong>，MAX 則選 <strong>TRC-20</strong>（<code>T</code>
-開頭）。</li>
+<li>打開 <strong>MAX App → 錢包 → USDT → 接收</strong>，網路選擇
+<strong>BSC (BEP20)</strong>（<code>0x</code> 開頭）。</li>
 <li><em>驗證方式：</em> 確認地址開頭格式與 Kryptex
-輸入框範例一致，<strong>切勿選錯網路</strong>。</li>
+輸入框範例一致，<strong>切勿選錯網路</strong>，否則會導致資產遺失。</li>
 </ul></li>
 <li><strong>填入提領金額與收款地址</strong>
 <ul>
 <li>點擊藍色的 <strong>發送全部</strong>（或手動輸入金額），將 MAX 的
 USDT 地址貼進 <strong>電子錢包</strong> 欄位。</li>
 <li><em>驗證方式：</em> 核對地址前 4 碼與後 4
-碼無誤，且右側「你收到」已顯示扣除手續費後的 USDT 數量。</li>
+碼無誤，且右側「你收到」已顯示扣除手續費後的 USDT
+數量（首次操作建議先小額測試）。</li>
 </ul></li>
 <li><strong>點擊「提現」並至信箱確認</strong>
 <ul>
@@ -517,6 +525,10 @@ B：從原生錢包經國際交易所轉至 MAX</h3>
 <li>收到 USDT 後，在 MAX 交易區點選 <strong>USDT/TWD</strong>
 賣出換成新台幣，再從錢包提領至你綁定的台灣銀行帳戶即可。</li>
 </ul>
+<hr>
+<blockquote>
+<p><strong>免責與實務提醒</strong>：加密貨幣幣價、全網算力難度與各平台提領手續費皆會隨市場狀況調整，本文僅為個人技術實測紀錄，不構成任何投資建議；長時間高負載運行時，請務必留意電源線材安全與機殼散熱。</p>
+</blockquote>
 
     </div>
 
@@ -527,20 +539,22 @@ B：從原生錢包經國際交易所轉至 MAX</h3>
     <footer class="post-footer">
           <div class="post-tags">
               <a href="/tags/Ubuntu/" rel="tag"># Ubuntu</a>
-              <a href="/tags/RTX-5090/" rel="tag"># RTX 5090</a>
-              <a href="/tags/Blockchain/" rel="tag"># Blockchain</a>
-              <a href="/tags/Mining/" rel="tag"># Mining</a>
               <a href="/tags/Pearl/" rel="tag"># Pearl</a>
-              <a href="/tags/Quantus/" rel="tag"># Quantus</a>
+              <a href="/tags/Blockchain/" rel="tag"># Blockchain</a>
+              <a href="/tags/RTX-5090/" rel="tag"># RTX 5090</a>
               <a href="/tags/Kryptex/" rel="tag"># Kryptex</a>
+              <a href="/tags/MAX-%E4%BA%A4%E6%98%93%E6%89%80/" rel="tag"># MAX 交易所</a>
+              <a href="/tags/SRBMiner-Multi/" rel="tag"># SRBMiner-Multi</a>
+              <a href="/tags/Mining/" rel="tag"># Mining</a>
+              <a href="/tags/Quantus/" rel="tag"># Quantus</a>
           </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2026/12/06/2026/December/SRBMiner/" rel="prev" title="SRBMiner">
-                  <i class="fa fa-angle-left"></i> SRBMiner
+                <a href="/2026/12/06/2026/December/SRBMiner/" rel="prev" title="SRBMiner-Multi 完整教學：CPU&#x2F;GPU 挖礦腳本設定、常見痛點與台灣出金指南">
+                  <i class="fa fa-angle-left"></i> SRBMiner-Multi 完整教學：CPU/GPU 挖礦腳本設定、常見痛點與台灣出金指南
                 </a>
             </div>
             <div class="post-nav-item">
@@ -577,13 +591,13 @@ B：從原生錢包經國際交易所轉至 MAX</h3>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">507k</span>
+    <span title="總字數">524k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">15:22</span>
+    <span title="所需總閱讀時間">15:53</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

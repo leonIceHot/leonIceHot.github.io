@@ -21,26 +21,31 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="SRBMiner-Multi 是一款支援 CPU 與 GPU（AMD、NVIDIA、Intel）的指令列（無圖形介面）挖礦程式。它不像 NiceHash 有按鈕可以點，而是透過「下載主程式 → 寫入啟動腳本（填入演算法、礦池、錢包）→ 執行」來運作。">
+    <meta name="description" content="SRBMiner-Multi 是一款支援 CPU 與 GPU（AMD、NVIDIA、Intel）的指令列（無圖形介面）挖礦程式。它不像 NiceHash 有現成的圖形按鈕可以點擊，而是透過「下載主程式 → 撰寫啟動腳本（填入演算法、礦池、錢包）→ 執行」來運作，適合想掌握底層參數與降低平台抽成的玩家。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="SRBMiner">
+<meta property="og:title" content="SRBMiner-Multi 完整教學：CPU&#x2F;GPU 挖礦腳本設定、常見痛點與台灣出金指南">
 <meta property="og:url" content="https://leonicehot.github.io/2026/12/06/2026/December/SRBMiner/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="SRBMiner-Multi 是一款支援 CPU 與 GPU（AMD、NVIDIA、Intel）的指令列（無圖形介面）挖礦程式。它不像 NiceHash 有按鈕可以點，而是透過「下載主程式 → 寫入啟動腳本（填入演算法、礦池、錢包）→ 執行」來運作。">
+<meta property="og:description" content="SRBMiner-Multi 是一款支援 CPU 與 GPU（AMD、NVIDIA、Intel）的指令列（無圖形介面）挖礦程式。它不像 NiceHash 有現成的圖形按鈕可以點擊，而是透過「下載主程式 → 撰寫啟動腳本（填入演算法、礦池、錢包）→ 執行」來運作，適合想掌握底層參數與降低平台抽成的玩家。">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-06T01:19:59.000Z">
-<meta property="article:modified_time" content="2026-12-06T05:05:06.990Z">
+<meta property="article:modified_time" content="2026-12-06T15:19:50.647Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="Windows">
+<meta property="article:tag" content="Linux">
+<meta property="article:tag" content="SRBMiner-Multi">
+<meta property="article:tag" content="Crypto Mining">
+<meta property="article:tag" content="Web3">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2026/12/06/2026/December/SRBMiner/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2026/12/06/2026/December/SRBMiner/","path":"2026/12/06/2026/December/SRBMiner/","title":"SRBMiner"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2026/12/06/2026/December/SRBMiner/","path":"2026/12/06/2026/December/SRBMiner/","title":"SRBMiner-Multi 完整教學：CPU/GPU 挖礦腳本設定、常見痛點與台灣出金指南"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>SRBMiner | 利醬の休憩房</title>
+<title>SRBMiner-Multi 完整教學：CPU/GPU 挖礦腳本設定、常見痛點與台灣出金指南 | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -146,13 +151,16 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%85%88%E7%9C%8B%E6%87%82%E9%80%99%E5%80%8B-github-%E9%A0%81%E9%9D%A2%E7%9A%84%E4%B8%89%E5%80%8B%E9%87%8D%E9%BB%9E%E5%8D%80%E5%A1%8A"><span class="nav-number">1.</span> <span class="nav-text">先看懂這個 GitHub
-頁面的三個重點區塊</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%8C%E6%95%B4%E4%BD%BF%E7%94%A8%E6%AD%A5%E9%A9%9F"><span class="nav-number">2.</span> <span class="nav-text">完整使用步驟</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%BE%9E-releases-%E4%B8%8B%E8%BC%89%E4%B8%A6%E8%A7%A3%E5%A3%93%E7%B8%AE"><span class="nav-number">2.1.</span> <span class="nav-text">1. 從 Releases 下載並解壓縮</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%BA%96%E5%82%99%E4%B8%89%E5%80%8B%E5%BF%85%E5%A1%AB%E8%B3%87%E8%A8%8A"><span class="nav-number">2.2.</span> <span class="nav-text">2. 準備三個必填資訊</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%BB%BA%E7%AB%8B%E5%95%9F%E5%8B%95%E8%85%B3%E6%9C%ACwindows-%E6%88%96-linux"><span class="nav-number">2.3.</span> <span class="nav-text">3. 建立啟動腳本（Windows 或
-Linux）</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%95%9F%E5%8B%95%E7%A8%8B%E5%BC%8F%E4%B8%A6%E7%A2%BA%E8%AA%8D%E9%81%8B%E4%BD%9C%E6%AD%A3%E5%B8%B8"><span class="nav-number">2.4.</span> <span class="nav-text">4. 啟動程式並確認運作正常</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E7%94%A8%E9%80%B2%E9%9A%8E%E5%8F%83%E6%95%B8%E5%B0%8D%E7%85%A7"><span class="nav-number">3.</span> <span class="nav-text">常用進階參數對照</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8F%96%E5%BE%97%E7%A4%A6%E6%B1%A0%E7%B6%B2%E5%9D%80%E8%88%87%E5%9F%A0%E8%99%9F--pool"><span class="nav-number">4.</span> <span class="nav-text">1.
-取得礦池網址與埠號（--pool）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8F%96%E5%BE%97%E5%B0%8D%E6%87%89%E5%B9%A3%E7%A8%AE%E7%9A%84%E9%8C%A2%E5%8C%85%E5%9C%B0%E5%9D%80--wallet"><span class="nav-number">5.</span> <span class="nav-text">2.
-取得對應幣種的錢包地址（--wallet）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A1%AB%E5%85%A5-srbminer-multi-%E5%95%9F%E5%8B%95%E8%85%B3%E6%9C%AC"><span class="nav-number">6.</span> <span class="nav-text">3. 填入 SRBMiner-Multi
-啟動腳本</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9C%A8%E7%A4%A6%E6%B1%A0%E7%B6%B2%E7%AB%99%E6%9F%A5%E8%A9%A2%E6%94%B6%E7%9B%8A%E8%88%87%E8%A8%AD%E5%AE%9A"><span class="nav-number">7.</span> <span class="nav-text">4. 在礦池網站查詢收益與設定</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%87%AA%E8%A8%97%E7%AE%A1%E9%8C%A2%E5%8C%85-app%E6%8C%96%E7%A4%A6%E6%94%B6%E6%AC%BE%E6%9C%80%E6%8E%A8%E8%96%A6"><span class="nav-number">8.</span> <span class="nav-text">1. 自託管錢包
-App（挖礦收款最推薦）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E6%89%80%E8%B3%A3%E5%B9%A3%E6%8F%9B%E5%8F%B0%E5%B9%A3%E7%94%A8"><span class="nav-number">9.</span> <span class="nav-text">2. 交易所（賣幣換台幣用）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9C%80%E7%B0%A1%E5%96%AE%E7%9A%84%E5%AF%A6%E5%8B%99%E6%90%AD%E9%85%8D"><span class="nav-number">10.</span> <span class="nav-text">最簡單的實務搭配</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BB%80%E9%BA%BC%E6%83%85%E5%A2%83%E9%81%A9%E5%90%88%E4%BD%BF%E7%94%A8-srbminer-multi"><span class="nav-number">1.</span> <span class="nav-text">什麼情境適合使用
+SRBMiner-Multi？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%96%B0%E6%89%8B%E5%B8%B8%E8%A6%8B-5-%E5%A4%A7%E7%97%9B%E9%BB%9E%E8%88%87%E9%81%BF%E5%9D%91%E6%8C%87%E5%8D%97"><span class="nav-number">2.</span> <span class="nav-text">新手常見 5 大痛點與避坑指南</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%88%E7%9C%8B%E6%87%82-github-%E9%A0%81%E9%9D%A2%E7%9A%84%E4%B8%89%E5%80%8B%E9%87%8D%E9%BB%9E%E5%8D%80%E5%A1%8A"><span class="nav-number">3.</span> <span class="nav-text">先看懂 GitHub
+頁面的三個重點區塊</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%8C%E6%95%B4%E8%A8%AD%E5%AE%9A%E8%88%87%E5%95%9F%E5%8B%95%E6%AD%A5%E9%A9%9F"><span class="nav-number">4.</span> <span class="nav-text">完整設定與啟動步驟</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-1%E5%BE%9E-releases-%E4%B8%8B%E8%BC%89%E4%B8%A6%E8%A7%A3%E5%A3%93%E7%B8%AE"><span class="nav-number">4.1.</span> <span class="nav-text">步驟 1：從 Releases
+下載並解壓縮</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-2%E6%BA%96%E5%82%99%E4%B8%89%E5%80%8B%E5%BF%85%E5%A1%AB%E8%B3%87%E8%A8%8A%E5%85%8D%E8%A8%BB%E5%86%8A%E7%A4%A6%E6%B1%A0%E5%B8%B3%E8%99%9F"><span class="nav-number">4.2.</span> <span class="nav-text">步驟
+2：準備三個必填資訊（免註冊礦池帳號）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-3%E5%BB%BA%E7%AB%8B%E5%95%9F%E5%8B%95%E8%85%B3%E6%9C%ACwindows-linux"><span class="nav-number">4.3.</span> <span class="nav-text">步驟 3：建立啟動腳本（Windows &#x2F;
+Linux）</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E7%AF%84%E4%BE%8B-awindows-gpu-%E6%8C%96-ravencoin-rvn2miners-%E4%BA%9E%E6%B4%B2%E7%AF%80%E9%BB%9E"><span class="nav-number">4.3.1.</span> <span class="nav-text">範例
+A：Windows — GPU 挖 Ravencoin (RVN)（2Miners 亞洲節點）</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E7%AF%84%E4%BE%8B-bwindows-cpu-%E6%8C%96-monero-xmrsupportxmr"><span class="nav-number">4.3.2.</span> <span class="nav-text">範例 B：Windows — CPU
+挖 Monero (XMR)（SupportXMR）</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E7%AF%84%E4%BE%8B-clinux-gpu-%E6%8C%96%E7%A4%A6%E8%85%B3%E6%9C%ACstart.sh"><span class="nav-number">4.3.3.</span> <span class="nav-text">範例 C：Linux — GPU
+挖礦腳本（start.sh）</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-4%E5%95%9F%E5%8B%95%E7%A8%8B%E5%BC%8F%E8%88%87%E7%A4%A6%E6%B1%A0%E9%A9%97%E8%AD%89"><span class="nav-number">4.4.</span> <span class="nav-text">步驟 4：啟動程式與礦池驗證</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B8%B8%E7%94%A8%E9%80%B2%E9%9A%8E%E5%8F%83%E6%95%B8%E5%B0%8D%E7%85%A7"><span class="nav-number">5.</span> <span class="nav-text">常用進階參數對照</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%B0%E7%81%A3%E7%8E%A9%E5%AE%B6%E6%94%B6%E6%AC%BE%E8%88%87%E8%AE%8A%E7%8F%BE%E5%87%BA%E9%87%91%E6%8C%87%E5%8D%97"><span class="nav-number">6.</span> <span class="nav-text">台灣玩家收款與變現出金指南</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%87%AA%E8%A8%97%E7%AE%A1%E9%8C%A2%E5%8C%85-app%E6%8C%96%E7%A4%A6%E6%94%B6%E6%AC%BE%E9%A6%96%E9%81%B8"><span class="nav-number">6.1.</span> <span class="nav-text">1. 自託管錢包
+App（挖礦收款首選）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%A4%E6%98%93%E6%89%80%E6%90%AD%E9%85%8D%E8%B3%A3%E5%B9%A3%E6%8F%9B%E5%8F%B0%E5%B9%A3%E7%94%A8"><span class="nav-number">6.2.</span> <span class="nav-text">2. 交易所搭配（賣幣換台幣用）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AF%A6%E5%8B%99%E5%87%BA%E9%87%91%E5%8B%95%E7%B7%9A"><span class="nav-number">6.3.</span> <span class="nav-text">實務出金動線</span></a></li></ol></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -165,7 +173,7 @@ App（挖礦收款最推薦）</span></a></li><li class="nav-item nav-level-3"><
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">188</span>
+          <span class="site-state-item-count">190</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -176,7 +184,7 @@ App（挖礦收款最推薦）</span></a></li><li class="nav-item nav-level-3"><
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">36</span>
+        <span class="site-state-item-count">129</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -233,12 +241,12 @@ App（挖礦收款最推薦）</span></a></li><li class="nav-item nav-level-3"><
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="SRBMiner | 利醬の休憩房">
+      <meta itemprop="name" content="SRBMiner-Multi 完整教學：CPU&#x2F;GPU 挖礦腳本設定、常見痛點與台灣出金指南 | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          SRBMiner
+          SRBMiner-Multi 完整教學：CPU/GPU 挖礦腳本設定、常見痛點與台灣出金指南
         </h1>
 
         <div class="post-meta-container">
@@ -250,7 +258,7 @@ App（挖礦收款最推薦）</span></a></li><li class="nav-item nav-level-3"><
       <span class="post-meta-item-text">發表於</span>
       
 
-      <time title="創建時間：2026-12-06 09:19:59 / 修改時間：13:05:06" itemprop="dateCreated datePublished" datetime="2026-12-06T09:19:59+08:00">2026-12-06</time>
+      <time title="創建時間：2026-12-06 09:19:59 / 修改時間：23:19:50" itemprop="dateCreated datePublished" datetime="2026-12-06T09:19:59+08:00">2026-12-06</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -273,14 +281,14 @@ App（挖礦收款最推薦）</span></a></li><li class="nav-item nav-level-3"><
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>4.2k</span>
+      <span>3.9k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>8 分鐘</span>
+      <span>7 分鐘</span>
     </span>
 </div>
 
@@ -290,103 +298,203 @@ App（挖礦收款最推薦）</span></a></li><li class="nav-item nav-level-3"><
     
     
     
-    <div class="post-body" itemprop="articleBody"><p><strong>SRBMiner-Multi</strong> 是一款支援 CPU 與
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p><strong>SRBMiner-Multi</strong> 是一款支援 CPU 與
 GPU（AMD、NVIDIA、Intel）的<strong>指令列（無圖形介面）挖礦程式</strong>。它不像
-NiceHash 有按鈕可以點，而是透過「下載主程式 →
-寫入啟動腳本（填入演算法、礦池、錢包）→ 執行」來運作。 <span id="more"></span></p>
-<h3 id="先看懂這個-github-頁面的三個重點區塊">先看懂這個 GitHub
-頁面的三個重點區塊</h3>
-<p>SRBMiner https://github.com/doktor83/SRBMiner-Multi</p>
+NiceHash 有現成的圖形按鈕可以點擊，而是透過「下載主程式 →
+撰寫啟動腳本（填入演算法、礦池、錢包）→
+執行」來運作，適合想掌握底層參數與降低平台抽成的玩家。</p>
+</blockquote>
+<span id="more"></span>
+<hr>
+<h2 id="什麼情境適合使用-srbminer-multi">什麼情境適合使用
+SRBMiner-Multi？</h2>
+<p>在開始安裝前，先確認你的需求是否符合以下情境：</p>
+<ol type="1">
+<li><strong>想直接挖特定幣種或新上線演算法</strong>：不想透過 NiceHash
+算力市場被強制換算成 BTC，而是想直接累積特定幣種（如 XMR、RVN、ERG
+等）或搶挖新礦幣。</li>
+<li><strong>Linux
+無頭伺服器（Headless）或遠端工作站掛機</strong>：沒有桌面環境，需要透過
+SSH 搭配 <code>tmux</code> / <code>screen</code> 在背景穩定運行。</li>
+<li><strong>CPU + GPU 同時雙挖或異質硬體混搭</strong>：同一台主機想用
+CPU 挖 RandomX（門羅幣），同時用顯卡挖其他演算法，並精準限制 CPU
+執行緒與顯卡溫度。</li>
+<li><strong>追求低資源佔用與高度客製化</strong>：不需要肥大的圖形監控軟體，希望透過單一腳本控制溫控停機、指定顯卡編號與斷線重連。</li>
+</ol>
+<hr>
+<h2 id="新手常見-5-大痛點與避坑指南">新手常見 5 大痛點與避坑指南</h2>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th>常見痛點</th>
+<th>發生原因</th>
+<th>解決對策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>解壓縮後主程式憑空消失</strong></td>
+<td>Windows Defender
+與多數防毒軟體會將挖礦程式誤判為木馬並直接刪除。</td>
+<td>解壓縮<strong>前</strong>先將目標資料夾加入防毒軟體「排除清單」。</td>
+</tr>
+<tr>
+<td><strong>CPU 算力異常偏低（腰斬）</strong></td>
+<td>未開啟大頁面記憶體（Huge Pages / MSR mod），導致 RandomX
+等演算法效能大幅折損。</td>
+<td>Windows 務必<strong>以系統管理員身分執行</strong>；Linux 務必加上
+<code>sudo</code>。</td>
+</tr>
+<tr>
+<td><strong>出現 <code>Invalid wallet</code>
+或礦池查無算力</strong></td>
+<td>幣種、演算法、礦池與錢包地址四者未完全對應，或礦機名稱（<code>.PC01</code>）格式不符合該礦池規定。</td>
+<td>嚴格核對礦池 Help
+頁面格式；查詢收益時只貼<strong>純錢包地址</strong>（不含
+<code>.礦機名稱</code>）。</td>
+</tr>
+<tr>
+<td><strong>直接挖進交易所卻沒收到幣</strong></td>
+<td>多數交易所設有「最低入金門檻」，礦池小額打款若低於門檻會直接卡住甚至遺失。</td>
+<td>優先使用<strong>自託管錢包 App</strong>
+收款，累積到一定數量後再轉交易所。</td>
+</tr>
+<tr>
+<td><strong>硬體過熱或電費倒掛</strong></td>
+<td>未設定溫控保護導致長期高溫降頻；未計算電費成本導致「挖的幣不夠繳電費」。</td>
+<td>腳本務必加上 <code>--gpu-off-temperature</code>
+溫控參數，並先評估顯卡功耗與當地電價。</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="先看懂-github-頁面的三個重點區塊">先看懂 GitHub
+頁面的三個重點區塊</h2>
+<p>前往官方專案：<a target="_blank" rel="noopener" href="https://github.com/doktor83/SRBMiner-Multi">SRBMiner-Multi
+GitHub</a></p>
 <ul>
 <li><strong>右側
 Releases（下載區）</strong>：點進去下載最新版本的壓縮檔（目前最新為
-<code>v3.9.3</code>），<strong>不要</strong>按綠色的
-<code>Code → Download ZIP</code>（那裡面只有說明文件，沒有執行檔）。</li>
+<code>v3.9.3</code>）。<strong>切勿</strong>點選綠色的
+<code>Code → Download ZIP</code>（裡面只有說明文件，沒有執行檔）。</li>
 <li><strong>首頁 <code>README.md</code> 的 ALGORITHMS
-清單</strong>：查詢你要挖的幣種演算法名稱與支援硬體（<code>C</code> =
+清單</strong>：查詢目標幣種的演算法名稱與支援硬體（<code>C</code> =
 CPU、<code>A</code> = AMD、<code>N</code> = NVIDIA、<code>I</code> =
 Intel），前方百分比為開發者抽成（Dev Fee）。</li>
-<li>**檔案列表中的 <code>examples.md</code> 與
-<code>Parameters**</code>：官方提供的指令範例與完整參數對照表（超頻、溫控、多幣雙挖都在裡面）。</li>
+<li><strong>檔案列表中的 <code>examples.md</code> 與
+<code>Parameters</code></strong>：官方提供的指令範例與完整參數對照表（超頻、溫控、多幣雙挖皆在其中）。</li>
 </ul>
 <hr>
-<h3 id="完整使用步驟">完整使用步驟</h3>
-<h4 id="從-releases-下載並解壓縮">1. 從 Releases 下載並解壓縮</h4>
+<h2 id="完整設定與啟動步驟">完整設定與啟動步驟</h2>
+<h3 id="步驟-1從-releases-下載並解壓縮">步驟 1：從 Releases
+下載並解壓縮</h3>
 <ol type="1">
-<li>前往該頁面的 <strong>Releases</strong>，點開最新版本的
-<strong>Assets</strong>：</li>
-</ol>
+<li>前往 GitHub 頁面的 <strong>Releases</strong>，展開最新版本的
+<strong>Assets</strong>：
 <ul>
 <li><strong>Windows</strong>：下載
 <code>SRBMiner-Multi-x-x-x-win64.zip</code></li>
 <li><strong>Linux</strong>：下載
 <code>SRBMiner-Multi-x-x-x-Linux.tar.gz</code></li>
-</ul>
-<ol start="2" type="1">
-<li>將檔案解壓縮到獨立資料夾（例如 Windows 的
-<code>C:\Miner\SRBMiner</code> 或 Linux 的
+</ul></li>
+<li><strong>Windows 必做前置</strong>：先開啟「Windows 安全性 →
+病毒與威脅防護 → 管理設定 → 新增排除項目」，將預計存放的資料夾（例如
+<code>C:\Miner\SRBMiner</code>）加入排除清單。</li>
+<li>將壓縮檔解壓縮至獨立資料夾（Windows 如
+<code>C:\Miner\SRBMiner</code>，Linux 如
 <code>~/srbminer</code>）。</li>
-<li><strong>Windows 額外動作</strong>：Windows Defender
-幾乎一定會把挖礦程式誤判為木馬而直接刪除，請先到「Windows 安全性 →
-病毒與威脅防護 → 管理設定 →
-新增排除項目」，把整個解壓縮資料夾加入排除清單。</li>
 </ol>
-<p><em>驗證方式：打開解壓縮後的資料夾，確認裡面看得到
+<blockquote>
+<p><strong>驗證方式</strong>：打開解壓縮資料夾，確認看得到
 <code>SRBMiner-MULTI.exe</code>（Windows）或
-<code>SRBMiner-MULTI</code>（Linux）主程式，沒有被防毒軟體刪掉。</em></p>
+<code>SRBMiner-MULTI</code>（Linux）主程式，沒有被防毒軟體刪除。</p>
+</blockquote>
 <hr>
-<h4 id="準備三個必填資訊">2. 準備三個必填資訊</h4>
-<p>開始寫啟動腳本前，先從你要連的<strong>礦池網站</strong>（例如
-Nanopool、HeroMiners、2Miners 等）與你的錢包準備好這三項：</p>
+<h3 id="步驟-2準備三個必填資訊免註冊礦池帳號">步驟
+2：準備三個必填資訊（免註冊礦池帳號）</h3>
+<p>使用 SRBMiner-Multi
+不需要在礦池網站註冊帳號，只需準備以下三項資訊：</p>
 <ol type="1">
 <li><strong>演算法名稱（<code>--algorithm</code>）</strong>：需與 GitHub
-首頁清單完全一致（例如 Monero 用 <code>randomx</code>、Ravencoin 用
-<code>kawpow</code>、Ergo 用 <code>autolykos2</code>）。</li>
-<li><strong>礦池網址與埠號（<code>--pool</code>）</strong>：格式通常為
-<code>網址:埠號</code>（若礦池支援加密連線，網址前可加
-<code>stratum+tcps://</code>）。</li>
-<li><strong>收款錢包地址（<code>--wallet</code>）</strong>：你前一步準備好的對應幣種地址（部分礦池支援在地址後面加
-<code>.礦機名稱</code>，例如 <code>你的錢包地址.PC01</code>）。</li>
+首頁清單完全一致（不可填幣名）。例如 Ravencoin 用
+<code>kawpow</code>、Monero 用 <code>randomx</code>、Ergo 用
+<code>autolykos2</code>。</li>
+<li><strong>礦池網址與埠號（<code>--pool</code>）</strong>：
+<ul>
+<li>可前往主流礦池（如
+<strong>2Miners</strong>、<strong>HeroMiners</strong>、<strong>SupportXMR</strong>）或透過
+<a target="_blank" rel="noopener" href="https://miningpoolstats.stream/">MiningPoolStats</a>
+查詢。</li>
+<li>在礦池的 <strong>How to Start / Help</strong> 頁面選擇
+<strong>Asia（亞洲）</strong> 或 <strong>Taiwan / Singapore / Hong
+Kong</strong> 節點；單機家用優先選標準埠（非 SSL）與 Low / Medium
+difficulty 即可。</li>
+</ul></li>
+<li><strong>收款錢包地址（<code>--wallet</code>）</strong>：
+<ul>
+<li>打開錢包 App 選擇對應幣種，複製「接收（Receive）」地址（例如 RVN
+通常為 <code>R</code> 開頭；XMR 通常為 <code>4</code> 或 <code>8</code>
+開頭）。</li>
+<li>若要區分多台電腦，多數礦池支援在地址後方加上
+<code>.礦機名稱</code>（如 <code>你的錢包地址.PC01</code>）。</li>
+<li><em>例外</em>：部分門羅幣礦池（如 SupportXMR）規定將礦機名稱填在
+<code>--password</code> 欄位，請以該礦池 Help 頁面為準。</li>
+</ul></li>
 </ol>
-<p><em>驗證方式：確認「幣種、演算法、礦池、錢包地址」四者完全對應同一個幣（例如挖
-Ergo 就配 <code>autolykos2</code> 演算法 + Ergo 礦池 + Ergo
-錢包）。</em></p>
+<blockquote>
+<p><strong>驗證方式</strong>：核對「幣種、演算法、礦池、錢包地址」四者完全一致，並確認複製下來的地址<strong>前
+4 碼與後 4 碼</strong>無誤且沒有多餘空白。</p>
+</blockquote>
 <hr>
-<h4 id="建立啟動腳本windows-或-linux">3. 建立啟動腳本（Windows 或
-Linux）</h4>
-<p>解壓縮資料夾內原本就有很多範例腳本，你可以直接複製一份修改，或自己新建一個純文字檔。</p>
-<p>**Windows：在主程式同層建立 <code>start.bat**</code></p>
-<p><em>範例 A：只用 GPU 挖礦（以 <code>kawpow</code> 為例）</em></p>
-<figure class="highlight bat"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">@<span class="built_in">echo</span> off</span><br><span class="line"><span class="built_in">cd</span> %~dp0</span><br><span class="line">SRBMiner-MULTI.exe --disable-cpu --algorithm kawpow --pool 礦池網址:埠號 --wallet 你的錢包地址.PC01</span><br><span class="line"><span class="built_in">pause</span></span><br><span class="line"></span><br></pre></td></tr></table></figure>
-<p><em>範例 B：只用 CPU 挖礦（以 <code>randomx</code> 為例）</em></p>
-<figure class="highlight bat"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">@<span class="built_in">echo</span> off</span><br><span class="line"><span class="built_in">cd</span> %~dp0</span><br><span class="line">SRBMiner-MULTI.exe --disable-gpu --algorithm randomx --pool 礦池網址:埠號 --wallet 你的錢包地址.PC01</span><br><span class="line"><span class="built_in">pause</span></span><br><span class="line"></span><br></pre></td></tr></table></figure>
-<p>**Linux：在主程式同層建立 <code>start.sh**</code></p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#!/bin/bash</span></span><br><span class="line"><span class="built_in">cd</span> <span class="string">&quot;<span class="subst">$(dirname <span class="string">&quot;<span class="variable">$0</span>&quot;</span>)</span>&quot;</span></span><br><span class="line">./SRBMiner-MULTI --disable-cpu --algorithm kawpow --pool 礦池網址:埠號 --wallet 你的錢包地址.PC01</span><br><span class="line"></span><br></pre></td></tr></table></figure>
-<p>存檔後賦予執行權限：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">chmod</span> +x SRBMiner-MULTI start.sh</span><br><span class="line"></span><br></pre></td></tr></table></figure>
-<p><em>驗證方式：確認 Windows 檔案副檔名確實是 <code>.bat</code>（不是
+<h3 id="步驟-3建立啟動腳本windows-linux">步驟 3：建立啟動腳本（Windows /
+Linux）</h3>
+<p>在主程式同層目錄建立純文字腳本（Windows 存成
+<code>start.bat</code>；Linux 存成 <code>start.sh</code> 並將
+<code>SRBMiner-MULTI.exe</code> 改為
+<code>./SRBMiner-MULTI</code>）。</p>
+<h4 id="範例-awindows-gpu-挖-ravencoin-rvn2miners-亞洲節點">範例
+A：Windows — GPU 挖 Ravencoin (RVN)（2Miners 亞洲節點）</h4>
+<figure class="highlight bat"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">@<span class="built_in">echo</span> off</span><br><span class="line"><span class="built_in">cd</span> %~dp0</span><br><span class="line">SRBMiner-MULTI.exe --disable-cpu --algorithm kawpow --pool asia-rvn.<span class="number">2</span>miners.com:<span class="number">6060</span> --wallet 你的RVN錢包地址.PC01 --password x --gpu-off-temperature <span class="number">80</span></span><br><span class="line"><span class="built_in">pause</span></span><br></pre></td></tr></table></figure>
+<h4 id="範例-bwindows-cpu-挖-monero-xmrsupportxmr">範例 B：Windows — CPU
+挖 Monero (XMR)（SupportXMR）</h4>
+<figure class="highlight bat"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">@<span class="built_in">echo</span> off</span><br><span class="line"><span class="built_in">cd</span> %~dp0</span><br><span class="line">SRBMiner-MULTI.exe --disable-gpu --algorithm randomx --pool pool.supportxmr.com:<span class="number">3333</span> --wallet 你的XMR錢包地址 --password PC01</span><br><span class="line"><span class="built_in">pause</span></span><br></pre></td></tr></table></figure>
+<h4 id="範例-clinux-gpu-挖礦腳本start.sh">範例 C：Linux — GPU
+挖礦腳本（<code>start.sh</code>）</h4>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#!/bin/bash</span></span><br><span class="line"><span class="built_in">cd</span> <span class="string">&quot;<span class="subst">$(dirname <span class="string">&quot;<span class="variable">$0</span>&quot;</span>)</span>&quot;</span></span><br><span class="line">./SRBMiner-MULTI --disable-cpu --algorithm kawpow --pool asia-rvn.2miners.com:6060 --wallet 你的RVN錢包地址.PC01 --password x --gpu-off-temperature 80</span><br></pre></td></tr></table></figure>
+<p>Linux 存檔後需賦予執行權限：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">chmod</span> +x SRBMiner-MULTI start.sh</span><br></pre></td></tr></table></figure>
+<blockquote>
+<p><strong>驗證方式</strong>：Windows 確認副檔名為 <code>.bat</code>（非
 <code>.bat.txt</code>）；Linux 執行 <code>ls -l start.sh</code>
-可看到權限包含 <code>x</code>。</em></p>
+確認權限包含 <code>x</code>。</p>
+</blockquote>
 <hr>
-<h4 id="啟動程式並確認運作正常">4. 啟動程式並確認運作正常</h4>
+<h3 id="步驟-4啟動程式與礦池驗證">步驟 4：啟動程式與礦池驗證</h3>
 <ul>
 <li><strong>Windows</strong>：對 <code>start.bat</code> 按右鍵 → 選擇
-<strong>以系統管理員身分執行</strong>（開啟 CPU 大頁面記憶體或調整 GPU
-參數時需要系統管理員權限）。</li>
+<strong>以系統管理員身分執行</strong>。</li>
 <li><strong>Linux</strong>：在終端機進入資料夾後執行：
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> ./start.sh</span><br><span class="line"></span><br></pre></td></tr></table></figure></li>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> ./start.sh</span><br></pre></td></tr></table></figure></li>
 </ul>
-<p><em>驗證方式：終端機視窗出現以下三個訊號即代表設定成功：</em></p>
-<ol type="1">
-<li>顯示 <strong>Connected to pool</strong>（成功連上礦池）。</li>
-<li>出現非零的算力數值（如 <code>H/s</code>、<code>kH/s</code> 或
-<code>MH/s</code>）。</li>
-<li>過幾分鐘後出現 <strong>Share
-accepted</strong>（礦池已接受你的運算結果）。接著到礦池網站的查詢欄貼上你的錢包地址，約
-5–10 分鐘後會看到線上礦機與即時算力曲線。</li>
-</ol>
+<blockquote>
+<p><strong>驗證方式</strong>：終端機出現以下三個訊號且無
+<code>Invalid wallet</code>、<code>Authorization failed</code>
+等紅字即代表成功： 1. 顯示 <strong>Connected to
+pool</strong>（成功連線礦池）。 2. 出現非零算力數值（如
+<code>H/s</code>、<code>kH/s</code>、<code>MH/s</code>）。 3.
+數分鐘後出現 <strong>Share accepted</strong>（礦池已接受運算結果）。</p>
+<p>接著回到礦池首頁搜尋欄貼上<strong>純錢包地址</strong>（不含
+<code>.PC01</code>），約 5–15 分鐘後即可看到礦機狀態為
+<strong>Online</strong> 與即時算力曲線。</p>
+</blockquote>
 <hr>
-<h3 id="常用進階參數對照">常用進階參數對照</h3>
+<h2 id="常用進階參數對照">常用進階參數對照</h2>
 <table>
 <colgroup>
 <col style="width: 33%">
@@ -413,7 +521,7 @@ accepted</strong>（礦池已接受你的運算結果）。接著到礦池網站
 </tr>
 <tr>
 <td><code>--cpu-threads</code></td>
-<td>限制 CPU 挖礦使用的執行緒數（避免電腦卡死）</td>
+<td>限制 CPU 挖礦執行緒數（避免日常操作卡頓）</td>
 <td><code>--cpu-threads 6</code></td>
 </tr>
 <tr>
@@ -428,103 +536,24 @@ accepted</strong>（礦池已接受你的運算結果）。接著到礦池網站
 </tr>
 <tr>
 <td><code>--password</code></td>
-<td>部分礦池要求的密碼欄位（常見預設為 <code>x</code>）</td>
+<td>礦池密碼欄位（常見預設為
+<code>x</code>，部分礦池用於填寫礦機名稱）</td>
 <td><code>--password x</code></td>
 </tr>
 </tbody>
 </table>
-<p><strong>提醒</strong>：初次啟動後請留意前 10 分鐘的 CPU/GPU
-溫度與風扇轉速，確認散熱正常再長期掛機。如果你已經決定好要挖哪個幣、用哪張顯卡或
-CPU，直接告訴我，我可以幫你把整行指令寫好。</p>
-<p>在 <strong>SRBMiner-Multi</strong>
-中設定礦池與錢包，不需要在礦池網站註冊帳號。只要取得「礦池伺服器網址」與「對應幣種的錢包地址」，並填入啟動腳本（<code>start.bat</code>
-或 <code>start.sh</code>）即可。</p>
-<p>以下是具體設定步驟：</p>
-<h3 id="取得礦池網址與埠號--pool">1.
-取得礦池網址與埠號（<code>--pool</code>）</h3>
-<ol type="1">
-<li>先決定你要挖的幣種（例如用 GPU 挖 <strong>Ravencoin
-(RVN)</strong>，或用 CPU 挖 <strong>Monero (XMR)</strong>）。</li>
-<li>前往該幣種的主流礦池網站（常見如
-<strong>2Miners</strong>、<strong>HeroMiners</strong>、<strong>SupportXMR</strong>，也可到
-<a target="_blank" rel="noopener" href="https://miningpoolstats.stream/">MiningPoolStats</a>
-查詢各幣種礦池）。</li>
-<li>點開礦池網站的 <strong>How to Start / Help</strong> 頁面，找到
-<strong>Asia（亞洲）</strong> 或 <strong>Taiwan / Singapore / Hong
-Kong</strong> 節點的伺服器網址與埠號：</li>
-</ol>
-<ul>
-<li>優先選擇標準連線埠（非 SSL），設定較單純。</li>
-<li>挑選符合你硬體等級的埠號（一般單機家用電腦選 Low / Medium difficulty
-或 GPU/CPU 專用埠即可）。</li>
-</ul>
-<p><em>驗證方式：你手上應有一組完整的 <code>網址:埠號</code>（例如
-2Miners 亞洲 RVN 節點為
-<code>asia-rvn.2miners.com:6060</code>）。</em></p>
+<blockquote>
+<p><strong>安全提醒</strong>：初次啟動後請觀察前 10 分鐘的 CPU/GPU
+溫度與風扇轉速，確認散熱穩定後再長期掛機。</p>
+</blockquote>
 <hr>
-<h3 id="取得對應幣種的錢包地址--wallet">2.
-取得對應幣種的錢包地址（<code>--wallet</code>）</h3>
-<ol type="1">
-<li>打開你的錢包 App
-或交易所，選擇<strong>與你挖的幣完全相同</strong>的幣種，點選「接收（Receive）」或「入金（Deposit）」複製地址。</li>
-</ol>
-<ul>
-<li>例如：挖 <strong>RVN</strong> 就必須用 RVN 地址（通常為
-<code>R</code> 開頭）；挖 <strong>XMR</strong> 就必須用 XMR 地址（通常為
-<code>4</code> 或 <code>8</code> 開頭）。</li>
-</ul>
-<ol start="2" type="1">
-<li>若想在礦池後台分辨不同電腦，可在地址後面加上
-<code>.礦機名稱</code>（例如 <code>你的錢包地址.PC01</code>）。</li>
-</ol>
-<ul>
-<li><em>例外</em>：部分門羅幣（XMR）礦池（如
-SupportXMR）規定礦機名稱要填在 <code>--password</code>
-欄位，而非接在錢包地址後面，請依該礦池 Help 頁面格式為準。</li>
-</ul>
-<p><em>驗證方式：核對複製下來的地址<strong>前 4 碼與後 4
-碼</strong>是否與錢包內完全一致，且前後沒有多餘空白。</em></p>
-<hr>
-<h3 id="填入-srbminer-multi-啟動腳本">3. 填入 SRBMiner-Multi
-啟動腳本</h3>
-<p>將前兩步取得的資訊，替換掉下方範例中的中文與範例地址（Windows 存成
-<code>start.bat</code>，Linux 存成 <code>start.sh</code> 並把
-<code>SRBMiner-MULTI.exe</code> 改成
-<code>./SRBMiner-MULTI</code>）。</p>
-<p><strong>範例 A：GPU 挖 Ravencoin (RVN) — 連線 2Miners
-亞洲節點</strong></p>
-<figure class="highlight bat"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">@<span class="built_in">echo</span> off</span><br><span class="line"><span class="built_in">cd</span> %~dp0</span><br><span class="line">SRBMiner-MULTI.exe --disable-cpu --algorithm kawpow --pool asia-rvn.<span class="number">2</span>miners.com:<span class="number">6060</span> --wallet 你的RVN錢包地址.PC01 --password x</span><br><span class="line"><span class="built_in">pause</span></span><br><span class="line"></span><br></pre></td></tr></table></figure>
-<p><strong>範例 B：CPU 挖 Monero (XMR) — 連線 SupportXMR</strong></p>
-<figure class="highlight bat"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">@<span class="built_in">echo</span> off</span><br><span class="line"><span class="built_in">cd</span> %~dp0</span><br><span class="line">SRBMiner-MULTI.exe --disable-gpu --algorithm randomx --pool pool.supportxmr.com:<span class="number">3333</span> --wallet 你的XMR錢包地址 --password PC01</span><br><span class="line"><span class="built_in">pause</span></span><br><span class="line"></span><br></pre></td></tr></table></figure>
-<p>各欄位意義：</p>
-<ul>
-<li><code>--algorithm</code>：演算法名稱（必須與幣種對應，不可填幣名）。</li>
-<li><code>--pool</code>：礦池伺服器網址與埠號。</li>
-<li><code>--wallet</code>：你的收款錢包地址。</li>
-<li><code>--password</code>：多數礦池填 <code>x</code>
-即可，部分礦池用來當作礦機名稱。</li>
-</ul>
-<p><em>驗證方式：以系統管理員身分執行腳本後，終端機視窗出現
-<code>Connected to pool</code> 與
-<code>Share accepted</code>，且沒有出現 <code>Invalid wallet</code> 或
-<code>Authorization failed</code> 紅字錯誤。</em></p>
-<hr>
-<h3 id="在礦池網站查詢收益與設定">4. 在礦池網站查詢收益與設定</h3>
-<ol type="1">
-<li>讓挖礦程式穩定跑 5–15 分鐘（直到出現至少 1 次
-<code>Share accepted</code>）。</li>
-<li>回到剛剛的礦池首頁，在上方搜尋欄貼上你的<strong>純錢包地址</strong>（不要包含
-<code>.PC01</code>）按下查詢。</li>
-<li>進入個人儀表板後，即可看到即時算力、累積未結算餘額，以及達到門檻後自動轉帳到你錢包的進度。</li>
-</ol>
-<p><em>驗證方式：礦池儀表板顯示你的礦機名稱（如
-<code>PC01</code>）狀態為
-<strong>Online</strong>，且算力曲線開始有數值跳動。</em></p>
-<p>在台灣要收挖礦收益，選擇<strong>交易所</strong>還是<strong>錢包
-App</strong>，主要取決於你挖的是哪一種幣（台灣交易所通常只支援主流幣，小眾挖礦幣建議先存進自託管錢包）。</p>
-<h3 id="自託管錢包-app挖礦收款最推薦">1. 自託管錢包
-App（挖礦收款最推薦）</h3>
-<p>沒有「最低入金限制」，也不怕交易所突然下架幣種，適合先累積挖礦收益。</p>
+<h2 id="台灣玩家收款與變現出金指南">台灣玩家收款與變現出金指南</h2>
+<p>在台灣收取挖礦收益，建議採取<strong>「自託管錢包收款 → 國際交易所換
+USDT →
+台灣合規交易所換台幣」</strong>的三段式流程，避免受限於台灣交易所支援幣種較少的問題。</p>
+<h3 id="自託管錢包-app挖礦收款首選">1. 自託管錢包
+App（挖礦收款首選）</h3>
+<p>無「最低入金限制」，也不怕交易所突然下架小幣，最適合先累積挖礦收益。</p>
 <table>
 <colgroup>
 <col style="width: 25%">
@@ -544,14 +573,14 @@ App（挖礦收款最推薦）</h3>
 <tr>
 <td><strong>Cake Wallet</strong></td>
 <td>iOS, Android, Windows, Linux</td>
-<td><strong>XMR (門羅幣)</strong>、BTC、LTC</td>
-<td>挖 CPU 門羅幣（RandomX）的首選，介面簡單、開源安全。</td>
+<td><strong>XMR（門羅幣）</strong>、BTC、LTC</td>
+<td>挖 CPU 門羅幣（RandomX）首選，介面簡潔、開源安全。</td>
 </tr>
 <tr>
 <td><strong>Trust Wallet</strong></td>
 <td>iOS, Android, 瀏覽器擴充</td>
 <td><strong>RVN</strong>、BTC、ETH、多數主流幣</td>
-<td>支援幣種非常多，手機管理方便。</td>
+<td>支援幣種豐富，手機管理方便。</td>
 </tr>
 <tr>
 <td><strong>Exodus</strong></td>
@@ -561,8 +590,7 @@ App（挖礦收款最推薦）</h3>
 </tr>
 </tbody>
 </table>
-<hr>
-<h3 id="交易所賣幣換台幣用">2. 交易所（賣幣換台幣用）</h3>
+<h3 id="交易所搭配賣幣換台幣用">2. 交易所搭配（賣幣換台幣用）</h3>
 <table>
 <colgroup>
 <col style="width: 33%">
@@ -580,36 +608,35 @@ App（挖礦收款最推薦）</h3>
 <tr>
 <td><strong>台灣合規交易所</strong></td>
 <td><strong>MAX</strong>、<strong>BitoPro（幣託）</strong></td>
-<td>綁定台灣銀行帳戶，用來把 <strong>USDT 或 BTC
-賣掉換成新台幣</strong>。但支援的幣種少，通常<strong>不能</strong>直接收
+<td>綁定台灣銀行帳戶，將 <strong>USDT 或 BTC
+賣出換成新台幣</strong>。支援幣種較少，通常<strong>無法</strong>直接收
 RVN、XMR 等小眾挖礦幣。</td>
 </tr>
 <tr>
 <td><strong>國際交易所</strong></td>
 <td><strong>Binance（幣安）</strong>、<strong>OKX</strong>、<strong>MEXC</strong></td>
-<td>支援較多挖礦幣種（例如幣安支援 RVN；小幣多在
-MEXC）。可將挖到的幣換成 USDT 後，再轉回 MAX / BitoPro 出金換台幣。</td>
+<td>支援較多挖礦幣種（如幣安支援 RVN；小幣多在
+MEXC）。用來將挖到的幣換成 USDT 後再轉回台灣交易所。</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
-<p><strong>注意：</strong> 隱私幣（如 <strong>XMR
-門羅幣</strong>）已被幣安等大型交易所下架，若挖 XMR 請務必使用
-<strong>Cake Wallet</strong> 或官方的 <strong>Monero GUI Wallet</strong>
+<p><strong>注意</strong>：隱私幣（如 <strong>XMR
+門羅幣</strong>）已被幣安等大型交易所下架，挖 XMR 請務必使用
+<strong>Cake Wallet</strong> 或官方 <strong>Monero GUI Wallet</strong>
 收款。</p>
 </blockquote>
-<hr>
-<h3 id="最簡單的實務搭配">最簡單的實務搭配</h3>
+<h3 id="實務出金動線">實務出金動線</h3>
 <ol type="1">
-<li><strong>挖礦收款</strong>：先下載對應的<strong>自託管錢包
-App</strong>（例如挖 XMR 用 Cake Wallet，挖 RVN 用 Trust Wallet 或
-Exodus），把錢包地址填進 SRBMiner。</li>
-<li><strong>變現換台幣</strong>：等錢包裡累積到一定金額，再轉去支援該幣種的國際交易所換成
-USDT，最後轉進 <strong>MAX</strong> 或 <strong>BitoPro</strong>
-賣成台幣提領到銀行帳戶。</li>
+<li><strong>累積收益</strong>：將自託管錢包地址填入
+SRBMiner，定期由礦池自動打款至錢包。</li>
+<li><strong>集中換幣</strong>：等錢包累積到一定金額（避免小額頻繁轉帳被手續費吃光），轉至支援該幣種的國際交易所賣成
+<strong>USDT</strong>。</li>
+<li><strong>台幣出金</strong>：將 USDT 透過低手續費網路（如
+Polygon、Arbitrum 或 TRC20，須確認雙方交易所皆支援同一網路）轉入
+<strong>MAX</strong> 或
+<strong>BitoPro</strong>，賣成新台幣後提領至綁定銀行帳戶。</li>
 </ol>
-<p>你目前打算用 CPU 還是 GPU
-挖哪一種幣？我可以針對那個幣直接告訴你最適合的錢包與設定流程。</p>
 
     </div>
 
@@ -618,6 +645,13 @@ USDT，最後轉進 <strong>MAX</strong> 或 <strong>BitoPro</strong>
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Windows/" rel="tag"># Windows</a>
+              <a href="/tags/Linux/" rel="tag"># Linux</a>
+              <a href="/tags/SRBMiner-Multi/" rel="tag"># SRBMiner-Multi</a>
+              <a href="/tags/Crypto-Mining/" rel="tag"># Crypto Mining</a>
+              <a href="/tags/Web3/" rel="tag"># Web3</a>
+          </div>
 
         
 
@@ -661,13 +695,13 @@ USDT，最後轉進 <strong>MAX</strong> 或 <strong>BitoPro</strong>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">507k</span>
+    <span title="總字數">524k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">15:22</span>
+    <span title="所需總閱讀時間">15:53</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動
