@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
+  <link rel="preload" href="/css/main.css" as="style">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#ffffff">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="隨著 AI 生成式開發工具（如 Lovable）的普及，快速產出具備完整商業邏輯的電商原型已不再困難；然而，當專案準備邁向正式營運時，如何脫離平台託管限制、掌握完整資料主權，並維持高效能的全端伺服器端渲染（SSR），便成了工程落地的關鍵挑戰。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="基於 TanStack Start 與 Nitro 的現代全端電商平台：從零代碼原型到獨立邊緣架構的遷移實錄">
+<meta property="og:url" content="https://leonicehot.github.io/2026/12/08/2026/December/%E6%96%BC-TanStack-Start-%E8%88%87-Nitro-%E7%9A%84%E7%8F%BE%E4%BB%A3%E5%85%A8%E7%AB%AF%E9%9B%BB%E5%95%86%E5%B9%B3%E5%8F%B0-1/index.html">
+<meta property="og:site_name" content="利醬の休憩房">
+<meta property="og:description" content="隨著 AI 生成式開發工具（如 Lovable）的普及，快速產出具備完整商業邏輯的電商原型已不再困難；然而，當專案準備邁向正式營運時，如何脫離平台託管限制、掌握完整資料主權，並維持高效能的全端伺服器端渲染（SSR），便成了工程落地的關鍵挑戰。">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-07T16:02:08.000Z">
+<meta property="article:modified_time" content="2026-12-07T16:23:03.338Z">
+<meta property="article:author" content="利醬">
+<meta property="article:tag" content="Supabase">
+<meta property="article:tag" content="TanStack Start">
+<meta property="article:tag" content="Nitro">
+<meta property="article:tag" content="Cloudflare Workers">
+<meta property="article:tag" content="Firebase Analytics">
+<meta property="article:tag" content="SSR">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://leonicehot.github.io/2026/12/08/2026/December/%E6%96%BC-TanStack-Start-%E8%88%87-Nitro-%E7%9A%84%E7%8F%BE%E4%BB%A3%E5%85%A8%E7%AB%AF%E9%9B%BB%E5%95%86%E5%B9%B3%E5%8F%B0-1/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2026/12/08/2026/December/%E6%96%BC-TanStack-Start-%E8%88%87-Nitro-%E7%9A%84%E7%8F%BE%E4%BB%A3%E5%85%A8%E7%AB%AF%E9%9B%BB%E5%95%86%E5%B9%B3%E5%8F%B0-1/","path":"2026/12/08/2026/December/於-TanStack-Start-與-Nitro-的現代全端電商平台-1/","title":"基於 TanStack Start 與 Nitro 的現代全端電商平台：從零代碼原型到獨立邊緣架構的遷移實錄"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>基於 TanStack Start 與 Nitro 的現代全端電商平台：從零代碼原型到獨立邊緣架構的遷移實錄 | 利醬の休憩房</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"dark"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.1/mermaid.min.js","integrity":"sha256-BmQmdWDS8X2OTbrwELWK366LV6escyWhHHe0XCTU/Hk="}}</script>
+  <script src="/js/third-party/tags/mermaid.js" defer></script>
+
+
+
+
+
+  
+
+
+
+
+<meta name="color-scheme" content="light dark">
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<script type="speculationrules">
+{
+  "prefetch": [
+    {
+      "tag": "blog-prefetch",
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "selector_matches": "[rel~=nofollow]" } },
+          { "not": { "selector_matches": ".do-not-prefetch" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ]
+}
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜尋" role="button">
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">利醬の休憩房</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切換導航欄" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首頁</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分類</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>歸檔</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目錄
+        </li>
+        <li class="sidebar-nav-overview">
+          本站概要
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%9B%B6-%E9%81%B7%E7%A7%BB%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90"><span class="nav-number">1.</span> <span class="nav-text">零、 遷移痛點分析</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E6%9C%80%E7%B5%82%E6%AD%A3%E5%BC%8F%E6%9E%B6%E6%A7%8B%E7%B8%BD%E8%A6%BD"><span class="nav-number">2.</span> <span class="nav-text">一、最終正式架構總覽</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A0%B8%E5%BF%83%E5%85%83%E4%BB%B6%E8%88%87%E8%81%B7%E8%B2%AC%E5%88%86%E5%B7%A5"><span class="nav-number">2.1.</span> <span class="nav-text">核心元件與職責分工</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E5%AE%8C%E6%95%B4-7-%E9%97%9C%E6%8E%92%E9%8C%AF%E5%AF%A6%E4%BD%9C%E8%88%87%E6%8A%80%E8%A1%93%E7%B4%B0%E7%AF%80"><span class="nav-number">3.</span> <span class="nav-text">二、完整 7
+關排錯、實作與技術細節</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC-1-%E9%97%9Csupabase-%E8%B3%87%E6%96%99%E5%BA%AB%E5%82%99%E4%BB%BD%E9%82%84%E5%8E%9F-psql-%E6%9F%A5%E7%84%A1%E4%B8%BB%E6%A9%9Fipv6-%E9%99%B7%E9%98%B1"><span class="nav-number">3.1.</span> <span class="nav-text">第 1
+關：Supabase 資料庫備份還原 — psql 查無主機（IPv6
+陷阱）</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E8%A9%B3%E7%B4%B0%E6%93%8D%E4%BD%9C%E8%88%87%E6%8A%80%E8%A1%93%E7%B4%B0%E7%AF%80"><span class="nav-number">3.1.1.</span> <span class="nav-text">詳細操作與技術細節</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC-2-%E9%97%9Cfirebase-hosting-%E8%AA%A4%E5%88%A4%E8%88%87%E6%9E%B6%E6%A7%8B%E9%87%8D%E6%96%B0%E9%81%B8%E5%9E%8B"><span class="nav-number">3.2.</span> <span class="nav-text">第 2 關：Firebase
+Hosting 誤判與架構重新選型</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E8%A9%B3%E7%B4%B0%E6%93%8D%E4%BD%9C%E8%88%87%E6%8A%80%E8%A1%93%E7%B4%B0%E7%AF%80-1"><span class="nav-number">3.2.1.</span> <span class="nav-text">詳細操作與技術細節</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC-3-%E9%97%9C%E5%B0%8E%E5%85%A5-ssr-safe-firebase-google-analytics-ga4"><span class="nav-number">3.3.</span> <span class="nav-text">第 3
+關：導入 SSR-safe Firebase Google Analytics (GA4)</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E8%A9%B3%E7%B4%B0%E6%93%8D%E4%BD%9C%E8%88%87%E6%8A%80%E8%A1%93%E7%B4%B0%E7%AF%80-2"><span class="nav-number">3.3.1.</span> <span class="nav-text">詳細操作與技術細節</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC-4-%E9%97%9C17-%E5%BC%B5%E7%A0%B4%E5%9C%96%E6%9C%AC%E5%9C%B0%E5%8C%96%E8%88%87%E6%AD%A3%E5%BC%8F%E7%B6%B2%E5%9F%9F%E4%B8%80%E8%87%B4%E6%80%A7%E4%BF%AE%E6%AD%A3"><span class="nav-number">3.4.</span> <span class="nav-text">第 4 關：17
+張破圖本地化與正式網域一致性修正</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E8%A9%B3%E7%B4%B0%E6%93%8D%E4%BD%9C%E8%88%87%E6%8A%80%E8%A1%93%E7%B4%B0%E7%AF%80-3"><span class="nav-number">3.4.1.</span> <span class="nav-text">詳細操作與技術細節</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC-5-%E9%97%9C%E7%8D%A8%E7%AB%8B-supabase-%E7%92%B0%E5%A2%83%E8%AE%8A%E6%95%B8%E9%85%8D%E7%BD%AE%E8%88%87%E9%87%91%E9%91%B0%E5%AE%89%E5%85%A8%E9%98%B2%E8%AD%B7"><span class="nav-number">3.5.</span> <span class="nav-text">第 5 關：獨立
+Supabase 環境變數配置與金鑰安全防護</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E8%A9%B3%E7%B4%B0%E6%93%8D%E4%BD%9C%E8%88%87%E6%8A%80%E8%A1%93%E7%B4%B0%E7%AF%80-4"><span class="nav-number">3.5.1.</span> <span class="nav-text">詳細操作與技術細節</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC-6-%E9%97%9C%E5%BE%8C%E5%8F%B0%E7%99%BB%E5%85%A5%E8%88%87-google-oauth-2.0-%E9%80%A3%E7%92%B0%E6%8E%92%E9%8C%AF"><span class="nav-number">3.6.</span> <span class="nav-text">第 6 關：後台登入與
+Google OAuth 2.0 連環排錯</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%AE%8C%E6%95%B4%E7%99%BB%E5%85%A5%E8%88%87%E8%BD%89%E5%9D%80%E6%99%82%E5%BA%8F%E5%9C%96"><span class="nav-number">3.6.1.</span> <span class="nav-text">完整登入與轉址時序圖</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E9%97%9C%E5%8D%A1-6-1%E6%8C%89-google-%E7%99%BB%E5%85%A5%E7%9B%B4%E6%8E%A5-404%E7%A7%BB%E9%99%A4-lovable-oauth-broker"><span class="nav-number">3.6.2.</span> <span class="nav-text">關卡
+6-1：按 Google 登入直接 404（移除 Lovable OAuth Broker）</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E9%97%9C%E5%8D%A1-6-2400-unsupported-provider-provider-is-not-enabled%E5%BB%BA%E7%AB%8B-google-oauth-%E6%86%91%E8%AD%89%E4%B8%A6%E5%95%9F%E7%94%A8-supabase-provider"><span class="nav-number">3.6.3.</span> <span class="nav-text">關卡
+6-2：400 Unsupported provider: provider is not enabled（建立
+Google OAuth 憑證並啟用 Supabase Provider）</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E9%97%9C%E5%8D%A1-6-3%E7%99%BC%E7%94%9F%E9%8C%AF%E8%AA%A4-400redirect_uri_mismatch%E8%A8%AD%E5%AE%9A-google-%E7%99%BD%E5%90%8D%E5%96%AE-uri"><span class="nav-number">3.6.4.</span> <span class="nav-text">關卡
+6-3：發生錯誤 400：redirect_uri_mismatch（設定 Google
+白名單 URI）</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E9%97%9C%E5%8D%A1-6-4%E8%A8%AD%E5%AE%9A-supabase-url-configuration-%E8%88%87%E5%AF%AB%E5%85%A5%E5%BE%8C%E5%8F%B0%E7%AE%A1%E7%90%86%E5%93%A1%E8%A7%92%E8%89%B2"><span class="nav-number">3.6.5.</span> <span class="nav-text">關卡
+6-4：設定 Supabase URL Configuration 與寫入後台管理員角色</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC-7-%E9%97%9Ccloudflare-workers-%E6%AD%A3%E5%BC%8F%E9%83%A8%E7%BD%B2secrets-%E5%90%8C%E6%AD%A5%E8%88%87%E7%B7%9A%E4%B8%8A%E9%A9%97%E6%94%B6"><span class="nav-number">3.7.</span> <span class="nav-text">第 7
+關：Cloudflare Workers 正式部署、Secrets 同步與線上驗收</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E8%A9%B3%E7%B4%B0%E6%93%8D%E4%BD%9C%E8%88%87%E6%8A%80%E8%A1%93%E7%B4%B0%E7%AF%80-5"><span class="nav-number">3.7.1.</span> <span class="nav-text">詳細操作與技術細節</span></a></li></ol></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E5%AE%8C%E6%95%B4%E6%AA%94%E6%A1%88%E8%AE%8A%E6%9B%B4%E6%B8%85%E5%96%AE"><span class="nav-number">4.</span> <span class="nav-text">三、完整檔案變更清單</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%B0%E5%A2%9E%E6%AA%94%E6%A1%88"><span class="nav-number">4.1.</span> <span class="nav-text">新增檔案</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BF%AE%E6%94%B9%E6%AA%94%E6%A1%88"><span class="nav-number">4.2.</span> <span class="nav-text">修改檔案</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%A7%BB%E9%99%A4%E6%AA%94%E6%A1%88"><span class="nav-number">4.3.</span> <span class="nav-text">移除檔案</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E5%BE%8C%E7%BA%8C%E7%B6%AD%E9%81%8Bgit-%E5%90%8C%E6%AD%A5%E8%88%87%E6%93%B4%E5%85%85%E6%93%8D%E4%BD%9C-sop"><span class="nav-number">5.</span> <span class="nav-text">四、後續維運、Git
+同步與擴充操作 SOP</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#step-a%E7%A2%BA%E8%AA%8D%E6%AD%A3%E5%BC%8F%E7%AB%99-google-%E7%99%BB%E5%85%A5%E8%88%87%E5%A4%A7%E7%9C%BE%E9%96%8B%E6%94%BE"><span class="nav-number">5.1.</span> <span class="nav-text">Step A：確認正式站
+Google 登入與大眾開放</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#step-b%E7%B2%BE%E6%BA%96-commit-push-%E5%88%B0-github%E4%B8%8D%E6%8F%90%E4%BA%A4%E7%A7%81%E5%AF%86%E6%AA%94%E8%88%87%E5%B7%A5%E5%85%B7%E6%9A%AB%E5%AD%98"><span class="nav-number">5.2.</span> <span class="nav-text">Step
+B：精準 Commit &amp; Push 到 GitHub（不提交私密檔與工具暫存）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#step-c%E6%97%A5%E5%B8%B8%E7%A8%8B%E5%BC%8F%E7%A2%BC%E6%9B%B4%E6%96%B0%E8%88%87%E5%86%8D%E9%83%A8%E7%BD%B2"><span class="nav-number">5.3.</span> <span class="nav-text">Step
+C：日常程式碼更新與再部署</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#step-d%E7%B7%9A%E4%B8%8A%E7%B6%AD%E9%81%8B%E5%B8%B8%E7%94%A8%E6%8C%87%E4%BB%A4%E9%99%A4%E9%8C%AF%E8%88%87%E5%96%AE%E4%B8%80-secret-%E6%9B%B4%E6%96%B0"><span class="nav-number">5.4.</span> <span class="nav-text">Step
+D：線上維運常用指令（除錯與單一 Secret 更新）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#step-e%E7%92%B0%E5%A2%83%E8%AE%8A%E6%95%B8%E5%AE%8C%E6%95%B4%E5%B0%8D%E7%85%A7%E8%A1%A8"><span class="nav-number">5.5.</span> <span class="nav-text">Step E：環境變數完整對照表</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">利醬</p>
+  <div class="site-description" itemprop="description">本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，動手玩科學、品味技術細節，持續探索前沿知識。</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">192</span>
+          <span class="site-state-item-name">文章</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">68</span>
+        <span class="site-state-item-name">分類</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">138</span>
+        <span class="site-state-item-name">標籤</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/leonIceHot" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;leonIceHot" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:chwang128@outlook.com" title="E-Mail → mailto:chwang128@outlook.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://www.cake.me/hj098128" title="Cake → https:&#x2F;&#x2F;www.cake.me&#x2F;hj098128" rel="noopener me" target="_blank"><i class="fa fa-coffee fa-fw"></i>Cake</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://scholar.google.com/citations?user=Wpa0FKAAAAAJ&hl=zh-TW" title="Google Scholar → https:&#x2F;&#x2F;scholar.google.com&#x2F;citations?user&#x3D;Wpa0FKAAAAAJ&amp;hl&#x3D;zh-TW" rel="noopener me" target="_blank"><i class="fa fa-graduation-cap fa-fw"></i>Google Scholar</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://ieeexplore.ieee.org/author/792408471929812" title="IEEE → https:&#x2F;&#x2F;ieeexplore.ieee.org&#x2F;author&#x2F;792408471929812" rel="noopener me" target="_blank"><i class="fa fa-graduation-cap fa-fw"></i>IEEE</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-TW">
+    <link itemprop="mainEntityOfPage" href="https://leonicehot.github.io/2026/12/08/2026/December/%E6%96%BC-TanStack-Start-%E8%88%87-Nitro-%E7%9A%84%E7%8F%BE%E4%BB%A3%E5%85%A8%E7%AB%AF%E9%9B%BB%E5%95%86%E5%B9%B3%E5%8F%B0-1/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="利醬">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="利醬の休憩房">
+      <meta itemprop="description" content="本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，動手玩科學、品味技術細節，持續探索前沿知識。">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="基於 TanStack Start 與 Nitro 的現代全端電商平台：從零代碼原型到獨立邊緣架構的遷移實錄 | 利醬の休憩房">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          基於 TanStack Start 與 Nitro 的現代全端電商平台：從零代碼原型到獨立邊緣架構的遷移實錄
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">發表於</span>
+      
+
+      <time title="創建時間：2026-12-08 00:02:08 / 修改時間：00:23:03" itemprop="dateCreated datePublished" datetime="2026-12-08T00:02:08+08:00">2026-12-08</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分類於</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Software-Engineering/" itemprop="url" rel="index"><span itemprop="name">Software Engineering</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Software-Engineering/Web-Development/" itemprop="url" rel="index"><span itemprop="name">Web Development</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="文章字數">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">文章字數：</span>
+      <span>15k</span>
+    </span>
+    <span class="post-meta-item" title="所需閱讀時間">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
+      <span>26 分鐘</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>隨著 AI 生成式開發工具（如
+Lovable）的普及，快速產出具備完整商業邏輯的電商原型已不再困難；然而，當專案準備邁向正式營運時，如何<strong>脫離平台託管限制、掌握完整資料主權，並維持高效能的全端伺服器端渲染（SSR）</strong>，便成了工程落地的關鍵挑戰。</p>
+<span id="more"></span>
+<p>本文完整記錄「石原家電 ISHIHARA ELECTRIC」電商平台從 Lovable Cloud
+獨立出來的遷移歷程。我們以 <strong>TanStack Start + Nitro</strong>
+為核心，將資料庫、第三方登入、流量分析與靜態資產全數解耦，最終成功部署至
+<strong>Cloudflare Workers</strong> 邊緣運算節點。</p>
+<h2 id="零-遷移痛點分析">零、 遷移痛點分析</h2>
+<p>在將原型系統轉移至獨立生產環境的過程中，我們遇到了四個核心架構瓶頸：</p>
+<ol type="1">
+<li><strong>託管環境與執行時期的依賴綁定</strong>：原專案依賴 Lovable
+Cloud 的邊緣代理來處理靜態圖片路徑（<code>/__l5e/assets-v1/*</code>）與
+OAuth
+驗證轉發（<code>/~oauth/initiate</code>），一旦離開原託管環境，全站圖片與登入功能便會直接失效（HTTP
+404）。</li>
+<li><strong>全端 SSR
+與伺服器端運算需求</strong>：專案包含會員同步、後台營運管理、商品問答以及綠界（ECPay）金流／超商物流回調
+API，無法單純以靜態網站（Static Hosting）託管，必須具備支援 Node.js
+相容環境的邊緣運算主機。</li>
+<li><strong>資料庫網路協定與連線池限制</strong>：獨立遷移至 Supabase
+後，直連資料庫預設僅支援 IPv6，在一般 IPv4 開發環境執行
+<code>psql</code>
+還原備份時會發生主機解析失敗，且需挑選正確的連線池模式才能完整還原交易與函式。</li>
+<li><strong>SSR 環境下的瀏覽器 SDK 衝突</strong>：在導入 Firebase Google
+Analytics (GA4) 時，若未妥善處理伺服器端與瀏覽器端的執行邊界，會導致 SSR
+渲染期間因找不到 <code>window</code> 物件而崩潰。</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th>痛點領域</th>
+<th>原始狀態（原型階段）</th>
+<th>獨立架構解法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>運算與託管</strong></td>
+<td>Lovable Cloud 託管</td>
+<td><strong>Cloudflare Workers</strong>（Nitro
+<code>cloudflare-module</code>）</td>
+</tr>
+<tr>
+<td><strong>資料庫連線</strong></td>
+<td>內建託管資料庫</td>
+<td>獨立 <strong>Supabase</strong> + <strong>Supavisor Session Pooler
+(5432)</strong></td>
+</tr>
+<tr>
+<td><strong>圖片與網域</strong></td>
+<td>雲端代理路徑 + 寫死網域</td>
+<td><strong>Vite 本地靜態資產打包</strong> +
+<code>PUBLIC_SITE_URL</code> 環境變數</td>
+</tr>
+<tr>
+<td><strong>會員驗證</strong></td>
+<td>平台內建 OAuth Broker</td>
+<td>原生 <strong>Supabase Auth</strong> + <strong>Google OAuth
+2.0</strong></td>
+</tr>
+<tr>
+<td><strong>行為追蹤</strong></td>
+<td>無</td>
+<td><strong>SSR-safe Firebase GA4</strong> + 路由監聽橋接元件</td>
+</tr>
+</tbody>
+</table>
+<h2 id="一最終正式架構總覽">一、最終正式架構總覽</h2>
+<p>本專案原建立於 Lovable Cloud
+環境，歷經資料庫獨立遷移、圖片資產本地化、驗證系統解耦、分析工具串接與邊緣主機部署，最終完成<strong>完全不依賴
+Lovable 託管、全端 SSR 運作</strong>的獨立正式架構：</p>
+<pre><code class="mermaid">flowchart LR
+    User[&quot;使用者瀏覽器&quot;] --&gt;|&quot;HTTPS &#x2F; 靜態資源 + SSR&quot;| CF[&quot;Cloudflare Workers\n(Workers + Static Assets)&quot;]
+    User --&gt;|&quot;GA4 事件 (page_view)&quot;| Firebase[&quot;Firebase Google Analytics\n(GA4)&quot;]
+    User --&gt;|&quot;Google 登入 (OAuth 2.0)&quot;| Google[&quot;Google OAuth 2.0\n(Google Cloud Console)&quot;]
+    Google --&gt;|&quot;Callback (&#x2F;auth&#x2F;v1&#x2F;callback)&quot;| SupaAuth[&quot;Supabase Auth\n(&lt;YOUR_SUPABASE_PROJECT_REF&gt;)&quot;]
+    CF --&gt;|&quot;SSR &#x2F; Server Functions &#x2F; API&quot;| SupaDB[&quot;Supabase PostgreSQL + RLS + Storage&quot;]
+    User --&gt;|&quot;Client SDK (Publishable Key)&quot;| SupaAuth
+    CF --&gt;|&quot;金流與超商物流 (Worker-safe)&quot;| ECPay[&quot;綠界 ECPay&quot;]</code></pre>
+<h3 id="核心元件與職責分工">核心元件與職責分工</h3>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th>層級</th>
+<th>採用服務 / 技術</th>
+<th>檔案與關鍵設定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>前端與 SSR 框架</strong></td>
+<td>TanStack Start + Nitro (<code>cloudflare-module</code>)</td>
+<td><code>vite.config.ts</code>、<code>src/server.ts</code>（Worker
+<code>fetch</code> 入口）</td>
+</tr>
+<tr>
+<td><strong>正式託管與靜態資源</strong></td>
+<td>Cloudflare Workers + Workers Static Assets</td>
+<td><code>wrangler.jsonc</code>（<code>nodejs_compat</code>、啟用 Logs
+&amp; Traces）</td>
+</tr>
+<tr>
+<td><strong>資料庫、驗證與儲存</strong></td>
+<td>獨立 Supabase (<code>&lt;YOUR_SUPABASE_PROJECT_REF&gt;</code>)</td>
+<td>PostgreSQL、RLS、<code>public.user_roles</code>
+(<code>has_role</code>)、<code>product-media</code></td>
+</tr>
+<tr>
+<td><strong>第三方登入</strong></td>
+<td>原生 Supabase Auth + Google OAuth 2.0</td>
+<td><code>src/routes/auth.tsx</code>、<code>src/components/CheckoutAuthGate.tsx</code></td>
+</tr>
+<tr>
+<td><strong>流量與行為分析</strong></td>
+<td>Firebase Google Analytics (GA4)</td>
+<td><code>src/lib/firebase.ts</code>（SSR-safe）+
+<code>src/routes/__root.tsx</code></td>
+</tr>
+<tr>
+<td><strong>圖片資源</strong></td>
+<td>本地靜態資產打包（26 張圖片）</td>
+<td><code>src/assets/</code> → 建置輸出
+<code>.output/public/assets/</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="二完整-7-關排錯實作與技術細節">二、完整 7
+關排錯、實作與技術細節</h2>
+<hr>
+<h3 id="第-1-關supabase-資料庫備份還原-psql-查無主機ipv6-陷阱">第 1
+關：Supabase 資料庫備份還原 — <code>psql</code> 查無主機（IPv6
+陷阱）</h3>
+<ul>
+<li><strong>遇到問題</strong>：執行直連還原指令時報錯：
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">psql <span class="literal">-h</span> db.&lt;YOUR_SUPABASE_PROJECT_REF&gt;.supabase.co <span class="literal">-p</span> <span class="number">5432</span> <span class="literal">-U</span> postgres <span class="literal">-d</span> postgres <span class="operator">-f</span> <span class="string">&quot;&lt;PATH_TO_BACKUP.sql&gt;&quot;</span></span><br><span class="line"><span class="comment"># psql: 錯誤: 無法將主機名稱 &quot;db.&lt;YOUR_SUPABASE_PROJECT_REF&gt;.supabase.co&quot; 轉譯成位址: Name or service not known</span></span><br></pre></td></tr></table></figure></li>
+<li><strong>根因</strong>：Supabase
+直連端點（<code>db.&lt;YOUR_SUPABASE_PROJECT_REF&gt;.supabase.co</code>）預設<strong>僅發布
+IPv6 (<code>AAAA</code>)</strong> DNS 紀錄，不提供 IPv4 (<code>A</code>)
+紀錄（除非加購 IPv4 Add-on）。在僅走 IPv4
+的網路環境下，<code>psql</code> 無法解析 IPv4 位址。</li>
+<li><strong>解法</strong>：改用 Supavisor <strong>Session pooler（port
+<code>5432</code>，支援 IPv4）</strong> 並以
+<code>postgres.&lt;YOUR_SUPABASE_PROJECT_REF&gt;</code>
+作為登入帳號。</li>
+</ul>
+<h4 id="詳細操作與技術細節">詳細操作與技術細節</h4>
+<ol type="1">
+<li><strong>步驟 1 — DNS 診斷（確認為純 IPv6 問題）</strong>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">nslookup <span class="literal">-type</span>=A db.&lt;YOUR_SUPABASE_PROJECT_REF&gt;.supabase.co</span><br><span class="line">nslookup <span class="literal">-type</span>=AAAA db.&lt;YOUR_SUPABASE_PROJECT_REF&gt;.supabase.co</span><br></pre></td></tr></table></figure>
+<ul>
+<li>若 <code>AAAA</code> 有回傳 IPv6 位址、<code>A</code> 查無結果，即可
+100% 確認是 IPv4/IPv6 問題。</li>
+</ul></li>
+<li><strong>步驟 2 — 取得 Session pooler 連線資訊</strong>
+<ul>
+<li>進入 Supabase Dashboard → 專案上方 <strong>Connect</strong> → 選擇
+<strong>Session pooler</strong>。</li>
+<li><strong>技術原因</strong>：必須選 <strong>Session pooler (port
+<code>5432</code>)</strong>，不可選 Transaction pooler (port
+<code>6543</code>)。因為 <code>pg_dump</code> / 備份 <code>.sql</code>
+檔內含 <code>SET</code> 變數、交易區塊、Function / Trigger / Policy
+建置等 session-level 語句，Transaction pooler
+在每條語句間切換後端連線會導致還原中斷。</li>
+<li>注意 Supavisor
+帳號必須帶入專案識別碼：<code>postgres.&lt;YOUR_SUPABASE_PROJECT_REF&gt;</code>。</li>
+</ul></li>
+<li><strong>步驟 3 — 執行備份還原</strong> <figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">psql <span class="literal">-h</span> aws<span class="literal">-0-</span>&lt;REGION&gt;.pooler.supabase.com <span class="literal">-p</span> <span class="number">5432</span> <span class="literal">-U</span> postgres.&lt;YOUR_SUPABASE_PROJECT_REF&gt; <span class="literal">-d</span> postgres <span class="operator">-f</span> <span class="string">&quot;&lt;PATH_TO_BACKUP.sql&gt;&quot;</span></span><br></pre></td></tr></table></figure>
+<ul>
+<li>建議採互動輸入密碼（不要寫在 URI 裡），避免密碼中的
+<code>@</code>、<code>#</code>、<code>:</code>、<code>/</code> 造成 URI
+解析失敗。</li>
+</ul></li>
+<li><strong>步驟 4 — 還原後驗證關鍵資料表與函式</strong> 於 Supabase SQL
+Editor 確認專案依賴的核心表與 RPC 存在： <figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">SELECT</span> table_name</span><br><span class="line"><span class="keyword">FROM</span> information_schema.tables</span><br><span class="line"><span class="keyword">WHERE</span> table_schema <span class="operator">=</span> <span class="string">&#x27;public&#x27;</span></span><br><span class="line"><span class="keyword">ORDER</span> <span class="keyword">BY</span> table_name;</span><br><span class="line"></span><br><span class="line"><span class="keyword">SELECT</span> routine_name</span><br><span class="line"><span class="keyword">FROM</span> information_schema.routines</span><br><span class="line"><span class="keyword">WHERE</span> routine_schema <span class="operator">=</span> <span class="string">&#x27;public&#x27;</span></span><br><span class="line">  <span class="keyword">AND</span> routine_name <span class="keyword">IN</span> (<span class="string">&#x27;has_role&#x27;</span>, <span class="string">&#x27;list_published_catalog_products&#x27;</span>);</span><br></pre></td></tr></table></figure></li>
+</ol>
+<hr>
+<h3 id="第-2-關firebase-hosting-誤判與架構重新選型">第 2 關：Firebase
+Hosting 誤判與架構重新選型</h3>
+<ul>
+<li><strong>遇到問題</strong>：執行 <code>firebase init hosting</code>
+與 <code>firebase deploy</code> 後，打開網站顯示 Firebase
+預設歡迎頁（<em>Welcome — Firebase Hosting Setup
+Complete</em>），而非電商網站。</li>
+<li><strong>根因</strong>：
+<ol type="1">
+<li>檢查 <code>.firebase/hosting.*.cache</code> 與
+<code>firebase.json</code>，發現 <code>"public": "public"</code>
+僅上傳了 <code>robots.txt</code>、<code>favicon.png</code> 及
+<code>firebase init</code> 自動建立的 <code>public/index.html</code>（3
+個靜態檔）。</li>
+<li>檢查 <code>vite.config.ts</code> 與
+<code>src/server.ts</code>，確認本專案為 <strong>TanStack Start + Nitro
+全端 SSR 架構</strong>，包含大量伺服器函式與 API
+路由（<code>commerce.functions.ts</code>、<code>admin-ops.functions.ts</code>、<code>community.functions.ts</code>、<code>advisor.functions.ts</code>、<code>src/routes/api/public/ecpay/*</code>），傳統靜態
+Firebase Hosting 完全無法執行後端邏輯。</li>
+</ol></li>
+<li><strong>解法</strong>：採用 <strong>Firebase Google Analytics (GA4)
++ Cloudflare Workers</strong>（GA4 不綁定 Firebase Hosting
+且免費；Cloudflare Workers 與 Nitro
+預設建置目標原生契合且具免費額度），並清除誤產生的 Firebase Hosting
+檔案。</li>
+</ul>
+<h4 id="詳細操作與技術細節-1">詳細操作與技術細節</h4>
+<ol type="1">
+<li><strong>步驟 1 — 確認框架底層編譯目標</strong>
+<ul>
+<li>檢視
+<code>node_modules/@lovable.dev/vite-tanstack-config/dist/index.js</code>：建置（<code>command === "build"</code>）時預設載入
+<code>nitro(&#123; defaultPreset: "cloudflare-module" &#125;)</code>。</li>
+<li>檢視 <code>src/server.ts</code>：伺服器入口本身即為 Cloudflare
+Workers 標準模組介面
+<code>export default &#123; async fetch(request, env, ctx) &#123; ... &#125; &#125;</code>。</li>
+<li>檢視 <code>src/lib/ecpay.ts</code> 與
+<code>src/lib/ecpay-logistics.ts</code>：SHA-256（Web Crypto）與 MD5（純
+TS）皆為 Worker-safe，無 Node 原生二進位套件依賴。</li>
+</ul></li>
+<li><strong>步驟 2 — 徹底清理 Firebase Hosting 殘留檔案</strong>
+<ul>
+<li><strong>重要原因</strong>：<code>public/index.html</code> 若留在
+Vite 的 <code>public/</code> 目錄中，建置時會被原封不動複製到
+<code>.output/public/index.html</code>，部署到 Cloudflare Workers Static
+Assets 後會直接攔截 <code>/</code>
+蓋掉正式首頁；<code>.github/workflows/firebase-hosting-*.yml</code>
+則會在每次 GitHub push 時觸發失敗的 Action。 <figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">Remove-Item</span> <span class="literal">-Force</span> <span class="string">&quot;public\index.html&quot;</span>, <span class="string">&quot;firebase.json&quot;</span>, <span class="string">&quot;.firebaserc&quot;</span> <span class="literal">-ErrorAction</span> SilentlyContinue</span><br><span class="line"><span class="built_in">Remove-Item</span> <span class="literal">-Recurse</span> <span class="literal">-Force</span> <span class="string">&quot;.firebase&quot;</span>, <span class="string">&quot;.github&quot;</span> <span class="literal">-ErrorAction</span> SilentlyContinue</span><br></pre></td></tr></table></figure></li>
+</ul></li>
+<li><strong>步驟 3 — 確認清理完成</strong> <figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">Test-Path</span> public\index.html; <span class="built_in">Test-Path</span> firebase.json; <span class="built_in">Test-Path</span> .firebaserc; <span class="built_in">Test-Path</span> .firebase; <span class="built_in">Test-Path</span> .github</span><br><span class="line"><span class="comment"># 預期全部回傳 False</span></span><br></pre></td></tr></table></figure></li>
+</ol>
+<hr>
+<h3 id="第-3-關導入-ssr-safe-firebase-google-analytics-ga4">第 3
+關：導入 SSR-safe Firebase Google Analytics (GA4)</h3>
+<ul>
+<li><strong>遇到問題</strong>：<code>package.json</code> 雖已安裝
+<code>"firebase": "^13.4.0"</code>，但 <code>src/</code>
+完全沒有匯入與初始化程式碼；若直接照官方範例在頂層呼叫
+<code>getAnalytics(app)</code>，在 TanStack Start SSR 與 Cloudflare
+Workers 端執行會因缺少瀏覽器環境而崩潰。</li>
+<li><strong>解法</strong>：建立 SSR-safe 的
+<code>src/lib/firebase.ts</code>，在 <code>src/routes/__root.tsx</code>
+掛載前端路由追蹤橋接元件，並補上單元測試。</li>
+</ul>
+<h4 id="詳細操作與技術細節-2">詳細操作與技術細節</h4>
+<ol type="1">
+<li><strong>步驟 1 — 建立 <code>src/lib/firebase.ts</code></strong>
+<ul>
+<li><strong>嚴格型別相容</strong>：專案 <code>tsconfig.json</code>
+開啟了 <code>noPropertyAccessFromIndexSignature: true</code>，因此讀取
+<code>import.meta.env</code> 必須採索引存取
+<code>import.meta.env[key]</code>（而非點語法），避免 TS4111 錯誤。</li>
+<li><strong>單例防重複初始化</strong>：<code>getFirebaseApp()</code> 以
+<code>getApps().length &gt; 0 ? getApp() : initializeApp(firebaseConfig)</code>
+避免開發環境 HMR 觸發 <code>app/duplicate-app</code>。</li>
+<li><strong>SSR 與阻擋器防呆</strong>： <figure class="highlight ts"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">export</span> <span class="keyword">async</span> <span class="keyword">function</span> <span class="title function_">getFirebaseAnalytics</span>(<span class="params"></span>): <span class="title class_">Promise</span>&lt;<span class="title class_">Analytics</span> | <span class="literal">null</span>&gt; &#123;</span><br><span class="line">  <span class="keyword">if</span> (<span class="keyword">typeof</span> <span class="variable language_">window</span> === <span class="string">&quot;undefined&quot;</span> || !firebaseConfig.<span class="property">measurementId</span>) &#123;</span><br><span class="line">    <span class="keyword">return</span> <span class="literal">null</span>;</span><br><span class="line">  &#125;</span><br><span class="line">  <span class="keyword">if</span> (!analyticsPromise) &#123;</span><br><span class="line">    analyticsPromise = (<span class="title function_">async</span> () =&gt; &#123;</span><br><span class="line">      <span class="keyword">try</span> &#123;</span><br><span class="line">        <span class="keyword">const</span> &#123; getAnalytics, isSupported &#125; = <span class="keyword">await</span> <span class="keyword">import</span>(<span class="string">&quot;firebase/analytics&quot;</span>);</span><br><span class="line">        <span class="keyword">if</span> (!(<span class="keyword">await</span> <span class="title function_">isSupported</span>())) <span class="keyword">return</span> <span class="literal">null</span>;</span><br><span class="line">        <span class="keyword">return</span> <span class="title function_">getAnalytics</span>(<span class="title function_">getFirebaseApp</span>());</span><br><span class="line">      &#125; <span class="keyword">catch</span> &#123;</span><br><span class="line">        <span class="keyword">return</span> <span class="literal">null</span>;</span><br><span class="line">      &#125;</span><br><span class="line">    &#125;)();</span><br><span class="line">  &#125;</span><br><span class="line">  <span class="keyword">return</span> analyticsPromise;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></li>
+<li><strong>事件封裝</strong>：提供
+<code>trackPageView(pagePath, pageTitle)</code> 與
+<code>trackAnalyticsEvent(eventName, eventParams)</code>，內含
+<code>try / catch</code> 防止 AdBlock 或受限瀏覽器造成例外外洩。</li>
+</ul></li>
+<li><strong>步驟 2 — 掛載至 <code>src/routes/__root.tsx</code></strong>
+<ul>
+<li>在 <code>RootComponent</code> 內加入
+<code>&lt;FirebaseAnalyticsBridge /&gt;</code>： <figure class="highlight tsx"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">function</span> <span class="title function_">FirebaseAnalyticsBridge</span>(<span class="params"></span>) &#123;</span><br><span class="line">  <span class="keyword">const</span> locationHref = <span class="title function_">useRouterState</span>(&#123; <span class="attr">select</span>: <span class="function">(<span class="params">s</span>) =&gt;</span> s.<span class="property">location</span>.<span class="property">href</span> &#125;);</span><br><span class="line">  <span class="keyword">const</span> lastTrackedHrefRef = useRef&lt;<span class="built_in">string</span> | <span class="literal">null</span>&gt;(<span class="literal">null</span>);</span><br><span class="line"></span><br><span class="line">  <span class="title function_">useEffect</span>(<span class="function">() =&gt;</span> &#123;</span><br><span class="line">    <span class="keyword">if</span> (!locationHref || lastTrackedHrefRef.<span class="property">current</span> === locationHref) <span class="keyword">return</span>;</span><br><span class="line">    lastTrackedHrefRef.<span class="property">current</span> = locationHref;</span><br><span class="line">    <span class="built_in">void</span> <span class="title function_">trackPageView</span>(locationHref, <span class="variable language_">document</span>.<span class="property">title</span>);</span><br><span class="line">  &#125;, [locationHref]);</span><br><span class="line"></span><br><span class="line">  <span class="keyword">return</span> <span class="literal">null</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></li>
+<li>透過 <code>lastTrackedHrefRef</code> 防止 React StrictMode
+或同頁重新渲染造成重複計算 <code>page_view</code>。</li>
+</ul></li>
+<li><strong>步驟 3 —
+建立單元測試（<code>src/test/firebase-analytics.test.ts</code>）並驗證</strong>
+<ul>
+<li>測試案例 1：確認預設匯出正確的 <code>projectId</code> 與
+<code>measurementId</code>。</li>
+<li>測試案例 2：Mock <code>isSupported() -&gt; false</code>，確認
+<code>getFirebaseAnalytics()</code> 回傳 <code>null</code> 且
+<code>trackPageView()</code> 不報錯。</li>
+<li>測試案例 3：Mock <code>isSupported() -&gt; true</code>，確認連續呼叫
+<code>getFirebaseAnalytics()</code> 只呼叫一次
+<code>getAnalytics()</code>，且 <code>trackPageView()</code>
+以正確參數呼叫 <code>logEvent(analytics, "page_view", ...)</code>。</li>
+<li><strong>驗證指令</strong>： <figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">npx prettier <span class="literal">--write</span> src/lib/firebase.ts src/test/firebase<span class="literal">-analytics</span>.test.ts</span><br><span class="line">npx eslint src/lib/firebase.ts src/test/firebase<span class="literal">-analytics</span>.test.ts</span><br><span class="line">npx tsc <span class="literal">--noEmit</span></span><br><span class="line">npx vitest run src/test/firebase<span class="literal">-analytics</span>.test.ts src/test/app<span class="literal">-routing</span>.test.tsx</span><br><span class="line"><span class="comment"># 預期：ESLint 0 error、tsc 0 error、Vitest 5/5 passed</span></span><br></pre></td></tr></table></figure></li>
+</ul></li>
+</ol>
+<hr>
+<h3 id="第-4-關17-張破圖本地化與正式網域一致性修正">第 4 關：17
+張破圖本地化與正式網域一致性修正</h3>
+<ul>
+<li><strong>遇到問題</strong>：在本機 <code>localhost:8080</code>
+與獨立部署環境開啟網站時，品牌 LOGO 與 16 件商品圖片全部 404
+破圖；同時綠界金流與出貨信仍寫死舊的樣板網域
+<code>https://&lt;LEGACY_TEMPLATE_DOMAIN&gt;</code>。</li>
+<li><strong>根因</strong>：17 張圖片皆透過 <code>*.asset.json</code>
+指向 Lovable 內部代理路徑
+<code>/__l5e/assets-v1/&lt;uuid&gt;/&lt;filename&gt;</code>，離開
+Lovable 環境即失效。</li>
+<li><strong>解法</strong>：批次下載 17 張原圖至本地
+<code>src/assets/</code>、改用標準 Vite 模組匯入、刪除所有
+<code>*.asset.json</code>，並加入 <code>PUBLIC_SITE_URL</code>
+環境變數支援。</li>
+</ul>
+<h4 id="詳細操作與技術細節-3">詳細操作與技術細節</h4>
+<ol type="1">
+<li><strong>步驟 1 — 盤點所有外部資產清單</strong> <figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">Get-ChildItem</span> <span class="literal">-Path</span> src\assets <span class="literal">-Recurse</span> <span class="literal">-Filter</span> <span class="string">&quot;*.asset.json&quot;</span> | <span class="built_in">ForEach-Object</span> &#123;</span><br><span class="line">  <span class="variable">$j</span> = <span class="built_in">Get-Content</span> <span class="variable">$_</span>.FullName <span class="literal">-Raw</span> | <span class="built_in">ConvertFrom-Json</span></span><br><span class="line">  [<span class="type">PSCustomObject</span>]<span class="selector-tag">@</span>&#123; File = <span class="variable">$_</span>.Name; Url = <span class="variable">$j</span>.url; Size = <span class="variable">$j</span>.size; Orig = <span class="variable">$j</span>.original_filename &#125;</span><br><span class="line">&#125; | <span class="built_in">Format-Table</span> <span class="literal">-AutoSize</span></span><br></pre></td></tr></table></figure>
+共盤點出 17 筆：<code>brand-logo.png</code> 及
+<code>src/assets/kakuchi/</code> 下 16 件商品圖（<code>.webp</code> /
+<code>.jpg</code> / <code>.png</code>）。</li>
+<li><strong>步驟 2 — 批次下載 17 張原始圖檔至對應目錄</strong>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">Get-ChildItem</span> <span class="literal">-Path</span> src\assets <span class="literal">-Recurse</span> <span class="literal">-Filter</span> <span class="string">&quot;*.asset.json&quot;</span> | <span class="built_in">ForEach-Object</span> &#123;</span><br><span class="line">  <span class="variable">$j</span> = <span class="built_in">Get-Content</span> <span class="variable">$_</span>.FullName <span class="literal">-Raw</span> | <span class="built_in">ConvertFrom-Json</span></span><br><span class="line">  <span class="variable">$outFile</span> = <span class="built_in">Join-Path</span> <span class="variable">$_</span>.DirectoryName <span class="variable">$j</span>.original_filename</span><br><span class="line">  <span class="variable">$srcUrl</span> = <span class="string">&quot;https://&lt;LEGACY_TEMPLATE_DOMAIN&gt;&quot;</span> + <span class="variable">$j</span>.url</span><br><span class="line">  <span class="built_in">Invoke-WebRequest</span> <span class="literal">-Uri</span> <span class="variable">$srcUrl</span> <span class="literal">-OutFile</span> <span class="variable">$outFile</span> <span class="literal">-UseBasicParsing</span></span><br><span class="line">  <span class="built_in">Write-Host</span> <span class="string">&quot;OK: <span class="variable">$outFile</span> (<span class="variable">$</span>((Get-Item <span class="variable">$outFile</span>).Length) bytes)&quot;</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></li>
+<li><strong>步驟 3 — 更新全部 4 支引用檔案並移除
+<code>.asset.json</code></strong>
+<ul>
+<li><code>src/components/SiteHeader.tsx</code>：<code>brandLogoAsset.url</code>
+→ <code>import brandLogoImg from "@/assets/brand-logo.png"</code></li>
+<li><code>src/components/SiteFooter.tsx</code>：<code>brandLogoAsset.url</code>
+→ <code>import brandLogoImg from "@/assets/brand-logo.png"</code></li>
+<li><code>src/lib/admin-ops.ts</code>：<code>const primaryImage = mediaUrls[0] ?? brandLogoImg;</code></li>
+<li><code>src/data/kakuchi-products.ts</code>：16 筆
+<code>import ...Asset from "...asset.json"</code> 與
+<code>*Asset.url</code>（含
+<code>KAKUCHI_SEASONAL_IMAGE</code>）全數改為直接 import 本地圖檔。</li>
+<li>刪除 17 個舊的 <code>.asset.json</code>： <figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">Get-ChildItem</span> <span class="literal">-Path</span> src\assets <span class="literal">-Recurse</span> <span class="literal">-Filter</span> <span class="string">&quot;*.asset.json&quot;</span> | <span class="built_in">Remove-Item</span> <span class="literal">-Force</span></span><br></pre></td></tr></table></figure></li>
+</ul></li>
+<li><strong>步驟 4 — 統一正式站網域 fallback（支援
+<code>PUBLIC_SITE_URL</code>）</strong>
+<ul>
+<li><code>src/lib/ecpay.server.ts</code>：新增
+<code>getPublishedAppOrigin()</code>，優先解析
+<code>process.env["PUBLIC_SITE_URL"]</code> 的
+<code>.origin</code>（去尾端 <code>/</code> 與 <code>new URL()</code>
+校驗），未設定時才回退預設值以維持既有單元測試 100% 通過。</li>
+<li><code>src/lib/commerce.functions.ts</code>：<code>browserOrigin</code>
+fallback 優先讀取 <code>process.env["PUBLIC_SITE_URL"]</code>。</li>
+<li><code>src/lib/shipping-email.server.ts</code>：新增
+<code>getPublishedSiteUrl()</code>，用於組裝
+<code>liveTrackingUrl</code> 與 <code>storeContactUrl</code>。</li>
+</ul></li>
+<li><strong>步驟 5 — 建置與零殘留驗收</strong> <figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">npm run build</span><br><span class="line"><span class="comment"># 檢查輸出目錄是否仍有任何 __l5e/assets-v1 殘留（預期為 0）</span></span><br><span class="line">(<span class="built_in">Get-ChildItem</span> <span class="literal">-Path</span> .output <span class="literal">-Recurse</span> <span class="operator">-File</span> | <span class="built_in">Select-String</span> <span class="literal">-Pattern</span> <span class="string">&quot;__l5e/assets-v1&quot;</span> <span class="literal">-SimpleMatch</span>).Count</span><br><span class="line"><span class="comment"># 檢查打包後的圖片數量（預期為 26 = 原 9 張 + 本地化 17 張）</span></span><br><span class="line">(<span class="built_in">Get-ChildItem</span> <span class="literal">-Path</span> .output\public\assets <span class="operator">-File</span> | <span class="built_in">Where-Object</span> &#123; <span class="variable">$_</span>.Extension <span class="operator">-match</span> <span class="string">&#x27;\.(png|jpg|jpeg|webp)$&#x27;</span> &#125;).Count</span><br><span class="line">npx tsc <span class="literal">--noEmit</span></span><br><span class="line">npx vitest run src/test/products.test.ts src/test/admin<span class="literal">-operations-v6</span>.test.ts src/test/ecpay.test.ts src/test/app<span class="literal">-routing</span>.test.tsx src/test/firebase<span class="literal">-analytics</span>.test.ts</span><br><span class="line"><span class="comment"># 預期：0 筆 __l5e 殘留、26 張圖片、tsc 0 error、Vitest 22/22 passed</span></span><br></pre></td></tr></table></figure></li>
+</ol>
+<hr>
+<h3 id="第-5-關獨立-supabase-環境變數配置與金鑰安全防護">第 5 關：獨立
+Supabase 環境變數配置與金鑰安全防護</h3>
+<ul>
+<li><strong>遇到問題</strong>：切換至獨立 Supabase 時原本
+<code>.env.local</code> 缺少
+<code>SUPABASE_SERVICE_ROLE_KEY</code>，且設定過程中曾誤將私密金鑰寫入受
+Git 追蹤的 <code>.env</code>。</li>
+<li><strong>解法</strong>：將所有獨立 Supabase 變數移至
+<code>.gitignore</code> 排除的 <code>.env.local</code>，還原
+<code>.env</code> 與 <code>src/routeTree.gen.ts</code>
+為乾淨狀態，並輪換曾曝光的 Secret key。</li>
+</ul>
+<h4 id="詳細操作與技術細節-4">詳細操作與技術細節</h4>
+<ol type="1">
+<li><p><strong>步驟 1 — 釐清 4 支 Supabase
+模組的變數讀取方式</strong></p>
+<table>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr>
+<th>檔案</th>
+<th>執行端</th>
+<th>讀取的環境變數</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/integrations/supabase/client.ts</code></td>
+<td>瀏覽器 / SSR</td>
+<td><code>VITE_SUPABASE_URL</code>、<code>VITE_SUPABASE_PUBLISHABLE_KEY</code></td>
+<td>前端登入、購物車、會員資料</td>
+</tr>
+<tr>
+<td><code>src/lib/supabase-public.server.ts</code></td>
+<td>伺服器端</td>
+<td><code>SUPABASE_URL</code>、<code>SUPABASE_PUBLISHABLE_KEY</code></td>
+<td>公開商品目錄、評價、Q&amp;A 讀取</td>
+</tr>
+<tr>
+<td><code>src/integrations/supabase/auth-middleware.ts</code></td>
+<td>伺服器端</td>
+<td><code>SUPABASE_URL</code>、<code>SUPABASE_PUBLISHABLE_KEY</code></td>
+<td><code>requireSupabaseAuth</code> JWT <code>getClaims</code>
+驗簽</td>
+</tr>
+<tr>
+<td><code>src/integrations/supabase/client.server.ts</code></td>
+<td>伺服器端</td>
+<td><code>SUPABASE_URL</code>、<code>SUPABASE_SERVICE_ROLE_KEY</code></td>
+<td>繞過 RLS（後台簽署私有圖檔 URL、綠界回調）</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>新版金鑰相容機制</strong>：上述模組皆實作
+<code>isNewSupabaseApiKey()</code>（偵測 <code>sb_publishable_</code> /
+<code>sb_secret_</code>），因為新版 API Key 是不透明字串而非 JWT，自訂
+<code>fetch</code> 會自動移除多餘的
+<code>Authorization: Bearer sb_...</code> 標頭，只透過
+<code>apikey</code> 傳遞，因此新版與舊版金鑰皆可直接相容。</li>
+</ul></li>
+<li><p><strong>步驟 2 — 設定本機 <code>.env.local</code>（已被
+<code>.gitignore</code> <code>*.local</code> 排除）</strong>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">SUPABASE_PROJECT_ID=&quot;&lt;YOUR_SUPABASE_PROJECT_REF&gt;&quot;</span><br><span class="line">SUPABASE_URL=&quot;https://&lt;YOUR_SUPABASE_PROJECT_REF&gt;.supabase.co&quot;</span><br><span class="line">SUPABASE_PUBLISHABLE_KEY=&quot;&lt;YOUR_SUPABASE_PUBLISHABLE_KEY&gt;&quot;</span><br><span class="line">VITE_SUPABASE_PROJECT_ID=&quot;&lt;YOUR_SUPABASE_PROJECT_REF&gt;&quot;</span><br><span class="line">VITE_SUPABASE_URL=&quot;https://&lt;YOUR_SUPABASE_PROJECT_REF&gt;.supabase.co&quot;</span><br><span class="line">VITE_SUPABASE_PUBLISHABLE_KEY=&quot;&lt;YOUR_SUPABASE_PUBLISHABLE_KEY&gt;&quot;</span><br><span class="line">SUPABASE_SERVICE_ROLE_KEY=&quot;&lt;YOUR_SUPABASE_SECRET_KEY&gt;&quot;</span><br></pre></td></tr></table></figure></p></li>
+<li><p><strong>步驟 3 — 安全檢查與還原受追蹤的
+<code>.env</code>（不輸出明文）</strong></p>
+<ul>
+<li>將誤貼在 <code>.env</code> 的 <code>SUPABASE_SERVICE_ROLE_KEY</code>
+搬至 <code>.env.local</code> 後，以 <code>git show HEAD:.env</code> 還原
+<code>.env</code>，並以 <code>System.Text.UTF8Encoding($false)</code>
+去除 PowerShell 5.1 預設的 UTF-8 BOM、還原 CRLF 換行：
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 驗證 5 個必要變數皆已存在且非空（不列印金鑰內容）</span></span><br><span class="line"><span class="variable">$lines</span> = <span class="built_in">Get-Content</span> .env.local</span><br><span class="line"><span class="keyword">foreach</span> (<span class="variable">$k</span> <span class="keyword">in</span> <span class="selector-tag">@</span>(<span class="string">&#x27;SUPABASE_URL&#x27;</span>,<span class="string">&#x27;SUPABASE_PUBLISHABLE_KEY&#x27;</span>,<span class="string">&#x27;SUPABASE_SERVICE_ROLE_KEY&#x27;</span>,<span class="string">&#x27;VITE_SUPABASE_URL&#x27;</span>,<span class="string">&#x27;VITE_SUPABASE_PUBLISHABLE_KEY&#x27;</span>)) &#123;</span><br><span class="line">  <span class="variable">$m</span> = <span class="variable">$lines</span> | <span class="built_in">Where-Object</span> &#123; <span class="variable">$_</span> <span class="operator">-match</span> <span class="string">&quot;^\s*<span class="variable">$k</span>\s*=\s*(.+)<span class="variable">$</span>&quot;</span> &#125; | <span class="built_in">Select-Object</span> <span class="literal">-Last</span> <span class="number">1</span></span><br><span class="line">  <span class="keyword">if</span> (<span class="variable">$m</span> <span class="operator">-and</span> <span class="variable">$m</span> <span class="operator">-match</span> <span class="string">&quot;^\s*<span class="variable">$k</span>\s*=\s*`&quot;?([^`&quot;]+)`&quot;?\s*<span class="variable">$</span>&quot;</span>) &#123; <span class="built_in">Write-Host</span> <span class="string">&quot;<span class="variable">$k</span> : OK (len=<span class="variable">$</span>(<span class="variable">$Matches</span>[1].Trim().Length))&quot;</span> &#125; <span class="keyword">else</span> &#123; <span class="built_in">Write-Host</span> <span class="string">&quot;<span class="variable">$k</span> : MISSING&quot;</span> &#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="comment"># 確認受 Git 追蹤的 .env 與自動產生的 routeTree.gen.ts 皆無變更</span></span><br><span class="line">git status <span class="literal">--short</span> .env src/routeTree.gen.ts</span><br></pre></td></tr></table></figure></li>
+</ul></li>
+<li><p><strong>步驟 4 — 重啟開發伺服器</strong>：因
+<code>vite.config.ts</code> 僅在啟動時透過 <code>loadEnv()</code> 寫入
+<code>process.env</code>，每次修改 <code>.env.local</code> 後皆須
+<code>Ctrl + C</code> 停止再重新執行 <code>npm run dev</code>。</p></li>
+</ol>
+<hr>
+<h3 id="第-6-關後台登入與-google-oauth-2.0-連環排錯">第 6 關：後台登入與
+Google OAuth 2.0 連環排錯</h3>
+<h4 id="完整登入與轉址時序圖">完整登入與轉址時序圖</h4>
+<pre><code class="mermaid">sequenceDiagram
+    participant U as 使用者瀏覽器
+    participant App as 網站 (&#x2F;auth?next&#x3D;&#x2F;admin)
+    participant Supa as Supabase Auth
+    participant G as Google OAuth 2.0
+
+    U-&gt;&gt;App: 點擊「使用 Google 繼續」
+    App-&gt;&gt;App: sessionStorage 寫入 POST_AUTH_REDIRECT_KEY &#x3D; &quot;&#x2F;admin&quot;
+    App-&gt;&gt;Supa: supabase.auth.signInWithOAuth(&#123; provider: &quot;google&quot;, redirectTo: origin &#125;)
+    Supa-&gt;&gt;G: 302 導向 accounts.google.com (redirect_uri &#x3D; ...&#x2F;auth&#x2F;v1&#x2F;callback)
+    U-&gt;&gt;G: 選擇 Google 帳號並同意授權
+    G-&gt;&gt;Supa: 回呼 https:&#x2F;&#x2F;&lt;YOUR_SUPABASE_PROJECT_REF&gt;.supabase.co&#x2F;auth&#x2F;v1&#x2F;callback?code&#x3D;...
+    Supa-&gt;&gt;App: 302 導回 origin (附帶 session token &#x2F; PKCE code)
+    App-&gt;&gt;App: supabase-js 自動建立 session，StoreProvider 觸發 SIGNED_IN
+    App-&gt;&gt;U: PostAuthRedirectBridge 讀取 sessionStorage 自動導向 &#x2F;admin</code></pre>
+<h4 id="關卡-6-1按-google-登入直接-404移除-lovable-oauth-broker">關卡
+6-1：按 Google 登入直接 404（移除 Lovable OAuth Broker）</h4>
+<ul>
+<li><strong>根因</strong>：<code>node_modules/@lovable.dev/cloud-auth-js/dist/index.js</code>
+寫死 <code>const DEFAULT_OAUTH_BROKER = "/~oauth/initiate"</code>，在
+<code>localhost</code> 與 Cloudflare Workers 必然 404。</li>
+<li><strong>詳細操作</strong>：
+<ol type="1">
+<li>編輯 <code>src/routes/auth.tsx</code> 與
+<code>src/components/CheckoutAuthGate.tsx</code>：
+<ul>
+<li>移除 <code>@lovable.dev/cloud-auth-js</code> 依賴與「使用 Lovable
+繼續」按鈕（不動自動產生的
+<code>src/integrations/lovable/index.ts</code>）。</li>
+<li>改呼叫原生 Supabase Auth： <figure class="highlight ts"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="variable language_">window</span>.<span class="property">sessionStorage</span>.<span class="title function_">setItem</span>(<span class="variable constant_">POST_AUTH_REDIRECT_KEY</span>, targetPath); <span class="comment">// CheckoutAuthGate 為 &quot;/checkout&quot;</span></span><br><span class="line"><span class="keyword">const</span> &#123; error &#125; = <span class="keyword">await</span> supabase.<span class="property">auth</span>.<span class="title function_">signInWithOAuth</span>(&#123;</span><br><span class="line">  <span class="attr">provider</span>: <span class="string">&quot;google&quot;</span>,</span><br><span class="line">  <span class="attr">options</span>: &#123; <span class="attr">redirectTo</span>: <span class="variable language_">window</span>.<span class="property">location</span>.<span class="property">origin</span> &#125;,</span><br><span class="line">&#125;);</span><br><span class="line"><span class="keyword">if</span> (error) &#123;</span><br><span class="line">  <span class="keyword">const</span> lower = error.<span class="property">message</span>.<span class="title function_">toLowerCase</span>();</span><br><span class="line">  <span class="title function_">setErrorMsg</span>(</span><br><span class="line">    lower.<span class="title function_">includes</span>(<span class="string">&quot;provider is not enabled&quot;</span>)</span><br><span class="line">      ? <span class="string">&quot;Supabase 尚未啟用 Google 登入，請先至 Supabase Dashboard → Authentication → Providers 開啟 Google。&quot;</span></span><br><span class="line">      : <span class="string">`Google 登入暫時無法完成（<span class="subst">$&#123;error.message&#125;</span>），請稍後再試或改用電子信箱登入。`</span>,</span><br><span class="line">  );</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></li>
+</ul></li>
+<li><strong>驗證指令</strong>： <figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">npm run build</span><br><span class="line">npx tsc <span class="literal">--noEmit</span></span><br><span class="line">npx vitest run src/test/auth<span class="literal">-email</span>.test.ts src/test/app<span class="literal">-routing</span>.test.tsx</span><br><span class="line"><span class="comment"># 預期：建置移除 @lovable.dev/cloud-auth-js server chunk，tsc 0 error，測試 7/7 passed</span></span><br></pre></td></tr></table></figure></li>
+</ol></li>
+</ul>
+<h4 id="關卡-6-2400-unsupported-provider-provider-is-not-enabled建立-google-oauth-憑證並啟用-supabase-provider">關卡
+6-2：<code>400 Unsupported provider: provider is not enabled</code>（建立
+Google OAuth 憑證並啟用 Supabase Provider）</h4>
+<ul>
+<li><strong>根因</strong>：前端已正確呼叫
+<code>https://&lt;YOUR_SUPABASE_PROJECT_REF&gt;.supabase.co/auth/v1/authorize?provider=google</code>，但
+Supabase 後台尚未啟用 Google Provider（注意不可與 Supabase 的
+<code>OAuth 2.1 Server / .well-known/jwks.json</code>
+混淆，該頁是給外部第三方系統把 Supabase 當 OAuth Server 用的）。</li>
+<li><strong>詳細操作</strong>：
+<ol type="1">
+<li><strong>Google Cloud Console 建立 OAuth 2.0 用戶端</strong>：
+<ul>
+<li>開啟 Google Cloud Console → <strong>APIs &amp; Services →
+Credentials（憑證）</strong>，選擇目標 GCP / Firebase
+專案（<code>&lt;YOUR_FIREBASE_PROJECT_ID&gt;</code>）。</li>
+<li>若為首次建立，先完成 <strong>OAuth 同意畫面（Google Auth Platform →
+Audience）</strong>：對象選
+<strong>外部（External）</strong>，填寫應用程式名稱與聯絡信箱。</li>
+<li>點 <strong><code>+ 建立憑證</code> →
+<code>OAuth 用戶端 ID</code></strong> → 應用程式類型必選
+<strong><code>網頁應用程式（Web application）</code></strong> → 取得
+<strong>Client
+ID</strong>（<code>...apps.googleusercontent.com</code>）與
+<strong>Client Secret</strong>（<code>GOCSPX-...</code>）。</li>
+</ul></li>
+<li><strong>Supabase Dashboard 啟用 Google Provider</strong>：
+<ul>
+<li>進入 Supabase Dashboard → <strong>Authentication → Sign In /
+Providers → Google</strong>：
+<ul>
+<li>開啟 <strong>Enable Sign in with Google</strong></li>
+<li><strong>Client IDs</strong> 填入 Google Client ID</li>
+<li><strong>Client Secret (for OAuth)</strong> 填入 Google Client
+Secret</li>
+<li>點右下角 <strong>Save</strong>，按 F5 重新整理確認 Google
+右側出現綠色 <strong><code>Enabled</code></strong> 標籤。</li>
+</ul></li>
+</ul></li>
+</ol></li>
+</ul>
+<h4 id="關卡-6-3發生錯誤-400redirect_uri_mismatch設定-google-白名單-uri">關卡
+6-3：<code>發生錯誤 400：redirect_uri_mismatch</code>（設定 Google
+白名單 URI）</h4>
+<ul>
+<li><strong>根因</strong>：Google Cloud OAuth 憑證的「已授權的重新導向
+URI」未與 Supabase 送出的 <code>redirect_uri</code> 一字不差相符。</li>
+<li><strong>常見 3 大誤區</strong>：
+<ol type="1">
+<li>誤填到上方「已授權的 JavaScript 來源（Authorized JavaScript
+origins）」，而非下方的「已授權的重新導向 URI（Authorized redirect
+URIs）」。</li>
+<li>誤填 <code>http://localhost:8080</code> 或尾端多加
+<code>/</code>（必須完全等於 Supabase Google Provider 頁面顯示的
+<code>Callback URL (for OAuth)</code>）。</li>
+<li>編輯到不同組 OAuth 用戶端（Client ID 與 Supabase
+內貼的不一致）。</li>
+</ol></li>
+<li><strong>詳細操作</strong>：
+<ol type="1">
+<li>在 Google Cloud Console 憑證頁點開與 Supabase 相同的 Web OAuth 2.0
+用戶端。</li>
+<li>在 <strong>「已授權的重新導向 URI（Authorized redirect
+URIs）」</strong> 點
+<strong><code>+ 新增 URI</code></strong>，完整貼上： <figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://&lt;YOUR_SUPABASE_PROJECT_REF&gt;.supabase.co/auth/v1/callback</span><br></pre></td></tr></table></figure></li>
+<li>按 <strong>儲存（SAVE）</strong>，等待約 1 分鐘讓 Google
+快取生效。</li>
+<li>本機實測請統一用
+<code>http://localhost:8080/auth?next=/admin</code>（避免用區網 IP
+<code>http://&lt;LOCAL_LAN_IP&gt;:8080</code> 造成 Redirect URL
+不在白名單內）。</li>
+</ol></li>
+</ul>
+<h4 id="關卡-6-4設定-supabase-url-configuration-與寫入後台管理員角色">關卡
+6-4：設定 Supabase URL Configuration 與寫入後台管理員角色</h4>
+<ul>
+<li><strong>詳細操作</strong>：
+<ol type="1">
+<li><strong>設定允許導回網址</strong>：進入 Supabase Dashboard →
+<strong>Authentication → URL Configuration</strong>：
+<ul>
+<li><strong>Site URL</strong>：本機測試設
+<code>http://localhost:8080</code>；正式上線後改為
+<code>https://&lt;YOUR_WORKER_NAME&gt;.&lt;YOUR_SUBDOMAIN&gt;.workers.dev</code>。</li>
+<li><strong>Redirect URLs</strong>：同時加入兩筆並按 <strong>Save
+changes</strong>： <figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">http://localhost:8080/**</span><br><span class="line">https://&lt;YOUR_WORKER_NAME&gt;.&lt;YOUR_SUBDOMAIN&gt;.workers.dev/**</span><br></pre></td></tr></table></figure></li>
+</ul></li>
+<li><strong>先完成一次 Google 登入，再賦予 <code>admin</code>
+角色</strong>（因 <code>auth.users</code>
+必須先存在該使用者紀錄，<code>SELECT</code> 才找得到 <code>id</code>）：
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">INSERT INTO</span> public.user_roles (user_id, role)</span><br><span class="line"><span class="keyword">SELECT</span> id, <span class="string">&#x27;admin&#x27;</span></span><br><span class="line"><span class="keyword">FROM</span> auth.users</span><br><span class="line"><span class="keyword">WHERE</span> email <span class="operator">=</span> <span class="string">&#x27;&lt;YOUR_ADMIN_EMAIL&gt;&#x27;</span></span><br><span class="line"><span class="keyword">ON</span> CONFLICT (user_id, role) DO NOTHING;</span><br><span class="line"></span><br><span class="line"><span class="comment">-- 驗證已成功寫入 admin 角色</span></span><br><span class="line"><span class="keyword">SELECT</span> u.email, r.role</span><br><span class="line"><span class="keyword">FROM</span> auth.users u</span><br><span class="line"><span class="keyword">JOIN</span> public.user_roles r <span class="keyword">ON</span> u.id <span class="operator">=</span> r.user_id</span><br><span class="line"><span class="keyword">WHERE</span> r.role <span class="operator">=</span> <span class="string">&#x27;admin&#x27;</span>;</span><br></pre></td></tr></table></figure></li>
+<li><strong>補充提醒（若 Google OAuth 出現
+<code>Error 403: access_denied</code>）</strong>：在 Google Cloud
+Console → <strong>Audience（目標對象）</strong> 若仍處於
+<code>Testing</code> 狀態，必須把測試帳號加進 <strong>Test
+users</strong>，或點擊 <strong>Publish App</strong>
+開放所有人登入。</li>
+</ol></li>
+</ul>
+<hr>
+<h3 id="第-7-關cloudflare-workers-正式部署secrets-同步與線上驗收">第 7
+關：Cloudflare Workers 正式部署、Secrets 同步與線上驗收</h3>
+<ul>
+<li><strong>遇到問題</strong>：IDE 內建的 Cloudflare / Supabase MCP
+外掛在本機遭遇 OAuth 瀏覽器回調未接住問題，無法透過 MCP 執行部署。</li>
+<li><strong>解法</strong>：建立 <code>wrangler.jsonc</code> 並使用官方
+<strong>Wrangler CLI (<code>wrangler@4.x</code>)</strong>
+完成建置、部署、加密 Secrets 同步與線上路由健康檢查。</li>
+</ul>
+<h4 id="詳細操作與技術細節-5">詳細操作與技術細節</h4>
+<ol type="1">
+<li><strong>步驟 1 — 建立根目錄 <code>wrangler.jsonc</code></strong>
+<figure class="highlight jsonc"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="comment">// Nitro reads this file during `npm run build` and merges it into</span></span><br><span class="line">  <span class="comment">// `.output/server/wrangler.json` (automatically adding `main` and `assets`).</span></span><br><span class="line">  <span class="comment">// Deploy with: `npm run build` then `npx wrangler deploy` (or Cloudflare Workers Builds).</span></span><br><span class="line">  <span class="attr">&quot;name&quot;</span><span class="punctuation">:</span> <span class="string">&quot;&lt;YOUR_WORKER_NAME&gt;&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;compatibility_date&quot;</span><span class="punctuation">:</span> <span class="string">&quot;2026-12-07&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;compatibility_flags&quot;</span><span class="punctuation">:</span> <span class="punctuation">[</span><span class="string">&quot;nodejs_compat&quot;</span><span class="punctuation">]</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;observability&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">    <span class="attr">&quot;enabled&quot;</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">true</span></span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;traces&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">      <span class="attr">&quot;enabled&quot;</span><span class="punctuation">:</span> <span class="literal"><span class="keyword">true</span></span></span><br><span class="line">    <span class="punctuation">&#125;</span></span><br><span class="line">  <span class="punctuation">&#125;</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+<ul>
+<li><strong>技術細節</strong>：Nitro 3 在 <code>npm run build</code>
+時會讀取根目錄 <code>wrangler.jsonc</code> 並自動注入
+<code>main: "index.mjs"</code> 與
+<code>assets: &#123; binding: "ASSETS", directory: "..\\public" &#125;</code>，輸出至
+<code>.output/server/wrangler.json</code> 並建立
+<code>.wrangler/deploy/config.json</code> 指向該檔。因此根目錄
+<code>wrangler.jsonc</code> <strong>不可手寫 <code>main</code> 或
+<code>assets</code></strong>，以免觸發 Nitro 覆寫警告。</li>
+<li><strong>觀測性設定</strong>：依 Cloudflare Workers
+生產最佳實務，同時設定 <code>observability.enabled = true</code> 與
+<code>observability.traces.enabled = true</code>（僅開頂層
+<code>enabled</code> 不會自動啟用 Traces）。</li>
+</ul></li>
+<li><strong>步驟 2 — 驗證 Wrangler 認證狀態</strong> <figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">npx <span class="literal">--yes</span> wrangler whoami</span><br><span class="line"><span class="comment"># 若尚未登入則執行：npx --yes wrangler login</span></span><br></pre></td></tr></table></figure>
+確認已登入目標 Cloudflare 帳號且具備 <code>workers (write)</code> 與
+<code>workers_scripts (write)</code> 權限。</li>
+<li><strong>步驟 3 — 建置正式版並驗證前端 bundle 指向正確
+Supabase</strong> <figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">npm run build</span><br><span class="line"><span class="variable">$newRef</span> = (<span class="built_in">Get-ChildItem</span> <span class="literal">-Path</span> .output\public\assets <span class="literal">-Filter</span> <span class="string">&quot;*.js&quot;</span> | <span class="built_in">Select-String</span> <span class="literal">-Pattern</span> <span class="string">&quot;&lt;YOUR_SUPABASE_PROJECT_REF&gt;.supabase.co&quot;</span> <span class="literal">-SimpleMatch</span>).Count</span><br><span class="line"><span class="variable">$oldRef</span> = (<span class="built_in">Get-ChildItem</span> <span class="literal">-Path</span> .output\public\assets <span class="literal">-Filter</span> <span class="string">&quot;*.js&quot;</span> | <span class="built_in">Select-String</span> <span class="literal">-Pattern</span> <span class="string">&quot;&lt;LEGACY_SUPABASE_PROJECT_REF&gt;.supabase.co&quot;</span> <span class="literal">-SimpleMatch</span>).Count</span><br><span class="line"><span class="built_in">Write-Host</span> <span class="string">&quot;new: <span class="variable">$newRef</span>, old: <span class="variable">$oldRef</span>&quot;</span></span><br><span class="line"><span class="comment"># 預期：new &gt; 0, old = 0</span></span><br></pre></td></tr></table></figure></li>
+<li><strong>步驟 4 — 執行正式部署</strong> <figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npx <span class="literal">--yes</span> wrangler deploy</span><br></pre></td></tr></table></figure>
+<ul>
+<li>Wrangler 自動偵測 <code>.wrangler/deploy/config.json</code> 並使用
+<code>.output/server/wrangler.json</code>。</li>
+<li>實測結果：成功上傳 116 個 ESModule（gzip 約 908 KiB）與 85
+個靜態資產檔案，Worker 啟動時間僅 <strong>2 ms</strong>，取得正式網址
+<code>https://&lt;YOUR_WORKER_NAME&gt;.&lt;YOUR_SUBDOMAIN&gt;.workers.dev</code>。</li>
+</ul></li>
+<li><strong>步驟 5 — 透過 stdin 安全寫入 Worker 執行期
+Secrets（不在指令或 log 留下明文）</strong> <figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="variable">$map</span> = <span class="selector-tag">@</span>&#123;&#125;</span><br><span class="line"><span class="built_in">Get-Content</span> .env.local | <span class="built_in">ForEach-Object</span> &#123;</span><br><span class="line">  <span class="keyword">if</span> (<span class="variable">$_</span> <span class="operator">-match</span> <span class="string">&#x27;^\s*(SUPABASE_URL|SUPABASE_PUBLISHABLE_KEY|SUPABASE_SERVICE_ROLE_KEY)\s*=\s*&quot;?([^&quot;]+)&quot;?\s*$&#x27;</span>) &#123;</span><br><span class="line">    <span class="variable">$map</span>[<span class="variable">$Matches</span>[<span class="number">1</span>]] = <span class="variable">$Matches</span>[<span class="number">2</span>].Trim()</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="variable">$map</span>[<span class="string">&#x27;PUBLIC_SITE_URL&#x27;</span>] = <span class="string">&#x27;https://&lt;YOUR_WORKER_NAME&gt;.&lt;YOUR_SUBDOMAIN&gt;.workers.dev&#x27;</span></span><br><span class="line">(<span class="variable">$map</span> | <span class="built_in">ConvertTo-Json</span> <span class="literal">-Compress</span>) | npx <span class="literal">--yes</span> wrangler secret bulk</span><br></pre></td></tr></table></figure>
+<ul>
+<li>一次原子寫入 4 組加密
+Secrets（<code>PUBLIC_SITE_URL</code>、<code>SUPABASE_URL</code>、<code>SUPABASE_PUBLISHABLE_KEY</code>、<code>SUPABASE_SERVICE_ROLE_KEY</code>），全程無明文寫入磁碟或命令列參數。</li>
+</ul></li>
+<li><strong>步驟 6 — 正式站 HTTPS 路由健康檢查</strong>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">foreach</span> (<span class="variable">$p</span> <span class="keyword">in</span> <span class="selector-tag">@</span>(<span class="string">&quot;/&quot;</span>, <span class="string">&quot;/collections&quot;</span>, <span class="string">&quot;/auth&quot;</span>, <span class="string">&quot;/admin&quot;</span>)) &#123;</span><br><span class="line">  <span class="variable">$r</span> = <span class="built_in">Invoke-WebRequest</span> <span class="literal">-Uri</span> (<span class="string">&quot;https://&lt;YOUR_WORKER_NAME&gt;.&lt;YOUR_SUBDOMAIN&gt;.workers.dev&quot;</span> + <span class="variable">$p</span>) <span class="literal">-UseBasicParsing</span></span><br><span class="line">  <span class="variable">$title</span> = <span class="keyword">if</span> (<span class="variable">$r</span>.Content <span class="operator">-match</span> <span class="string">&#x27;&lt;title&gt;([^&lt;]+)&lt;/title&gt;&#x27;</span>) &#123; <span class="variable">$Matches</span>[<span class="number">1</span>] &#125; <span class="keyword">else</span> &#123; <span class="string">&#x27;N/A&#x27;</span> &#125;</span><br><span class="line">  <span class="variable">$hasLogo</span> = <span class="variable">$r</span>.Content <span class="operator">-match</span> <span class="string">&#x27;brand-logo-[A-Za-z0-9_-]+\.png&#x27;</span></span><br><span class="line">  <span class="built_in">Write-Host</span> <span class="string">&quot;<span class="variable">$p</span> -&gt; HTTP <span class="variable">$</span>(<span class="variable">$r</span>.StatusCode) | hasLogo=<span class="variable">$hasLogo</span> | title=<span class="variable">$title</span>&quot;</span></span><br><span class="line">&#125;</span><br><span class="line"><span class="comment"># 預期：4 條路由皆回傳 HTTP 200 且 hasLogo=True</span></span><br></pre></td></tr></table></figure></li>
+</ol>
+<hr>
+<h2 id="三完整檔案變更清單">三、完整檔案變更清單</h2>
+<h3 id="新增檔案">新增檔案</h3>
+<ul>
+<li><code>src/lib/firebase.ts</code> — SSR-safe Firebase App 與 Google
+Analytics (GA4) 初始化與事件追蹤</li>
+<li><code>src/test/firebase-analytics.test.ts</code> — Firebase
+Analytics 單元測試</li>
+<li><code>wrangler.jsonc</code> — Cloudflare Workers
+部署、相容性與觀測性設定</li>
+<li><code>src/assets/brand-logo.png</code> — 本地化品牌 LOGO</li>
+<li><code>src/assets/kakuchi/*</code>（16 張 <code>.webp</code> /
+<code>.jpg</code> / <code>.png</code>）— 本地化商品圖片</li>
+<li><code>docs/architecture-and-deployment-journey.md</code> —
+本架構與部署技術手冊</li>
+</ul>
+<h3 id="修改檔案">修改檔案</h3>
+<ul>
+<li><code>src/routes/__root.tsx</code> — 掛載
+<code>FirebaseAnalyticsBridge</code> 自動追蹤換頁</li>
+<li><code>src/routes/auth.tsx</code> — 改接原生 Supabase Google
+OAuth，移除 Lovable OAuth 按鈕</li>
+<li><code>src/components/CheckoutAuthGate.tsx</code> —
+結帳登入頁改接原生 Supabase Google OAuth</li>
+<li><code>src/components/SiteHeader.tsx</code>、<code>src/components/SiteFooter.tsx</code>、<code>src/lib/admin-ops.ts</code>、<code>src/data/kakuchi-products.ts</code>
+— 17 張圖片改為本地靜態模組匯入</li>
+<li><code>src/lib/ecpay.server.ts</code>、<code>src/lib/commerce.functions.ts</code>、<code>src/lib/shipping-email.server.ts</code>
+— 支援 <code>PUBLIC_SITE_URL</code> 環境變數</li>
+</ul>
+<h3 id="移除檔案">移除檔案</h3>
+<ul>
+<li>17 個舊的 <code>src/assets/**/*.asset.json</code></li>
+<li>誤建的 Firebase Hosting
+檔案：<code>public/index.html</code>、<code>firebase.json</code>、<code>.firebaserc</code>、<code>.firebase/</code>、<code>.github/workflows/firebase-hosting-*.yml</code></li>
+</ul>
+<hr>
+<h2 id="四後續維運git-同步與擴充操作-sop">四、後續維運、Git
+同步與擴充操作 SOP</h2>
+<h3 id="step-a確認正式站-google-登入與大眾開放">Step A：確認正式站
+Google 登入與大眾開放</h3>
+<ol type="1">
+<li><strong>Supabase URL Configuration</strong>：
+<ul>
+<li><strong>Site
+URL</strong>：<code>https://&lt;YOUR_WORKER_NAME&gt;.&lt;YOUR_SUBDOMAIN&gt;.workers.dev</code></li>
+<li><strong>Redirect URLs</strong>：包含
+<code>https://&lt;YOUR_WORKER_NAME&gt;.&lt;YOUR_SUBDOMAIN&gt;.workers.dev/**</code>
+與 <code>http://localhost:8080/**</code></li>
+<li>Google Cloud Console Callback
+URL（<code>https://&lt;YOUR_SUPABASE_PROJECT_REF&gt;.supabase.co/auth/v1/callback</code>）<strong>維持不變</strong>。</li>
+</ul></li>
+<li><strong>Google Cloud Console 開放所有顧客登入</strong>：
+<ul>
+<li>進入 <strong>Google Auth Platform →
+Audience（目標對象）</strong>，將狀態從 <code>Testing</code> 按下
+<strong>Publish App（發布應用程式）</strong>，所有一般顧客即可用 Google
+帳號註冊與登入（僅使用基本 <code>email / profile / openid</code>
+權限無須敏感審查）。</li>
+<li><em>(選配)</em> 在 <strong>Branding（品牌設定）</strong>
+填入正式首頁、<code>/privacy</code> 與 <code>/terms</code>。</li>
+</ul></li>
+</ol>
+<h3 id="step-b精準-commit-push-到-github不提交私密檔與工具暫存">Step
+B：精準 Commit &amp; Push 到 GitHub（不提交私密檔與工具暫存）</h3>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">git add package.json package<span class="literal">-lock</span>.json wrangler.jsonc src/ docs/architecture<span class="operator">-and</span><span class="literal">-deployment-journey</span>.md</span><br><span class="line">git status <span class="literal">--short</span> <span class="literal">--cached</span></span><br><span class="line">git commit <span class="literal">-m</span> <span class="string">&quot;feat: integrate Firebase Analytics, native Supabase Google OAuth, local assets, and Cloudflare Workers deploy&quot;</span></span><br><span class="line">git push origin main</span><br></pre></td></tr></table></figure>
+<blockquote>
+<p>確認暫存清單（<code>git status --short --cached</code>）中<strong>絕不包含</strong>
+<code>.env.local</code>、<code>.agents/</code>、<code>.claude/</code> 或
+<code>skills-lock.json</code>。</p>
+</blockquote>
+<h3 id="step-c日常程式碼更新與再部署">Step
+C：日常程式碼更新與再部署</h3>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">npm run build</span><br><span class="line">npx <span class="literal">--yes</span> wrangler deploy</span><br></pre></td></tr></table></figure>
+<h3 id="step-d線上維運常用指令除錯與單一-secret-更新">Step
+D：線上維運常用指令（除錯與單一 Secret 更新）</h3>
+<ul>
+<li><strong>即時查看正式站 Worker Logs / 錯誤追蹤</strong>：
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npx <span class="literal">--yes</span> wrangler tail</span><br></pre></td></tr></table></figure></li>
+<li><strong>更新或新增單一 Secret</strong>（例如日後開通綠界正式金流
+<code>ECPAY_ENV</code>、<code>ECPAY_MERCHANT_ID</code>、<code>ECPAY_HASH_KEY</code>、<code>ECPAY_HASH_IV</code>）：
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npx <span class="literal">--yes</span> wrangler secret put ECPAY_ENV</span><br></pre></td></tr></table></figure></li>
+<li><strong>日後綁定自訂網域（例如
+<code>https://&lt;YOUR_CUSTOM_DOMAIN&gt;</code>）</strong>：
+<ol type="1">
+<li>在 Cloudflare Dashboard → Worker → <strong>Settings → Domains &amp;
+Routes → Add Custom Domain</strong> 綁定網域。</li>
+<li>更新 Worker
+Secret：<code>npx --yes wrangler secret put PUBLIC_SITE_URL</code>（填入新網域）。</li>
+<li>到 Supabase <strong>URL Configuration</strong> 將 Site URL 與
+Redirect URLs 加入新網域（Google Cloud Console Callback URL
+仍無須修改）。</li>
+</ol></li>
+</ul>
+<h3 id="step-e環境變數完整對照表">Step E：環境變數完整對照表</h3>
+<table>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr>
+<th>變數名稱</th>
+<th>使用階段</th>
+<th>放置位置</th>
+<th>備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VITE_SUPABASE_URL</code></td>
+<td>前端建置期</td>
+<td><code>.env.local</code> / Cloudflare Build Variables</td>
+<td>建置時編譯進前端 bundle</td>
+</tr>
+<tr>
+<td><code>VITE_SUPABASE_PUBLISHABLE_KEY</code></td>
+<td>前端建置期</td>
+<td><code>.env.local</code> / Cloudflare Build Variables</td>
+<td>公開金鑰，可放前端</td>
+</tr>
+<tr>
+<td><code>SUPABASE_URL</code></td>
+<td>Worker 執行期</td>
+<td><code>.env.local</code> / Cloudflare Worker Secret</td>
+<td>SSR 與 Server Functions 使用</td>
+</tr>
+<tr>
+<td><code>SUPABASE_PUBLISHABLE_KEY</code></td>
+<td>Worker 執行期</td>
+<td><code>.env.local</code> / Cloudflare Worker Secret</td>
+<td>JWT 驗簽與公開查詢</td>
+</tr>
+<tr>
+<td><code>SUPABASE_SERVICE_ROLE_KEY</code></td>
+<td>Worker 執行期</td>
+<td><code>.env.local</code> / Cloudflare Worker Secret</td>
+<td><strong>最高權限（繞過 RLS），嚴禁進 Git</strong></td>
+</tr>
+<tr>
+<td><code>PUBLIC_SITE_URL</code></td>
+<td>Worker 執行期</td>
+<td>Cloudflare Worker Secret</td>
+<td>綠界回調與通知信正式網域</td>
+</tr>
+<tr>
+<td><code>ECPAY_*</code>（選配）</td>
+<td>Worker 執行期</td>
+<td>Cloudflare Worker Secret</td>
+<td>未設時自動走綠界 Stage 測試環境</td>
+</tr>
+</tbody>
+</table>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Supabase/" rel="tag"># Supabase</a>
+              <a href="/tags/TanStack-Start/" rel="tag"># TanStack Start</a>
+              <a href="/tags/Nitro/" rel="tag"># Nitro</a>
+              <a href="/tags/Cloudflare-Workers/" rel="tag"># Cloudflare Workers</a>
+              <a href="/tags/Firebase-Analytics/" rel="tag"># Firebase Analytics</a>
+              <a href="/tags/SSR/" rel="tag"># SSR</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/12/07/2026/December/Windows-%E9%80%8F%E9%81%8E-PowerShell-%E9%82%84%E5%8E%9F-Supabase-%E8%B3%87%E6%96%99%E5%BA%AB%E5%82%99%E4%BB%BD%E6%AA%94-1/" rel="prev" title="Windows 透過 PowerShell 還原 Supabase 資料庫備份檔">
+                  <i class="fa fa-angle-left"></i> Windows 透過 PowerShell 還原 Supabase 資料庫備份檔
+                </a>
+            </div>
+            <div class="post-nav-item">
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">利醬</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="總字數">543k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="所需總閱讀時間">16:28</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="回到頂端">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<div class="mwg-scroll-progress" aria-hidden="true"></div>
+
+</body>
+</html>

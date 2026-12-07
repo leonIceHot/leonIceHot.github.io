@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
+  <link rel="preload" href="/css/main.css" as="style">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#ffffff">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="在專案遷移、切換測試與正式環境，或是從既有備份重建資料庫時，常會拿到一份 .sql 或 .backup 格式的 PostgreSQL 備份檔。由於 Supabase 後台並未提供直接上傳大型備份檔的圖形化還原介面，在 Windows 環境下最穩定、效率最高的方式，就是透過 PowerShell 搭配官方命令列工具 psql 或 pg_restore 進行還原。本篇整理從零安裝工具、取得正">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Windows 透過 PowerShell 還原 Supabase 資料庫備份檔">
+<meta property="og:url" content="https://leonicehot.github.io/2026/12/07/2026/December/Windows-%E9%80%8F%E9%81%8E-PowerShell-%E9%82%84%E5%8E%9F-Supabase-%E8%B3%87%E6%96%99%E5%BA%AB%E5%82%99%E4%BB%BD%E6%AA%94-1/index.html">
+<meta property="og:site_name" content="利醬の休憩房">
+<meta property="og:description" content="在專案遷移、切換測試與正式環境，或是從既有備份重建資料庫時，常會拿到一份 .sql 或 .backup 格式的 PostgreSQL 備份檔。由於 Supabase 後台並未提供直接上傳大型備份檔的圖形化還原介面，在 Windows 環境下最穩定、效率最高的方式，就是透過 PowerShell 搭配官方命令列工具 psql 或 pg_restore 進行還原。本篇整理從零安裝工具、取得正">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-07T12:12:54.000Z">
+<meta property="article:modified_time" content="2026-12-07T12:30:19.275Z">
+<meta property="article:author" content="利醬">
+<meta property="article:tag" content="Windows">
+<meta property="article:tag" content="Supabase">
+<meta property="article:tag" content="PostgreSQL">
+<meta property="article:tag" content="PowerShell">
+<meta property="article:tag" content="psql">
+<meta property="article:tag" content="pg_restore">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://leonicehot.github.io/2026/12/07/2026/December/Windows-%E9%80%8F%E9%81%8E-PowerShell-%E9%82%84%E5%8E%9F-Supabase-%E8%B3%87%E6%96%99%E5%BA%AB%E5%82%99%E4%BB%BD%E6%AA%94-1/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2026/12/07/2026/December/Windows-%E9%80%8F%E9%81%8E-PowerShell-%E9%82%84%E5%8E%9F-Supabase-%E8%B3%87%E6%96%99%E5%BA%AB%E5%82%99%E4%BB%BD%E6%AA%94-1/","path":"2026/12/07/2026/December/Windows-透過-PowerShell-還原-Supabase-資料庫備份檔-1/","title":"Windows 透過 PowerShell 還原 Supabase 資料庫備份檔"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>Windows 透過 PowerShell 還原 Supabase 資料庫備份檔 | 利醬の休憩房</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"dark"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.1/mermaid.min.js","integrity":"sha256-BmQmdWDS8X2OTbrwELWK366LV6escyWhHHe0XCTU/Hk="}}</script>
+  <script src="/js/third-party/tags/mermaid.js" defer></script>
+
+
+
+
+
+  
+
+
+
+
+<meta name="color-scheme" content="light dark">
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<script type="speculationrules">
+{
+  "prefetch": [
+    {
+      "tag": "blog-prefetch",
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "selector_matches": "[rel~=nofollow]" } },
+          { "not": { "selector_matches": ".do-not-prefetch" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ]
+}
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜尋" role="button">
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">利醬の休憩房</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切換導航欄" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首頁</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分類</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>歸檔</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目錄
+        </li>
+        <li class="sidebar-nav-overview">
+          本站概要
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%82%BA%E4%BB%80%E9%BA%BC%E5%9C%A8-windows-%E9%82%84%E5%8E%9F-supabase-%E5%AE%B9%E6%98%93%E8%B8%A9%E9%9B%B7%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90"><span class="nav-number">1.</span> <span class="nav-text">為什麼在
+Windows 還原 Supabase 容易踩雷？（痛點分析）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9C%A8-windows-powershell-%E5%AE%89%E8%A3%9D-psql-%E8%88%87-pg_restore"><span class="nav-number">2.</span> <span class="nav-text">1. 在 Windows
+PowerShell 安裝 psql 與 pg_restore</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%96%E5%BE%97-supabase-session-pooler-%E9%80%A3%E7%B7%9A%E8%B3%87%E8%A8%8A"><span class="nav-number">3.</span> <span class="nav-text">2. 取得 Supabase Session
+Pooler 連線資訊</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%A2%BA%E8%AA%8D%E7%9C%9F%E5%AF%A6%E6%AA%94%E5%90%8D%E8%88%87%E6%A0%BC%E5%BC%8F%E4%B8%A6%E5%9F%B7%E8%A1%8C%E9%82%84%E5%8E%9F"><span class="nav-number">4.</span> <span class="nav-text">3.
+確認真實檔名與格式並執行還原</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-3-1%E7%A2%BA%E8%AA%8D%E7%9C%9F%E5%AF%A6%E5%89%AF%E6%AA%94%E5%90%8D%E8%88%87%E6%AA%94%E6%A1%88%E5%85%A7%E5%AE%B9%E6%A0%BC%E5%BC%8F"><span class="nav-number">4.1.</span> <span class="nav-text">步驟
+3-1：確認真實副檔名與檔案內容格式</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-3-2%E9%81%B8%E6%93%87%E5%B0%8D%E6%87%89%E6%8C%87%E4%BB%A4%E9%82%84%E5%8E%9F"><span class="nav-number">4.2.</span> <span class="nav-text">步驟 3-2：選擇對應指令還原</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%83%85%E6%B3%81-a%E4%BA%8C%E9%80%B2%E4%BD%8D%E5%A3%93%E7%B8%AE%E6%A0%BC%E5%BC%8F%E5%82%99%E4%BB%BD%E6%AA%94%E4%BD%BF%E7%94%A8-pg_restore"><span class="nav-number">4.2.1.</span> <span class="nav-text">情況
+A：二進位壓縮格式備份檔（使用 pg_restore）</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%83%85%E6%B3%81-b%E7%B4%94%E6%96%87%E5%AD%97-sql-%E5%82%99%E4%BB%BD%E6%AA%94%E4%BD%BF%E7%94%A8-psql"><span class="nav-number">4.2.2.</span> <span class="nav-text">情況 B：純文字 SQL
+備份檔（使用 psql）</span></a></li></ol></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%B8%85%E9%99%A4%E6%9A%AB%E5%AD%98%E5%AF%86%E7%A2%BC%E8%88%87%E9%82%84%E5%8E%9F%E9%A9%97%E6%94%B6"><span class="nav-number">5.</span> <span class="nav-text">4. 清除暫存密碼與還原驗收</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E9%8C%AF%E8%AA%A4%E8%88%87%E6%8E%92%E8%A7%A3%E7%B4%80%E9%8C%84"><span class="nav-number">6.</span> <span class="nav-text">5. 常見錯誤與排解紀錄</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">利醬</p>
+  <div class="site-description" itemprop="description">本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，動手玩科學、品味技術細節，持續探索前沿知識。</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">192</span>
+          <span class="site-state-item-name">文章</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">68</span>
+        <span class="site-state-item-name">分類</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">138</span>
+        <span class="site-state-item-name">標籤</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/leonIceHot" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;leonIceHot" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:chwang128@outlook.com" title="E-Mail → mailto:chwang128@outlook.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://www.cake.me/hj098128" title="Cake → https:&#x2F;&#x2F;www.cake.me&#x2F;hj098128" rel="noopener me" target="_blank"><i class="fa fa-coffee fa-fw"></i>Cake</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://scholar.google.com/citations?user=Wpa0FKAAAAAJ&hl=zh-TW" title="Google Scholar → https:&#x2F;&#x2F;scholar.google.com&#x2F;citations?user&#x3D;Wpa0FKAAAAAJ&amp;hl&#x3D;zh-TW" rel="noopener me" target="_blank"><i class="fa fa-graduation-cap fa-fw"></i>Google Scholar</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://ieeexplore.ieee.org/author/792408471929812" title="IEEE → https:&#x2F;&#x2F;ieeexplore.ieee.org&#x2F;author&#x2F;792408471929812" rel="noopener me" target="_blank"><i class="fa fa-graduation-cap fa-fw"></i>IEEE</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-TW">
+    <link itemprop="mainEntityOfPage" href="https://leonicehot.github.io/2026/12/07/2026/December/Windows-%E9%80%8F%E9%81%8E-PowerShell-%E9%82%84%E5%8E%9F-Supabase-%E8%B3%87%E6%96%99%E5%BA%AB%E5%82%99%E4%BB%BD%E6%AA%94-1/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="利醬">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="利醬の休憩房">
+      <meta itemprop="description" content="本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，動手玩科學、品味技術細節，持續探索前沿知識。">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="Windows 透過 PowerShell 還原 Supabase 資料庫備份檔 | 利醬の休憩房">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          Windows 透過 PowerShell 還原 Supabase 資料庫備份檔
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">發表於</span>
+      
+
+      <time title="創建時間：2026-12-07 20:12:54 / 修改時間：20:30:19" itemprop="dateCreated datePublished" datetime="2026-12-07T20:12:54+08:00">2026-12-07</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分類於</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/" itemprop="url" rel="index"><span itemprop="name">Computer Science</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/Database/" itemprop="url" rel="index"><span itemprop="name">Database</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="文章字數">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">文章字數：</span>
+      <span>3.3k</span>
+    </span>
+    <span class="post-meta-item" title="所需閱讀時間">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
+      <span>6 分鐘</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>在專案遷移、切換測試與正式環境，或是從既有備份重建資料庫時，常會拿到一份
+<code>.sql</code> 或 <code>.backup</code> 格式的 PostgreSQL 備份檔。由於
+Supabase 後台並未提供直接上傳大型備份檔的圖形化還原介面，在 Windows
+環境下最穩定、效率最高的方式，就是透過 PowerShell 搭配官方命令列工具
+<code>psql</code> 或 <code>pg_restore</code>
+進行還原。本篇整理從零安裝工具、取得正確連線參數到實際匯入與排錯的完整實戰流程。</p>
+<span id="more"></span>
+<h2 id="為什麼在-windows-還原-supabase-容易踩雷痛點分析">為什麼在
+Windows 還原 Supabase 容易踩雷？（痛點分析）</h2>
+<p>多數開發者在 Windows 上第一次還原 Supabase
+資料庫時，通常會卡在以下五個關卡：</p>
+<ol type="1">
+<li><strong>Dashboard 無法直接匯入大型備份檔</strong>：Supabase 網頁版的
+SQL Editor 適合執行短查詢，若直接貼上數萬行的備份 SQL
+容易導致瀏覽器卡死或連線逾時，且完全不支援二進位壓縮格式的
+<code>.backup</code> 檔。</li>
+<li><strong>預設直連網址卡在 IPv6 門檻</strong>：Supabase 預設的 Direct
+Connection（<code>db.&lt;project-ref&gt;.supabase.co</code>）僅提供 IPv6
+解析，在多數台灣寬頻或公司內網的純 IPv4
+環境下，直接連線會直接報錯「無法轉譯主機名稱」。</li>
+<li><strong>PowerShell 與 Bash 語法不相容</strong>：網路上多數教學是針對
+macOS / Linux 撰寫（例如
+<code>PGPASSWORD=xxx psql ...</code>），直接貼進 Windows PowerShell
+會觸發語法解析錯誤；若密碼內含
+<code>@</code>、<code>$</code>、<code>!</code>
+等特殊符號，更容易被終端機錯誤拆解。</li>
+<li><strong>副檔名與檔案格式混淆</strong>：Windows
+預設隱藏已知副檔名，容易讓開發者打錯檔名（例如把 <code>.backup</code>
+誤以為是 <code>.backup.sql</code>）；此外，同為 <code>.backup</code>
+副檔名，底層可能是純文字 SQL，也可能是 <code>pg_dump</code>
+匯出的自訂二進位格式，選錯還原工具就會報錯或滿螢幕亂碼。</li>
+<li><strong>直接全庫 <code>--clean</code>
+觸發系統權限衝突</strong>：一般本機還原常習慣加上
+<code>--clean --if-exists</code> 清空舊表，但在 Supabase
+直接對整座資料庫執行會嘗試刪除內建的 <code>auth</code> 與
+<code>storage</code> 結構，進而引發權限錯誤。</li>
+</ol>
+<hr>
+<h2 id="在-windows-powershell-安裝-psql-與-pg_restore">1. 在 Windows
+PowerShell 安裝 <code>psql</code> 與 <code>pg_restore</code></h2>
+<p>使用 Windows 內建的 <code>winget</code> 安裝 PostgreSQL
+命令列工具（會同時包含 <code>psql</code> 與
+<code>pg_restore</code>）：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 查詢可用版本</span></span><br><span class="line">winget search PostgreSQL.PostgreSQL</span><br><span class="line"></span><br><span class="line"><span class="comment"># 安裝指定版本（以 17 為例）</span></span><br><span class="line">winget install <span class="literal">-e</span> <span class="literal">--id</span> PostgreSQL.PostgreSQL.<span class="number">17</span></span><br></pre></td></tr></table></figure>
+<p><em>(若不需要在本機架設資料庫伺服器，安裝精靈中可只勾選
+<strong>Command Line Tools</strong>)</em></p>
+<p>安裝完成後，將 <code>bin</code> 目錄安全地加入使用者環境變數
+<code>PATH</code>（只讀取使用者層級的 <code>Path</code>
+並檢查是否已存在，避免重複寫入系統變數；若版本不同請自行調整路徑中的版本號）：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="variable">$pgBin</span> = <span class="string">&quot;C:\Program Files\PostgreSQL\17\bin&quot;</span></span><br><span class="line"><span class="variable">$userPath</span> = [<span class="type">Environment</span>]::GetEnvironmentVariable(<span class="string">&quot;Path&quot;</span>, <span class="string">&quot;User&quot;</span>)</span><br><span class="line"><span class="keyword">if</span> (<span class="variable">$userPath</span> <span class="operator">-notlike</span> <span class="string">&quot;*<span class="variable">$pgBin</span>*&quot;</span>) &#123;</span><br><span class="line">    [<span class="type">Environment</span>]::SetEnvironmentVariable(<span class="string">&quot;Path&quot;</span>, <span class="string">&quot;<span class="variable">$userPath</span>;<span class="variable">$pgBin</span>&quot;</span>.TrimStart(<span class="string">&#x27;;&#x27;</span>), <span class="string">&quot;User&quot;</span>)</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p><strong>關閉並重新開啟 PowerShell</strong>
+後，輸入以下指令驗證安裝是否成功：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">psql <span class="literal">--version</span></span><br><span class="line">pg_restore <span class="literal">--version</span></span><br></pre></td></tr></table></figure>
+<hr>
+<h2 id="取得-supabase-session-pooler-連線資訊">2. 取得 Supabase Session
+Pooler 連線資訊</h2>
+<p>為了避開 IPv4 無法解析直連網址的問題，請改用支援 IPv4
+且保留完整連線階段狀態的 <strong>Session Pooler</strong>：</p>
+<ol type="1">
+<li>登入 Supabase Dashboard 並進入目標專案。</li>
+<li>點擊頁面上方的 <strong>Connect</strong> 按鈕。</li>
+<li>確認位於 <strong>Connection String</strong> 分頁。</li>
+<li>將 <strong>Method</strong> 下拉選單切換為 <strong>Session
+Pooler</strong>（Port 應為 <code>5432</code>）。</li>
+<li>展開下方參數，記下以下四項資訊：
+<ul>
+<li><strong>Host</strong>：格式如
+<code>aws-1-ap-south-1.pooler.supabase.com</code></li>
+<li><strong>Port</strong>：<code>5432</code></li>
+<li><strong>User</strong>：格式如
+<code>postgres.&lt;project-ref&gt;</code>（注意需包含後方的專案代碼）</li>
+<li><strong>Database</strong>：<code>postgres</code></li>
+</ul></li>
+</ol>
+<blockquote>
+<p><strong>注意</strong>：請勿誤選 <strong>Transaction Pooler（Port
+<code>6543</code>）</strong>。Transaction
+模式不支援部分階段層級指令，執行大型資料表結構還原時容易中斷或失敗。</p>
+</blockquote>
+<hr>
+<h2 id="確認真實檔名與格式並執行還原">3.
+確認真實檔名與格式並執行還原</h2>
+<h3 id="步驟-3-1確認真實副檔名與檔案內容格式">步驟
+3-1：確認真實副檔名與檔案內容格式</h3>
+<p>在執行還原前，先用 PowerShell 確認檔案真實名稱（避免 Windows
+隱藏副檔名造成路徑錯誤），並預覽前 3 行判斷格式：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">Get-ChildItem</span> <span class="string">&quot;D:\&lt;備份檔名&gt;*&quot;</span></span><br><span class="line"><span class="built_in">Get-Content</span> <span class="string">&quot;D:\&lt;備份檔名&gt;.backup&quot;</span> <span class="literal">-TotalCount</span> <span class="number">3</span></span><br></pre></td></tr></table></figure>
+<ul>
+<li>若開頭出現 <code>PGDMP</code> 字樣並伴隨亂碼 → 屬
+<strong><code>pg_dump</code> 自訂二進位格式</strong>，請看【情況
+A】。</li>
+<li>若開頭出現 <code>-- PostgreSQL database dump</code> 或
+<code>SET ...</code> 等可讀語法 → 屬<strong>純文字 SQL
+檔</strong>，請看【情況 B】。</li>
+</ul>
+<blockquote>
+<p><strong>小技巧</strong>：若不確定檔案完整路徑，可在打完指令的檔案參數後，直接從檔案總管將備份檔拖曳進
+PowerShell 視窗，系統會自動補齊正確路徑。</p>
+</blockquote>
+<h3 id="步驟-3-2選擇對應指令還原">步驟 3-2：選擇對應指令還原</h3>
+<p>密碼帶入有兩種方式： -
+<strong>互動輸入（推薦、最安全）</strong>：直接執行指令，待畫面出現
+<code>Password for user ...:</code> 時貼上密碼（畫面不會顯示字元，按
+Enter 即可）。這樣不會將明碼留存在 PowerShell
+歷史紀錄中，也不用擔心特殊符號跳脫問題。 -
+<strong>環境變數帶入（適合重複測試）</strong>：在指令前加上
+<code>$env:PGPASSWORD='&lt;密碼&gt;';</code>（務必使用單引號
+<code>'...'</code> 包覆密碼並以分號 <code>;</code> 分隔指令）。</p>
+<h4 id="情況-a二進位壓縮格式備份檔使用-pg_restore">情況
+A：二進位壓縮格式備份檔（使用 <code>pg_restore</code>）</h4>
+<p>加上 <code>--no-owner --no-privileges</code> 可避免原環境與 Supabase
+之間的資料庫角色權限衝突，<code>-v</code> 則會顯示詳細匯入進度：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># A-1：還原至全新的空資料庫（推薦，不加 --clean）</span></span><br><span class="line">pg_restore <span class="literal">-h</span> &lt;Pooler<span class="literal">-Host</span>&gt; <span class="literal">-p</span> <span class="number">5432</span> <span class="literal">-U</span> postgres.&lt;project<span class="literal">-ref</span>&gt; <span class="literal">-d</span> postgres <span class="literal">--no-owner</span> <span class="literal">--no-privileges</span> <span class="literal">-v</span> <span class="string">&quot;D:\&lt;備份檔名&gt;.backup&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># A-2：目標庫已有舊表需覆蓋重匯（務必加上 -n public 鎖定範圍，避免動到系統 Schema）</span></span><br><span class="line">pg_restore <span class="literal">-h</span> &lt;Pooler<span class="literal">-Host</span>&gt; <span class="literal">-p</span> <span class="number">5432</span> <span class="literal">-U</span> postgres.&lt;project<span class="literal">-ref</span>&gt; <span class="literal">-d</span> postgres <span class="literal">-n</span> public <span class="literal">--clean</span> <span class="literal">--if-exists</span> <span class="literal">--no-owner</span> <span class="literal">--no-privileges</span> <span class="literal">-v</span> <span class="string">&quot;D:\&lt;備份檔名&gt;.backup&quot;</span></span><br></pre></td></tr></table></figure>
+<h4 id="情況-b純文字-sql-備份檔使用-psql">情況 B：純文字 SQL
+備份檔（使用 <code>psql</code>）</h4>
+<p>若前 3 行是可讀的 SQL 語法，使用 <code>pg_restore</code> 會報錯
+<code>input file appears to be a text format dump</code>，請改用
+<code>psql</code>：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 互動輸入密碼（推薦）</span></span><br><span class="line">psql <span class="literal">-h</span> &lt;Pooler<span class="literal">-Host</span>&gt; <span class="literal">-p</span> <span class="number">5432</span> <span class="literal">-U</span> postgres.&lt;project<span class="literal">-ref</span>&gt; <span class="literal">-d</span> postgres <span class="operator">-f</span> <span class="string">&quot;D:\&lt;備份檔名&gt;.backup&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 若需透過單行環境變數帶入密碼</span></span><br><span class="line"><span class="variable">$env:PGPASSWORD</span>=<span class="string">&#x27;&lt;你的資料庫密碼&gt;&#x27;</span>; psql <span class="literal">-h</span> &lt;Pooler<span class="literal">-Host</span>&gt; <span class="literal">-p</span> <span class="number">5432</span> <span class="literal">-U</span> postgres.&lt;project<span class="literal">-ref</span>&gt; <span class="literal">-d</span> postgres <span class="operator">-f</span> <span class="string">&quot;D:\&lt;備份檔名&gt;.backup&quot;</span></span><br></pre></td></tr></table></figure>
+<hr>
+<h2 id="清除暫存密碼與還原驗收">4. 清除暫存密碼與還原驗收</h2>
+<p>若剛才有使用
+<code>$env:PGPASSWORD</code>，還原完成後請立即清除目前視窗的暫存環境變數：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">Remove-Item</span> Env:PGPASSWORD <span class="literal">-ErrorAction</span> SilentlyContinue</span><br></pre></td></tr></table></figure>
+<p><em>(備註：PowerShell 會將手動輸入過的指令寫入本機的
+<code>PSReadLine</code>
+歷史紀錄檔，若在公用電腦以明碼設定過密碼，建議一併檢查並清理
+<code>(Get-PSReadLineOption).HistorySavePath</code>
+對應的文字檔。)</em></p>
+<p>最後回到 Supabase Dashboard 進行三項驗收：</p>
+<ol type="1">
+<li><strong>Table Editor</strong>：重新整理並確認 <code>public</code>
+schema 下的資料表結構與資料筆數是否齊全。</li>
+<li><strong>Authentication → Policies</strong>：確認 Row Level
+Security（RLS）規則是否已正確還原，避免前端讀寫被擋。</li>
+<li><strong>Database → Functions /
+Triggers</strong>：若原專案有自訂函式或觸發器，確認是否已成功建立。</li>
+</ol>
+<hr>
+<h2 id="常見錯誤與排解紀錄">5. 常見錯誤與排解紀錄</h2>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th>錯誤訊息 / 狀況</th>
+<th>原因</th>
+<th>解決方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>無法將主機名稱 "postgres:密碼@..." 轉譯成位址</code></td>
+<td><code>-h</code> 參數誤貼入整段含帳號密碼的連線字串</td>
+<td><code>-h</code> 僅放主機網址；若想直接用整段 URI 連線，可改用
+<code>psql "postgresql://..."</code></td>
+</tr>
+<tr>
+<td><code>無法將主機名稱 "db.xxx.supabase.co" 轉譯成位址</code></td>
+<td>本機為 IPv4 網路，無法解析直連的 IPv6 位址</td>
+<td>改用 <strong>Session Pooler</strong> 的 Host 與
+<code>postgres.&lt;project-ref&gt;</code> 帳號</td>
+</tr>
+<tr>
+<td><code>運算式或陳述式中有未預期的 'psql' 語彙基元</code></td>
+<td>PowerShell 不支援 Bash 風格的單行環境變數寫法</td>
+<td>在 <code>$env:PGPASSWORD='...'</code> 與 <code>psql</code>
+之間加上分號 <code>;</code>，或直接改為互動輸入密碼</td>
+</tr>
+<tr>
+<td><code>No such file or directory</code></td>
+<td>路徑拼錯，或 Windows 隱藏副檔名（例如實際為 <code>.backup</code>
+而非 <code>.backup.sql</code>）</td>
+<td>用 <code>Get-ChildItem D:\</code> 查看真實檔名，或直接將檔案拖曳進
+PowerShell 視窗</td>
+</tr>
+<tr>
+<td><code>input file appears to be a text format dump</code></td>
+<td>對純文字 SQL 檔使用了 <code>pg_restore</code></td>
+<td>改用 <code>psql -f</code> 執行還原</td>
+</tr>
+<tr>
+<td>執行 <code>psql</code> 出現大量亂碼或
+<code>invalid command</code></td>
+<td>備份檔其實是 <code>pg_dump</code> 匯出的二進位自訂格式</td>
+<td>用 <code>Get-Content -TotalCount 3</code> 確認開頭為
+<code>PGDMP</code>，並改用 <code>pg_restore</code></td>
+</tr>
+<tr>
+<td>匯入時出現 <code>auth</code> / <code>storage</code> 相關權限錯誤或
+<code>already exists</code> 警告</td>
+<td>備份檔包含 Supabase 系統內建 schema，或誤用了全庫
+<code>--clean</code></td>
+<td>移除 <code>--clean</code>（或加上 <code>-n public</code>
+鎖定範圍）；只要 <code>public</code> schema 下的資料表與 RLS
+政策完整即可</td>
+</tr>
+</tbody>
+</table>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Windows/" rel="tag"># Windows</a>
+              <a href="/tags/Supabase/" rel="tag"># Supabase</a>
+              <a href="/tags/PostgreSQL/" rel="tag"># PostgreSQL</a>
+              <a href="/tags/PowerShell/" rel="tag"># PowerShell</a>
+              <a href="/tags/psql/" rel="tag"># psql</a>
+              <a href="/tags/pg-restore/" rel="tag"># pg_restore</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/12/06/2026/December/%E7%A4%A6%E6%B1%A0%E4%B8%AD%E8%BD%89%E6%89%8B%E7%BA%8C%E8%B2%BB%E5%88%86%E6%9E%90/" rel="prev" title="礦池中轉手續費分析：Kryptex 自動換匯與 MAX 交易所出金成本實測">
+                  <i class="fa fa-angle-left"></i> 礦池中轉手續費分析：Kryptex 自動換匯與 MAX 交易所出金成本實測
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2026/12/08/2026/December/%E6%96%BC-TanStack-Start-%E8%88%87-Nitro-%E7%9A%84%E7%8F%BE%E4%BB%A3%E5%85%A8%E7%AB%AF%E9%9B%BB%E5%95%86%E5%B9%B3%E5%8F%B0-1/" rel="next" title="基於 TanStack Start 與 Nitro 的現代全端電商平台：從零代碼原型到獨立邊緣架構的遷移實錄">
+                  基於 TanStack Start 與 Nitro 的現代全端電商平台：從零代碼原型到獨立邊緣架構的遷移實錄 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">利醬</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="總字數">543k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="所需總閱讀時間">16:28</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="回到頂端">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<div class="mwg-scroll-progress" aria-hidden="true"></div>
+
+</body>
+</html>
