@@ -21,22 +21,23 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="紀錄全端電商平台六大模組擴充實戰，涵蓋 Zero-Migration 雲端設定架構、前後端一致促銷計價、SEO&#x2F;GA4 成長、RMA 售後協作與 Cloudflare Workers 邊緣安全強化。">
+    <meta name="description" content="紀錄全端電商平台十大模組擴充實戰，涵蓋 Zero-Migration 雲端設定架構、前後端一致促銷計價、VIP 忠誠與 AI 導購、高單價家電檢核工具、RMA 售後協作與 Cloudflare Workers 邊緣安全強化。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="全端電商平台功能擴充實戰：從 Zero-Migration 架構到邊緣安全強化">
 <meta property="og:url" content="https://leonicehot.github.io/2026/12/08/2026/December/%E5%85%A8%E7%AB%AF%E9%9B%BB%E5%95%86%E5%B9%B3%E5%8F%B0%E5%8A%9F%E8%83%BD%E6%93%B4%E5%85%85/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="紀錄全端電商平台六大模組擴充實戰，涵蓋 Zero-Migration 雲端設定架構、前後端一致促銷計價、SEO&#x2F;GA4 成長、RMA 售後協作與 Cloudflare Workers 邊緣安全強化。">
+<meta property="og:description" content="紀錄全端電商平台十大模組擴充實戰，涵蓋 Zero-Migration 雲端設定架構、前後端一致促銷計價、VIP 忠誠與 AI 導購、高單價家電檢核工具、RMA 售後協作與 Cloudflare Workers 邊緣安全強化。">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-08T10:09:56.000Z">
-<meta property="article:modified_time" content="2026-12-08T10:13:26.123Z">
+<meta property="article:modified_time" content="2026-12-08T11:48:40.938Z">
 <meta property="article:author" content="利醬">
-<meta property="article:tag" content="Supabase">
-<meta property="article:tag" content="TanStack Start">
-<meta property="article:tag" content="Cloudflare Workers">
 <meta property="article:tag" content="Full-Stack">
 <meta property="article:tag" content="E-Commerce">
+<meta property="article:tag" content="TanStack Start">
+<meta property="article:tag" content="Cloudflare Workers">
+<meta property="article:tag" content="Supabase">
 <meta property="article:tag" content="Web Security">
+<meta property="article:tag" content="PWA">
 <meta name="twitter:card" content="summary">
 
 
@@ -152,25 +153,39 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E7%82%BA%E4%BB%80%E9%BA%BC%E9%9C%80%E8%A6%81%E9%80%99%E6%AC%A1%E5%85%A8%E9%9D%A2%E6%93%B4%E5%85%85"><span class="nav-number">1.</span> <span class="nav-text">痛點分析：為什麼需要這次全面擴充？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E5%8A%9F%E8%83%BD%E6%93%B4%E5%85%85%E7%B8%BD%E8%A6%BD%E8%88%87%E6%9E%B6%E6%A7%8B%E8%A8%AD%E8%A8%88%E5%8E%9F%E5%89%87"><span class="nav-number">2.</span> <span class="nav-text">一、功能擴充總覽與架構設計原則</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%85%AD%E5%A4%A7%E5%8D%87%E7%B4%9A%E6%A8%A1%E7%B5%84%E7%B8%BD%E8%A6%BD"><span class="nav-number">2.1.</span> <span class="nav-text">1.1 六大升級模組總覽</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%9B%B6%E7%B5%90%E6%A7%8B%E9%81%B7%E7%A7%BBzero-migration%E9%9B%B2%E7%AB%AF%E8%A8%AD%E5%AE%9A%E6%9E%B6%E6%A7%8B"><span class="nav-number">2.2.</span> <span class="nav-text">1.2
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E7%82%BA%E4%BB%80%E9%BA%BC%E9%9C%80%E8%A6%81%E9%80%99%E5%8D%81%E5%80%8B%E9%9A%8E%E6%AE%B5%E7%9A%84%E5%85%A8%E9%9D%A2%E6%93%B4%E5%85%85"><span class="nav-number">1.</span> <span class="nav-text">痛點分析：為什麼需要這十個階段的全面擴充？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E5%8A%9F%E8%83%BD%E6%93%B4%E5%85%85%E7%B8%BD%E8%A6%BD%E8%88%87%E6%9E%B6%E6%A7%8B%E8%A8%AD%E8%A8%88%E5%8E%9F%E5%89%87"><span class="nav-number">2.</span> <span class="nav-text">一、功能擴充總覽與架構設計原則</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8D%81%E5%A4%A7%E5%8D%87%E7%B4%9A%E6%A8%A1%E7%B5%84%E7%B8%BD%E8%A6%BD"><span class="nav-number">2.1.</span> <span class="nav-text">1.1 十大升級模組總覽</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%9B%B6%E7%B5%90%E6%A7%8B%E9%81%B7%E7%A7%BBzero-migration%E9%9B%B2%E7%AB%AF%E8%A8%AD%E5%AE%9A%E6%9E%B6%E6%A7%8B"><span class="nav-number">2.2.</span> <span class="nav-text">1.2
 零結構遷移（Zero-Migration）雲端設定架構</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E5%BE%8C%E5%8F%B0%E7%8F%BE%E4%BB%A3%E5%8C%96%E5%B7%A5%E4%BD%9C%E5%8F%B0"><span class="nav-number">3.</span> <span class="nav-text">二、後台現代化工作台</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%87%9F%E9%81%8B%E7%B8%BD%E8%A6%BD%E5%84%80%E8%A1%A8%E6%9D%BF%E5%9C%96%E8%A1%A8dashboard-analytics"><span class="nav-number">3.1.</span> <span class="nav-text">2.1
 營運總覽儀表板圖表（Dashboard Analytics）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%85%A8%E5%9F%9F-ctrlk-k-%E6%8C%87%E4%BB%A4%E9%9D%A2%E6%9D%BF"><span class="nav-number">3.2.</span> <span class="nav-text">2.2 全域 Ctrl+K &#x2F;
 ⌘K 指令面板</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9C%83%E5%93%A1-crm-%E5%AE%A2%E6%88%B6%E7%AE%A1%E7%90%86%E5%88%86%E9%A0%81"><span class="nav-number">3.3.</span> <span class="nav-text">2.3 會員 CRM 客戶管理分頁</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%89%E6%96%B9%E7%89%A9%E6%B5%81%E5%AF%84%E4%BB%B6%E4%BA%BA%E8%A8%AD%E5%AE%9A%E5%A4%96%E9%83%A8%E5%8C%96"><span class="nav-number">3.4.</span> <span class="nav-text">2.4 第三方物流寄件人設定外部化</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E8%A1%8C%E9%8A%B7%E8%88%87%E4%BF%83%E9%8A%B7%E5%BC%95%E6%93%8E"><span class="nav-number">4.</span> <span class="nav-text">三、行銷與促銷引擎</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8A%98%E6%89%A3%E7%A2%BC%E5%BC%95%E6%93%8Ecoupons"><span class="nav-number">4.1.</span> <span class="nav-text">3.1 折扣碼引擎（Coupons）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%A6%96%E9%A0%81%E8%BC%AA%E6%92%AD-banner-%E8%88%87%E9%A0%82%E9%83%A8%E5%85%AC%E5%91%8A%E6%AC%84-cms"><span class="nav-number">4.2.</span> <span class="nav-text">3.2 首頁輪播 Banner
 與頂部公告欄 CMS</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%99%90%E6%99%82%E7%89%B9%E6%83%A0%E5%80%92%E6%95%B8flash-sale-%E4%B8%BB%E6%A9%9F%E8%80%97%E6%9D%90%E7%B5%84%E5%90%88%E5%84%AA%E6%83%A0bundle"><span class="nav-number">4.3.</span> <span class="nav-text">3.3
-限時特惠倒數（Flash Sale）＋ 主機＋耗材組合優惠（Bundle）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E5%89%8D%E5%8F%B0%E8%BD%89%E6%8F%9B%E7%8E%87%E8%88%87-seo-%E6%88%90%E9%95%B7%E6%A8%A1%E7%B5%84"><span class="nav-number">5.</span> <span class="nav-text">四、前台轉換率與 SEO 成長模組</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%B6%E9%9B%BB%E5%A4%9A%E6%AC%BE%E4%B8%A6%E6%8E%92%E8%A6%8F%E6%A0%BC%E6%AF%94%E8%BC%83%E6%9C%80%E5%A4%9A-4-%E6%AC%BE"><span class="nav-number">5.1.</span> <span class="nav-text">4.1 家電多款並排規格比較（最多 4
+限時特惠倒數（Flash Sale）＋ 主機＋耗材組合優惠（Bundle）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9C%83%E5%93%A1-vip-%E5%88%86%E7%B4%9A%E5%88%B6%E5%BA%A6%E8%88%87%E6%B6%88%E8%B2%BB%E7%A9%8D%E9%BB%9E%E6%8A%98%E6%8A%B5"><span class="nav-number">4.4.</span> <span class="nav-text">3.4 會員 VIP
+分級制度與消費積點折抵</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8E%A8%E8%96%A6%E5%A5%BD%E5%8F%8B%E5%88%86%E6%BD%A4%E7%A2%BCmember-referral"><span class="nav-number">4.5.</span> <span class="nav-text">3.5 推薦好友分潤碼（Member
+Referral）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E5%89%8D%E5%8F%B0%E8%BD%89%E6%8F%9B%E7%8E%87%E8%88%87-seo-%E6%88%90%E9%95%B7%E6%A8%A1%E7%B5%84"><span class="nav-number">5.</span> <span class="nav-text">四、前台轉換率與 SEO 成長模組</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%B6%E9%9B%BB%E5%A4%9A%E6%AC%BE%E4%B8%A6%E6%8E%92%E8%A6%8F%E6%A0%BC%E6%AF%94%E8%BC%83%E6%9C%80%E5%A4%9A-4-%E6%AC%BE"><span class="nav-number">5.1.</span> <span class="nav-text">4.1 家電多款並排規格比較（最多 4
 款）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#seo-%E7%B5%90%E6%A7%8B%E5%8C%96%E8%B3%87%E6%96%99json-ld%E8%88%87%E5%8B%95%E6%85%8B-sitemap.xml"><span class="nav-number">5.2.</span> <span class="nav-text">4.2 SEO
 結構化資料（JSON-LD）與動態 &#x2F;sitemap.xml</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9C%80%E8%BF%91%E7%80%8F%E8%A6%BD%E7%B4%80%E9%8C%84-%E5%90%8C%E5%93%81%E7%89%8C%E7%9B%B8%E4%BC%BC%E6%8E%A8%E8%96%A6"><span class="nav-number">5.3.</span> <span class="nav-text">4.3 最近瀏覽紀錄 ＋
 同品牌／相似推薦</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B3%BC%E7%89%A9%E8%BB%8A%E5%85%8D%E9%81%8B%E9%80%B2%E5%BA%A6%E6%A2%9D%E8%88%87%E8%80%97%E6%9D%90%E5%8A%A0%E8%B3%BC%E5%BB%BA%E8%AD%B0"><span class="nav-number">5.4.</span> <span class="nav-text">4.4
 購物車免運進度條與耗材加購建議</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#ga4-%E5%AE%8C%E6%95%B4%E9%9B%BB%E5%95%86%E6%BC%8F%E6%96%97%E4%BA%8B%E4%BB%B6%E8%BF%BD%E8%B9%A4"><span class="nav-number">5.5.</span> <span class="nav-text">4.5 GA4 完整電商漏斗事件追蹤</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%BC%BA%E8%B2%A8%E8%A3%9C%E8%B2%A8%E9%80%9A%E7%9F%A5%E7%99%BB%E8%A8%98%E8%88%87%E9%9C%80%E6%B1%82%E7%86%B1%E5%BA%A6%E7%B5%B1%E8%A8%88"><span class="nav-number">5.6.</span> <span class="nav-text">4.6
-缺貨補貨通知登記與需求熱度統計</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E5%94%AE%E5%BE%8C%E6%9C%8D%E5%8B%99%E5%AE%A2%E6%9C%8D%E8%88%87%E7%87%9F%E9%81%8B%E5%8D%94%E4%BD%9C"><span class="nav-number">6.</span> <span class="nav-text">五、售後服務、客服與營運協作</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%95%86%E5%93%81%E5%95%8F%E7%AD%94qa%E8%88%87%E9%A1%A7%E5%AE%A2%E8%A9%95%E5%83%B9%E5%AF%A9%E6%A0%B8%E4%B8%AD%E5%BF%83"><span class="nav-number">6.1.</span> <span class="nav-text">5.1
+缺貨補貨通知登記與需求熱度統計</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%81%B8%E8%B3%BC%E6%8C%87%E5%8D%97%E9%96%8B%E7%AE%B1%E8%AA%8C-cmsguides-%E6%96%87%E5%85%A7%E5%95%86%E5%93%81%E5%8D%A1%E7%9B%B4%E8%B3%BC"><span class="nav-number">5.7.</span> <span class="nav-text">4.7 選購指南／開箱誌
+CMS（&#x2F;guides）＋ 文內商品卡直購</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%85%A8%E7%AB%99%E6%B5%AE%E5%8B%95ai-%E5%B0%8E%E8%B3%BC%E8%88%87%E8%A8%82%E5%96%AE%E5%AE%A2%E6%9C%8D%E5%B0%8F%E5%B9%AB%E6%89%8B"><span class="nav-number">5.8.</span> <span class="nav-text">4.8 全站浮動「AI
+導購與訂單客服小幫手」</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%80%81%E7%A6%AE%E5%8A%A0%E5%80%BC%E6%97%A5%E5%BC%8F%E7%A6%AE%E5%93%81%E5%8C%85%E8%A3%9D%E5%AE%A2%E8%A3%BD%E7%A5%9D%E7%A6%8F%E8%B3%80%E5%8D%A1%E8%88%87%E5%88%B0%E8%B2%A8%E6%97%A5%E9%A0%90%E4%BC%B0"><span class="nav-number">5.9.</span> <span class="nav-text">4.9
+送禮加值：「日式禮品包裝＋客製祝福賀卡」與到貨日預估</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BF%A1%E7%94%A8%E5%8D%A1%E5%88%86%E6%9C%9F-0-%E5%88%A9%E7%8E%87%E8%A9%A6%E7%AE%97-%E4%BC%81%E6%A5%AD%E5%A4%A7%E5%AE%97%E6%8E%A1%E8%B3%BC%E8%A9%A2%E5%83%B9b2b"><span class="nav-number">5.10.</span> <span class="nav-text">4.10 信用卡分期 0
+利率試算 ＋ 企業大宗採購詢價（&#x2F;b2b）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#v-%E7%93%A6%E6%95%B8%E8%B2%A0%E8%BC%89%E6%B5%81%E7%90%86%E5%8F%B0%E6%95%A3%E7%86%B1%E5%B0%BA%E5%AF%B8%E6%AA%A2%E6%A0%B8%E5%99%A8tools"><span class="nav-number">5.11.</span> <span class="nav-text">4.11 110V
+瓦數負載＆流理台散熱尺寸檢核器（&#x2F;tools）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%85%8D%E7%99%BB%E5%85%A5%E5%BF%AB%E9%80%9F%E6%9F%A5%E5%96%AEtrack-orderpwa-%E8%A1%8C%E5%8B%95%E5%AE%89%E8%A3%9D%E8%88%87%E9%A6%96%E8%A8%AA%E9%A0%98%E5%88%B8%E5%BD%88%E7%AA%97"><span class="nav-number">5.12.</span> <span class="nav-text">4.12
+免登入快速查單（&#x2F;track-order）、PWA
+行動安裝與首訪領券彈窗</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9B%AC%E5%9C%96%E5%AF%A6%E6%8B%8D%E8%A9%95%E5%83%B9%E8%B4%88%E9%BB%9E-%E6%9C%83%E5%93%A1%E8%80%97%E6%9D%90%E6%9B%B4%E6%8F%9B%E9%80%B1%E6%9C%9F%E6%8F%90%E9%86%92"><span class="nav-number">5.13.</span> <span class="nav-text">4.13 曬圖實拍評價贈點 ＋
+會員耗材更換週期提醒</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%9F%BF%E6%87%89%E5%BC%8F%E5%B0%8E%E8%A6%BD%E5%88%97%E8%B3%87%E8%A8%8A%E6%9E%B6%E6%A7%8B%E6%9C%80%E4%BD%B3%E5%8C%96"><span class="nav-number">5.14.</span> <span class="nav-text">4.14 響應式導覽列資訊架構最佳化</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E5%94%AE%E5%BE%8C%E6%9C%8D%E5%8B%99%E5%AE%A2%E6%9C%8D%E8%88%87%E7%87%9F%E9%81%8B%E5%8D%94%E4%BD%9C"><span class="nav-number">6.</span> <span class="nav-text">五、售後服務、客服與營運協作</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%95%86%E5%93%81%E5%95%8F%E7%AD%94qa%E8%88%87%E9%A1%A7%E5%AE%A2%E8%A9%95%E5%83%B9%E5%AF%A9%E6%A0%B8%E4%B8%AD%E5%BF%83"><span class="nav-number">6.1.</span> <span class="nav-text">5.1
 商品問答（Q&amp;A）與顧客評價審核中心</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%A8%82%E5%96%AE%E9%80%B2%E9%9A%8E%E7%AF%A9%E9%81%B8%E8%88%87%E6%89%B9%E6%AC%A1-a4-%E8%A3%9D%E7%AE%B1%E5%96%AE%E5%88%97%E5%8D%B0"><span class="nav-number">6.2.</span> <span class="nav-text">5.2 訂單進階篩選與批次 A4
 裝箱單列印</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#rma-%E9%80%80%E6%8F%9B%E8%B2%A8%E8%88%87%E4%BF%9D%E5%9B%BA%E7%B6%AD%E4%BF%AE%E5%B7%A5%E5%96%AE%E7%B3%BB%E7%B5%B1"><span class="nav-number">6.3.</span> <span class="nav-text">5.3 RMA
 退換貨與保固維修工單系統</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%A8%82%E5%96%AE%E5%85%A7%E9%83%A8%E5%8D%94%E4%BD%9C%E5%82%99%E8%A8%BB%E8%88%87%E7%B3%BB%E7%B5%B1%E6%93%8D%E4%BD%9C%E6%99%82%E9%96%93%E8%BB%B8"><span class="nav-number">6.4.</span> <span class="nav-text">5.4
-訂單內部協作備註與系統操作時間軸</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E6%B1%BA%E7%AD%96%E5%A0%B1%E8%A1%A8%E5%8D%B3%E6%99%82%E6%8E%A8%E6%92%AD%E8%88%87%E6%AC%8A%E9%99%90%E6%B2%BB%E7%90%86"><span class="nav-number">7.</span> <span class="nav-text">六、決策報表、即時推播與權限治理</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%86%B1%E9%8A%B7%E5%95%86%E5%93%81%E6%8E%92%E8%A1%8Ctop-10%E5%93%81%E7%89%8C%E4%BD%94%E6%AF%94%E6%AF%9B%E5%88%A9%E5%88%86%E6%9E%90%E8%88%87%E6%9C%88%E7%B5%90-csv-%E5%8C%AF%E5%87%BA"><span class="nav-number">7.1.</span> <span class="nav-text">6.1
+訂單內部協作備註與系統操作時間軸</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%95%B8%E4%BD%8D%E4%BF%9D%E5%9B%BA%E5%8D%A1%E8%88%87%E5%95%86%E5%93%81%E5%BA%8F%E8%99%9Fsn%E7%99%BB%E9%8C%84"><span class="nav-number">6.5.</span> <span class="nav-text">5.5
+數位保固卡與商品序號（S&#x2F;N）登錄</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E6%B1%BA%E7%AD%96%E5%A0%B1%E8%A1%A8%E5%8D%B3%E6%99%82%E6%8E%A8%E6%92%AD%E8%88%87%E6%AC%8A%E9%99%90%E6%B2%BB%E7%90%86"><span class="nav-number">7.</span> <span class="nav-text">六、決策報表、即時推播與權限治理</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%86%B1%E9%8A%B7%E5%95%86%E5%93%81%E6%8E%92%E8%A1%8Ctop-10%E5%93%81%E7%89%8C%E4%BD%94%E6%AF%94%E6%AF%9B%E5%88%A9%E5%88%86%E6%9E%90%E8%88%87%E6%9C%88%E7%B5%90-csv-%E5%8C%AF%E5%87%BA"><span class="nav-number">7.1.</span> <span class="nav-text">6.1
 熱銷商品排行（Top 10）、品牌佔比、毛利分析與月結 CSV 匯出</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8D%B3%E6%99%82%E7%87%9F%E9%81%8B%E9%80%9A%E7%9F%A5%E6%8E%A8%E6%92%ADdiscord-slack-generic-webhook-line-messaging-api"><span class="nav-number">7.2.</span> <span class="nav-text">6.2
 即時營運通知推播（Discord &#x2F; Slack &#x2F; Generic Webhook ＋ LINE Messaging
 API）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%BE%8C%E5%8F%B0%E7%AE%A1%E7%90%86%E5%93%A1%E6%AC%8A%E9%99%90%E7%AE%A1%E7%90%86admin-rbac"><span class="nav-number">7.3.</span> <span class="nav-text">6.3 後台管理員權限管理（Admin
-RBAC）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E9%82%8A%E7%B7%A3%E5%AE%89%E5%85%A8%E5%BC%B7%E5%8C%96%E8%88%87-zero-trust-waf-%E9%98%B2%E8%AD%B7%E6%9E%B6%E6%A7%8B"><span class="nav-number">8.</span> <span class="nav-text">七、邊緣安全強化與
+RBAC）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%95%86%E5%93%81%E5%BA%AB%E5%AD%98%E6%89%B9%E6%AC%A1-csv-%E5%8C%AF%E5%85%A5%E5%8C%AF%E5%87%BA"><span class="nav-number">7.4.</span> <span class="nav-text">6.4 商品／庫存批次 CSV 匯入匯出</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A3%84%E5%96%AE%E6%8C%BD%E5%9B%9E%E5%90%8D%E5%96%AE-%E7%AB%99%E5%85%A7%E6%90%9C%E5%B0%8B%E7%84%A1%E7%B5%90%E6%9E%9C%E7%86%B1%E8%A9%9E%E9%81%B8%E5%93%81%E9%9B%B7%E9%81%94"><span class="nav-number">7.5.</span> <span class="nav-text">6.5 棄單挽回名單 ＋
+站內搜尋無結果熱詞選品雷達</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%97%A5%E5%B9%A3%E6%8E%A1%E8%B3%BC%E8%90%BD%E5%9C%B0%E6%88%90%E6%9C%AC%E8%A9%A6%E7%AE%97%E5%99%A8jpy-twd"><span class="nav-number">7.6.</span> <span class="nav-text">6.6 日幣採購落地成本試算器（JPY →
+TWD）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8F%96%E6%B6%88%E9%80%80%E6%AC%BE%E5%96%AE%E4%B8%80%E9%8D%B5%E5%9B%9E%E8%A3%9C%E5%BA%AB%E5%AD%98%E8%88%87%E9%80%80%E9%82%84-vip-%E9%BB%9E%E6%95%B8-%E4%BF%83%E9%8A%B7%E6%AA%94%E6%9C%9F%E6%9C%88%E6%9B%86"><span class="nav-number">7.7.</span> <span class="nav-text">6.7
+取消／退款單一鍵回補庫存與退還 VIP 點數 ＋ 促銷檔期月曆</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E9%82%8A%E7%B7%A3%E5%AE%89%E5%85%A8%E5%BC%B7%E5%8C%96%E8%88%87-zero-trust-waf-%E9%98%B2%E8%AD%B7%E6%9E%B6%E6%A7%8B"><span class="nav-number">8.</span> <span class="nav-text">七、邊緣安全強化與
 Zero Trust &#x2F; WAF 防護架構</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#cloudflare-workers-%E9%82%8A%E7%B7%A3%E9%98%B2%E8%AD%B7%E5%B1%A4"><span class="nav-number">8.1.</span> <span class="nav-text">7.1 Cloudflare Workers
 邊緣防護層</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#zero-trust-access-%E9%9B%99%E9%87%8D%E9%A9%97%E8%AD%89defense-in-depth"><span class="nav-number">8.2.</span> <span class="nav-text">7.2 Zero Trust
 Access 雙重驗證（Defense-in-Depth）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AB%E8%87%AA%E5%8B%95%E5%8C%96%E5%93%81%E8%B3%AA%E9%A9%97%E8%AD%89%E6%91%98%E8%A6%81"><span class="nav-number">9.</span> <span class="nav-text">八、自動化品質驗證摘要</span></a></li></ol></div>
@@ -197,7 +212,7 @@ Access 雙重驗證（Defense-in-Depth）</span></a></li></ol></li><li class="na
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">151</span>
+        <span class="site-state-item-count">152</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -255,7 +270,7 @@ Access 雙重驗證（Defense-in-Depth）</span></a></li></ol></li><li class="na
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
       <meta itemprop="name" content="全端電商平台功能擴充實戰：從 Zero-Migration 架構到邊緣安全強化 | 利醬の休憩房">
-      <meta itemprop="description" content="">
+      <meta itemprop="description" content="紀錄全端電商平台十大模組擴充實戰，涵蓋 Zero-Migration 雲端設定架構、前後端一致促銷計價、VIP 忠誠與 AI 導購、高單價家電檢核工具、RMA 售後協作與 Cloudflare Workers 邊緣安全強化。">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
@@ -271,7 +286,7 @@ Access 雙重驗證（Defense-in-Depth）</span></a></li></ol></li><li class="na
       <span class="post-meta-item-text">發表於</span>
       
 
-      <time title="創建時間：2026-12-08 18:09:56 / 修改時間：18:13:26" itemprop="dateCreated datePublished" datetime="2026-12-08T18:09:56+08:00">2026-12-08</time>
+      <time title="創建時間：2026-12-08 18:09:56 / 修改時間：19:48:40" itemprop="dateCreated datePublished" datetime="2026-12-08T18:09:56+08:00">2026-12-08</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -294,57 +309,64 @@ Access 雙重驗證（Defense-in-Depth）</span></a></li></ol></li><li class="na
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>6.9k</span>
+      <span>10k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>13 分鐘</span>
+      <span>19 分鐘</span>
     </span>
 </div>
 
+            <div class="post-description">紀錄全端電商平台十大模組擴充實戰，涵蓋 Zero-Migration 雲端設定架構、前後端一致促銷計價、VIP 忠誠與 AI 導購、高單價家電檢核工具、RMA 售後協作與 Cloudflare Workers 邊緣安全強化。</div>
         </div>
       </header>
 
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>紀錄全端電商平台六大模組擴充實戰，涵蓋 Zero-Migration
-雲端設定架構、前後端一致促銷計價、SEO/GA4 成長、RMA 售後協作與
-Cloudflare Workers 邊緣安全強化。</p>
+    <div class="post-body" itemprop="articleBody"><p>電商平台在完成 MVP
+上線後，真正的挑戰往往才剛開始。隨著商品數增加、行銷活動變頻繁，以及實際訂單與客服案件湧入，原本單純的「上架、結帳、出貨」流程很快就會遇到瓶頸：營運團隊需要更直覺的後台、報表與跨國採購工具；行銷端需要靈活的折扣、限時特惠與
+VIP
+留存機制；前台需要解決高單價家電的購買猶豫並提升自然搜尋轉換；而網站對外暴露的面積變大後，邊緣安全與資安防護也成了不能妥協的底線。</p>
+<p>這篇文章紀錄了一次涵蓋<strong>十大階段</strong>的全端電商平台功能擴充實作，分享如何在<strong>不動到核心關聯式資料庫
+Schema（Zero-Migration）</strong>的前提下，完成從後台工作台、促銷與會員忠誠引擎、內容
+SEO 與 AI 導購、高單價檢核工具、售後協作到 Cloudflare Workers
+邊緣防禦的完整升級。</p>
 <span id="more"></span>
-<hr>
-<p>電商平台在完成 MVP
-上線後，真正的挑戰往往才剛開始。隨著商品數增加、行銷活動變頻繁，以及實際訂單與客服案件湧入，原本單純的「上架、結帳、出貨」流程很快就會遇到瓶頸：營運團隊需要更直覺的後台與報表、行銷端需要靈活的折扣與限時特惠、前台需要提升自然搜尋與轉換率，而網站對外暴露的面積變大後，邊緣安全與資安防護也成了不能妥協的底線。</p>
-<p>這篇文章紀錄了一次涵蓋六大階段的全端電商平台功能擴充實作，分享如何在<strong>不動到核心關聯式資料庫
-Schema（Zero-Migration）</strong>的前提下，完成從後台工作台、促銷引擎、SEO
-成長、售後協作到 Cloudflare Workers 邊緣防禦的完整升級。</p>
-<h2 id="痛點分析為什麼需要這次全面擴充">痛點分析：為什麼需要這次全面擴充？</h2>
-<p>在規劃六大升級模組前，我們先盤點了電商平台進入實際營運期最常遇到的五大痛點：</p>
+<h2 id="痛點分析為什麼需要這十個階段的全面擴充">痛點分析：為什麼需要這十個階段的全面擴充？</h2>
+<p>在規劃十大升級模組前，我們先盤點了電商平台進入實際營運與成長期最常遇到的六大痛點：</p>
 <ol type="1">
-<li><strong>資料庫異動成本高，但營運設定需求變化極快</strong>：首頁輪播、公告欄、限時特惠、折扣碼與通知設定常需頻繁調整，若每加一個小功能就執行
+<li><strong>資料庫異動成本高，但營運設定需求變化極快</strong>：首頁輪播、公告欄、限時特惠、折扣碼、首訪彈窗與選購指南常需頻繁調整，若每加一個功能就執行
 DB Migration，不僅拉長開發週期，也增加線上環境風險。</li>
-<li><strong>促銷邏輯分散導致前後端金額不一致</strong>：當限時特價（Flash
-Sale）、合購優惠（Bundle）與折扣碼同時存在時，若前端試算與後端建單各自實作，極易出現結帳金額落差甚至遭惡意竄改。</li>
-<li><strong>後台缺乏決策與協作工具</strong>：訂單變多後，人工整理月結對帳、篩選熱銷與毛利、追蹤缺貨需求與處理售後退換貨（RMA）會耗費大量人力，且客服與倉儲之間缺乏訂單內部溝通紀錄。</li>
-<li><strong>前台轉換與自然流量成長受限</strong>：缺少結構化資料（JSON-LD）、動態
-Sitemap、規格並排比較與免運進度引導，導致 SEO
-曝光與客單價難以提升。</li>
-<li><strong>公開站點面臨掃描、濫用與後台權限風險</strong>：上線後常遭遇惡意路徑探針與
-API 濫用，加上後台權限與外部 Webhook 推播若未做好防禦（如 SSRF、CSV
-公式注入、XSS），極易成為資安破口。</li>
+<li><strong>促銷與點數邏輯分散，易造成前後端金額落差</strong>：當限時特價（Flash
+Sale）、合購優惠（Bundle）、折扣碼、好友推薦碼與 VIP
+點數折抵同時存在時，若前端試算與後端建單各自實作，極易出現結帳金額不一致甚至遭惡意竄改。</li>
+<li><strong>高單價家電決策門檻高，缺少專屬輔助與信任工具</strong>：消費者在購買日系高功率家電前，常卡在
+110V
+電壓負載、流理台散熱尺寸、分期負擔與後續保固維修疑慮，若缺少規格比較、檢核工具、數位保固與即時
+AI 導購，轉換率難以突破。</li>
+<li><strong>獲客成本高但缺乏留存與內容 SEO
+飛輪</strong>：缺少結構化資料（JSON-LD）、動態
+Sitemap、開箱評比文章導購、VIP
+分級積點、耗材更換週期提醒與棄單挽回機制，導致自然流量與回購率成長受限。</li>
+<li><strong>後台缺乏決策分析、採購與協作自動化</strong>：訂單變多後，人工處理月結對帳、毛利分析、日幣採購落地成本試算、批次庫存盤點、取消單庫存／點數回補與售後
+RMA 追蹤耗費大量人力，且客服與倉儲之間缺乏訂單內部溝通紀錄。</li>
+<li><strong>公開站點面臨掃描、濫用與資安破口風險</strong>：上線後常遭遇惡意路徑探針與
+API 濫用，加上後台權限、批次 CSV 匯出與外部 Webhook 推播若未做好防禦（如
+SSRF、CSV 公式注入、XSS），極易成為資安隱患。</li>
 </ol>
 <blockquote>
 <p><strong>技術棧</strong>：TanStack Start + Nitro
 (<code>cloudflare-module</code>) + React 19 + Tailwind CSS 4 + Supabase
 + Firebase Analytics (GA4) + Cloudflare Workers<br>
-<strong>去識別化說明</strong>：本文已移除品牌識別、真實網域、電子郵件、私有儲存路徑、金鑰佔位符、精確限流閾值與安全繞過路徑等敏感營運資訊。</p>
+<strong>去識別化說明</strong>：本文已移除所有品牌識別、真實網域、電子郵件、私有儲存路徑、金鑰佔位符、精確限流閾值與安全繞過路徑等敏感營運資訊。</p>
 </blockquote>
 <hr>
 <h2 id="一功能擴充總覽與架構設計原則">一、功能擴充總覽與架構設計原則</h2>
-<h3 id="六大升級模組總覽">1.1 六大升級模組總覽</h3>
+<h3 id="十大升級模組總覽">1.1 十大升級模組總覽</h3>
 <table>
 <colgroup>
 <col style="width: 33%">
@@ -398,6 +420,33 @@ Sale）與主機＋耗材合購優惠（Bundle）</td>
 <td>Top 10 熱銷／品牌佔比／毛利分析與月結 CSV
 匯出、即時營運通知推播（Webhook／LINE）、管理員權限管理（RBAC）、訂單內部協作備註與系統時間軸</td>
 </tr>
+<tr>
+<td>Phase 7</td>
+<td>留存忠誠與信任服務</td>
+<td>會員 VIP
+分級與消費積點折抵、好友推薦分潤碼、數位保固卡與序號登錄、日式禮品包裝＋賀卡與到貨日預估、全站
+AI 浮動導購與訂單客服</td>
+</tr>
+<tr>
+<td>Phase 8</td>
+<td>內容 SEO 與營運自動化</td>
+<td>選購指南／開箱誌 CMS（含 <code>Article</code> JSON-LD
+與文內直購商品卡）、低庫存自動推播、商品／庫存批次 CSV
+匯入匯出、棄單挽回名單與搜尋無結果熱詞雷達</td>
+</tr>
+<tr>
+<td>Phase 9</td>
+<td>旗艦體驗與高單價工具</td>
+<td>信用卡 3/6/12 期 0 利率試算、企業大宗採購詢價（B2B
+RFQ）、家電耗材週期提醒與一鍵回購、110V
+瓦數負載＆流理台尺寸檢核器、免登入隱碼查單</td>
+</tr>
+<tr>
+<td>Phase 10</td>
+<td>社群擴散與採購自動化</td>
+<td>曬圖實拍評價（WebP 壓縮＋自動贈 VIP 點數）、PWA
+可安裝行動商城、首訪新客領券彈窗與促銷檔期月曆、日幣採購落地成本試算器、取消／退款單一鍵回補庫存與退還點數</td>
+</tr>
 </tbody>
 </table>
 <h3 id="零結構遷移zero-migration雲端設定架構">1.2
@@ -415,12 +464,17 @@ Zod Schema 驗證與防呆回退：</p>
     Bucket --&gt; F4[&quot;RMA 售後工單紀錄 (JSON)&quot;]
     Bucket --&gt; F5[&quot;缺貨補貨登記名單 (JSON)&quot;]
     Bucket --&gt; F6[&quot;營運通知推播設定 (JSON)&quot;]
-    Bucket --&gt; F7[&quot;訂單內部協作備註 (JSON)&quot;]</code></pre>
+    Bucket --&gt; F7[&quot;訂單內部協作備註 (JSON)&quot;]
+    Bucket --&gt; F8[&quot;VIP 點數帳本與好友推薦紀錄 (JSON)&quot;]
+    Bucket --&gt; F9[&quot;數位保固憑證登錄紀錄 (JSON)&quot;]
+    Bucket --&gt; F10[&quot;選購指南文章 CMS 內容 (JSON)&quot;]
+    Bucket --&gt; F11[&quot;搜尋無結果熱詞與棄單關懷紀錄 (JSON)&quot;]
+    Bucket --&gt; F12[&quot;企業詢價單、耗材週期、曬圖對應、首訪彈窗與回補紀錄 (JSON)&quot;]</code></pre>
 <blockquote>
-<p><strong>架構取捨說明</strong>：將半結構化資料存放於私有物件儲存，能大幅降低初期迭代與維護成本，特別適合<strong>讀多寫少或中低併發寫入</strong>的營運場景（如
-CMS 設定、中小型電商售後工單與內部備註）；若未來特定模組（如補貨登記或
-RMA）進入高併發寫入規模，因存取層已封裝於 Server
-Functions，可平滑遷移至關聯式資料表而不影響前端介面。</p>
+<p><strong>架構取捨說明</strong>：將半結構化設定與輔助紀錄存放於私有物件儲存，能以極低成本快速驗證與交付多模組功能，適合<strong>讀多寫少或中低併發寫入</strong>的營運規模；若未來特定模組（如
+VIP 點數帳本或補貨登記）進入高併發寫入階段，因所有讀寫邏輯皆已封裝於
+Server Functions 與 Zod Schema 層，可平滑遷移至 PostgreSQL
+資料表而不影響前端介面。</p>
 </blockquote>
 <hr>
 <h2 id="二後台現代化工作台">二、後台現代化工作台</h2>
@@ -488,10 +542,29 @@ Signed URL 後再提供前端渲染，避免直接公開儲存桶存取權限。
 </ul></li>
 <li><strong>統一計價順序</strong>：
 <ul>
-<li><code>商品原價小計 → 扣除自動促銷（Flash Sale + Bundle）→ 依折後小計評估折扣碼 → 加上運費</code></li>
-<li>前台試算、折扣碼驗證 API
-與伺服器建單函式共用同一份純計算模組，確保前後端金額零誤差。</li>
+<li><code>商品原價小計（含選配禮品包裝費） → 扣除自動促銷（Flash Sale + Bundle）→ 依折後小計評估折扣碼與好友推薦碼 → 套用 VIP 點數折抵 → 加上 VIP 等級對應運費</code></li>
+<li>前台試算、折扣碼／推薦碼驗證 API
+與伺服器建單函式共用同一份純計算模組，確保前後端金額與金流扣款金額零誤差。</li>
 </ul></li>
+</ul>
+<h3 id="會員-vip-分級制度與消費積點折抵">3.4 會員 VIP
+分級制度與消費積點折抵</h3>
+<ul>
+<li><strong>多級會員權益</strong>：依歷史有效訂單累積消費自動判定等級（一般／銀卡／金卡／黑卡），自動解鎖不同點數回饋倍率（1x–2x）、專屬免運門檻與高階延長保固禮遇。</li>
+<li><strong>點數帳本與折抵防呆</strong>：
+<ul>
+<li>累積點數由歷史確認訂單動態計算，並結合私有帳本紀錄（結帳折抵、推薦入點、管理員手動調整）。</li>
+<li>結帳頁支援一鍵勾選點數折抵，伺服器強制限制單筆折抵上限（最高 30%
+且實付金額至少保留 NT$ 1），杜絕負額或超額折抵。</li>
+<li>後台支援手動補發／扣除會員點數並寫入稽核紀錄。</li>
+</ul></li>
+</ul>
+<h3 id="推薦好友分潤碼member-referral">3.5 推薦好友分潤碼（Member
+Referral）</h3>
+<ul>
+<li><strong>自動分潤流</strong>：每位會員自動擁有穩定唯一的專屬推薦碼與邀請連結（前台自動擷取
+URL <code>?ref=</code> 參數並帶入結帳頁）。</li>
+<li><strong>防濫用與冪等入點</strong>：伺服器驗證推薦對象不可為自己、且受邀者必須為首購並達最低消費門檻方可現折；待受邀好友經金流確認付款後，系統採冪等機制自動發放點數回饋給推薦人，後台同步提供推薦排行榜。</li>
 </ul>
 <hr>
 <h2 id="四前台轉換率與-seo-成長模組">四、前台轉換率與 SEO 成長模組</h2>
@@ -552,6 +625,73 @@ GA4
 Email
 格式驗證與同商品同信箱去重；後台庫存分頁同步彙整缺貨登記熱度排行，協助採購決策。</li>
 </ul>
+<h3 id="選購指南開箱誌-cmsguides-文內商品卡直購">4.7 選購指南／開箱誌
+CMS（<code>/guides</code>）＋ 文內商品卡直購</h3>
+<ul>
+<li><strong>內容 SEO
+強化</strong>：內建多篇主題選購評比與用電安全指南，詳情頁自動輸出
+<code>Article</code> 與 <code>BreadcrumbList</code>
+JSON-LD，並動態收錄至
+<code>/sitemap.xml</code>；後台提供完整文章新增、編輯、上下架與刪除管理。</li>
+<li><strong>內容導購轉換</strong>：每篇文章可勾選關聯商品，前台自動於文末渲染附即時售價與一鍵加入購物車之商品卡片。</li>
+</ul>
+<h3 id="全站浮動ai-導購與訂單客服小幫手">4.8 全站浮動「AI
+導購與訂單客服小幫手」</h3>
+<ul>
+<li><strong>情境感知對話</strong>：於全站前台右下角提供可收合 AI
+客服視窗（後台自動隱藏不遮擋操作），自動讀取顧客當前瀏覽之商品規格回答電壓、尺寸與保養問題。</li>
+<li><strong>登入態訂單查詢與容錯</strong>：當請求夾帶有效會員憑證時，伺服器自動驗證身分並僅注入該會員本人之近期訂單與物流貨態供查詢；若外部
+AI Gateway
+暫時不可用，自動降級為內建規則式智慧回覆，確保服務不中斷。</li>
+</ul>
+<h3 id="送禮加值日式禮品包裝客製祝福賀卡與到貨日預估">4.9
+送禮加值：「日式禮品包裝＋客製祝福賀卡」與到貨日預估</h3>
+<ul>
+<li><strong>到貨日即時試算</strong>：依在地工作日與每日下午截單時間，於商品頁、購物車與結帳頁即時計算宅配與超商預計出貨與送達日期區間。</li>
+<li><strong>禮品包裝與倉儲聯動</strong>：結帳可勾選加購禮品包裝並填寫客製祝福賀卡文案；付款回調更新訂單狀態時完整保留賀卡資訊，並於後台
+A4 批次裝箱單上自動渲染顯眼的倉儲包裝與代印賀卡區塊（經完整 HTML 跳脫防
+XSS）。</li>
+</ul>
+<h3 id="信用卡分期-0-利率試算-企業大宗採購詢價b2b">4.10 信用卡分期 0
+利率試算 ＋ 企業大宗採購詢價（<code>/b2b</code>）</h3>
+<ul>
+<li><strong>分期門檻試算</strong>：商品頁與購物車依金額門檻自動計算 3 /
+6 / 12 期 0 利率每期應付金額。</li>
+<li><strong>B2B RFQ 專案流程</strong>：獨立 <code>/b2b</code>
+頁面支援企業福委、建案交屋與室內設計填寫統編、台數、預算與交期，送出後即時觸發營運通知推播並於後台進行報價狀態流轉。</li>
+</ul>
+<h3 id="v-瓦數負載流理台散熱尺寸檢核器tools">4.11 110V
+瓦數負載＆流理台散熱尺寸檢核器（<code>/tools</code>）</h3>
+<ul>
+<li><strong>用電負載試算</strong>：針對 110V 15A／20A
+家用迴路提供常用高功率家電勾選，即時計算總瓦數、安培數與安全負載比例，明確警示超載跳電風險。</li>
+<li><strong>散熱空間檢核</strong>：自動計入發熱家電左右、後方與上方散熱安全留白，檢核家中電器櫃／檯面是否足以安全擺放。</li>
+</ul>
+<h3 id="免登入快速查單track-orderpwa-行動安裝與首訪領券彈窗">4.12
+免登入快速查單（<code>/track-order</code>）、PWA
+行動安裝與首訪領券彈窗</h3>
+<ul>
+<li><strong>免登入隱碼查單</strong>：輸入「訂單編號＋收件人手機末 4
+碼」由伺服器核驗後僅回傳隱碼收件人、隱碼配送地與最新物流貨態，杜絕個資外洩。</li>
+<li><strong>PWA 可安裝體驗</strong>：配置 Web App Manifest
+與靜態資源快取 Service Worker（明確排除登入、結帳、後台與動態 API
+路徑），支援手機加入主畫面。</li>
+<li><strong>首訪新客領券彈窗</strong>：後台可控開關、延遲顯示秒數與關閉冷卻天數，協助訪客一鍵複製首購折扣碼。</li>
+</ul>
+<h3 id="曬圖實拍評價贈點-會員耗材更換週期提醒">4.13 曬圖實拍評價贈點 ＋
+會員耗材更換週期提醒</h3>
+<ul>
+<li><strong>實拍曬圖評價</strong>：支援前端壓縮 WebP 上傳（單則上限 2
+張）存放於私有媒體儲存桶並以 Signed URL 呈現；登入會員成功曬圖即自動發放
+VIP 點數獎勵。</li>
+<li><strong>耗材更換週期提醒</strong>：會員可為家中家電耗材設定 3 / 6 /
+12
+個月週期，系統自動計算到期剩餘天數並提供「一鍵加入購物車回購」與「已更換重計週期」。</li>
+</ul>
+<h3 id="響應式導覽列資訊架構最佳化">4.14 響應式導覽列資訊架構最佳化</h3>
+<ul>
+<li><strong>防跑版與分層收納</strong>：桌機版主導覽列統一套用不可壓縮（<code>shrink-0</code>）與單行防換行（<code>whitespace-nowrap</code>）規則，將核心導購保留於第一層，並將檢核工具、企業詢價、免登入查單與品牌服務收斂至「更多服務」下拉選單，兼顧多斷點視覺整齊與功能可及性。</li>
+</ul>
 <hr>
 <h2 id="五售後服務客服與營運協作">五、售後服務、客服與營運協作</h2>
 <h3 id="商品問答qa與顧客評價審核中心">5.1
@@ -582,6 +722,17 @@ XSS）。</li>
 <li><strong>內部協作備註</strong>：僅限管理員存取（客戶端完全不可見），支援多位客服／倉儲人員記錄協調事項並標註作者與時間。</li>
 <li><strong>系統操作時間軸</strong>：自動整合單筆訂單之建立、付款確認、物流貨態更新、出貨與關聯稽核事件，以單一時間軸呈現完整履約歷程。</li>
 </ul>
+<h3 id="數位保固卡與商品序號sn登錄">5.5
+數位保固卡與商品序號（S/N）登錄</h3>
+<ul>
+<li><strong>實作方式</strong>：
+<ul>
+<li>會員於會員中心選擇已購有效訂單並輸入機身序號，伺服器核對訂單歸屬權與序號唯一性後自動起算保固到期日（支援依
+VIP 等級給予延長保固）並核發數位保固憑證。</li>
+<li>數位保固卡即時顯示「保固中／即將到期／已過保」剩餘天數，並支援一鍵帶入序號與憑證編號發起
+RMA 維修工單；後台售後分頁同步提供全站保固登錄核對清冊。</li>
+</ul></li>
+</ul>
 <hr>
 <h2 id="六決策報表即時推播與權限治理">六、決策報表、即時推播與權限治理</h2>
 <h3 id="熱銷商品排行top-10品牌佔比毛利分析與月結-csv-匯出">6.1
@@ -608,7 +759,8 @@ Injection）</strong>。</li>
 API）</h3>
 <ul>
 <li><strong>支援事件</strong>：新訂單付款確認、新售後 RMA
-工單提交、新商品顧客提問，並提供後台一鍵測試推播。</li>
+工單提交、新商品顧客提問、<strong>商品下單後跌破低庫存安全水位警戒</strong>與<strong>企業
+B2B 大宗採購新詢價</strong>，並提供後台一鍵測試推播與個別事件開關。</li>
 <li><strong>資安與穩定性設計</strong>：
 <ul>
 <li><strong>SSRF 防護</strong>：嚴格檢核 Webhook 網址必須為公開
@@ -626,6 +778,31 @@ RBAC）</h3>
 核發與撤銷管理員角色之介面（底層對應資料庫 RBAC 權限表與 RLS
 檢查）。</li>
 <li><strong>防呆與稽核</strong>：內建「防自鎖檢查」禁止管理員誤撤銷自身當前權限，所有權限異動自動寫入稽核紀錄。</li>
+</ul>
+<h3 id="商品庫存批次-csv-匯入匯出">6.4 商品／庫存批次 CSV 匯入匯出</h3>
+<ul>
+<li><strong>實作方式</strong>：後台庫存與商品管理支援一鍵匯出含 UTF-8
+BOM 與防公式注入跳脫之完整商品庫 CSV；上傳修改後之 CSV
+時先進行格式驗證與前 5 筆預覽，確認後依 SKU
+批次更新售價、成本、盤點庫存與審核狀態，或建立新商品草稿並寫入稽核日誌。</li>
+</ul>
+<h3 id="棄單挽回名單-站內搜尋無結果熱詞選品雷達">6.5 棄單挽回名單 ＋
+站內搜尋無結果熱詞選品雷達</h3>
+<ul>
+<li><strong>棄單與未付款挽回</strong>：後台「成長洞察」自動彙整未完成付款訂單與購物車停留會員，計算潛在可挽回營收，提供一鍵寄信／複製個人化挽回話術並標記已聯繫狀態避免重複打擾。</li>
+<li><strong>搜尋無結果熱詞雷達</strong>：前台商品搜尋無結果時以防抖（Debounce）且去重方式記錄搜尋詞彙與熱度排行，協助營運團隊精準掌握未滿足的選品需求。</li>
+</ul>
+<h3 id="日幣採購落地成本試算器jpy-twd">6.6 日幣採購落地成本試算器（JPY →
+TWD）</h3>
+<ul>
+<li><strong>跨國選物採購工具</strong>：於後台採購分頁輸入日幣進價、自訂匯率、國際運費、關稅與營業稅率，即時算出台幣真實落地成本與目標毛利率建議售價，並可一鍵帶入新採購單成本欄位。</li>
+</ul>
+<h3 id="取消退款單一鍵回補庫存與退還-vip-點數-促銷檔期月曆">6.7
+取消／退款單一鍵回補庫存與退還 VIP 點數 ＋ 促銷檔期月曆</h3>
+<ul>
+<li><strong>冪等回補機制</strong>：對「已取消」或「已退款」訂單提供一鍵回補商品庫存並自動退還原折抵
+VIP 點數，寫入庫存異動與稽核紀錄並防範重複執行。</li>
+<li><strong>促銷檔期月曆與衝突偵測</strong>：整合折扣碼、限時特惠倒數、合購現折與首訪彈窗於單一檢視表，自動偵測多重優惠疊加風險或彈窗引用未啟用折扣碼之設定疏漏。</li>
 </ul>
 <hr>
 <h2 id="七邊緣安全強化與-zero-trust-waf-防護架構">七、邊緣安全強化與
@@ -660,7 +837,7 @@ Access 雙重驗證（Defense-in-Depth）</h3>
 <hr>
 <h2 id="八自動化品質驗證摘要">八、自動化品質驗證摘要</h2>
 <p>所有核心演算法、資安防護規則與關鍵介面流程皆具備自動化單元與元件測試覆蓋（共
-<strong>20 份測試檔 / 100 項測試案例</strong>）：</p>
+<strong>22 份測試檔 / 117 項測試案例</strong>）：</p>
 <table>
 <colgroup>
 <col style="width: 50%">
@@ -680,17 +857,29 @@ Access 雙重驗證（Defense-in-Depth）</h3>
 <tr>
 <td><strong>行銷與促銷引擎</strong></td>
 <td>折扣碼面額／百分比／期限／次數限制、首頁 CMS Schema 容錯、Flash Sale
-與 Bundle 疊加驗算與最低金額保護</td>
+與 Bundle 疊加驗算、首訪彈窗與促銷月曆衝突偵測</td>
 </tr>
 <tr>
-<td><strong>前台成長與 SEO</strong></td>
-<td>JSON-LD 防 XSS 跳脫、Sitemap 去重與 XML 跳脫、規格比較上限、最近瀏覽
-MRU、相似商品推薦排序</td>
+<td><strong>VIP 忠誠與推薦分潤</strong></td>
+<td>VIP 等級晉升與專屬免運門檻、點數 30%
+折抵上限保護、好友推薦防自推／限首購與最低消費檢核</td>
 </tr>
 <tr>
-<td><strong>售後與營運協作</strong></td>
-<td>裝箱單 HTML XSS 防護、RMA
-工單狀態流轉、缺貨補貨去重與熱度計算、訂單內部備註排序與分組</td>
+<td><strong>高單價決策與保固工具</strong></td>
+<td>信用卡分期 0 利率試算、B2B 統編詢價驗證、110V
+瓦數過載與檯面散熱留白檢核、數位保固到期計算、耗材更換週期警示、免登入隱碼查單</td>
+</tr>
+<tr>
+<td><strong>前台成長與搜尋雷達</strong></td>
+<td>JSON-LD 防 XSS 跳脫、<code>Article</code> JSON-LD、Sitemap 去重與
+XML 跳脫、規格比較上限、最近瀏覽
+MRU、相似商品推薦排序、無結果熱詞去重與挽回話術</td>
+</tr>
+<tr>
+<td><strong>售後、採購與批次作業</strong></td>
+<td>裝箱單 HTML XSS 防護與賀卡渲染、RMA
+工單狀態流轉、缺貨補貨去重與熱度計算、訂單內部備註排序、商品庫 CSV
+防公式注入匯出解析、日幣落地成本試算</td>
 </tr>
 <tr>
 <td><strong>報表與即時推播</strong></td>
@@ -713,12 +902,13 @@ MRU、相似商品推薦排序</td>
 
     <footer class="post-footer">
           <div class="post-tags">
-              <a href="/tags/Supabase/" rel="tag"># Supabase</a>
-              <a href="/tags/TanStack-Start/" rel="tag"># TanStack Start</a>
-              <a href="/tags/Cloudflare-Workers/" rel="tag"># Cloudflare Workers</a>
               <a href="/tags/Full-Stack/" rel="tag"># Full-Stack</a>
               <a href="/tags/E-Commerce/" rel="tag"># E-Commerce</a>
+              <a href="/tags/TanStack-Start/" rel="tag"># TanStack Start</a>
+              <a href="/tags/Cloudflare-Workers/" rel="tag"># Cloudflare Workers</a>
+              <a href="/tags/Supabase/" rel="tag"># Supabase</a>
               <a href="/tags/Web-Security/" rel="tag"># Web Security</a>
+              <a href="/tags/PWA/" rel="tag"># PWA</a>
           </div>
 
         
@@ -760,13 +950,13 @@ MRU、相似商品推薦排序</td>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">555k</span>
+    <span title="總字數">558k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">16:49</span>
+    <span title="所需總閱讀時間">16:55</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動
