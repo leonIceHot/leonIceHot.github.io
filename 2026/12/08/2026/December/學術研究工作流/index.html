@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
+  <link rel="preload" href="/css/main.css" as="style">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#ffffff">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="當你正準備展開新的碩博士論文題目、撰寫期刊論文的文獻探討（Literature Review），或是必須在短時間內盤點 2024–2026 年某個領域的最新頂刊進展時，你需要的不是零散的 AI 技巧，而是一條可重複執行、零幻覺、能直接對齊寫作輸出的標準流水線。 這是一套整合了 AI 自動化檢索、防幻覺驗證、多模態快速吸收，並以 Obsidian 作為知識終端 的學術文獻探討完整標準作">
+<meta property="og:type" content="article">
+<meta property="og:title" content="學術研究工作流 SOP：結合 AI 防幻覺檢索、Zotero、NotebookLM 與 Obsidian 的文獻探討實戰">
+<meta property="og:url" content="https://leonicehot.github.io/2026/12/08/2026/December/%E5%AD%B8%E8%A1%93%E7%A0%94%E7%A9%B6%E5%B7%A5%E4%BD%9C%E6%B5%81/index.html">
+<meta property="og:site_name" content="利醬の休憩房">
+<meta property="og:description" content="當你正準備展開新的碩博士論文題目、撰寫期刊論文的文獻探討（Literature Review），或是必須在短時間內盤點 2024–2026 年某個領域的最新頂刊進展時，你需要的不是零散的 AI 技巧，而是一條可重複執行、零幻覺、能直接對齊寫作輸出的標準流水線。 這是一套整合了 AI 自動化檢索、防幻覺驗證、多模態快速吸收，並以 Obsidian 作為知識終端 的學術文獻探討完整標準作">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-08T05:48:07.000Z">
+<meta property="article:modified_time" content="2026-12-08T05:58:46.282Z">
+<meta property="article:author" content="利醬">
+<meta property="article:tag" content="學術研究">
+<meta property="article:tag" content="工作流">
+<meta property="article:tag" content="AI">
+<meta property="article:tag" content="Zotero">
+<meta property="article:tag" content="NotebookLM">
+<meta property="article:tag" content="Obsidian">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://leonicehot.github.io/2026/12/08/2026/December/%E5%AD%B8%E8%A1%93%E7%A0%94%E7%A9%B6%E5%B7%A5%E4%BD%9C%E6%B5%81/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2026/12/08/2026/December/%E5%AD%B8%E8%A1%93%E7%A0%94%E7%A9%B6%E5%B7%A5%E4%BD%9C%E6%B5%81/","path":"2026/12/08/2026/December/學術研究工作流/","title":"學術研究工作流 SOP：結合 AI 防幻覺檢索、Zotero、NotebookLM 與 Obsidian 的文獻探討實戰"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>學術研究工作流 SOP：結合 AI 防幻覺檢索、Zotero、NotebookLM 與 Obsidian 的文獻探討實戰 | 利醬の休憩房</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"dark"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.1/mermaid.min.js","integrity":"sha256-BmQmdWDS8X2OTbrwELWK366LV6escyWhHHe0XCTU/Hk="}}</script>
+  <script src="/js/third-party/tags/mermaid.js" defer></script>
+
+
+
+
+
+  
+
+
+
+
+<meta name="color-scheme" content="light dark">
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<script type="speculationrules">
+{
+  "prefetch": [
+    {
+      "tag": "blog-prefetch",
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "selector_matches": "[rel~=nofollow]" } },
+          { "not": { "selector_matches": ".do-not-prefetch" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ]
+}
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜尋" role="button">
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">利醬の休憩房</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切換導航欄" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首頁</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分類</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>歸檔</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目錄
+        </li>
+        <li class="sidebar-nav-overview">
+          本站概要
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%82%BA%E4%BB%80%E9%BA%BC%E9%9C%80%E8%A6%81%E9%80%99%E5%A5%97%E5%B7%A5%E4%BD%9C%E6%B5%81%E6%96%87%E7%8D%BB%E6%8E%A2%E8%A8%8E%E5%B8%B8%E8%A6%8B%E7%9A%84-4-%E5%A4%A7%E7%97%9B%E9%BB%9E"><span class="nav-number">1.</span> <span class="nav-text">為什麼需要這套工作流？文獻探討常見的
+4 大痛點</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%A8%E6%B5%81%E7%A8%8B%E5%B7%A5%E5%85%B7%E8%88%87%E9%98%B2%E7%BF%BB%E8%BB%8A%E6%AA%A2%E6%A0%B8%E7%B8%BD%E8%A6%BD"><span class="nav-number">2.</span> <span class="nav-text">全流程工具與防翻車檢核總覽</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%9A%8E%E6%AE%B5%E4%B8%80%E7%B2%BE%E6%BA%96%E6%AA%A2%E7%B4%A2%E8%88%87%E9%98%B2%E5%B9%BB%E8%A6%BA%E9%81%8E%E6%BF%BEagent-%E7%99%BD%E5%90%8D%E5%96%AE"><span class="nav-number">3.</span> <span class="nav-text">階段一：精準檢索與防幻覺過濾（Agent
++ 白名單）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9F%B7%E8%A1%8C%E6%AD%A5%E9%A9%9F"><span class="nav-number">3.1.</span> <span class="nav-text">執行步驟</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%B9%E6%A1%88-a%E7%8F%BE%E6%88%90%E9%80%A3%E7%B6%B2-ai-%E6%AA%A2%E7%B4%A2-prompt-%E6%A8%A1%E6%9D%BF"><span class="nav-number">3.2.</span> <span class="nav-text">方案 A：現成連網 AI 檢索
+Prompt 模板</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%B9%E6%A1%88-b%E8%87%AA%E5%BB%BA%E8%87%AA%E5%8B%95%E5%8C%96-agentdify-n8n-python%E7%B3%BB%E7%B5%B1%E8%A6%8F%E5%89%87"><span class="nav-number">3.3.</span> <span class="nav-text">方案
+B：自建自動化 Agent（Dify &#x2F; n8n &#x2F; Python）系統規則</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%9A%8E%E6%AE%B5%E4%BA%8C3-%E7%A7%92%E9%A9%97%E7%9C%9F%E5%81%BD%E8%88%87%E6%9B%B8%E7%9B%AE%E5%88%9D%E7%AF%A9zotero-%E4%B8%AD%E7%B9%BC%E7%AB%99"><span class="nav-number">4.</span> <span class="nav-text">階段二：3
+秒驗真偽與書目初篩（Zotero 中繼站）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9F%B7%E8%A1%8C%E6%AD%A5%E9%A9%9F-1"><span class="nav-number">4.1.</span> <span class="nav-text">執行步驟</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%9A%8E%E6%AE%B5%E4%B8%89%E5%A4%9A%E6%A8%A1%E6%85%8B%E5%BF%AB%E8%AE%80%E8%88%87%E9%9B%99%E8%AA%9E%E7%B2%BE%E8%AE%80notebooklm-gemini"><span class="nav-number">5.</span> <span class="nav-text">階段三：多模態快讀與雙語精讀（NotebookLM
++ Gemini）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9F%B7%E8%A1%8C%E6%AD%A5%E9%A9%9F-2"><span class="nav-number">5.1.</span> <span class="nav-text">執行步驟</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%9A%8E%E6%AE%B5%E5%9B%9B%E7%9F%A5%E8%AD%98%E6%B2%89%E6%BE%B1%E8%88%87%E8%B7%A8%E6%96%87%E7%8D%BB%E7%B6%9C%E6%95%B4obsidian-%E7%B5%82%E7%AB%AF%E5%A4%A7%E8%85%A6"><span class="nav-number">6.</span> <span class="nav-text">階段四：知識沉澱與跨文獻綜整（Obsidian
+終端大腦）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%BB%BA%E7%AB%8B%E6%A8%99%E6%BA%96%E5%96%AE%E7%AF%87%E6%96%87%E7%8D%BB%E7%AD%86%E8%A8%98zotero-integration-pdf"><span class="nav-number">6.1.</span> <span class="nav-text">1.
+建立標準單篇文獻筆記（Zotero Integration +
+PDF++）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%87%AA%E5%8B%95%E7%94%9F%E6%88%90%E6%96%87%E7%8D%BB%E6%AF%94%E8%BC%83%E7%9F%A9%E9%99%A3dataview-%E5%A4%96%E6%8E%9B"><span class="nav-number">6.2.</span> <span class="nav-text">2.
+自動生成文獻比較矩陣（Dataview 外掛）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%A6%96%E8%A6%BA%E5%8C%96%E6%8E%92%E5%AE%9A%E7%AB%A0%E7%AF%80%E5%A4%A7%E7%B6%B1canvas-%E7%99%BD%E6%9D%BF-%E5%8B%95%E7%AD%86%E5%AF%AB%E4%BD%9C"><span class="nav-number">6.3.</span> <span class="nav-text">3.
+視覺化排定章節大綱（Canvas 白板 ➔ 動筆寫作）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%B5%90%E8%AA%9E%E8%AE%93-ai-%E8%99%95%E7%90%86%E9%9B%9C%E8%A8%8A%E6%8A%8A%E8%85%A6%E5%8A%9B%E7%95%99%E7%B5%A6%E6%B4%9E%E8%A6%8B"><span class="nav-number">7.</span> <span class="nav-text">結語：讓 AI
+處理雜訊，把腦力留給洞見</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">利醬</p>
+  <div class="site-description" itemprop="description">本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，動手玩科學、品味技術細節，持續探索前沿知識。</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">194</span>
+          <span class="site-state-item-name">文章</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">68</span>
+        <span class="site-state-item-name">分類</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">148</span>
+        <span class="site-state-item-name">標籤</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/leonIceHot" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;leonIceHot" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:chwang128@outlook.com" title="E-Mail → mailto:chwang128@outlook.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://www.cake.me/hj098128" title="Cake → https:&#x2F;&#x2F;www.cake.me&#x2F;hj098128" rel="noopener me" target="_blank"><i class="fa fa-coffee fa-fw"></i>Cake</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://scholar.google.com/citations?user=Wpa0FKAAAAAJ&hl=zh-TW" title="Google Scholar → https:&#x2F;&#x2F;scholar.google.com&#x2F;citations?user&#x3D;Wpa0FKAAAAAJ&amp;hl&#x3D;zh-TW" rel="noopener me" target="_blank"><i class="fa fa-graduation-cap fa-fw"></i>Google Scholar</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://ieeexplore.ieee.org/author/792408471929812" title="IEEE → https:&#x2F;&#x2F;ieeexplore.ieee.org&#x2F;author&#x2F;792408471929812" rel="noopener me" target="_blank"><i class="fa fa-graduation-cap fa-fw"></i>IEEE</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-TW">
+    <link itemprop="mainEntityOfPage" href="https://leonicehot.github.io/2026/12/08/2026/December/%E5%AD%B8%E8%A1%93%E7%A0%94%E7%A9%B6%E5%B7%A5%E4%BD%9C%E6%B5%81/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="利醬">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="利醬の休憩房">
+      <meta itemprop="description" content="本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，動手玩科學、品味技術細節，持續探索前沿知識。">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="學術研究工作流 SOP：結合 AI 防幻覺檢索、Zotero、NotebookLM 與 Obsidian 的文獻探討實戰 | 利醬の休憩房">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          學術研究工作流 SOP：結合 AI 防幻覺檢索、Zotero、NotebookLM 與 Obsidian 的文獻探討實戰
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">發表於</span>
+      
+
+      <time title="創建時間：2026-12-08 13:48:07 / 修改時間：13:58:46" itemprop="dateCreated datePublished" datetime="2026-12-08T13:48:07+08:00">2026-12-08</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分類於</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Science/" itemprop="url" rel="index"><span itemprop="name">Science</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="文章字數">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">文章字數：</span>
+      <span>3.1k</span>
+    </span>
+    <span class="post-meta-item" title="所需閱讀時間">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
+      <span>6 分鐘</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>當你正準備展開新的碩博士論文題目、撰寫期刊論文的文獻探討（Literature
+Review），或是必須在短時間內盤點 2024–2026
+年某個領域的最新頂刊進展時，你需要的不是零散的 AI
+技巧，而是一條<strong>可重複執行、零幻覺、能直接對齊寫作輸出</strong>的標準流水線。</p>
+<p>這是一套整合了 <strong>AI
+自動化檢索、防幻覺驗證、多模態快速吸收</strong>，並以 <strong>Obsidian
+作為知識終端</strong>
+的學術文獻探討完整標準作業程序（SOP）。你可以直接將本文件存為 Obsidian
+中的工作母版，按表操課推進研究進度。</p>
+<span id="more"></span>
+<h2 id="為什麼需要這套工作流文獻探討常見的-4-大痛點">為什麼需要這套工作流？文獻探討常見的
+4 大痛點</h2>
+<p>在導入這套 SOP 之前，多數研究者無論是走傳統路線或直接丟給
+AI，往往會卡在以下四個關卡：</p>
+<ol type="1">
+<li><strong>AI 幻覺與假文獻陷阱：</strong>
+請大模型幫忙找論文，結果給出一堆不存在的標題、捏造的
+DOI，或混雜未經同儕審查的 arXiv
+預印本與掠奪性期刊，事後逐筆查證反而更花時間。</li>
+<li><strong>摘要讀完就忘，關鍵數據對不上：</strong> 用 AI 一鍵總結 PDF
+看似省時，但常把 <code>Related Work</code>
+誤當成作者本人的貢獻，寫作時才發現數據與圖表出處全部對不起來。</li>
+<li><strong>PDF 囤積症，缺乏跨文獻比較視角：</strong>
+電腦資料夾塞滿幾十篇論文，筆記散落各處，只做了「單篇翻譯或摘錄」，卻始終看不出各流派之間的演進脈絡。</li>
+<li><strong>找不到研究缺口（Research Gap）：</strong>
+讀了大量論文，動筆寫文獻探討時依然不知道該怎麼分小節，也提煉不出自己研究的切入點與創新貢獻。</li>
+</ol>
+<p>以下這套四階段工作流，正是為了逐一拆解上述痛點而設計。</p>
+<hr>
+<h2 id="全流程工具與防翻車檢核總覽">全流程工具與防翻車檢核總覽</h2>
+<table>
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">流程節點</th>
+<th style="text-align: left;">主力工具</th>
+<th style="text-align: left;">輸入 (Input)</th>
+<th style="text-align: left;">輸出 (Output)</th>
+<th style="text-align: left;">防翻車檢核點</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1. 檢索驗證</strong></td>
+<td style="text-align: left;">Agent + 學術 API + SJR/JCR 白名單</td>
+<td style="text-align: left;">關鍵字 + 2024–2026 條件</td>
+<td style="text-align: left;">具真實 DOI 之 Q1/Q2 論文清單</td>
+<td style="text-align: left;">排除 arXiv
+預印本；鎖定權威出版商與白名單防掠奪期刊</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2. 書目初篩</strong></td>
+<td style="text-align: left;"><strong>Zotero</strong></td>
+<td style="text-align: left;">純 DOI 批次清單</td>
+<td style="text-align: left;">10–15 篇核心論文 PDF 與標準書目</td>
+<td style="text-align: left;">魔術棒 3 秒剔除幻覺假
+DOI；人工讀摘要剔除假相關</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3. 拆解伴讀</strong></td>
+<td style="text-align: left;"><strong>NotebookLM</strong> + 雙語 PDF +
+<strong>Gemini</strong></td>
+<td style="text-align: left;">單篇核心 PDF</td>
+<td style="text-align: left;">架構概念 + 已核對之重點摘要</td>
+<td style="text-align: left;">必點 NotebookLM
+引用標號回查原文；圖表與公式親自過目</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4. 綜整寫作</strong></td>
+<td style="text-align: left;"><strong>Obsidian</strong>
+(<code>Zotero Integration</code>, <code>PDF++</code>,
+<code>Dataview</code>, <code>Canvas</code>)</td>
+<td style="text-align: left;">消化後的單篇洞察 + 原文圖表</td>
+<td style="text-align: left;">文獻比較矩陣 + 流派脈絡圖 +
+文獻探討初稿</td>
+<td style="text-align: left;">筆記需寫下「各篇關聯」與「Limitations」，拒絕純囤積摘要</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="階段一精準檢索與防幻覺過濾agent-白名單">階段一：精準檢索與防幻覺過濾（Agent
++ 白名單）</h2>
+<p><strong>核心目標：</strong> 取得 2024–2026 年真實發表、具備 DOI、屬於
+Q1/Q2 且非掠奪性期刊的高關聯論文清單。</p>
+<h3 id="執行步驟">執行步驟</h3>
+<ol type="1">
+<li>先至 <a target="_blank" rel="noopener" href="https://www.scimagojr.com/">Scimago Journal &amp;
+Country Rank (SJR)</a> 查詢研究領域排名前列的 <strong>Q1 / Q2
+期刊英文全名（挑出 5–8 本標竿期刊）</strong> 作為白名單。</li>
+<li>開啟具備深度連網能力的 AI（如 Gemini Deep
+Research、Perplexity，或串接 OpenAlex API 的自建 Agent），複製並填入下方
+Prompt（建議每次索取 10–15 篇，分批針對不同子題檢索最穩定）。</li>
+</ol>
+<h3 id="方案-a現成連網-ai-檢索-prompt-模板">方案 A：現成連網 AI 檢索
+Prompt 模板</h3>
+<figure class="highlight markdown"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line"><span class="section"># Role</span></span><br><span class="line">你是一位嚴謹的學術文獻檢索專家，專精於過濾高品質期刊論文並排除 AI 幻覺與掠奪性期刊。</span><br><span class="line"></span><br><span class="line"><span class="section"># Task</span></span><br><span class="line">請使用網路搜尋功能，檢索並整理 <span class="strong">**2024 年至 2026 年間真實正式發表**</span>的單篇期刊論文清單：</span><br><span class="line"><span class="bullet">-</span> <span class="strong">**研究主題：**</span> [在此填入你的研究主題]</span><br><span class="line"><span class="bullet">-</span> <span class="strong">**核心英文關鍵字：**</span> [填入 3–5 個英文關鍵字]</span><br><span class="line"><span class="bullet">-</span> <span class="strong">**目標數量：**</span> 10–15 篇高度相關的實證或方法論論文</span><br><span class="line"></span><br><span class="line"><span class="section"># Strict Filtering Rules（嚴格過濾規則，違反任一條即剔除）</span></span><br><span class="line"><span class="bullet">1.</span> <span class="strong">**僅限正式期刊論文：**</span> 必須為同儕審查期刊論文（Peer-reviewed Journal Articles）。<span class="strong">**嚴格排除**</span> arXiv、bioRxiv、SSRN 等預印本（Preprints）、研討會論文（Conference papers）、書籍章節或學位論文。</span><br><span class="line"><span class="bullet">2.</span> <span class="strong">**Q1/Q2 與防掠奪期刊控制：**</span></span><br><span class="line"><span class="bullet">   -</span> 出版商優先限制於：Elsevier (ScienceDirect)、IEEE、Springer Nature、Wiley、ACM、Taylor &amp; Francis、Oxford/Cambridge University Press。</span><br><span class="line"><span class="bullet">   -</span> 優先從以下指定 Q1/Q2 期刊白名單搜尋：[填入你查好的 5–8 本領域頂刊名稱，若無可刪除此行]。</span><br><span class="line"><span class="bullet">   -</span> <span class="strong">**排除**</span> 具掠奪性爭議之出版商或異常大量發刊之特刊（Special Issues）。</span><br><span class="line"><span class="bullet">3.</span> <span class="strong">**零幻覺核對：**</span> 每篇論文必須透過網路搜尋確認<span class="strong">**真實存在**</span>且具備有效 DOI；若無法確認真實 DOI 或完整卷期（或 Article Number），<span class="strong">**寧可不列，絕不猜測捏造**</span>。</span><br><span class="line"></span><br><span class="line"><span class="section"># Output Format</span></span><br><span class="line">請依序輸出以下兩部分：</span><br><span class="line"></span><br><span class="line"><span class="section">### 第一部分：文獻結構化表格（Markdown Table）</span></span><br><span class="line">欄位包含：<span class="code">`編號`</span>、<span class="code">`年份 (2024-2026)`</span>、<span class="code">`英文原標題`</span>、<span class="code">`第一/通訊作者`</span>、<span class="code">`期刊全名與出版商`</span>、<span class="code">`預估分區依據 (Q1/Q2，不確定請標待查)`</span>、<span class="code">`DOI 完整網址 (https://doi.org/...)`</span>、<span class="code">`50字繁中核心方法與貢獻摘要`</span>。</span><br><span class="line"></span><br><span class="line"><span class="section">### 第二部分：Zotero 批次匯入專用 DOI 清單</span></span><br><span class="line">請提供一個純文字 Code Block，<span class="strong">**每行僅放一個純 DOI 編號**</span>（格式如 <span class="code">`10.1016/j.xxx.2025.xx`</span>，不含網址前綴與其他說明文字），以便直接匯入 Zotero 驗證。</span><br></pre></td></tr></table></figure>
+<h3 id="方案-b自建自動化-agentdify-n8n-python系統規則">方案
+B：自建自動化 Agent（Dify / n8n / Python）系統規則</h3>
+<p>若串接 <code>OpenAlex</code> 或 <code>Semantic Scholar</code>
+API，請鎖定以下參數並掛載 SJR 匯出的 <code>ISSN</code> 白名單 CSV
+檔：</p>
+<ul>
+<li><code>publication_year</code>: <code>2024-2026</code></li>
+<li><code>type</code>: <code>article</code>（排除 <code>preprint</code>,
+<code>editorial</code>, <code>erratum</code>）</li>
+<li><code>has_doi</code>: <code>true</code></li>
+<li><strong>白名單交集：</strong> 程式自動比對回傳之 <code>ISSN</code>
+是否存在於本地 <code>Q1_Q2_whitelist.csv</code>，符合者再交由 LLM 依據
+Abstract 進行 1–5 分相關度評分（僅保留 ≥ 4 分者）。</li>
+</ul>
+<hr>
+<h2 id="階段二3-秒驗真偽與書目初篩zotero-中繼站">階段二：3
+秒驗真偽與書目初篩（Zotero 中繼站）</h2>
+<p><strong>核心目標：</strong> 零成本剔除 AI
+幻覺假文獻，過濾出真正值得精讀的核心論文，並建立標準引用書目（供日後
+Word / LaTeX 引註）。</p>
+<h3 id="執行步驟-1">執行步驟</h3>
+<ol type="1">
+<li><strong>一鍵生死檢驗：</strong> 複製階段一產出的「純 DOI
+清單」，點選 Zotero 工具列的
+<strong>「依識別碼加入（魔術棒圖示）」</strong> 批次貼上。
+<ul>
+<li><strong>成功抓出完整書目：</strong> 代表 100%
+真實存在，且標題、作者、年份自動校正為官方正確版本。</li>
+<li><strong>顯示找不到識別碼：</strong> 代表 AI 產生幻覺捏造
+DOI，直接刪掉該筆即可，省去人工查證時間。</li>
+</ul></li>
+<li><strong>分區二次確認與摘要初篩：</strong>
+<ul>
+<li>搭配 Zotero 期刊分區外掛確認 JCR / SJR 的 Q1/Q2 標籤。</li>
+<li>人工快速瀏覽摘要（Abstract），將清單從 30–50 篇收斂至
+<strong>最核心必讀的 10–15 篇</strong>，並下載原文 PDF 附掛於 Zotero
+書目下。</li>
+</ul></li>
+</ol>
+<hr>
+<h2 id="階段三多模態快讀與雙語精讀notebooklm-gemini">階段三：多模態快讀與雙語精讀（NotebookLM
++ Gemini）</h2>
+<p><strong>核心目標：</strong>
+用最高認知效率拆解單篇論文，讓產出直接對齊 Obsidian
+筆記欄位，同時守住「數據與方法零幻覺」底線。</p>
+<h3 id="執行步驟-2">執行步驟</h3>
+<ol type="1">
+<li><strong>宏觀抓架構（10 分鐘）：</strong>
+<ul>
+<li>將單篇（或同子題 2–3 篇）PDF 上傳至
+<strong>NotebookLM</strong>。</li>
+<li>生成 <strong>Audio Overview（中文雙人對談音訊）</strong>
+或視覺導讀摘要，快速掌握研究痛點、核心架構與主要結論。</li>
+</ul></li>
+<li><strong>中觀提煉結構化報告（對齊 Obsidian 欄位）：</strong>
+<ul>
+<li>在 NotebookLM
+對話框貼入以下指令，產出後<strong>務必點擊句尾的「引用數字標號（Citation）」跳回原
+PDF 段落核對</strong>，確認未將 <code>Related Work</code>
+誤當成作者貢獻：</li>
+</ul>
+<figure class="highlight markdown"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">請僅根據上傳的論文內容（注意：請嚴格區分作者本身貢獻與 Related Work 引用他人的研究），為我整理以下五點結構化報告，每點皆須附帶原文出處標註：</span><br><span class="line"></span><br><span class="line"><span class="bullet">1.</span> 【研究問題 RQ】：這篇論文要解決的核心痛點是什麼？</span><br><span class="line"><span class="bullet">2.</span> 【核心貢獻】：提出的創新點或關鍵發現（限 3 點內）。</span><br><span class="line"><span class="bullet">3.</span> 【研究方法與實驗設計】：使用的模型/方法架構、資料集/樣本規模、評估指標。</span><br><span class="line"><span class="bullet">4.</span> 【關鍵實驗數據】：最具代表性的量化結果（請註明對應原論文哪張 Table 或 Figure）。</span><br><span class="line"><span class="bullet">5.</span> 【研究限制與未來方向 (Limitations)】：作者在 Discussion 或結論中承認的缺點與未解問題。</span><br></pre></td></tr></table></figure></li>
+<li><strong>微觀攻克難點（雙語閱讀器 + Gemini 伴讀）：</strong>
+<ul>
+<li>使用原位雙語對照工具（如 <strong>沉浸式翻譯 PDF</strong> 或
+<strong>Zotero PDF 翻譯外掛</strong>）精讀 <code>Methodology</code> 與
+<code>Figures / Tables</code>。</li>
+<li>遇到複雜數學公式、演算法或統計圖表，直接<strong>截圖丟給
+Gemini</strong> 提問： &gt;
+「請用直白語言逐步拆解這張圖表／公式中的變數意義與推導邏輯，並說明它在這篇論文實驗中證明了什麼。」</li>
+</ul></li>
+</ol>
+<hr>
+<h2 id="階段四知識沉澱與跨文獻綜整obsidian-終端大腦">階段四：知識沉澱與跨文獻綜整（Obsidian
+終端大腦）</h2>
+<p><strong>核心目標：</strong>
+將單篇資訊轉化為可檢索、可比較的結構化卡片，找出
+<strong>研究缺口（Research Gap）</strong> 並輸出文獻探討初稿。</p>
+<h3 id="建立標準單篇文獻筆記zotero-integration-pdf">1.
+建立標準單篇文獻筆記（<code>Zotero Integration</code> +
+<code>PDF++</code>）</h3>
+<p>透過 <code>Zotero Integration</code> 外掛匯入書目建立
+<code>@作者年份.md</code>，套用下方模板。將階段三核對後的精華精簡填入，並使用
+<strong><code>PDF++</code>
+外掛</strong>直接框選原論文圖表與關鍵數據嵌入筆記（保留點擊即跳回原 PDF
+頁碼的溯源連結）：</p>
+
+<figure class="highlight markdown"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br></pre></td><td class="code"><pre><span class="line">---</span><br><span class="line">title: &quot;&#123;&#123;title&#125;&#125;&quot;</span><br><span class="line">authors: [&#123;&#123;authors&#125;&#125;]</span><br><span class="line">year: 2025</span><br><span class="line">journal: &quot;&#123;&#123;publicationTitle&#125;&#125;&quot;</span><br><span class="line">quartile: Q1          # 填 Q1 或 Q2</span><br><span class="line">doi: &quot;&#123;&#123;doi&#125;&#125;&quot;</span><br><span class="line">method: &quot;&quot;            # 一句話填核心方法（供 Dataview 總表自動抓取）</span><br><span class="line">gap: &quot;&quot;               # 一句話填研究限制（供 Dataview 總表自動抓取）</span><br><span class="line">status: 🟢已內化       # 🔴待讀 / 🟡閱讀中 / 🟢已內化</span><br><span class="line">tags:</span><br><span class="line"><span class="bullet">  -</span> lit-note</span><br><span class="line"><span class="section">  - 主題流派A</span></span><br><span class="line"><span class="section">---</span></span><br><span class="line"></span><br><span class="line"><span class="section">## 1. 核心快覽</span></span><br><span class="line"><span class="bullet">-</span> <span class="strong">**研究問題 (RQ)：**</span> </span><br><span class="line"><span class="bullet">-</span> <span class="strong">**核心貢獻：**</span> </span><br><span class="line"></span><br><span class="line"><span class="section">## 2. 方法與關鍵證據（搭配 PDF++ 嵌入原文圖表）</span></span><br><span class="line"><span class="bullet">-</span> <span class="strong">**方法 / 模型架構：**</span> </span><br><span class="line"><span class="bullet">-</span> <span class="strong">**資料集與評估指標：**</span> </span><br><span class="line"><span class="bullet">-</span> <span class="strong">**關鍵數據與圖表引證：**</span> （此處貼上 PDF++ 框選之原文跳轉連結與圖表）</span><br><span class="line"></span><br><span class="line"><span class="section">## 3. 跨文獻對話與靈感（寫作直接取用）</span></span><br><span class="line"><span class="bullet">-</span> <span class="strong">**作者指出的限制 (Limitations)：**</span> </span><br><span class="line"><span class="bullet">-</span> <span class="strong">**文獻關聯：**</span> </span><br><span class="line"><span class="bullet">  -</span> 支持／延續了 [[@某作者2024]] 的觀點</span><br><span class="line"><span class="bullet">  -</span> 改進／反駁了 [[@某作者2025]] 的缺點</span><br><span class="line"><span class="bullet">-</span> <span class="strong">**對我研究的啟發：**</span> </span><br></pre></td></tr></table></figure>
+
+<h3 id="自動生成文獻比較矩陣dataview-外掛">2.
+自動生成文獻比較矩陣（<code>Dataview</code> 外掛）</h3>
+<p>新增一頁 <code>00_文獻探討全局矩陣.md</code> 並貼入以下 Dataview
+查詢語法，即可自動彙整所有 2024–2026 年的 Q1/Q2
+筆記，動態生成方法論與研究缺口對照表：</p>
+<figure class="highlight markdown"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="code">```dataview</span></span><br><span class="line"><span class="code">TABLE year AS &quot;年份&quot;, journal AS &quot;期刊&quot;, quartile AS &quot;分區&quot;, method AS &quot;核心方法&quot;, gap AS &quot;研究限制 (Research Gap)&quot;</span></span><br><span class="line"><span class="code">FROM #lit-note</span></span><br><span class="line"><span class="code">WHERE year &gt;= 2024 AND (quartile = &quot;Q1&quot; OR quartile = &quot;Q2&quot;)</span></span><br><span class="line"><span class="code">SORT year DESC</span></span><br><span class="line"><span class="code">```</span></span><br></pre></td></tr></table></figure>
+<h3 id="視覺化排定章節大綱canvas-白板-動筆寫作">3.
+視覺化排定章節大綱（<code>Canvas</code> 白板 ➔ 動筆寫作）</h3>
+<p>開啟 Obsidian <strong>Canvas</strong>，將 10–15 張
+<code>@作者年份</code> 筆記卡片拖入白板進行最後收斂：</p>
+<ol type="1">
+<li><strong>分群框選（Group）：</strong> 依不同技術路徑或理論流派分框 ➔
+直接成為文獻探討的<strong>各小節標題</strong>。</li>
+<li><strong>連線標註（Arrow）：</strong> 用箭頭連出「2024 提出基礎 ➔
+2025 改良缺點 ➔ 2026 最新突破但仍有某限制」的演進脈絡 ➔
+直接成為段落內的<strong>轉折與論述邏輯</strong>。</li>
+<li><strong>定義研究切入點：</strong> 檢視全局矩陣中 2025–2026
+論文共同指出的 <code>gap</code>（研究限制） ➔
+直接導出<strong>你的研究動機與創新貢獻</strong>，看著白板與矩陣即可順暢完成文獻探討撰寫。</li>
+</ol>
+<hr>
+<h2 id="結語讓-ai-處理雜訊把腦力留給洞見">結語：讓 AI
+處理雜訊，把腦力留給洞見</h2>
+<p>這套工作流的核心原則很單純：<strong>「檢索靠白名單限縮、真偽靠 Zotero
+驗證、吸收靠 NotebookLM 溯源、洞見靠 Obsidian
+連線」</strong>。建議第一次執行時，先挑選 1 個核心子題、以 5
+篇論文跑完四個階段；只要跑通一次 <code>Dataview</code> 矩陣與
+<code>Canvas</code> 脈絡圖，後續擴充到 30
+篇以上的文獻探討時，就能明顯感受到研究節奏的穩定與可控。</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E5%AD%B8%E8%A1%93%E7%A0%94%E7%A9%B6/" rel="tag"># 學術研究</a>
+              <a href="/tags/%E5%B7%A5%E4%BD%9C%E6%B5%81/" rel="tag"># 工作流</a>
+              <a href="/tags/AI/" rel="tag"># AI</a>
+              <a href="/tags/Zotero/" rel="tag"># Zotero</a>
+              <a href="/tags/NotebookLM/" rel="tag"># NotebookLM</a>
+              <a href="/tags/Obsidian/" rel="tag"># Obsidian</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/12/08/2026/December/Ubuntu-26-04-%E4%BD%BF%E7%94%A8-WinSCP-%E5%85%A7%E7%B6%B2%E5%82%B3%E6%AA%94%E8%A8%AD%E5%AE%9A%E6%8C%87%E5%8D%97/" rel="prev" title="Ubuntu 26.04 使用 WinSCP 內網傳檔設定指南">
+                  <i class="fa fa-angle-left"></i> Ubuntu 26.04 使用 WinSCP 內網傳檔設定指南
+                </a>
+            </div>
+            <div class="post-nav-item">
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">利醬</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="總字數">548k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="所需總閱讀時間">16:36</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="回到頂端">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<div class="mwg-scroll-progress" aria-hidden="true"></div>
+
+</body>
+</html>
