@@ -21,15 +21,15 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="在 Linux 上透過 Wine 安裝 Windows 軟體，往往充滿各種環境相依性與設定的坑。本文記錄如何透過 Claude Code 協助排查與自動化整理，在 Ubuntu 26.04 LTS 上安裝並運行 Sourcetree Enterprise 3.4.33 的完整流程，並補充後續升級至 Wine 11.23 (Staging) 解決黑畫面、內建 Git 缺失與設定檔閃退的">
+    <meta name="description" content="在 Linux 上透過 Wine 安裝 Windows 軟體，往往充滿各種環境相依性與設定的坑。本文記錄如何透過 Claude Code 協助排查與自動化整理，在 Ubuntu 26.04 LTS 上安裝並運行 Sourcetree Enterprise 3.4.33 的完整流程，並補充後續升級至 Wine 11.23 (Staging) 解決對話框閃退、黑畫面、內建 Git 缺失、">
 <meta property="og:type" content="article">
 <meta property="og:title" content="讓 AI 幫你搞定環境設定：在 Ubuntu 26.04 用 Claude Code 安裝 Sourcetree">
 <meta property="og:url" content="https://leonicehot.github.io/2026/11/24/2026/November/%E8%AE%93-AI-%E5%B9%AB%E4%BD%A0%E6%90%9E%E5%AE%9A%E7%92%B0%E5%A2%83%E8%A8%AD%E5%AE%9A%EF%BC%9A%E5%9C%A8-Ubuntu-26-%E7%94%A8-Claude-%E5%AE%89%E8%A3%9D-SourceTree/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="在 Linux 上透過 Wine 安裝 Windows 軟體，往往充滿各種環境相依性與設定的坑。本文記錄如何透過 Claude Code 協助排查與自動化整理，在 Ubuntu 26.04 LTS 上安裝並運行 Sourcetree Enterprise 3.4.33 的完整流程，並補充後續升級至 Wine 11.23 (Staging) 解決黑畫面、內建 Git 缺失與設定檔閃退的">
+<meta property="og:description" content="在 Linux 上透過 Wine 安裝 Windows 軟體，往往充滿各種環境相依性與設定的坑。本文記錄如何透過 Claude Code 協助排查與自動化整理，在 Ubuntu 26.04 LTS 上安裝並運行 Sourcetree Enterprise 3.4.33 的完整流程，並補充後續升級至 Wine 11.23 (Staging) 解決對話框閃退、黑畫面、內建 Git 缺失、">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-11-24T12:43:50.000Z">
-<meta property="article:modified_time" content="2026-12-11T06:53:00.000Z">
+<meta property="article:modified_time" content="2026-12-11T07:30:00.000Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="Claude Code">
 <meta property="article:tag" content="Ubuntu 26.04 LTS">
@@ -162,7 +162,8 @@ Framework 4.8 與 Windows 字型</span></a></li><li class="nav-item nav-level-3"
 (Staging)</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%A4%87%E8%A3%BD%E7%8F%BE%E6%9C%89-prefix-%E4%B8%A6%E5%8D%87%E7%B4%9A%E5%85%8D%E9%87%8D%E8%A3%9D-.net-4.8"><span class="nav-number">4.2.</span> <span class="nav-text">2. 複製現有 Prefix
 並升級（免重裝 .NET 4.8）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BF%AE%E5%BE%A9-wayland-nvidia-%E7%92%B0%E5%A2%83%E4%B8%8B%E7%9A%84%E8%A6%96%E7%AA%97%E5%85%A8%E9%BB%91"><span class="nav-number">4.3.</span> <span class="nav-text">3. 修復 Wayland &#x2F; NVIDIA
 環境下的視窗全黑</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BF%AE%E5%BE%A9-detail-%E9%9D%A2%E6%9D%BF%E7%A9%BA%E7%99%BD%E6%89%8B%E5%8B%95%E9%83%A8%E7%BD%B2-portablegit"><span class="nav-number">4.4.</span> <span class="nav-text">4. 修復 Detail
-面板空白（手動部署 PortableGit）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B7%B2%E7%9F%A5%E9%99%90%E5%88%B6%E8%88%87%E7%B9%9E%E9%81%8E%E6%8A%80%E5%B7%A7"><span class="nav-number">4.5.</span> <span class="nav-text">5. 已知限制與繞過技巧</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%97%A5%E5%B8%B8%E4%BD%BF%E7%94%A8%E5%B0%8F%E6%8A%80%E5%B7%A7"><span class="nav-number">5.</span> <span class="nav-text">日常使用小技巧</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%8C%E6%95%B4%E7%A7%BB%E9%99%A4%E6%88%96%E5%9B%9E%E5%BE%A9%E8%88%8A%E7%92%B0%E5%A2%83"><span class="nav-number">6.</span> <span class="nav-text">完整移除或回復舊環境</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%96%91%E9%9B%A3%E6%8E%92%E8%A7%A3%E9%80%9F%E6%9F%A5%E8%A1%A8"><span class="nav-number">7.</span> <span class="nav-text">疑難排解速查表</span></a></li></ol></div>
+面板空白（手動部署 PortableGit）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BF%AE%E5%BE%A9-push-%E5%8D%A1%E6%AD%BB%E8%88%87%E8%B7%A8%E7%B3%BB%E7%B5%B1-crlf-%E6%8F%9B%E8%A1%8C%E7%AC%A6%E8%99%9F%E8%A1%9D%E7%AA%81%E9%87%8D%E8%A6%81"><span class="nav-number">4.5.</span> <span class="nav-text">5. 修復 Push
+卡死與跨系統 CRLF 換行符號衝突（重要）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B7%B2%E7%9F%A5%E9%99%90%E5%88%B6%E8%88%87%E7%B9%9E%E9%81%8E%E6%8A%80%E5%B7%A7"><span class="nav-number">4.6.</span> <span class="nav-text">6. 已知限制與繞過技巧</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%97%A5%E5%B8%B8%E4%BD%BF%E7%94%A8%E5%B0%8F%E6%8A%80%E5%B7%A7"><span class="nav-number">5.</span> <span class="nav-text">日常使用小技巧</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%8C%E6%95%B4%E7%A7%BB%E9%99%A4%E6%88%96%E5%9B%9E%E5%BE%A9%E8%88%8A%E7%92%B0%E5%A2%83"><span class="nav-number">6.</span> <span class="nav-text">完整移除或回復舊環境</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%96%91%E9%9B%A3%E6%8E%92%E8%A7%A3%E9%80%9F%E6%9F%A5%E8%A1%A8"><span class="nav-number">7.</span> <span class="nav-text">疑難排解速查表</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -266,7 +267,7 @@ Framework 4.8 與 Windows 字型</span></a></li><li class="nav-item nav-level-3"
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-11 14:53:00" itemprop="dateModified" datetime="2026-12-11T14:53:00+08:00">2026-12-11</time>
+      <time title="修改時間：2026-12-11 15:30:00" itemprop="dateModified" datetime="2026-12-11T15:30:00+08:00">2026-12-11</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -293,14 +294,14 @@ Framework 4.8 與 Windows 字型</span></a></li><li class="nav-item nav-level-3"
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>4.4k</span>
+      <span>5.1k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>8 分鐘</span>
+      <span>9 分鐘</span>
     </span>
 </div>
 
@@ -316,9 +317,9 @@ Framework 4.8 與 Windows 字型</span></a></li><li class="nav-item nav-level-3"
 Code</strong> 協助排查與自動化整理，在 <strong>Ubuntu 26.04 LTS</strong>
 上安裝並運行 <strong>Sourcetree Enterprise 3.4.33</strong>
 的完整流程，並補充後續升級至 <strong>Wine 11.23 (Staging)</strong>
-解決黑畫面、內建 Git 缺失與設定檔閃退的實戰紀錄。整個基礎安裝預計需要
-<strong>30–40 分鐘</strong>（大部分時間花在安裝 .NET Framework
-上）。</p>
+解決對話框閃退、黑畫面、內建 Git 缺失、Push
+卡死與換行符號污染的實戰紀錄。整個基礎安裝預計需要 <strong>30–40
+分鐘</strong>（大部分時間花在安裝 .NET Framework 上）。</p>
 </blockquote>
 <h2 id="適用情境">適用情境</h2>
 <p>這篇指南特別適合以下幾種開發者：</p>
@@ -354,11 +355,11 @@ Linux 裝 Sourcetree 這麼痛苦？（常見痛點分析）</h2>
 工具協助安裝時，常會遇到非互動式終端機無法輸入密碼（<code>sudo: A terminal is required</code>），或是為了自動化加上
 <code>/qn</code>
 靜默安裝參數，結果跳過授權條款導致「看似安裝成功、其實什麼都沒裝」的幽靈狀況。</li>
-<li><strong>執行期相容性陷阱（Wine 10.0 對話框閃退與 Wayland
-黑畫面）</strong>：即便成功安裝，Ubuntu 內建的 Wine 10.0
-在觸發系統對話框時容易發生 <code>.NET</code>
+<li><strong>執行期相容性與 Git 整合陷阱</strong>：Ubuntu 內建的 Wine
+10.0 在觸發系統對話框時容易發生 <code>.NET</code>
 例外閃退（<code>0xe0434352</code>）；升級至新版 Wine 後，又可能遇到
-Wayland / NVIDIA 環境下的 WPF 黑畫面或 Options 視窗崩潰。</li>
+Wayland / NVIDIA 環境下的 WPF 黑畫面、Push 時認證視窗卡死，以及與 Linux
+原生 Git 混用時的 CRLF 換行符號衝突。</li>
 </ol>
 <blockquote>
 <p><strong>Claude Code 協作小撇步：</strong>
@@ -473,6 +474,13 @@ Mercurial）</strong></td>
 <code>0xe0434352</code>，<code>sourcetree.log</code> 顯示
 <code>Win32 handle that was passed to Icon is not valid</code>），建議改用免安裝的第三方新版
 Wine（<code>Kron4ek/Wine-Builds</code>），不動系統套件即可安全升級。</p>
+<blockquote>
+<p><strong>實測驗證結論：</strong> 升級至 Wine 11.23 (Staging)
+並完成以下設定後，經實測
+Commit、Push、Fetch、Pull、Branch、Stash、Discard 以及書籤 Delete
+確認對話框皆可正常運作，原本的 <code>Icon is not valid</code>
+閃退問題已完全解決。</p>
+</blockquote>
 <h3 id="下載免安裝版-wine-11.23-staging">1. 下載免安裝版 Wine 11.23
 (Staging)</h3>
 <p>透過 GitHub CLI（<code>gh</code>）下載預編譯版本並解壓：</p>
@@ -501,7 +509,26 @@ Linux 端用 <code>7z</code> 解壓至 Sourcetree 的內建 Git 目錄：</p>
 <p>接著將 Sourcetree 的 Git 路徑指向
 <code>C:\users\&lt;你的使用者名稱&gt;\AppData\Local\Atlassian\SourceTree\git_local\cmd\git.exe</code>
 即可正常讀取 commit 紀錄與檔案狀態。</p>
-<h3 id="已知限制與繞過技巧">5. 已知限制與繞過技巧</h3>
+<h3 id="修復-push-卡死與跨系統-crlf-換行符號衝突重要">5. 修復 Push
+卡死與跨系統 CRLF 換行符號衝突（重要）</h3>
+<p>部署完 Windows 版 PortableGit 後，還有兩個隱藏陷阱需要調整 Wine 內的
+<code>~/.gitconfig</code>（路徑位於
+<code>~/.wine-sourcetree-wine11/drive_c/users/$USER/.gitconfig</code>）：</p>
+<ol type="1">
+<li><strong>解決 Push 無限卡住</strong>：PortableGit 預設的
+<code>credential.helper = helper-selector</code> 會呼叫 Git Credential
+Manager 彈出視窗或瀏覽器 OAuth，在 Wine 下會直接卡死。請改用
+<code>wincred</code>（第一行空值用來清除系統層級設定）。</li>
+<li><strong>解決與 Linux 原生 Git 混用的換行符號污染</strong>：Windows
+版 Git 預設 <code>core.autocrlf = true</code>，會把檔案寫成 CRLF，導致在
+Linux 終端機執行 <code>git status</code>
+時出現大量假的修改（<code>^M</code>）。請將其設為
+<code>input</code>。</li>
+</ol>
+<p>在 Wine 內的 <code>.gitconfig</code> 加入以下設定（若有
+<code>[credential "helperselector"]</code> 區塊請一併移除）：</p>
+<figure class="highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="section">[credential]</span></span><br><span class="line">	<span class="attr">helper</span> =</span><br><span class="line">	<span class="attr">helper</span> = wincred</span><br><span class="line"></span><br><span class="line"><span class="section">[core]</span></span><br><span class="line">	<span class="attr">autocrlf</span> = input</span><br></pre></td></tr></table></figure>
+<h3 id="已知限制與繞過技巧">6. 已知限制與繞過技巧</h3>
 <ul>
 <li><strong>Tools → Options 按 OK 閃退</strong>：在 Wine 11.23 下，若
 Diff 分頁未偵測到 Diff/Merge 工具，點擊 OK 會觸發
@@ -587,6 +614,16 @@ prefix 的方式，原本的 <code>~/.wine-sourcetree</code>
 <code>git_local</code> 並更新設定。</td>
 </tr>
 <tr>
+<td>Push 時一直卡住不會動</td>
+<td>修改 Wine 內的 <code>.gitconfig</code>，清除
+<code>helper-selector</code> 並改用 <code>helper = wincred</code>。</td>
+</tr>
+<tr>
+<td>Linux 原生 Git 顯示一堆 <code>^M</code> 假修改</td>
+<td>在 Wine 內的 <code>.gitconfig</code> 將 <code>[core]</code> 下的
+<code>autocrlf</code> 設為 <code>input</code>。</td>
+</tr>
+<tr>
 <td>手動加入的書籤雙擊沒反應</td>
 <td>檢查 <code>bookmarks.xml</code>，將該項目的
 <code>&lt;IsLeaf&gt;</code> 從 <code>false</code> 改為 <code>true</code>
@@ -658,7 +695,7 @@ prefix 的方式，原本的 <code>~/.wine-sourcetree</code>
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:07</span>
+    <span title="所需總閱讀時間">17:08</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動
