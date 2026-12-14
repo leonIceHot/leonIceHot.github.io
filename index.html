@@ -279,7 +279,7 @@ mjx-container[display="true"] + br {
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">682</span>
+        <span class="site-state-item-count">685</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -352,7 +352,7 @@ mjx-container[display="true"] + br {
       <span class="post-meta-item-text">發表於</span>
       
 
-      <time title="創建時間：2026-12-14 13:11:00 / 修改時間：13:18:13" itemprop="dateCreated datePublished" datetime="2026-12-14T13:11:00+08:00">2026-12-14</time>
+      <time title="創建時間：2026-12-14 13:11:00 / 修改時間：13:38:10" itemprop="dateCreated datePublished" datetime="2026-12-14T13:11:00+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -447,7 +447,7 @@ mjx-container[display="true"] + br {
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2026/12/14/2026/December/Backward-Transfer-BWT-%E8%A9%95%E4%BC%B0%E6%B5%81%E7%A8%8B/" class="post-title-link" itemprop="url">PyTorch 持續學習實戰：搞懂 BWT 評估矩陣、Experience Replay 與 DER++ 防遺忘</a>
+          <a href="/2026/12/14/2026/December/Backward-Transfer-BWT-%E8%A9%95%E4%BC%B0%E6%B5%81%E7%A8%8B/" class="post-title-link" itemprop="url">持續學習實戰：從臨床資料漂移、BWT 評估到 PyTorch Replay / DER++ 落地指南</a>
         </h2>
 
         <div class="post-meta-container">
@@ -459,7 +459,7 @@ mjx-container[display="true"] + br {
       <span class="post-meta-item-text">發表於</span>
       
 
-      <time title="創建時間：2026-12-14 11:13:15 / 修改時間：12:31:13" itemprop="dateCreated datePublished" datetime="2026-12-14T11:13:15+08:00">2026-12-14</time>
+      <time title="創建時間：2026-12-14 11:13:15 / 修改時間：13:40:27" itemprop="dateCreated datePublished" datetime="2026-12-14T11:13:15+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -482,14 +482,14 @@ mjx-container[display="true"] + br {
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>8.6k</span>
+      <span>12k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>16 分鐘</span>
+      <span>22 分鐘</span>
     </span>
 </div>
 
@@ -500,20 +500,16 @@ mjx-container[display="true"] + br {
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>在多階段增量學習（Continual Learning,
-CL）的實務場景中，我們常讓模型依序在不同來源、不同領域的資料集上持續訓練。以醫學影像多器官分割任務
-<code>OrganVG</code> 為例，模型需要依序跨越
-<code>Private</code>、<code>WORD</code>、<code>BTCV</code> 到
-<code>AMOS22</code>
-等多個資料集進行多階段微調。在這一過程中，各資料集的影像來源、掃描協議、對比度與器官標註範圍皆不相同，我們的核心目標是讓模型在吸收新領域知識的同時，依然保有對已學過舊資料集的辨識能力。</p>
-<p>本文將完整探討這套持續學習流程：首先建立標準化的 <strong>Backward
-Transfer (BWT)</strong> 評估流程，並透過 <code>OrganVG</code>
-的真實跨資料集實驗數據示範如何用「BWT
-矩陣＋器官級追蹤表」進行異常歸因；接著評估開源框架 <strong>Avalanche
-(<code>avalanche-lib</code>)</strong>
-的適用邊界，最後深入探討如何在客製化 PyTorch 專案中手刻
-<strong>Experience Replay（經驗回放）</strong> 與進階的 <strong>Dark
-Experience Replay (DER++)</strong> 防遺忘機制。</p>
+          <p><strong>摘要</strong>：本文完整拆解多階段增量學習（Continual
+Learning）的理論與工程實戰，涵蓋臨床資料漂移背景、標準化的
+<strong>Backward Transfer (BWT) / FWT</strong>
+評估流程、<code>OrganVG</code> 真實跨資料集實驗的雙表異常歸因、開源框架
+<strong>Avalanche (<code>avalanche-lib</code>)</strong>
+適用邊界，並提供可直接整合進 PyTorch 專案的 <strong>Experience
+Replay</strong> 與 <strong>Dark Experience Replay (DER++)</strong>
+程式碼，最後給出「該從哪一階段開始回放」的落地路線圖。</p>
+<p><strong>問題描述</strong>：在跨院區、跨資料集的多階段模型微調中，直接拿新資料覆蓋訓練往往會引發嚴重的<strong>災難性遺忘（Catastrophic
+Forgetting）</strong>——模型在新資料集的分數看似節節高升，卻早已把舊資料集與缺標註類別的特徵洗刷殆盡。我們需要一套能準確量化遺忘、定位掉點原因，且能在客製化分割／偵測架構中輕量落地的防遺忘機制。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2026/12/14/2026/December/Backward-Transfer-BWT-%E8%A9%95%E4%BC%B0%E6%B5%81%E7%A8%8B/#more" rel="contents">
@@ -1454,13 +1450,13 @@ USDT）為基準，完整拆解兩條出金路線的每一筆費用與價差，�
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">526k</span>
+    <span title="總字數">529k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">15:56</span>
+    <span title="所需總閱讀時間">16:02</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動
