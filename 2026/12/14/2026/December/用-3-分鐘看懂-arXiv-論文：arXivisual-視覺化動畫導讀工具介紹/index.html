@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
+  <link rel="preload" href="/css/main.css" as="style">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#ffffff">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="介紹將 arXiv 論文轉化為 3 至 4 分鐘 Manim 語音動畫的免費工具 arXivisual，包含核心特色、網址列快捷操作與論文初篩實務建議。 每天 arXiv 上都有海量新論文發布，打開動輒數十頁的 PDF、滿屏的數學符號與專有名詞，往往花了一兩個小時才發現「這篇跟我的研究方向不太相關」，或是卡在某個核心架構圖上怎麼看都沒頭緒。 arXivisual（https:&#x2F;&#x2F;www.a">
+<meta property="og:type" content="article">
+<meta property="og:title" content="用 3 分鐘看懂 arXiv 論文：arXivisual 視覺化動畫導讀工具介紹">
+<meta property="og:url" content="https://leonicehot.github.io/2026/12/14/2026/December/%E7%94%A8-3-%E5%88%86%E9%90%98%E7%9C%8B%E6%87%82-arXiv-%E8%AB%96%E6%96%87%EF%BC%9AarXivisual-%E8%A6%96%E8%A6%BA%E5%8C%96%E5%8B%95%E7%95%AB%E5%B0%8E%E8%AE%80%E5%B7%A5%E5%85%B7%E4%BB%8B%E7%B4%B9/index.html">
+<meta property="og:site_name" content="利醬の休憩房">
+<meta property="og:description" content="介紹將 arXiv 論文轉化為 3 至 4 分鐘 Manim 語音動畫的免費工具 arXivisual，包含核心特色、網址列快捷操作與論文初篩實務建議。 每天 arXiv 上都有海量新論文發布，打開動輒數十頁的 PDF、滿屏的數學符號與專有名詞，往往花了一兩個小時才發現「這篇跟我的研究方向不太相關」，或是卡在某個核心架構圖上怎麼看都沒頭緒。 arXivisual（https:&#x2F;&#x2F;www.a">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-14T09:04:00.000Z">
+<meta property="article:modified_time" content="2026-12-14T09:07:09.909Z">
+<meta property="article:author" content="利醬">
+<meta property="article:tag" content="arXiv">
+<meta property="article:tag" content="arXivisual">
+<meta property="article:tag" content="Manim">
+<meta property="article:tag" content="論文導讀">
+<meta property="article:tag" content="視覺化工具">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://leonicehot.github.io/2026/12/14/2026/December/%E7%94%A8-3-%E5%88%86%E9%90%98%E7%9C%8B%E6%87%82-arXiv-%E8%AB%96%E6%96%87%EF%BC%9AarXivisual-%E8%A6%96%E8%A6%BA%E5%8C%96%E5%8B%95%E7%95%AB%E5%B0%8E%E8%AE%80%E5%B7%A5%E5%85%B7%E4%BB%8B%E7%B4%B9/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2026/12/14/2026/December/%E7%94%A8-3-%E5%88%86%E9%90%98%E7%9C%8B%E6%87%82-arXiv-%E8%AB%96%E6%96%87%EF%BC%9AarXivisual-%E8%A6%96%E8%A6%BA%E5%8C%96%E5%8B%95%E7%95%AB%E5%B0%8E%E8%AE%80%E5%B7%A5%E5%85%B7%E4%BB%8B%E7%B4%B9/","path":"2026/12/14/2026/December/用-3-分鐘看懂-arXiv-論文：arXivisual-視覺化動畫導讀工具介紹/","title":"用 3 分鐘看懂 arXiv 論文：arXivisual 視覺化動畫導讀工具介紹"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>用 3 分鐘看懂 arXiv 論文：arXivisual 視覺化動畫導讀工具介紹 | 利醬の休憩房</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"dark"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.1/mermaid.min.js","integrity":"sha256-BmQmdWDS8X2OTbrwELWK366LV6escyWhHHe0XCTU/Hk="}}</script>
+  <script src="/js/third-party/tags/mermaid.js" defer></script>
+
+
+
+
+
+  
+
+
+
+
+<meta name="color-scheme" content="light dark">
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<script type="speculationrules">
+{
+  "prefetch": [
+    {
+      "tag": "blog-prefetch",
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "selector_matches": "[rel~=nofollow]" } },
+          { "not": { "selector_matches": ".do-not-prefetch" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ]
+}
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜尋" role="button">
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">利醬の休憩房</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切換導航欄" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首頁</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分類</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>歸檔</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目錄
+        </li>
+        <li class="sidebar-nav-overview">
+          本站概要
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E6%8F%8F%E8%BF%B0%E8%88%87%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90"><span class="nav-number">1.</span> <span class="nav-text">情境描述與痛點分析</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#arxivisual-%E6%98%AF%E4%BB%80%E9%BA%BC%E6%A0%B8%E5%BF%83%E7%89%B9%E8%89%B2%E6%95%B4%E7%90%86"><span class="nav-number">2.</span> <span class="nav-text">arXivisual
+是什麼？核心特色整理</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%A9%E7%A8%AE%E5%BF%AB%E9%80%9F%E4%BD%BF%E7%94%A8%E6%96%B9%E5%BC%8F"><span class="nav-number">3.</span> <span class="nav-text">兩種快速使用方式</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%B9%E6%B3%95%E4%B8%80%E5%BE%9E%E9%A6%96%E9%A0%81%E7%9B%B4%E6%8E%A5%E8%B2%BC%E4%B8%8A%E9%80%A3%E7%B5%90%E6%88%96-id"><span class="nav-number">3.1.</span> <span class="nav-text">方法一：從首頁直接貼上連結或
+ID</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%B9%E6%B3%95%E4%BA%8C%E7%B6%B2%E5%9D%80%E5%88%97%E5%BF%AB%E6%8D%B7%E6%8A%80%E5%B7%A7%E6%8E%A8%E8%96%A6"><span class="nav-number">3.2.</span> <span class="nav-text">方法二：網址列快捷技巧（推薦）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AF%A6%E5%8B%99%E6%87%89%E7%94%A8%E8%88%87%E4%BD%BF%E7%94%A8%E9%82%8A%E7%95%8C"><span class="nav-number">4.</span> <span class="nav-text">實務應用與使用邊界</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%B8%BD%E7%B5%90"><span class="nav-number">5.</span> <span class="nav-text">總結</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">利醬</p>
+  <div class="site-description" itemprop="description">本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，動手玩科學、品味技術細節，持續探索前沿知識。</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">200</span>
+          <span class="site-state-item-name">文章</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">68</span>
+        <span class="site-state-item-name">分類</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">689</span>
+        <span class="site-state-item-name">標籤</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/leonIceHot" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;leonIceHot" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:chwang128@outlook.com" title="E-Mail → mailto:chwang128@outlook.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://www.cake.me/hj098128" title="Cake → https:&#x2F;&#x2F;www.cake.me&#x2F;hj098128" rel="noopener me" target="_blank"><i class="fa fa-coffee fa-fw"></i>Cake</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://scholar.google.com/citations?user=Wpa0FKAAAAAJ&hl=zh-TW" title="Google Scholar → https:&#x2F;&#x2F;scholar.google.com&#x2F;citations?user&#x3D;Wpa0FKAAAAAJ&amp;hl&#x3D;zh-TW" rel="noopener me" target="_blank"><i class="fa fa-graduation-cap fa-fw"></i>Google Scholar</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://ieeexplore.ieee.org/author/792408471929812" title="IEEE → https:&#x2F;&#x2F;ieeexplore.ieee.org&#x2F;author&#x2F;792408471929812" rel="noopener me" target="_blank"><i class="fa fa-graduation-cap fa-fw"></i>IEEE</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-TW">
+    <link itemprop="mainEntityOfPage" href="https://leonicehot.github.io/2026/12/14/2026/December/%E7%94%A8-3-%E5%88%86%E9%90%98%E7%9C%8B%E6%87%82-arXiv-%E8%AB%96%E6%96%87%EF%BC%9AarXivisual-%E8%A6%96%E8%A6%BA%E5%8C%96%E5%8B%95%E7%95%AB%E5%B0%8E%E8%AE%80%E5%B7%A5%E5%85%B7%E4%BB%8B%E7%B4%B9/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="利醬">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="利醬の休憩房">
+      <meta itemprop="description" content="本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，動手玩科學、品味技術細節，持續探索前沿知識。">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="用 3 分鐘看懂 arXiv 論文：arXivisual 視覺化動畫導讀工具介紹 | 利醬の休憩房">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          用 3 分鐘看懂 arXiv 論文：arXivisual 視覺化動畫導讀工具介紹
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">發表於</span>
+      
+
+      <time title="創建時間：2026-12-14 17:04:00 / 修改時間：17:07:09" itemprop="dateCreated datePublished" datetime="2026-12-14T17:04:00+08:00">2026-12-14</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分類於</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Science/" itemprop="url" rel="index"><span itemprop="name">Science</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Science/Paper/" itemprop="url" rel="index"><span itemprop="name">Paper</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="文章字數">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">文章字數：</span>
+      <span>1.6k</span>
+    </span>
+    <span class="post-meta-item" title="所需閱讀時間">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
+      <span>3 分鐘</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>介紹將 arXiv 論文轉化為 3 至 4 分鐘 Manim 語音動畫的免費工具
+arXivisual，包含核心特色、網址列快捷操作與論文初篩實務建議。</p>
+<p>每天 arXiv 上都有海量新論文發布，打開動輒數十頁的
+PDF、滿屏的數學符號與專有名詞，往往花了一兩個小時才發現「這篇跟我的研究方向不太相關」，或是卡在某個核心架構圖上怎麼看都沒頭緒。</p>
+<p><strong>arXivisual</strong>（<a target="_blank" rel="noopener" href="https://www.arxivisual.org/">https://www.arxivisual.org/</a>）正是為了解決「論文初讀門檻過高」而生的視覺化工具：它能將
+arXiv 論文的核心概念轉化為 3 到 4 分鐘的 Manim
+語音解說動畫，幫你在決定是否精讀前，先用視覺快速建立直覺。</p>
+<span id="more"></span>
+<h2 id="情境描述與痛點分析">情境描述與痛點分析</h2>
+<p>無論是研究生做文獻回顧（Literature Review）、工程師追蹤最新 AI
+模型架構，或是準備讀書會與課堂簡報，我們經常需要在有限時間內快速消化多篇
+arXiv 論文。但在實際閱讀時，通常會遇到三個痛點：</p>
+<ol type="1">
+<li><strong>純文字與靜態圖表難以建立直覺：</strong>
+許多演算法與神經網路機制（例如 Attention
+的矩陣運算與維度變化）本質上是動態流程，單靠靜態配圖與文字敘述很難瞬間理解。</li>
+<li><strong>論文初篩的試錯成本過高：</strong> 傳統流程必須先讀完
+Abstract、Introduction 甚至
+Method，才能判斷論文值不值得精讀，容易消耗大量時間與注意力。</li>
+<li><strong>跨領域閱讀容易中斷：</strong>
+遇到不熟悉的領域時，往往需要反覆查閱名詞與背景知識，導致閱讀節奏破碎，很難抓到整篇論文的主軸。</li>
+</ol>
+<h2 id="arxivisual-是什麼核心特色整理">arXivisual
+是什麼？核心特色整理</h2>
+<p>arXivisual 是一個獨立於 arXiv 官方之外的開源專案，主打「Paste a
+paper. Watch it explained.」，透過動畫與旁白降低學術論文的理解門檻：</p>
+<ul>
+<li><strong>精簡分段解說：</strong> 將論文中的關鍵想法拆解為 4 至 5
+段獨立短片，搭配語音旁白說明，總片長約 3 到 4
+分鐘，非常適合快速導讀。</li>
+<li><strong>Manim 數學動畫引擎：</strong> 底層採用知名的數學動畫引擎
+<strong>Manim</strong>
+繪製，畫面清晰且結構感強，特別適合呈現公式推導、資料流與模型架構（如
+<em>Attention Is All You Need</em> 的 Scaled Dot-Product
+Attention）。</li>
+<li><strong>內建經典論文動畫庫：</strong>
+首頁直接收錄多篇已製作完成的熱門論文，點開即可觀看，例如：
+<ul>
+<li><em>Attention Is All You Need</em>（5 段動畫，4 分鐘）</li>
+<li><em>Language Models are Few-Shot Learners</em>（5 段動畫，4
+分鐘）</li>
+<li><em>GPT-4 Technical Report</em>（4 段動畫，3 分鐘）</li>
+</ul></li>
+<li><strong>介面乾淨且無廣告：</strong> 網站提供 GitHub
+原始碼連結，整體無廣告干擾，使用體驗單純。</li>
+</ul>
+<h2 id="兩種快速使用方式">兩種快速使用方式</h2>
+<h3 id="方法一從首頁直接貼上連結或-id">方法一：從首頁直接貼上連結或
+ID</h3>
+<p>前往 <a target="_blank" rel="noopener" href="https://www.arxivisual.org/">arXivisual
+首頁</a>，在輸入框貼上任意 arXiv 論文網址或論文 ID，點擊
+<strong>Visualize paper</strong> 即可。</p>
+<h3 id="方法二網址列快捷技巧推薦">方法二：網址列快捷技巧（推薦）</h3>
+<p>平常在瀏覽任意 arXiv
+論文頁面時，不需要另外開啟網站，只要直接在瀏覽器網址列的
+<code>arxiv</code> 後方加上 <code>isual</code>，按下 Enter
+就能直接切換到視覺化版本：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">原始論文網址：[https://arxiv.org/abs/1706.03762](https://arxiv.org/abs/1706.03762)</span><br><span class="line">快捷轉換網址：[https://arxivisual.org/abs/1706.03762](https://arxivisual.org/abs/1706.03762)</span><br></pre></td></tr></table></figure>
+<h2 id="實務應用與使用邊界">實務應用與使用邊界</h2>
+<p>為了把工具效益最大化，建議將 arXivisual
+定位在<strong>「精讀前的導讀與初篩」</strong>，而非完全取代原論文：</p>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">閱讀階段</th>
+<th style="text-align: left;">建議做法</th>
+<th style="text-align: left;">arXivisual 的角色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1. 快速初篩</strong></td>
+<td style="text-align: left;">確認論文核心貢獻是否符合需求</td>
+<td style="text-align: left;"><strong>高度適用</strong>：花 3
+分鐘看動畫抓主軸，決定要不要精讀</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2. 建立直覺</strong></td>
+<td style="text-align: left;">理解模型架構與演算法運作流程</td>
+<td style="text-align: left;"><strong>高度適用</strong>：透過 Manim
+動態視覺化補齊直覺</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3. 深度精讀</strong></td>
+<td style="text-align: left;">檢視實驗設定、Ablation Study
+與數學證明</td>
+<td style="text-align: left;"><strong>不建議依賴</strong>：仍需回到原始
+PDF 核對細節與數據</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4. 教學與分享</strong></td>
+<td style="text-align: left;">課堂引導、論文讀書會開場</td>
+<td style="text-align: left;"><strong>高度適用</strong>：可作為破冰素材，幫助聽眾快速進入狀況</td>
+</tr>
+</tbody>
+</table>
+<h2 id="總結">總結</h2>
+<p>如果你平常就有追蹤 arXiv 新論文的習慣，不妨把「網址加
+<code>isual</code>」這個小技巧記起來。先花 3 到 4
+分鐘看懂核心概念，再把寶貴的專注力留給真正值得深挖的論文與實驗細節，能大幅提升文獻閱讀的整體效率。</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/arXiv/" rel="tag"># arXiv</a>
+              <a href="/tags/arXivisual/" rel="tag"># arXivisual</a>
+              <a href="/tags/Manim/" rel="tag"># Manim</a>
+              <a href="/tags/%E8%AB%96%E6%96%87%E5%B0%8E%E8%AE%80/" rel="tag"># 論文導讀</a>
+              <a href="/tags/%E8%A6%96%E8%A6%BA%E5%8C%96%E5%B7%A5%E5%85%B7/" rel="tag"># 視覺化工具</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/12/14/2026/December/OWASP-Top-10-2025-%E7%99%BD%E8%A9%B1%E7%AD%86%E8%A8%98%EF%BC%9A%E5%BE%9E%E6%BC%8F%E6%B4%9E%E4%BF%AE%E8%A3%9C%E8%B5%B0%E5%90%91%E6%9E%B6%E6%A7%8B%E9%9F%8C%E6%80%A7%EF%BC%8C%E5%8D%81%E5%A4%A7-Web-%E8%B3%87%E5%AE%89%E9%A2%A8%E9%9A%AA%E8%88%87%E9%98%B2%E7%A6%A6%E5%B0%8D%E7%AD%96%E5%85%A8%E8%A7%A3%E6%9E%90/" rel="prev" title="OWASP Top 10:2025 白話筆記：從漏洞修補走向架構韌性，十大 Web 資安風險與防禦對策全解析">
+                  <i class="fa fa-angle-left"></i> OWASP Top 10:2025 白話筆記：從漏洞修補走向架構韌性，十大 Web 資安風險與防禦對策全解析
+                </a>
+            </div>
+            <div class="post-nav-item">
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">利醬</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="總字數">532k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="所需總閱讀時間">16:07</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="回到頂端">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<div class="mwg-scroll-progress" aria-hidden="true"></div>
+
+</body>
+</html>
