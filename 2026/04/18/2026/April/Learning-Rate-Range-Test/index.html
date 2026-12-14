@@ -21,15 +21,15 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="學習率（Learning Rate, LR）是訓練深度學習模型時最關鍵的超參數：設太小收斂極慢，設太大則容易梯度爆炸。lr_find() 是一套自動尋找合適學習率區間的工具，其理論基礎來自 Leslie N. Smith 提出的 Learning Rate Range Test（學習率範圍測試）。本文從數學原理出發，提供 PyTorch Lightning 與 純 PyTorch（">
+    <meta name="description" content="訓練深度學習模型時，許多開發者都遇過這樣的窘境：滿懷期待地啟動 EfficientNet 或 Transformer 訓練，結果第一個 Epoch 的 Loss 就直接爆炸成 NaN，或是跑了數小時 Loss 卻像死水一樣紋風不動。與其靠直覺反覆猜測 1e-2、1e-3 或 1e-4 浪費大量 GPU 時間，lr_find() 提供了一套有理論依據的自動化解法。 其背後的 Learn">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Learning Rate Range Test 與 lr_find() 完整實戰教學">
 <meta property="og:url" content="https://leonicehot.github.io/2026/04/18/2026/April/Learning-Rate-Range-Test/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="學習率（Learning Rate, LR）是訓練深度學習模型時最關鍵的超參數：設太小收斂極慢，設太大則容易梯度爆炸。lr_find() 是一套自動尋找合適學習率區間的工具，其理論基礎來自 Leslie N. Smith 提出的 Learning Rate Range Test（學習率範圍測試）。本文從數學原理出發，提供 PyTorch Lightning 與 純 PyTorch（">
+<meta property="og:description" content="訓練深度學習模型時，許多開發者都遇過這樣的窘境：滿懷期待地啟動 EfficientNet 或 Transformer 訓練，結果第一個 Epoch 的 Loss 就直接爆炸成 NaN，或是跑了數小時 Loss 卻像死水一樣紋風不動。與其靠直覺反覆猜測 1e-2、1e-3 或 1e-4 浪費大量 GPU 時間，lr_find() 提供了一套有理論依據的自動化解法。 其背後的 Learn">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-04-18T08:23:41.000Z">
-<meta property="article:modified_time" content="2026-12-06T16:12:27.965Z">
+<meta property="article:modified_time" content="2026-12-14T05:02:21.119Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="PyTorch">
 <meta property="article:tag" content="Hyperparameter Tuning">
@@ -263,9 +263,10 @@ mjx-container[display="true"] + br {
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9F%BA%E6%9C%AC%E5%8E%9F%E7%90%86"><span class="nav-number">1.</span> <span class="nav-text">1. 基本原理</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#pytorch-lightning-%E5%AF%A6%E4%BD%9C%E5%85%A7%E5%BB%BA-tuner.lr_find"><span class="nav-number">2.</span> <span class="nav-text">2. PyTorch Lightning
-實作（內建 Tuner.lr_find）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%89%E8%A3%9D%E5%A5%97%E4%BB%B6"><span class="nav-number">2.1.</span> <span class="nav-text">2.1 安裝套件</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%8C%E6%95%B4%E7%AF%84%E4%BE%8B%E7%A8%8B%E5%BC%8F%E7%A2%BC"><span class="nav-number">2.2.</span> <span class="nav-text">2.2 完整範例程式碼</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%B4%94-pytorch-%E5%AF%A6%E4%BD%9Ctorch-lr-finder"><span class="nav-number">3.</span> <span class="nav-text">3. 純 PyTorch
-實作（torch-lr-finder）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%89%E8%A3%9D%E5%A5%97%E4%BB%B6-1"><span class="nav-number">3.1.</span> <span class="nav-text">3.1 安裝套件</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%8C%E6%95%B4%E7%AF%84%E4%BE%8B%E7%A8%8B%E5%BC%8F%E7%A2%BC-1"><span class="nav-number">3.2.</span> <span class="nav-text">3.2 完整範例程式碼</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%A6%82%E4%BD%95%E5%88%A4%E8%AE%80-losslr-%E6%9B%B2%E7%B7%9A%E5%9C%96"><span class="nav-number">4.</span> <span class="nav-text">4. 如何判讀 Loss–LR 曲線圖？</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%85%A9%E5%A4%A7%E5%AF%A6%E5%8B%99%E9%81%B8%E9%BB%9E%E6%B3%95%E5%89%87"><span class="nav-number">4.1.</span> <span class="nav-text">兩大實務選點法則</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E5%95%8F%E9%A1%8C%E6%8E%92%E6%9F%A5%E6%8C%87%E5%8D%97"><span class="nav-number">5.</span> <span class="nav-text">5. 常見問題排查指南</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AF%A6%E5%8B%99%E6%A8%99%E6%BA%96%E6%93%8D%E4%BD%9C%E6%B5%81%E7%A8%8Bsop"><span class="nav-number">6.</span> <span class="nav-text">6. 實務標準操作流程（SOP）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#reference"><span class="nav-number">7.</span> <span class="nav-text">Reference</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E7%82%BA%E4%BB%80%E9%BA%BC%E6%89%8B%E5%8B%95%E8%AA%BF%E6%95%B4%E5%AD%B8%E7%BF%92%E7%8E%87%E7%B8%BD%E6%98%AF%E4%BA%8B%E5%80%8D%E5%8A%9F%E5%8D%8A"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：為什麼手動調整學習率總是事倍功半？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E5%9F%BA%E6%9C%AC%E5%8E%9F%E7%90%86%E6%8C%87%E6%95%B8%E9%81%9E%E5%A2%9E%E6%8E%83%E6%8F%8F%E8%88%87-ema-%E5%B9%B3%E6%BB%91"><span class="nav-number">2.</span> <span class="nav-text">二、基本原理：指數遞增掃描與
+EMA 平滑</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89pytorch-lightning-%E5%AF%A6%E4%BD%9C%E5%85%A7%E5%BB%BA-tuner.lr_find"><span class="nav-number">3.</span> <span class="nav-text">三、PyTorch
+Lightning 實作（內建 Tuner.lr_find）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%89%E8%A3%9D%E5%A5%97%E4%BB%B6"><span class="nav-number">3.1.</span> <span class="nav-text">3.1 安裝套件</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%8C%E6%95%B4%E7%AF%84%E4%BE%8B%E7%A8%8B%E5%BC%8F%E7%A2%BC"><span class="nav-number">3.2.</span> <span class="nav-text">3.2 完整範例程式碼</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E7%B4%94-pytorch-%E5%AF%A6%E4%BD%9Ctorch-lr-finder"><span class="nav-number">4.</span> <span class="nav-text">四、純 PyTorch
+實作（torch-lr-finder）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%89%E8%A3%9D%E5%A5%97%E4%BB%B6-1"><span class="nav-number">4.1.</span> <span class="nav-text">4.1 安裝套件</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%8C%E6%95%B4%E7%AF%84%E4%BE%8B%E7%A8%8B%E5%BC%8F%E7%A2%BC-1"><span class="nav-number">4.2.</span> <span class="nav-text">4.2 完整範例程式碼</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E5%A6%82%E4%BD%95%E5%88%A4%E8%AE%80-losslr-%E6%9B%B2%E7%B7%9A%E5%9C%96"><span class="nav-number">5.</span> <span class="nav-text">五、如何判讀 Loss–LR 曲線圖？</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%85%A9%E5%A4%A7%E5%AF%A6%E5%8B%99%E9%81%B8%E9%BB%9E%E6%B3%95%E5%89%87"><span class="nav-number">5.1.</span> <span class="nav-text">兩大實務選點法則</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E5%B8%B8%E8%A6%8B%E5%95%8F%E9%A1%8C%E6%8E%92%E6%9F%A5%E6%8C%87%E5%8D%97"><span class="nav-number">6.</span> <span class="nav-text">六、常見問題排查指南</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E5%AF%A6%E5%8B%99%E6%A8%99%E6%BA%96%E6%93%8D%E4%BD%9C%E6%B5%81%E7%A8%8Bsop"><span class="nav-number">7.</span> <span class="nav-text">七、實務標準操作流程（SOP）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#reference"><span class="nav-number">8.</span> <span class="nav-text">Reference</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -289,7 +290,7 @@ mjx-container[display="true"] + br {
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">659</span>
+        <span class="site-state-item-count">679</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -369,7 +370,7 @@ mjx-container[display="true"] + br {
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-07 00:12:27" itemprop="dateModified" datetime="2026-12-07T00:12:27+08:00">2026-12-07</time>
+      <time title="修改時間：2026-12-14 13:02:21" itemprop="dateModified" datetime="2026-12-14T13:02:21+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -396,14 +397,14 @@ mjx-container[display="true"] + br {
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>3.1k</span>
+      <span>3.7k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>6 分鐘</span>
+      <span>7 分鐘</span>
     </span>
 </div>
 
@@ -413,18 +414,38 @@ mjx-container[display="true"] + br {
     
     
     
-    <div class="post-body" itemprop="articleBody"><blockquote>
-<p>學習率（Learning Rate,
-LR）是訓練深度學習模型時最關鍵的超參數：設太小收斂極慢，設太大則容易梯度爆炸。<strong><code>lr_find()</code></strong>
-是一套自動尋找合適學習率區間的工具，其理論基礎來自 <strong>Leslie N.
-Smith 提出的 Learning Rate Range
-Test（學習率範圍測試）</strong>。本文從數學原理出發，提供
+    <div class="post-body" itemprop="articleBody"><p>訓練深度學習模型時，許多開發者都遇過這樣的窘境：滿懷期待地啟動
+EfficientNet 或 Transformer 訓練，結果第一個 Epoch 的 Loss 就直接爆炸成
+<code>NaN</code>，或是跑了數小時 Loss
+卻像死水一樣紋風不動。與其靠直覺反覆猜測
+<code>1e-2</code>、<code>1e-3</code> 或 <code>1e-4</code> 浪費大量 GPU
+時間，<strong><code>lr_find()</code></strong>
+提供了一套有理論依據的自動化解法。</p>
+<p>其背後的 <strong>Learning Rate Range Test（學習率範圍測試）</strong>
+由 Leslie N. Smith
+提出，能在數十秒內透過極短的預測試掃描出最佳學習率區間。本文將從數學原理出發，提供
 <strong>PyTorch Lightning</strong> 與 <strong>純
 PyTorch（<code>torch-lr-finder</code>）</strong>
-兩種完整實作範例，並整理曲線判讀法則與常見問題排查指南。</p>
-</blockquote>
+兩種完整實作範例，並整理 Loss–LR 曲線判讀法則與常見問題排查指南。</p>
 <span id="more"></span>
-<h2 id="基本原理">1. 基本原理</h2>
+<h2 id="一痛點分析為什麼手動調整學習率總是事倍功半">一、痛點分析：為什麼手動調整學習率總是事倍功半？</h2>
+<p>學習率（Learning Rate,
+LR）是神經網路訓練中最敏感的超參數，實務上靠人工經驗微調往往面臨四大痛點：</p>
+<ol type="1">
+<li><strong>盲目試錯的算力與時間成本高昂</strong>：每換一組學習率就必須重跑數個
+Epoch 才能看出收斂趨勢，當資料集龐大或模型參數量高時，網格搜尋（Grid
+Search）的 GPU 成本令人吃不消。</li>
+<li><strong>經驗法則難以跨任務遷移</strong>：換一個骨幹網路（Backbone）、調整
+Batch
+Size，或從「從零訓練」切換為「預訓練微調（Fine-tuning）」，原本好用的預設值（如
+Adam 的 <code>1e-3</code>）就可能立刻失效。</li>
+<li><strong>難以精準拿捏「加速收斂」與「梯度爆炸」的邊界</strong>：學習率設得太保守會拖慢訓練並容易卡在次優局部解；設得稍微偏大又會在訓練中後期劇烈震盪甚至發散。</li>
+<li><strong>工具使用不當反而引入隱性
+Bug</strong>：實務上若忘記在測試後還原初始權重，或誤將龐大驗證集傳入掃描流程，常會導致模型權重遭污染或單次搜尋耗時暴增。</li>
+</ol>
+<hr>
+<h2 id="二基本原理指數遞增掃描與-ema-平滑">二、基本原理：指數遞增掃描與
+EMA 平滑</h2>
 <p>Learning Rate Range Test
 的核心概念非常直覺：在極短的預測試迭代內（例如 100 個
 Batch），讓學習率從極小值<strong>以指數級遞增</strong>到極大值，同時持續記錄每一步的訓練
@@ -455,11 +476,11 @@ EMA）平滑，避免曲線劇烈震盪干擾判讀：</p>
 <code>torch-lr-finder</code> 中對應
 <code>smooth_f</code>）越大，曲線越平滑但也越容易產生些微滯後。</p>
 <hr>
-<h2 id="pytorch-lightning-實作內建-tuner.lr_find">2. PyTorch Lightning
-實作（內建 <code>Tuner.lr_find</code>）</h2>
-<h3 id="安裝套件">2.1 安裝套件</h3>
+<h2 id="三pytorch-lightning-實作內建-tuner.lr_find">三、PyTorch
+Lightning 實作（內建 <code>Tuner.lr_find</code>）</h2>
+<h3 id="安裝套件">3.1 安裝套件</h3>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pip install lightning timm</span><br></pre></td></tr></table></figure>
-<h3 id="完整範例程式碼">2.2 完整範例程式碼</h3>
+<h3 id="完整範例程式碼">3.2 完整範例程式碼</h3>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> torch</span><br><span class="line"><span class="keyword">import</span> torch.nn <span class="keyword">as</span> nn</span><br><span class="line"><span class="keyword">import</span> timm</span><br><span class="line"><span class="keyword">import</span> lightning <span class="keyword">as</span> L</span><br><span class="line"><span class="keyword">from</span> lightning.pytorch.tuner <span class="keyword">import</span> Tuner</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># 1. 定義 LightningModule</span></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">EfficientNetModel</span>(L.LightningModule):</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, lr: <span class="built_in">float</span> = <span class="number">1e-3</span>, num_classes: <span class="built_in">int</span> = <span class="number">10</span></span>):</span><br><span class="line">        <span class="built_in">super</span>().__init__()</span><br><span class="line">        <span class="variable language_">self</span>.save_hyperparameters()</span><br><span class="line">        <span class="variable language_">self</span>.lr = lr  <span class="comment"># Tuner.lr_find 預設會讀取並更新 self.lr（或 self.hparams.lr）</span></span><br><span class="line">        <span class="variable language_">self</span>.model = timm.create_model(<span class="string">"efficientnet_b7"</span>, pretrained=<span class="literal">True</span>, num_classes=num_classes)</span><br><span class="line">        <span class="variable language_">self</span>.loss_fn = nn.CrossEntropyLoss()</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">forward</span>(<span class="params">self, x</span>):</span><br><span class="line">        <span class="keyword">return</span> <span class="variable language_">self</span>.model(x)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">training_step</span>(<span class="params">self, batch, batch_idx</span>):</span><br><span class="line">        x, y = batch</span><br><span class="line">        preds = <span class="variable language_">self</span>(x)</span><br><span class="line">        <span class="keyword">return</span> <span class="variable language_">self</span>.loss_fn(preds, y)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">configure_optimizers</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="comment"># 務必使用 self.lr，lr_find 才能動態調整學習率</span></span><br><span class="line">        <span class="keyword">return</span> torch.optim.AdamW(<span class="variable language_">self</span>.parameters(), lr=<span class="variable language_">self</span>.lr)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. 初始化模型、Trainer 與 Tuner</span></span><br><span class="line">model = EfficientNetModel(lr=<span class="number">1e-3</span>)</span><br><span class="line">trainer = L.Trainer(max_epochs=<span class="number">5</span>)</span><br><span class="line">tuner = Tuner(trainer)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 3. 執行單次 lr_find（update_attr=False 代表先檢視曲線，確認後再手動套用）</span></span><br><span class="line">lr_finder = tuner.lr_find(</span><br><span class="line">    model,</span><br><span class="line">    train_dataloaders=train_loader,</span><br><span class="line">    min_lr=<span class="number">1e-7</span>,                <span class="comment"># 搜尋下限</span></span><br><span class="line">    max_lr=<span class="number">1e-1</span>,                <span class="comment"># 搜尋上限</span></span><br><span class="line">    num_training=<span class="number">100</span>,           <span class="comment"># 測試步數</span></span><br><span class="line">    mode=<span class="string">"exponential"</span>,         <span class="comment"># 指數遞增</span></span><br><span class="line">    early_stop_threshold=<span class="number">4.0</span>,   <span class="comment"># Loss 超過最佳值的 4 倍時提前終止</span></span><br><span class="line">    update_attr=<span class="literal">False</span>,          <span class="comment"># 若改為 True，會直接覆寫 model.lr（不須重複呼叫）</span></span><br><span class="line">)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 4. 檢視建議學習率並儲存曲線圖</span></span><br><span class="line">suggested_lr = lr_finder.suggestion()</span><br><span class="line"><span class="built_in">print</span>(<span class="string">f"建議學習率：<span class="subst">{suggested_lr}</span>"</span>)</span><br><span class="line"></span><br><span class="line">fig = lr_finder.plot(suggest=<span class="literal">True</span>)</span><br><span class="line">fig.savefig(<span class="string">"lr_finder_lightning.png"</span>, dpi=<span class="number">150</span>, bbox_inches=<span class="string">"tight"</span>)  <span class="comment"># 適合無 GUI 伺服器</span></span><br><span class="line"><span class="comment"># fig.show()  # 若在 Jupyter Notebook 或桌面環境可直接顯示</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 5. 套用學習率並開始正式訓練（Lightning 會在 lr_find 結束時自動還原模型初始權重）</span></span><br><span class="line"><span class="keyword">if</span> suggested_lr <span class="keyword">is</span> <span class="keyword">not</span> <span class="literal">None</span>:</span><br><span class="line">    model.lr = suggested_lr</span><br><span class="line"></span><br><span class="line">trainer.fit(model, train_dataloaders=train_loader, val_dataloaders=val_loader)</span><br></pre></td></tr></table></figure>
 <blockquote>
 <p><strong>實務提醒</strong>：PyTorch Lightning 的
@@ -469,13 +490,13 @@ EMA）平滑，避免曲線劇烈震盪干擾判讀：</p>
 Reset。</p>
 </blockquote>
 <hr>
-<h2 id="純-pytorch-實作torch-lr-finder">3. 純 PyTorch
+<h2 id="四純-pytorch-實作torch-lr-finder">四、純 PyTorch
 實作（<code>torch-lr-finder</code>）</h2>
 <p>如果專案沒有使用 Lightning，可以直接搭配輕量套件
 <code>torch-lr-finder</code>。</p>
-<h3 id="安裝套件-1">3.1 安裝套件</h3>
+<h3 id="安裝套件-1">4.1 安裝套件</h3>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pip install torch-lr-finder timm</span><br></pre></td></tr></table></figure>
-<h3 id="完整範例程式碼-1">3.2 完整範例程式碼</h3>
+<h3 id="完整範例程式碼-1">4.2 完整範例程式碼</h3>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> torch</span><br><span class="line"><span class="keyword">import</span> torch.nn <span class="keyword">as</span> nn</span><br><span class="line"><span class="keyword">import</span> torch.optim <span class="keyword">as</span> optim</span><br><span class="line"><span class="keyword">import</span> timm</span><br><span class="line"><span class="keyword">from</span> torch_lr_finder <span class="keyword">import</span> LRFinder</span><br><span class="line"></span><br><span class="line">device = <span class="string">"cuda"</span> <span class="keyword">if</span> torch.cuda.is_available() <span class="keyword">else</span> <span class="string">"cpu"</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 1. 建立模型、Optimizer 與 Loss（初始 lr 先給極小值）</span></span><br><span class="line">model = timm.create_model(<span class="string">"efficientnet_b7"</span>, pretrained=<span class="literal">True</span>, num_classes=<span class="number">10</span>)</span><br><span class="line">optimizer = optim.AdamW(model.parameters(), lr=<span class="number">1e-7</span>)</span><br><span class="line">criterion = nn.CrossEntropyLoss()</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. 初始化 LRFinder</span></span><br><span class="line">lr_finder = LRFinder(model, optimizer, criterion, device=device)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 3. 執行 Range Test</span></span><br><span class="line">lr_finder.range_test(</span><br><span class="line">    train_loader,</span><br><span class="line">    <span class="comment"># val_loader=val_loader,  # 注意：傳入 val_loader 會使每一步都跑完驗證集，資料量大時會極度耗時</span></span><br><span class="line">    start_lr=<span class="number">1e-7</span>,</span><br><span class="line">    end_lr=<span class="number">1e-1</span>,</span><br><span class="line">    num_iter=<span class="number">100</span>,             <span class="comment"># 迭代步數</span></span><br><span class="line">    step_mode=<span class="string">"exp"</span>,          <span class="comment"># 指數遞增</span></span><br><span class="line">    smooth_f=<span class="number">0.05</span>,            <span class="comment"># Loss 指數移動平均平滑係數</span></span><br><span class="line">    diverge_th=<span class="number">5.0</span>,           <span class="comment"># 發散提早停止門檻</span></span><br><span class="line">)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 4. 繪製曲線並取得建議值（預設回傳梯度下降最陡處）</span></span><br><span class="line">ax, suggested_lr = lr_finder.plot(suggest_lr=<span class="literal">True</span>)</span><br><span class="line">ax.figure.savefig(<span class="string">"lr_finder_pytorch.png"</span>, dpi=<span class="number">150</span>, bbox_inches=<span class="string">"tight"</span>)</span><br><span class="line"><span class="built_in">print</span>(<span class="string">f"建議學習率：<span class="subst">{suggested_lr}</span>"</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 5. 關鍵步驟：務必還原模型與 Optimizer 至測試前的初始權重！</span></span><br><span class="line">lr_finder.reset()</span><br><span class="line"></span><br><span class="line"><span class="comment"># 6. 套用建議學習率重新建立 Optimizer，開始正式訓練</span></span><br><span class="line">optimizer = optim.AdamW(model.parameters(), lr=suggested_lr)</span><br></pre></td></tr></table></figure>
 <blockquote>
 <p><strong>效能陷阱提醒</strong>：在 <code>torch-lr-finder</code> 中傳入
@@ -485,7 +506,7 @@ Reset。</p>
 <code>train_loader</code></strong>，即可在幾十秒內取得足夠可靠的範圍。</p>
 </blockquote>
 <hr>
-<h2 id="如何判讀-losslr-曲線圖">4. 如何判讀 Loss–LR 曲線圖？</h2>
+<h2 id="五如何判讀-losslr-曲線圖">五、如何判讀 Loss–LR 曲線圖？</h2>
 <p>當橫軸為對數尺度的學習率（Log Scale）、縱軸為平滑後的 Loss
 時，典型曲線會由左至右依序呈現四個階段：</p>
 <table>
@@ -541,7 +562,7 @@ Stability）</strong></td>
 <strong>OneCycleLR</strong>，通常可將 <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.566ex;" xmlns="http://www.w3.org/2000/svg" width="11.336ex" height="2.262ex" role="img" focusable="false" viewbox="0 -750 5010.5 1000"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msub"><g data-mml-node="TeXAtom" data-mjx-texclass="ORD"><g data-mml-node="mi"><path data-c="6C" d="M42 46H56Q95 46 103 60V68Q103 77 103 91T103 124T104 167T104 217T104 272T104 329Q104 366 104 407T104 482T104 542T103 586T103 603Q100 622 89 628T44 637H26V660Q26 683 28 683L38 684Q48 685 67 686T104 688Q121 689 141 690T171 693T182 694H185V379Q185 62 186 60Q190 52 198 49Q219 46 247 46H263V0H255L232 1Q209 2 183 2T145 3T107 3T57 1L34 0H26V46H42Z"/><path data-c="72" d="M36 46H50Q89 46 97 60V68Q97 77 97 91T98 122T98 161T98 203Q98 234 98 269T98 328L97 351Q94 370 83 376T38 385H20V408Q20 431 22 431L32 432Q42 433 60 434T96 436Q112 437 131 438T160 441T171 442H174V373Q213 441 271 441H277Q322 441 343 419T364 373Q364 352 351 337T313 322Q288 322 276 338T263 372Q263 381 265 388T270 400T273 405Q271 407 250 401Q234 393 226 386Q179 341 179 207V154Q179 141 179 127T179 101T180 81T180 66V61Q181 59 183 57T188 54T193 51T200 49T207 48T216 47T225 47T235 46T245 46H276V0H267Q249 3 140 3Q37 3 28 0H20V46H36Z" transform="translate(278,0)"/></g></g><g data-mml-node="TeXAtom" transform="translate(703,-150) scale(0.707)" data-mjx-texclass="ORD"><g data-mml-node="mo"><path data-c="6D" d="M41 46H55Q94 46 102 60V68Q102 77 102 91T102 122T103 161T103 203Q103 234 103 269T102 328V351Q99 370 88 376T43 385H25V408Q25 431 27 431L37 432Q47 433 65 434T102 436Q119 437 138 438T167 441T178 442H181V402Q181 364 182 364T187 369T199 384T218 402T247 421T285 437Q305 442 336 442Q351 442 364 440T387 434T406 426T421 417T432 406T441 395T448 384T452 374T455 366L457 361L460 365Q463 369 466 373T475 384T488 397T503 410T523 422T546 432T572 439T603 442Q729 442 740 329Q741 322 741 190V104Q741 66 743 59T754 49Q775 46 803 46H819V0H811L788 1Q764 2 737 2T699 3Q596 3 587 0H579V46H595Q656 46 656 62Q657 64 657 200Q656 335 655 343Q649 371 635 385T611 402T585 404Q540 404 506 370Q479 343 472 315T464 232V168V108Q464 78 465 68T468 55T477 49Q498 46 526 46H542V0H534L510 1Q487 2 460 2T422 3Q319 3 310 0H302V46H318Q379 46 379 62Q380 64 380 200Q379 335 378 343Q372 371 358 385T334 402T308 404Q263 404 229 370Q202 343 195 315T187 232V168V108Q187 78 188 68T191 55T200 49Q221 46 249 46H265V0H257L234 1Q210 2 183 2T145 3Q42 3 33 0H25V46H41Z"/><path data-c="69" d="M69 609Q69 637 87 653T131 669Q154 667 171 652T188 609Q188 579 171 564T129 549Q104 549 87 564T69 609ZM247 0Q232 3 143 3Q132 3 106 3T56 1L34 0H26V46H42Q70 46 91 49Q100 53 102 60T104 102V205V293Q104 345 102 359T88 378Q74 385 41 385H30V408Q30 431 32 431L42 432Q52 433 70 434T106 436Q123 437 142 438T171 441T182 442H185V62Q190 52 197 50T232 46H255V0H247Z" transform="translate(833,0)"/><path data-c="6E" d="M41 46H55Q94 46 102 60V68Q102 77 102 91T102 122T103 161T103 203Q103 234 103 269T102 328V351Q99 370 88 376T43 385H25V408Q25 431 27 431L37 432Q47 433 65 434T102 436Q119 437 138 438T167 441T178 442H181V402Q181 364 182 364T187 369T199 384T218 402T247 421T285 437Q305 442 336 442Q450 438 463 329Q464 322 464 190V104Q464 66 466 59T477 49Q498 46 526 46H542V0H534L510 1Q487 2 460 2T422 3Q319 3 310 0H302V46H318Q379 46 379 62Q380 64 380 200Q379 335 378 343Q372 371 358 385T334 402T308 404Q263 404 229 370Q202 343 195 315T187 232V168V108Q187 78 188 68T191 55T200 49Q221 46 249 46H265V0H257L234 1Q210 2 183 2T145 3Q42 3 33 0H25V46H41Z" transform="translate(1111,0)"/></g><g data-mml-node="mi" transform="translate(1833.7,0)"><path data-c="5F" d="M0 -62V-25H499V-62H0Z"/></g><g data-mml-node="TeXAtom" data-mjx-texclass="ORD" transform="translate(2333.7,0)"><g data-mml-node="mi"><path data-c="6C" d="M42 46H56Q95 46 103 60V68Q103 77 103 91T103 124T104 167T104 217T104 272T104 329Q104 366 104 407T104 482T104 542T103 586T103 603Q100 622 89 628T44 637H26V660Q26 683 28 683L38 684Q48 685 67 686T104 688Q121 689 141 690T171 693T182 694H185V379Q185 62 186 60Q190 52 198 49Q219 46 247 46H263V0H255L232 1Q209 2 183 2T145 3T107 3T57 1L34 0H26V46H42Z"/><path data-c="6F" d="M28 214Q28 309 93 378T250 448Q340 448 405 380T471 215Q471 120 407 55T250 -10Q153 -10 91 57T28 214ZM250 30Q372 30 372 193V225V250Q372 272 371 288T364 326T348 362T317 390T268 410Q263 411 252 411Q222 411 195 399Q152 377 139 338T126 246V226Q126 130 145 91Q177 30 250 30Z" transform="translate(278,0)"/><path data-c="73" d="M295 316Q295 356 268 385T190 414Q154 414 128 401Q98 382 98 349Q97 344 98 336T114 312T157 287Q175 282 201 278T245 269T277 256Q294 248 310 236T342 195T359 133Q359 71 321 31T198 -10H190Q138 -10 94 26L86 19L77 10Q71 4 65 -1L54 -11H46H42Q39 -11 33 -5V74V132Q33 153 35 157T45 162H54Q66 162 70 158T75 146T82 119T101 77Q136 26 198 26Q295 26 295 104Q295 133 277 151Q257 175 194 187T111 210Q75 227 54 256T33 318Q33 357 50 384T93 424T143 442T187 447H198Q238 447 268 432L283 424L292 431Q302 440 314 448H322H326Q329 448 335 442V310L329 304H301Q295 310 295 316Z" transform="translate(778,0)"/><path data-c="73" d="M295 316Q295 356 268 385T190 414Q154 414 128 401Q98 382 98 349Q97 344 98 336T114 312T157 287Q175 282 201 278T245 269T277 256Q294 248 310 236T342 195T359 133Q359 71 321 31T198 -10H190Q138 -10 94 26L86 19L77 10Q71 4 65 -1L54 -11H46H42Q39 -11 33 -5V74V132Q33 153 35 157T45 162H54Q66 162 70 158T75 146T82 119T101 77Q136 26 198 26Q295 26 295 104Q295 133 277 151Q257 175 194 187T111 210Q75 227 54 256T33 318Q33 357 50 384T93 424T143 442T187 447H198Q238 447 268 432L283 424L292 431Q302 440 314 448H322H326Q329 448 335 442V310L329 304H301Q295 310 295 316Z" transform="translate(1172,0)"/></g></g></g></g><g data-mml-node="TeXAtom" data-mjx-texclass="ORD" transform="translate(3510.5,0)"><g data-mml-node="mo"><path data-c="2F" d="M423 750Q432 750 438 744T444 730Q444 725 271 248T92 -240Q85 -250 75 -250Q68 -250 62 -245T56 -231Q56 -221 230 257T407 740Q411 750 423 750Z"/></g></g><g data-mml-node="mn" transform="translate(4010.5,0)"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"/><path data-c="30" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z" transform="translate(500,0)"/></g></g></g></svg></mjx-container></span>（或略低於谷底處）設為 <code>max_lr</code>。</li>
 </ol>
 <hr>
-<h2 id="常見問題排查指南">5. 常見問題排查指南</h2>
+<h2 id="六常見問題排查指南">六、常見問題排查指南</h2>
 <table>
 <colgroup>
 <col style="width: 33%">
@@ -593,7 +614,7 @@ Stability）</strong></td>
 </tbody>
 </table>
 <hr>
-<h2 id="實務標準操作流程sop">6. 實務標準操作流程（SOP）</h2>
+<h2 id="七實務標準操作流程sop">七、實務標準操作流程（SOP）</h2>
 <ol type="1">
 <li><strong>初始化模型與資料載入器</strong>：先給定任意起始
 <code>lr</code>（例如 <code>1e-7</code>）。</li>
@@ -681,13 +702,13 @@ Lightning Official Docs – Learning Rate Finder
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">511k</span>
+    <span title="總字數">521k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">15:29</span>
+    <span title="所需總閱讀時間">15:46</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

@@ -21,26 +21,31 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="OWASP OWASP (Open Web Application Security Project) 是一個國際性的非營利組織，致力於提升 Web 應用程式的安全性。OWASP 的使命是為了讓機構能夠製作和維護安全的應用程式，同時也為開發人員和安全專家提供有關於Web安全方面的資源和培訓。 OWASP 定期發佈 Web 應用程式的十大安全漏洞，每兩年更新一次，這些安全漏洞是目前最常見的">
+    <meta name="description" content="當團隊好不容易把網站與 API 開發完成、順利上線後，真正的考驗才正要開始——從未經授權存取他人資料、明文外洩敏感資訊，到遭惡意注入腳本或請求偽造，任何一個微小疏忽都可能釀成資安事件。由國際非營利組織 OWASP（Open Web Application Security Project） 所發布的 OWASP Top 10，正是全球開發者與資安專家最常參考的 Web 應用程式安全基準清單">
 <meta property="og:type" content="article">
-<meta property="og:title" content="OWASP 2021">
+<meta property="og:title" content="OWASP Top 10 (2021) 網站應用程式十大安全風險解析">
 <meta property="og:url" content="https://leonicehot.github.io/2021/12/31/2021/December/OWASP-2021/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="OWASP OWASP (Open Web Application Security Project) 是一個國際性的非營利組織，致力於提升 Web 應用程式的安全性。OWASP 的使命是為了讓機構能夠製作和維護安全的應用程式，同時也為開發人員和安全專家提供有關於Web安全方面的資源和培訓。 OWASP 定期發佈 Web 應用程式的十大安全漏洞，每兩年更新一次，這些安全漏洞是目前最常見的">
+<meta property="og:description" content="當團隊好不容易把網站與 API 開發完成、順利上線後，真正的考驗才正要開始——從未經授權存取他人資料、明文外洩敏感資訊，到遭惡意注入腳本或請求偽造，任何一個微小疏忽都可能釀成資安事件。由國際非營利組織 OWASP（Open Web Application Security Project） 所發布的 OWASP Top 10，正是全球開發者與資安專家最常參考的 Web 應用程式安全基準清單">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2021-12-31T00:21:35.000Z">
-<meta property="article:modified_time" content="2024-12-11T10:57:34.106Z">
+<meta property="article:modified_time" content="2026-12-14T04:58:37.241Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="Web Security">
+<meta property="article:tag" content="OWASP">
+<meta property="article:tag" content="資安">
+<meta property="article:tag" content="弱點掃描">
+<meta property="article:tag" content="安全開發">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2021/12/31/2021/December/OWASP-2021/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2021/12/31/2021/December/OWASP-2021/","path":"2021/12/31/2021/December/OWASP-2021/","title":"OWASP 2021"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2021/12/31/2021/December/OWASP-2021/","path":"2021/12/31/2021/December/OWASP-2021/","title":"OWASP Top 10 (2021) 網站應用程式十大安全風險解析"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>OWASP 2021 | 利醬の休憩房</title>
+<title>OWASP Top 10 (2021) 網站應用程式十大安全風險解析 | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -146,7 +151,21 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-3"><a class="nav-link" href="#owasp"><span class="nav-number">1.</span> <span class="nav-text">OWASP</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#owasp-top-10-2021"><span class="nav-number">2.</span> <span class="nav-text">OWASP Top 10 2021</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#reference"><span class="nav-number">3.</span> <span class="nav-text">Reference</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E7%82%BA%E4%BD%95-web-%E6%87%89%E7%94%A8%E7%A8%8B%E5%BC%8F%E7%B8%BD%E6%98%AF%E9%98%B2%E4%B8%8D%E5%8B%9D%E9%98%B2"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：為何 Web
+應用程式總是防不勝防？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E8%AA%8D%E8%AD%98-owasp"><span class="nav-number">2.</span> <span class="nav-text">二、認識 OWASP</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89owasp-top-10-2021-%E7%B8%BD%E8%A6%BD"><span class="nav-number">3.</span> <span class="nav-text">三、OWASP Top 10 (2021) 總覽</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E5%8D%81%E5%A4%A7%E5%AE%89%E5%85%A8%E9%A2%A8%E9%9A%AA%E9%80%90%E9%A0%85%E8%A7%A3%E6%9E%90"><span class="nav-number">4.</span> <span class="nav-text">四、十大安全風險逐項解析</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#a012021-broken-access-control%E6%AC%8A%E9%99%90%E6%8E%A7%E5%88%B6%E5%A4%B1%E6%95%88"><span class="nav-number">4.1.</span> <span class="nav-text">1. A01:2021 — Broken
+Access Control（權限控制失效）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#a022021-cryptographic-failures%E5%8A%A0%E5%AF%86%E6%A9%9F%E5%88%B6%E5%A4%B1%E6%95%88"><span class="nav-number">4.2.</span> <span class="nav-text">2. A02:2021 —
+Cryptographic Failures（加密機制失效）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#a032021-injection%E6%B3%A8%E5%85%A5%E5%BC%8F%E6%94%BB%E6%93%8A"><span class="nav-number">4.3.</span> <span class="nav-text">3. A03:2021 —
+Injection（注入式攻擊）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#a042021-insecure-design%E4%B8%8D%E5%AE%89%E5%85%A8%E8%A8%AD%E8%A8%88"><span class="nav-number">4.4.</span> <span class="nav-text">4. A04:2021 — Insecure
+Design（不安全設計）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#a052021-security-misconfiguration%E5%AE%89%E5%85%A8%E8%A8%AD%E5%AE%9A%E7%BC%BA%E9%99%B7"><span class="nav-number">4.5.</span> <span class="nav-text">5. A05:2021 —
+Security Misconfiguration（安全設定缺陷）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#a062021-vulnerable-and-outdated-components%E5%8D%B1%E9%9A%AA%E6%88%96%E9%81%8E%E8%88%8A%E7%9A%84%E5%85%83%E4%BB%B6"><span class="nav-number">4.6.</span> <span class="nav-text">6.
+A06:2021 — Vulnerable and Outdated Components（危險或過舊的元件）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#a072021-identification-and-authentication-failures%E8%AA%8D%E8%AD%89%E5%8F%8A%E9%A9%97%E8%AD%89%E6%A9%9F%E5%88%B6%E5%A4%B1%E6%95%88"><span class="nav-number">4.7.</span> <span class="nav-text">7.
+A07:2021 — Identification and Authentication
+Failures（認證及驗證機制失效）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#a082021-software-and-data-integrity-failures%E8%BB%9F%E9%AB%94%E5%8F%8A%E8%B3%87%E6%96%99%E5%AE%8C%E6%95%B4%E6%80%A7%E5%A4%B1%E6%95%88"><span class="nav-number">4.8.</span> <span class="nav-text">8.
+A08:2021 — Software and Data Integrity
+Failures（軟體及資料完整性失效）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#a092021-security-logging-and-monitoring-failures%E8%B3%87%E5%AE%89%E8%A8%98%E9%8C%84%E5%8F%8A%E7%9B%A3%E6%8E%A7%E5%A4%B1%E6%95%88"><span class="nav-number">4.9.</span> <span class="nav-text">9.
+A09:2021 — Security Logging and Monitoring
+Failures（資安記錄及監控失效）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#a102021-server-side-request-forgeryssrf%E4%BC%BA%E6%9C%8D%E7%AB%AF%E8%AB%8B%E6%B1%82%E5%81%BD%E9%80%A0"><span class="nav-number">4.10.</span> <span class="nav-text">10.
+A10:2021 — Server-Side Request Forgery（SSRF，伺服端請求偽造）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E5%8F%83%E8%80%83%E8%B3%87%E6%96%99"><span class="nav-number">5.</span> <span class="nav-text">五、參考資料</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -170,7 +189,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">659</span>
+        <span class="site-state-item-count">679</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -227,12 +246,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="OWASP 2021 | 利醬の休憩房">
+      <meta itemprop="name" content="OWASP Top 10 (2021) 網站應用程式十大安全風險解析 | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          OWASP 2021
+          OWASP Top 10 (2021) 網站應用程式十大安全風險解析
         </h1>
 
         <div class="post-meta-container">
@@ -250,7 +269,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2024-12-11 18:57:34" itemprop="dateModified" datetime="2024-12-11T18:57:34+08:00">2024-12-11</time>
+      <time title="修改時間：2026-12-14 12:58:37" itemprop="dateModified" datetime="2026-12-14T12:58:37+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -273,14 +292,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>2k</span>
+      <span>3.3k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>4 分鐘</span>
+      <span>6 分鐘</span>
     </span>
 </div>
 
@@ -290,115 +309,217 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><h3 id="owasp">OWASP</h3>
-<p>OWASP (Open Web Application Security Project)
-是一個國際性的非營利組織，致力於提升 Web 應用程式的安全性。OWASP
-的使命是為了讓機構能夠製作和維護安全的應用程式，同時也為開發人員和安全專家提供有關於Web安全方面的資源和培訓。</p>
-<p>OWASP 定期發佈 Web
-應用程式的十大安全漏洞，每兩年更新一次，這些安全漏洞是目前最常見的攻擊方式，也是開發人員在開發
-Web 應用程式時最容易忽略的地方。此外，OWASP
-也提供了大量的資源和工具，包括測試方法、漏洞掃描器、安全指南等，讓開發人員和安全專家更容易地檢測、評估和改進
-Web 應用程式的安全性。</p>
-<p>OWASP
-的重點是在教育和啟發安全意識，推廣安全開發實踐和促進安全測試，以提高 Web
-應用程式的安全性和可靠性。由於 OWASP
-的資源和工具是免費提供的，且有豐富的社區支援，因此受到開發人員和安全專家的廣泛關注和認可。</p>
-<p>總之，OWASP 的目標是提高 Web
-應用程式的安全性，並推廣最佳的安全實踐和技術。其提供了豐富的資源和工具，以幫助開發人員和安全專家進行安全測試和漏洞修復，並加強開發人員的安全意識和技能，從而使
-Web 應用程式更加安全和可靠。 <span id="more"></span></p>
-<h3 id="owasp-top-10-2021">OWASP Top 10 2021</h3>
+    <div class="post-body" itemprop="articleBody"><p>當團隊好不容易把網站與 API
+開發完成、順利上線後，真正的考驗才正要開始——從未經授權存取他人資料、明文外洩敏感資訊，到遭惡意注入腳本或請求偽造，任何一個微小疏忽都可能釀成資安事件。由國際非營利組織
+<strong>OWASP（Open Web Application Security Project）</strong> 所發布的
+<strong>OWASP Top 10</strong>，正是全球開發者與資安專家最常參考的 Web
+應用程式安全基準清單。</p>
+<p>本文整理 <strong>OWASP Top 10 (2021)</strong>
+的十大網站安全風險，幫助開發者在設計架構、撰寫程式碼與執行安全測試時，快速掌握最關鍵的漏洞成因與防範對策。</p>
+<span id="more"></span>
+<h2 id="一痛點分析為何-web-應用程式總是防不勝防">一、痛點分析：為何 Web
+應用程式總是防不勝防？</h2>
+<p>在實務開發與維運流程中，團隊面對網站資安時常遇到以下幾個核心痛點：</p>
 <ol type="1">
-<li><p>A01:2021-Broken Access Control 權限控制失效
-存取控制是指經由身分驗證的用戶執行越級的操作限制，權限控制失效發生於如果限制未確實執行，可能造成未經授權的用戶敏感資訊進行修改與破壞。</p></li>
-<li><p>A02:2021-Cryptographic Failures 加密機制失效
-加密機制失效指加密失敗導致資料外洩。</p></li>
+<li><strong>安全意識往往滯後於功能開發</strong>：專案趕上線時，開發者常將重心放在功能實作與介面呈現，忽略權限控管、輸入驗證與加密細節，直到上線遭攻擊才倉促補洞。</li>
+<li><strong>第三方套件與設定檔成為隱形破口</strong>：現代 Web
+專案高度依賴開源套件與雲端組態，若缺乏定期弱點掃描與最小權限設定，即使核心程式碼寫得再嚴謹，仍可能因過舊元件或錯誤組態而被突破。</li>
+<li><strong>缺乏安全設計階段（Shift
+Left）</strong>：許多資安問題並非單純的寫法失誤，而是系統架構在設計初期就未納入威脅建模與風險評估，導致後期修補成本極高。</li>
+<li><strong>缺少日誌監控導致入侵難以察覺</strong>：即便系統被異常存取或遭到探測，若未妥善記錄稽核日誌與建立告警機制，團隊往往要等資料外洩後才後知後覺。</li>
 </ol>
+<h2 id="二認識-owasp">二、認識 OWASP</h2>
+<p><strong>OWASP（Open Web Application Security Project）</strong>
+是一個國際性的非營利組織，致力於提升 Web
+應用程式的安全性。其核心使命是協助組織設計、開發與維護更安全的軟體，並免費提供大量開源資源、測試方法、弱點掃描工具與安全指南。</p>
+<p>透過社群持續維護與定期更新 <strong>OWASP Top 10</strong>，OWASP
+將當前最常見、最具破壞力的十大 Web
+安全風險歸納整理，協助開發人員與資安專家建立一致的溝通語言，並將安全實踐落實於整個軟體開發生命週期（SDLC）。</p>
+<h2 id="三owasp-top-10-2021-總覽">三、OWASP Top 10 (2021) 總覽</h2>
+<p>下表快速對照 2021 年版十大安全風險項目與核心成因：</p>
+<table>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">編號</th>
+<th style="text-align: left;">英文名稱</th>
+<th style="text-align: left;">中文名稱</th>
+<th style="text-align: left;">核心風險摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>A01</strong></td>
+<td style="text-align: left;">Broken Access Control</td>
+<td style="text-align: left;">權限控制失效</td>
+<td style="text-align: left;">未確實執行存取限制，導致越權存取或竄改資料</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>A02</strong></td>
+<td style="text-align: left;">Cryptographic Failures</td>
+<td style="text-align: left;">加密機制失效</td>
+<td style="text-align: left;">敏感資料未加密、演算法過舊或金鑰管理不當</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>A03</strong></td>
+<td style="text-align: left;">Injection</td>
+<td style="text-align: left;">注入式攻擊</td>
+<td style="text-align: left;">未驗證的外部輸入被當成指令或程式碼執行</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>A04</strong></td>
+<td style="text-align: left;">Insecure Design</td>
+<td style="text-align: left;">不安全設計</td>
+<td style="text-align: left;">開發初期缺乏威脅建模、風險分析與安全控制設計</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>A05</strong></td>
+<td style="text-align: left;">Security Misconfiguration</td>
+<td style="text-align: left;">安全設定缺陷</td>
+<td style="text-align: left;">伺服器、框架或雲端環境組態設定不當</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>A06</strong></td>
+<td style="text-align: left;">Vulnerable and Outdated Components</td>
+<td style="text-align: left;">危險或過舊的元件</td>
+<td style="text-align: left;">使用已知漏洞或未定期修補的第三方套件與元件</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>A07</strong></td>
+<td style="text-align: left;">Identification and Authentication
+Failures</td>
+<td style="text-align: left;">認證及驗證機制失效</td>
+<td style="text-align: left;">身分驗證實作不當、弱密碼或缺乏多重身分驗證</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>A08</strong></td>
+<td style="text-align: left;">Software and Data Integrity Failures</td>
+<td style="text-align: left;">軟體及資料完整性失效</td>
+<td style="text-align: left;">軟體更新、重要資料或 CI/CD
+流程缺乏完整性驗證</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>A09</strong></td>
+<td style="text-align: left;">Security Logging and Monitoring
+Failures</td>
+<td style="text-align: left;">資安記錄及監控失效</td>
+<td style="text-align: left;">稽核日誌記錄不足或缺乏即時監控與告警機制</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>A10</strong></td>
+<td style="text-align: left;">Server-Side Request Forgery (SSRF)</td>
+<td style="text-align: left;">伺服端請求偽造</td>
+<td style="text-align: left;">伺服器未驗證使用者提供的
+URL，被迫向內部或指定目標發送請求</td>
+</tr>
+</tbody>
+</table>
+<h2 id="四十大安全風險逐項解析">四、十大安全風險逐項解析</h2>
+<h3 id="a012021-broken-access-control權限控制失效">1. A01:2021 — Broken
+Access Control（權限控制失效）</h3>
+<p>存取控制（Access
+Control）旨在確保已通過身分驗證的使用者，只能在授權範圍內執行操作。當系統未確實落實權限檢查時，即會發生<strong>權限控制失效</strong>，使未經授權的使用者得以檢視、修改甚至破壞敏感資訊。</p>
+<h3 id="a022021-cryptographic-failures加密機制失效">2. A02:2021 —
+Cryptographic Failures（加密機制失效）</h3>
+<p>加密機制失效（前身為 Sensitive Data
+Exposure）指因加密設計或實作失敗，導致敏感資料在傳輸或儲存過程中外洩。</p>
 <ul>
-<li>常見漏洞:
+<li><strong>常見漏洞</strong>：
 <ul>
-<li>以明文形式儲存敏感資料</li>
-<li>使用過時的加密演算法</li>
-<li>使用默認密碼、弱密碼，不使用密鑰管理</li>
+<li>以明文形式儲存敏感資料（如密碼、個資、金鑰）。</li>
+<li>使用過時或強度不足的加密演算法。</li>
+<li>使用預設密碼、弱密碼，或缺乏妥善的金鑰管理機制。</li>
 </ul></li>
-<li>如何避免:
+<li><strong>如何避免</strong>：
 <ul>
-<li>使用TLS加密</li>
+<li>傳輸過程全面採用 TLS
+加密，敏感資料儲存時使用強加密演算法並搭配安全的金鑰管理。</li>
 </ul></li>
 </ul>
-<ol start="3" type="1">
-<li>A03:2021-Injection 注入式攻擊
-注入式攻擊是指應用程式強制執行不可信任的惡意程式碼，危害整個應用程式。</li>
-</ol>
+<h3 id="a032021-injection注入式攻擊">3. A03:2021 —
+Injection（注入式攻擊）</h3>
+<p>注入式攻擊是指應用程式未妥善過濾外部輸入，導致惡意資料被直譯器當作指令或程式碼執行，進而危害整個應用程式與資料庫。</p>
 <ul>
-<li>常見漏洞:
+<li><strong>常見漏洞</strong>：
 <ul>
-<li>Cross-site scripting (XSS)</li>
-<li>SQL injections</li>
-<li>CCS injections</li>
+<li>Cross-Site Scripting（XSS，跨站腳本攻擊）</li>
+<li>SQL Injection（SQL 注入）</li>
+<li>CSS / Command Injection 等其他注入類型</li>
 </ul></li>
-<li>如何避免:
+<li><strong>如何避免</strong>：
 <ul>
-<li>使用安全的API設計</li>
-<li>伺服器端輸入驗證 ( 列入白名單 )</li>
-</ul></li>
-</ul>
-<ol start="4" type="1">
-<li>A04:2021-Insecure Design 不安全設計
-不安全設計是指軟體開發中缺乏安全控制和風險分析，從而沒有正確確定安全設計程度。</li>
-</ol>
-<ul>
-<li>如何避免
-<ul>
-<li>與專家實施安全開發生命週期，以評估隱私安全需求</li>
+<li>使用安全的 API 設計（例如參數化查詢 Parameterized Queries / Prepared
+Statements）。</li>
+<li>實施伺服器端輸入驗證，並優先採用「白名單」機制過濾輸入。</li>
 </ul></li>
 </ul>
-<ol start="5" type="1">
-<li><p>A05:2021-Security Misconfiguration 安全設定缺陷
-安全設定顧名思義，安全設定不正確。</p></li>
-<li><p>A06:2021-Vulnerable and Outdated Components 危險或過舊的元件
-危險或過舊的元件是指使用具有漏洞的元件。<br>
-</p></li>
-</ol>
+<h3 id="a042021-insecure-design不安全設計">4. A04:2021 — Insecure
+Design（不安全設計）</h3>
+<p>不安全設計聚焦於系統架構與設計層面的缺陷——軟體開發過程中若缺乏系統化的風險分析與安全控制規劃，即使程式碼本身沒有語法漏洞，系統依然無法抵禦特定攻擊。</p>
 <ul>
-<li>常見情況
+<li><strong>如何避免</strong>：
 <ul>
-<li>沒有定期掃描漏洞修補</li>
+<li>與資安專家合作落實安全開發生命週期（SDLC），在設計階段即進行威脅建模並評估隱私與安全需求。</li>
 </ul></li>
 </ul>
-<ol start="7" type="1">
-<li>A07:2021-Identification and Authentication Failures
-認證及驗證機制失效 Broken Authentication。</li>
-</ol>
+<h3 id="a052021-security-misconfiguration安全設定缺陷">5. A05:2021 —
+Security Misconfiguration（安全設定缺陷）</h3>
+<p>顧名思義，安全設定缺陷源自於應用程式、框架、網頁伺服器或雲端服務的組態設定不當（例如保留預設帳號密碼、開啟不必要的功能與連接埠、或將詳細錯誤堆疊直接暴露給前端使用者）。</p>
+<h3 id="a062021-vulnerable-and-outdated-components危險或過舊的元件">6.
+A06:2021 — Vulnerable and Outdated Components（危險或過舊的元件）</h3>
+<p>現代應用程式普遍仰賴大量開源函式庫與第三方框架，若引入含有已知漏洞的元件，攻擊者即可直接利用公開弱點進行滲透。</p>
 <ul>
-<li>常見情況
+<li><strong>常見情況</strong>：
 <ul>
-<li>密碼失效</li>
-<li>沒有使用多重身份驗證</li>
+<li>沒有定期盤點相依套件，也未建立弱點掃描與版本修補流程。</li>
 </ul></li>
 </ul>
-<ol start="8" type="1">
-<li><p>A08:2021-Software and Data Integrity Failures
-軟體及資料完整性失效 軟體更新、重要資料與CI/CD
-流程完整性尚未驗證之漏洞。</p></li>
-<li><p>A09:2021-Security Logging and Monitoring Failures
-資安記錄及監控失效 日誌紀錄與監控不足。</p></li>
-<li><p>A10:2021-Server-Side Request Forgery 伺服端請求偽造 當 Web
-應用程序在獲取遠程資源時未驗證用戶提供的 URL
-時，就會出現伺服器端請求偽造問題。 攻擊者即使受到防火牆、VPN
-或訪問控制列表 (Access Control List;ACL)
-的保護，也能夠強制應用程式向目的地發送設計請求。</p></li>
-</ol>
-<h3 id="reference">Reference</h3>
+<h3 id="a072021-identification-and-authentication-failures認證及驗證機制失效">7.
+A07:2021 — Identification and Authentication
+Failures（認證及驗證機制失效）</h3>
+<p>此項目原稱為 Broken
+Authentication，主要涵蓋使用者身分識別、登入驗證與 Session
+管理相關的漏洞。</p>
+<ul>
+<li><strong>常見情況</strong>：
+<ul>
+<li>密碼驗證機制薄弱或未防範暴力破解（Brute Force）。</li>
+<li>沒有啟用多重身分驗證（MFA）。</li>
+</ul></li>
+</ul>
+<h3 id="a082021-software-and-data-integrity-failures軟體及資料完整性失效">8.
+A08:2021 — Software and Data Integrity
+Failures（軟體及資料完整性失效）</h3>
+<p>當應用程式依賴的軟體更新、外掛程式、重要資料或 CI/CD
+自動化部署流程缺乏完整性驗證（例如未檢查數位簽章或雜湊值），攻擊者便可能趁機植入惡意程式碼或竄改資料。</p>
+<h3 id="a092021-security-logging-and-monitoring-failures資安記錄及監控失效">9.
+A09:2021 — Security Logging and Monitoring
+Failures（資安記錄及監控失效）</h3>
+<p>當系統的日誌記錄與監控機制不足時，面對登入異常、權限試探或資料外洩事件，團隊將難以即時偵測、追查根因並啟動應變措施。</p>
+<h3 id="a102021-server-side-request-forgeryssrf伺服端請求偽造">10.
+A10:2021 — Server-Side Request Forgery（SSRF，伺服端請求偽造）</h3>
+<p>當 Web 應用程式在存取遠端資源時，未妥善驗證使用者提供的
+URL，便會產生伺服端請求偽造漏洞。即便內部系統受到防火牆、VPN
+或存取控制清單（Access Control List,
+ACL）保護，攻擊者仍能透過受控的伺服器作為跳板，強制應用程式向內部或指定目的地發送惡意請求。</p>
+<h2 id="五參考資料">五、參考資料</h2>
 <ol type="1">
-<li><p>OWASP Top 10 2021 介紹 https://owasp.org/Top10/zh_TW/</p></li>
-<li><p>OWASP Top 10 2021 Released – What’s New!!
-https://cybersecuritynews.com/owasp-top-10-2021/?fbclid=IwAR25EpDoGaRpQVV72x6w5IipeHEQ1rRqHBcOwBThiABoPi3L6tKbK8tVWfY</p></li>
-<li><p>OWASP Top 10 2021 十大網站安全風險排名更新
-http://www.heminfosec.com/eDM/2021-10-OWASPtop10-2021-WAPPLES-OSCAN.html</p></li>
-<li><p>維基百科 OWASP https://zh.wikipedia.org/wiki/OWASP</p></li>
-<li><p>Who is the OWASP® Foundation? https://owasp.org/</p></li>
-<li><p>OWASP TOP 10 2021 – THE ULTIMATE VULNERABILITY GUIDE
-https://crashtest-security.com/owasp-top-10-2021/</p></li>
+<li><a target="_blank" rel="noopener" href="https://owasp.org/Top10/zh_TW/">OWASP Top 10 2021
+介紹</a></li>
+<li><a target="_blank" rel="noopener" href="https://cybersecuritynews.com/owasp-top-10-2021/?fbclid=IwAR25EpDoGaRpQVV72x6w5IipeHEQ1rRqHBcOwBThiABoPi3L6tKbK8tVWfY">OWASP
+Top 10 2021 Released – What’s New!!</a></li>
+<li><a target="_blank" rel="noopener" href="http://www.heminfosec.com/eDM/2021-10-OWASPtop10-2021-WAPPLES-OSCAN.html">OWASP
+Top 10 2021 十大網站安全風險排名更新</a></li>
+<li><a target="_blank" rel="noopener" href="https://zh.wikipedia.org/wiki/OWASP">維基百科
+OWASP</a></li>
+<li><a target="_blank" rel="noopener" href="https://owasp.org/">Who is the OWASP® Foundation?</a></li>
+<li><a target="_blank" rel="noopener" href="https://crashtest-security.com/owasp-top-10-2021/">OWASP
+TOP 10 2021 – THE ULTIMATE VULNERABILITY GUIDE</a></li>
 </ol>
 
     </div>
@@ -408,13 +529,20 @@ https://crashtest-security.com/owasp-top-10-2021/</p></li>
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Web-Security/" rel="tag"># Web Security</a>
+              <a href="/tags/OWASP/" rel="tag"># OWASP</a>
+              <a href="/tags/%E8%B3%87%E5%AE%89/" rel="tag"># 資安</a>
+              <a href="/tags/%E5%BC%B1%E9%BB%9E%E6%8E%83%E6%8F%8F/" rel="tag"># 弱點掃描</a>
+              <a href="/tags/%E5%AE%89%E5%85%A8%E9%96%8B%E7%99%BC/" rel="tag"># 安全開發</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2021/12/16/2021/December/%E7%89%A9%E4%BB%B6%E5%B0%8E%E5%90%91%E8%A8%AD%E8%A8%88%E5%9F%BA%E6%9C%AC%E5%8E%9F%E5%89%87-SOLID/" rel="prev" title="SOLID Principle">
-                  <i class="fa fa-angle-left"></i> SOLID Principle
+                <a href="/2021/12/16/2021/December/%E7%89%A9%E4%BB%B6%E5%B0%8E%E5%90%91%E8%A8%AD%E8%A8%88%E5%9F%BA%E6%9C%AC%E5%8E%9F%E5%89%87-SOLID/" rel="prev" title="物件導向設計基本原則：SOLID 五大原則解析與 Java 實戰範例">
+                  <i class="fa fa-angle-left"></i> 物件導向設計基本原則：SOLID 五大原則解析與 Java 實戰範例
                 </a>
             </div>
             <div class="post-nav-item">
@@ -451,13 +579,13 @@ https://crashtest-security.com/owasp-top-10-2021/</p></li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">511k</span>
+    <span title="總字數">521k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">15:29</span>
+    <span title="所需總閱讀時間">15:46</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

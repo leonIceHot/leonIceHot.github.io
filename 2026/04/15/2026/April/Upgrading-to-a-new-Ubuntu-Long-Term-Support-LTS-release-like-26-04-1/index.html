@@ -21,15 +21,15 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="Upgrading to a new Ubuntu Long Term Support (LTS) release is straightforward, provided you prepare your environment properly before starting.">
+    <meta name="description" content="無論你維護的是日常開發用的 Linux 工作站，還是部署在雲端機房的正式伺服器，每逢 Ubuntu 推出全新長期支援版（Long Term Support, LTS），都代表著新版 Linux 核心、更新的工具鏈與長達數年的安全性維護。然而，圖形化更新工具在遠端伺服器上無法使用，也常在升級中途因套件衝突而卡住。 只要事前做好環境檢查，透過命令列（CLI）將現有的 Ubuntu 24.04">
 <meta property="og:type" content="article">
-<meta property="og:title" content="How to Upgrade to Ubuntu 26.04 LTS via the Command Line">
+<meta property="og:title" content="Ubuntu 26.04 LTS 命令列升級完整指南（How to Upgrade via CLI）">
 <meta property="og:url" content="https://leonicehot.github.io/2026/04/15/2026/April/Upgrading-to-a-new-Ubuntu-Long-Term-Support-LTS-release-like-26-04-1/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="Upgrading to a new Ubuntu Long Term Support (LTS) release is straightforward, provided you prepare your environment properly before starting.">
+<meta property="og:description" content="無論你維護的是日常開發用的 Linux 工作站，還是部署在雲端機房的正式伺服器，每逢 Ubuntu 推出全新長期支援版（Long Term Support, LTS），都代表著新版 Linux 核心、更新的工具鏈與長達數年的安全性維護。然而，圖形化更新工具在遠端伺服器上無法使用，也常在升級中途因套件衝突而卡住。 只要事前做好環境檢查，透過命令列（CLI）將現有的 Ubuntu 24.04">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-04-15T15:23:01.000Z">
-<meta property="article:modified_time" content="2026-12-06T16:14:19.714Z">
+<meta property="article:modified_time" content="2026-12-14T05:03:07.888Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="Ubuntu">
 <meta property="article:tag" content="Ubuntu 26.04">
@@ -42,10 +42,10 @@
 <link rel="canonical" href="https://leonicehot.github.io/2026/04/15/2026/April/Upgrading-to-a-new-Ubuntu-Long-Term-Support-LTS-release-like-26-04-1/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2026/04/15/2026/April/Upgrading-to-a-new-Ubuntu-Long-Term-Support-LTS-release-like-26-04-1/","path":"2026/04/15/2026/April/Upgrading-to-a-new-Ubuntu-Long-Term-Support-LTS-release-like-26-04-1/","title":"How to Upgrade to Ubuntu 26.04 LTS via the Command Line"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2026/04/15/2026/April/Upgrading-to-a-new-Ubuntu-Long-Term-Support-LTS-release-like-26-04-1/","path":"2026/04/15/2026/April/Upgrading-to-a-new-Ubuntu-Long-Term-Support-LTS-release-like-26-04-1/","title":"Ubuntu 26.04 LTS 命令列升級完整指南（How to Upgrade via CLI）"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>How to Upgrade to Ubuntu 26.04 LTS via the Command Line | 利醬の休憩房</title>
+<title>Ubuntu 26.04 LTS 命令列升級完整指南（How to Upgrade via CLI） | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -151,16 +151,12 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#before-you-begin-pre-upgrade-checklist"><span class="nav-number">1.</span> <span class="nav-text">Before You Begin:
-Pre-Upgrade Checklist</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#step-1-update-your-current-system"><span class="nav-number">2.</span> <span class="nav-text">Step 1: Update Your Current
-System</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#step-2-configure-the-release-upgrade-policy"><span class="nav-number">3.</span> <span class="nav-text">Step 2: Configure
-the Release Upgrade Policy</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#step-3-start-the-upgrade-to-ubuntu-26.04-lts"><span class="nav-number">4.</span> <span class="nav-text">Step 3: Start the
-Upgrade to Ubuntu 26.04 LTS</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#understanding-the--d-flag-timing"><span class="nav-number">4.1.</span> <span class="nav-text">Understanding the
--d Flag Timing</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#step-4-follow-on-screen-prompts-safely"><span class="nav-number">5.</span> <span class="nav-text">Step 4: Follow On-Screen
-Prompts Safely</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#step-5-clean-up-and-reboot"><span class="nav-number">6.</span> <span class="nav-text">Step 5: Clean Up and Reboot</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#step-6-verify-distribution-and-kernel-versions"><span class="nav-number">7.</span> <span class="nav-text">Step 6: Verify
-Distribution and Kernel Versions</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#check-the-ubuntu-release-version"><span class="nav-number">7.1.</span> <span class="nav-text">1. Check the Ubuntu Release
-Version</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#check-the-linux-kernel-version"><span class="nav-number">7.2.</span> <span class="nav-text">2. Check the Linux Kernel
-Version</span></a></li></ol></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90ubuntu-%E8%B7%A8%E7%89%88%E6%9C%AC%E5%8D%87%E7%B4%9A%E6%9C%80%E5%B8%B8%E8%B8%A9%E5%88%B0%E7%9A%84%E5%9B%9B%E5%A4%A7%E9%9B%B7%E5%8D%80"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：Ubuntu
+跨版本升級最常踩到的四大雷區</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E5%8D%87%E7%B4%9A%E5%89%8D%E6%AA%A2%E6%9F%A5%E6%B8%85%E5%96%AEpre-upgrade-checklist"><span class="nav-number">2.</span> <span class="nav-text">二、升級前檢查清單（Pre-Upgrade
+Checklist）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E6%AD%A5%E9%A9%9F%E4%B8%80%E5%B0%87%E7%8F%BE%E6%9C%89%E7%B3%BB%E7%B5%B1%E6%9B%B4%E6%96%B0%E8%87%B3%E6%9C%80%E6%96%B0%E7%8B%80%E6%85%8B"><span class="nav-number">3.</span> <span class="nav-text">三、步驟一：將現有系統更新至最新狀態</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E6%AD%A5%E9%A9%9F%E4%BA%8C%E8%A8%AD%E5%AE%9A%E7%89%88%E6%9C%AC%E5%8D%87%E7%B4%9A%E7%AD%96%E7%95%A5"><span class="nav-number">4.</span> <span class="nav-text">四、步驟二：設定版本升級策略</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E6%AD%A5%E9%A9%9F%E4%B8%89%E5%95%9F%E5%8B%95%E5%8D%87%E7%B4%9A%E8%87%B3-ubuntu-26.04-lts"><span class="nav-number">5.</span> <span class="nav-text">五、步驟三：啟動升級至
+Ubuntu 26.04 LTS</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%87%90%E6%B8%85--d-%E5%8F%83%E6%95%B8%E7%9A%84%E6%AD%A3%E7%A2%BA%E4%BD%BF%E7%94%A8%E6%99%82%E6%A9%9F"><span class="nav-number">5.1.</span> <span class="nav-text">釐清 -d
+參數的正確使用時機</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E6%AD%A5%E9%A9%9F%E5%9B%9B%E5%AE%89%E5%85%A8%E8%99%95%E7%90%86%E4%BA%92%E5%8B%95%E5%BC%8F%E6%8F%90%E7%A4%BA%E8%88%87%E8%A8%AD%E5%AE%9A%E6%AA%94%E8%A1%9D%E7%AA%81"><span class="nav-number">6.</span> <span class="nav-text">六、步驟四：安全處理互動式提示與設定檔衝突</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E6%AD%A5%E9%A9%9F%E4%BA%94%E6%B8%85%E7%90%86%E9%81%8E%E6%99%82%E5%A5%97%E4%BB%B6%E4%B8%A6%E9%87%8D%E6%96%B0%E9%96%8B%E6%A9%9F"><span class="nav-number">7.</span> <span class="nav-text">七、步驟五：清理過時套件並重新開機</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AB%E6%AD%A5%E9%A9%9F%E5%85%AD%E9%A9%97%E8%AD%89%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1%E8%88%87-linux-%E6%A0%B8%E5%BF%83%E7%89%88%E6%9C%AC"><span class="nav-number">8.</span> <span class="nav-text">八、步驟六：驗證作業系統與
+Linux 核心版本</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AA%A2%E6%9F%A5-ubuntu-%E7%99%BC%E8%A1%8C%E7%89%88%E6%9C%AC"><span class="nav-number">8.1.</span> <span class="nav-text">1. 檢查 Ubuntu 發行版本</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AA%A2%E6%9F%A5-linux-%E6%A0%B8%E5%BF%83%E7%89%88%E6%9C%AC"><span class="nav-number">8.2.</span> <span class="nav-text">2. 檢查 Linux 核心版本</span></a></li></ol></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -184,7 +180,7 @@ Version</span></a></li></ol></li></ol></div>
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">659</span>
+        <span class="site-state-item-count">679</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -241,12 +237,12 @@ Version</span></a></li></ol></li></ol></div>
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="How to Upgrade to Ubuntu 26.04 LTS via the Command Line | 利醬の休憩房">
+      <meta itemprop="name" content="Ubuntu 26.04 LTS 命令列升級完整指南（How to Upgrade via CLI） | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          How to Upgrade to Ubuntu 26.04 LTS via the Command Line
+          Ubuntu 26.04 LTS 命令列升級完整指南（How to Upgrade via CLI）
         </h1>
 
         <div class="post-meta-container">
@@ -264,7 +260,7 @@ Version</span></a></li></ol></li></ol></div>
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-07 00:14:19" itemprop="dateModified" datetime="2026-12-07T00:14:19+08:00">2026-12-07</time>
+      <time title="修改時間：2026-12-14 13:03:07" itemprop="dateModified" datetime="2026-12-14T13:03:07+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -291,14 +287,14 @@ Version</span></a></li></ol></li></ol></div>
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>3.6k</span>
+      <span>2.4k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>7 分鐘</span>
+      <span>4 分鐘</span>
     </span>
 </div>
 
@@ -308,134 +304,142 @@ Version</span></a></li></ol></li></ol></div>
     
     
     
-    <div class="post-body" itemprop="articleBody"><blockquote>
-<p>Upgrading to a new Ubuntu Long Term Support (LTS) release is
-straightforward, provided you prepare your environment properly before
-starting.</p>
-</blockquote>
+    <div class="post-body" itemprop="articleBody"><p>無論你維護的是日常開發用的 Linux
+工作站，還是部署在雲端機房的正式伺服器，每逢 Ubuntu
+推出全新長期支援版（Long Term Support, LTS），都代表著新版 Linux
+核心、更新的工具鏈與長達數年的安全性維護。然而，圖形化更新工具在遠端伺服器上無法使用，也常在升級中途因套件衝突而卡住。</p>
+<p>只要事前做好環境檢查，透過命令列（CLI）將現有的 Ubuntu 24.04 LTS 或
+25.10 升級至 <strong>Ubuntu 26.04
+LTS</strong>，反而是桌面與伺服器環境中最穩定、可控的做法。本文將一步步帶你完成升級前準備、安全升級流程與重開機後的版本驗證。</p>
 <span id="more"></span>
-<hr>
-<p>This step-by-step guide walks through upgrading an existing Ubuntu
-system (24.04 LTS or 25.10) to <strong>Ubuntu 26.04 LTS</strong> via the
-command line—the most reliable method for both desktop and server
-environments.</p>
-<h2 id="before-you-begin-pre-upgrade-checklist">Before You Begin:
-Pre-Upgrade Checklist</h2>
-<p>Before running any upgrade commands, verify these three essentials to
-avoid mid-upgrade failures:</p>
+<h2 id="一痛點分析ubuntu-跨版本升級最常踩到的四大雷區">一、痛點分析：Ubuntu
+跨版本升級最常踩到的四大雷區</h2>
+<p>跨版本系統升級牽動整個作業系統的核心與相依套件，實務上最容易導致翻車的痛點集中在以下四處：</p>
 <ol type="1">
-<li><strong>Back up your data:</strong> Create a full system snapshot
-using a tool like <strong>Timeshift</strong> (desktop) or snapshot your
-VM/cloud instance. Copy critical personal files and <code>/etc</code>
-configurations to external or cloud storage.</li>
-<li><strong>Check free disk space:</strong> Ensure you have at least
-<strong>5–10 GB</strong> of free space on <code>/</code> and enough room
-on <code>/boot</code> for new kernels: <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">df</span> -h / /boot</span><br></pre></td></tr></table></figure></li>
-<li><strong>Protect remote SSH sessions (Servers only):</strong> If
-upgrading over SSH, <code>do-release-upgrade</code> automatically starts
-a fallback SSH daemon on port <code>1022</code> in case the main
-connection drops. Make sure port <code>1022</code> is temporarily
-allowed in your firewall if needed.</li>
+<li><strong>磁碟或 <code>/boot</code>
+分割區空間不足</strong>：下載新套件或安裝新版 Linux Kernel
+時若空間見底，升級程序會半途報錯，極易留下毀損的套件狀態（Broken
+Packages）。</li>
+<li><strong>遠端 SSH
+斷線導致升級卡死</strong>：在雲端主機上執行跨版本升級若遇網路波動，主連線一旦中斷，未開啟備援埠口往往會讓管理者失去互動控制權。</li>
+<li><strong>第三方 PPA
+與自訂設定檔衝突</strong>：升級期間若不小心直接覆寫
+<code>/etc/ssh/sshd_config</code> 或 Nginx／Apache
+設定檔，重開機後可能立刻連不上伺服器或造成服務中斷。</li>
+<li><strong>誤用 <code>-d</code> 參數的時機風險</strong>：執行
+<code>do-release-upgrade</code> 看到 <em>No new release found</em>
+時，若未釐清正式版發布與 <code>.1</code> 點版本（Point
+Release）的時間差就盲目加上
+<code>-d</code>，可能誤把正式機升上尚未穩定的開發測試版。</li>
 </ol>
 <hr>
-<h2 id="step-1-update-your-current-system">Step 1: Update Your Current
-System</h2>
-<p>Your existing installation must be completely up to date before
-moving to a new release.</p>
+<h2 id="二升級前檢查清單pre-upgrade-checklist">二、升級前檢查清單（Pre-Upgrade
+Checklist）</h2>
+<p>在執行任何升級指令之前，請先確認以下三項關鍵準備，避免升級中途失敗：</p>
 <ol type="1">
-<li>Refresh package indexes and upgrade all installed packages:
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> apt update</span><br><span class="line"><span class="built_in">sudo</span> apt full-upgrade -y</span><br></pre></td></tr></table></figure></li>
-<li>Remove unused packages and old kernels to free up space:
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> apt autoremove --purge -y</span><br></pre></td></tr></table></figure></li>
-<li>If the kernel or core libraries were updated (check if
-<code>/var/run/reboot-required</code> exists), reboot before continuing:
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> reboot</span><br></pre></td></tr></table></figure></li>
+<li><strong>完整備份重要資料</strong>：桌面環境建議使用
+<strong>Timeshift</strong>
+建立完整系統快照，虛擬機或雲端主機則先建立執行個體快照（Snapshot），並將個人重要檔案與
+<code>/etc</code> 設定檔另行備份至外接硬碟或雲端儲存空間。</li>
+<li><strong>檢查剩餘磁碟空間</strong>：確認根目錄 <code>/</code>
+至少保有 <strong>5–10 GB</strong> 可用空間，且 <code>/boot</code>
+有足夠容量容納新核心： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">df</span> -h / /boot</span><br></pre></td></tr></table></figure></li>
+<li><strong>保護遠端 SSH 連線（僅限伺服器環境）</strong>：若透過 SSH
+進行遠端升級，<code>do-release-upgrade</code> 會自動在 Port
+<code>1022</code> 啟動一個備援 SSH
+服務以防主連線中斷。必要時請先在防火牆暫時放行 <code>1022</code>
+埠口。</li>
 </ol>
 <hr>
-<h2 id="step-2-configure-the-release-upgrade-policy">Step 2: Configure
-the Release Upgrade Policy</h2>
-<p>Ensure the <code>update-manager-core</code> package is installed:</p>
+<h2 id="三步驟一將現有系統更新至最新狀態">三、步驟一：將現有系統更新至最新狀態</h2>
+<p>在跨版本升級前，必須先確保目前安裝的所有套件都已更新到該版本的最新狀態。</p>
+<ol type="1">
+<li>更新套件索引並完整升級現有套件： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> apt update</span><br><span class="line"><span class="built_in">sudo</span> apt full-upgrade -y</span><br></pre></td></tr></table></figure></li>
+<li>移除不再需要的相依套件與舊版核心以釋放空間： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> apt autoremove --purge -y</span><br></pre></td></tr></table></figure></li>
+<li>若核心或底層函式庫有更新（可檢查
+<code>/var/run/reboot-required</code>
+是否存在），請先重新開機再繼續後續步驟： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> reboot</span><br></pre></td></tr></table></figure></li>
+</ol>
+<hr>
+<h2 id="四步驟二設定版本升級策略">四、步驟二：設定版本升級策略</h2>
+<p>先確認系統已安裝 <code>update-manager-core</code> 套件：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> apt install -y update-manager-core</span><br></pre></td></tr></table></figure>
-<p>Next, check the upgrade channel in
-<code>/etc/update-manager/release-upgrades</code>:</p>
+<p>接著檢查 <code>/etc/update-manager/release-upgrades</code>
+中的升級通道設定：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> nano /etc/update-manager/release-upgrades</span><br></pre></td></tr></table></figure>
-<p>Verify the <code>Prompt=</code> setting matches your current version:
-- <code>Prompt=lts</code> — Use this if you are currently on
-<strong>Ubuntu 24.04 LTS</strong> and want to stay on LTS releases. -
-<code>Prompt=normal</code> — Use this if you are currently on
-<strong>Ubuntu 25.10</strong> and upgrading to the next sequential
-release.</p>
+<p>確認 <code>Prompt=</code> 設定與你目前的系統版本相符：</p>
+<ul>
+<li><code>Prompt=lts</code>：目前使用 <strong>Ubuntu 24.04
+LTS</strong>，且希望維持在 LTS 長期支援版本軌道。</li>
+<li><code>Prompt=normal</code>：目前使用 <strong>Ubuntu
+25.10</strong>，準備依序升級至下一個正式發行版。</li>
+</ul>
 <blockquote>
-<p><strong>Note on Third-Party PPAs:</strong> The upgrade tool
-automatically disables third-party repositories in
-<code>/etc/apt/sources.list.d/</code> during the upgrade to prevent
-dependency conflicts. You can review and re-enable compatible ones
-afterward.</p>
+<p><strong>第三方 PPA 注意事項</strong>：升級工具在執行期間會自動停用
+<code>/etc/apt/sources.list.d/</code>
+中的第三方套件庫，以避免相依性衝突。待系統升級完成後，再逐一檢視並重新啟用相容於
+26.04 的套件庫即可。</p>
 </blockquote>
 <hr>
-<h2 id="step-3-start-the-upgrade-to-ubuntu-26.04-lts">Step 3: Start the
-Upgrade to Ubuntu 26.04 LTS</h2>
-<p>Run the release upgrade tool:</p>
+<h2 id="五步驟三啟動升級至-ubuntu-26.04-lts">五、步驟三：啟動升級至
+Ubuntu 26.04 LTS</h2>
+<p>執行官方版本升級工具：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> do-release-upgrade</span><br></pre></td></tr></table></figure>
-<h3 id="understanding-the--d-flag-timing">Understanding the
-<code>-d</code> Flag Timing</h3>
-<p>If <code>do-release-upgrade</code> reports <em>“No new release
-found”</em>, pay close attention to the calendar before forcing the
-upgrade: - <strong>Before the official late-April 2026 release:</strong>
-Running <code>sudo do-release-upgrade -d</code> upgrades your machine to
-the <strong>pre-release development branch</strong> (Beta/RC). Avoid
-this on production systems. - <strong>Between late April 2026 and the
-26.04.1 point release (around August 2026):</strong> Direct LTS-to-LTS
-upgrades from 24.04 are held back by default until <code>26.04.1</code>
-is out. Once 26.04 is officially released, desktop or non-critical users
-who do not want to wait for <code>.1</code> can initiate the upgrade
-early with: <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> do-release-upgrade -d</span><br></pre></td></tr></table></figure></p>
-<hr>
-<h2 id="step-4-follow-on-screen-prompts-safely">Step 4: Follow On-Screen
-Prompts Safely</h2>
-<ol type="1">
-<li><strong>Confirm package changes:</strong> Review the summary of
-packages to be installed, upgraded, and removed, then press
-<code>y</code> and <code>Enter</code> to begin downloading.</li>
-<li><strong>Handle configuration file conflicts carefully:</strong> When
-prompted about modified configuration files (such as
-<code>/etc/ssh/sshd_config</code> or Nginx/Apache configs):
+<h3 id="釐清--d-參數的正確使用時機">釐清 <code>-d</code>
+參數的正確使用時機</h3>
+<p>如果執行 <code>do-release-upgrade</code> 後系統回報 <em>“No new
+release found”</em>，在強制升級前務必先確認目前的時間點：</p>
 <ul>
-<li>Press <code>D</code> first to inspect the differences between your
-current file and the package maintainer’s new version.</li>
-<li>Press <code>N</code> (default) to <strong>keep your existing
-configuration</strong> if you have customized service settings, or press
-<code>Y</code> only if you have never manually edited that file.</li>
+<li><strong>2026 年 4 月底正式發布之前</strong>：執行
+<code>sudo do-release-upgrade -d</code>
+會將機器升級至<strong>尚未正式發布的開發分支</strong>（Beta /
+RC）。正式環境（Production）請務必避免。</li>
+<li><strong>2026 年 4 月底正式發布後至 <code>26.04.1</code>
+點版本推出前（約 2026 年 8 月）</strong>：從 24.04 LTS 直接升級到新 LTS
+預設會等到 <code>26.04.1</code> 推出才開放。待 26.04
+正式版釋出後，桌面用戶或非關鍵測試機若不想等到 <code>.1</code>
+版本，可透過以下指令提前觸發升級： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> do-release-upgrade -d</span><br></pre></td></tr></table></figure></li>
+</ul>
+<hr>
+<h2 id="六步驟四安全處理互動式提示與設定檔衝突">六、步驟四：安全處理互動式提示與設定檔衝突</h2>
+<p>升級過程中終端機將出現數次互動確認，請依下列原則謹慎操作：</p>
+<ol type="1">
+<li><strong>確認套件異動摘要</strong>：仔細檢視即將安裝、升級與移除的套件清單，確認無誤後按下
+<code>y</code> 與 <code>Enter</code> 開始下載與安裝。</li>
+<li><strong>謹慎處理設定檔衝突</strong>：當系統詢問如何處理曾手動修改過的設定檔（例如
+<code>/etc/ssh/sshd_config</code> 或 Nginx／Apache 設定檔）時：
+<ul>
+<li>先按 <code>D</code>
+檢視現有設定檔與套件維護者新版設定的差異（Diff）。</li>
+<li>若該服務包含你的客製化設定，建議按
+<code>N</code>（預設值）<strong>保留現有設定檔</strong>；只有在確認從未手動編輯過該檔案時才按
+<code>Y</code> 覆蓋。</li>
 </ul></li>
-<li><strong>Do not interrupt the process:</strong> Keep your power
-connected and let the installation complete.</li>
+<li><strong>切勿中斷升級流程</strong>：確保電源穩定連接，耐心等待所有套件解壓與設定完成。</li>
 </ol>
 <hr>
-<h2 id="step-5-clean-up-and-reboot">Step 5: Clean Up and Reboot</h2>
-<p>Toward the end of the upgrade, the installer will prompt you to
-remove obsolete packages. Press <code>y</code> to clean them up, and
-press <code>y</code> again when asked to restart the system.</p>
+<h2 id="七步驟五清理過時套件並重新開機">七、步驟五：清理過時套件並重新開機</h2>
+<p>在升級進入尾聲時，安裝程式會詢問是否移除已過時的舊套件，按下
+<code>y</code> 進行清理；最後系統要求重新啟動時，再按一次 <code>y</code>
+完成重開機。</p>
 <hr>
-<h2 id="step-6-verify-distribution-and-kernel-versions">Step 6: Verify
-Distribution and Kernel Versions</h2>
-<p>Once the system boots back up, open a terminal and verify both the OS
-release and the new Linux kernel.</p>
-<h3 id="check-the-ubuntu-release-version">1. Check the Ubuntu Release
-Version</h3>
-<p>The most universal method across modern Linux distributions is
-reading <code>/etc/os-release</code>:</p>
+<h2 id="八步驟六驗證作業系統與-linux-核心版本">八、步驟六：驗證作業系統與
+Linux 核心版本</h2>
+<p>系統重新啟動完成後，開啟終端機確認作業系統版本與新版 Linux
+核心皆已順利套用。</p>
+<h3 id="檢查-ubuntu-發行版本">1. 檢查 Ubuntu 發行版本</h3>
+<p>跨各大現代 Linux 發行版最通用的方式是直接檢視
+<code>/etc/os-release</code>：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cat</span> /etc/os-release</span><br></pre></td></tr></table></figure>
-<p>You can also use Ubuntu’s standard LSB utility or
-<code>systemd</code>’s <code>hostnamectl</code>:</p>
+<p>也可以搭配 Ubuntu 常用的 LSB 工具或 <code>systemd</code> 的
+<code>hostnamectl</code> 檢視完整系統資訊：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">lsb_release -a</span><br><span class="line">hostnamectl</span><br></pre></td></tr></table></figure>
-<h3 id="check-the-linux-kernel-version">2. Check the Linux Kernel
-Version</h3>
-<p>Confirm that your system booted into the new kernel shipped with
-Ubuntu 26.04:</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># Show only the kernel release number</span></span><br><span class="line"><span class="built_in">uname</span> -r</span><br><span class="line"></span><br><span class="line"><span class="comment"># Show full system and kernel build details</span></span><br><span class="line"><span class="built_in">uname</span> -a</span><br></pre></td></tr></table></figure>
-<p>Running <code>cat /etc/os-release</code> alongside
-<code>uname -r</code> gives you a quick, complete confirmation that your
-upgrade to Ubuntu 26.04 LTS succeeded.</p>
+<h3 id="檢查-linux-核心版本">2. 檢查 Linux 核心版本</h3>
+<p>確認系統已經使用 Ubuntu 26.04 隨附的新版核心開機：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 僅顯示核心版本號</span></span><br><span class="line"><span class="built_in">uname</span> -r</span><br><span class="line"></span><br><span class="line"><span class="comment"># 顯示完整的系統架構與核心編譯資訊</span></span><br><span class="line"><span class="built_in">uname</span> -a</span><br></pre></td></tr></table></figure>
+<p>同時執行 <code>cat /etc/os-release</code> 與
+<code>uname -r</code>，即可快速、完整地確認你的系統已成功升級至 Ubuntu
+26.04 LTS。</p>
 
     </div>
 
@@ -494,13 +498,13 @@ upgrade to Ubuntu 26.04 LTS succeeded.</p>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">511k</span>
+    <span title="總字數">521k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">15:29</span>
+    <span title="所需總閱讀時間">15:46</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

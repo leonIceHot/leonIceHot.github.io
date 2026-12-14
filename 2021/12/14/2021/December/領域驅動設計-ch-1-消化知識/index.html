@@ -21,26 +21,31 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="簡介 I 運用領域模型 II 領域模型建構區塊 III 透過重構加深理解 IV 戰略設計">
+    <meta name="description" content="在大型業務系統的開發過程中，工程師常常拿到厚厚一疊需求規格書，照著文件上的名詞建好資料表與類別，上線後卻發現系統處處格格不入——業務規則互相矛盾、例外狀況層出不窮，最後程式碼變成難以維護的補丁集合。 Eric Evans 在經典著作《領域驅動設計（Domain-Driven Design）》第一章便直指核心：優秀的軟體設計始於「消化知識（Knowledge Crunching）」。本文整理第">
 <meta property="og:type" content="article">
-<meta property="og:title" content="領域驅動設計 - 消化知識">
+<meta property="og:title" content="領域驅動設計（DDD）筆記 Ch.1：消化知識與有效建模">
 <meta property="og:url" content="https://leonicehot.github.io/2021/12/14/2021/December/%E9%A0%98%E5%9F%9F%E9%A9%85%E5%8B%95%E8%A8%AD%E8%A8%88-ch-1-%E6%B6%88%E5%8C%96%E7%9F%A5%E8%AD%98/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="簡介 I 運用領域模型 II 領域模型建構區塊 III 透過重構加深理解 IV 戰略設計">
+<meta property="og:description" content="在大型業務系統的開發過程中，工程師常常拿到厚厚一疊需求規格書，照著文件上的名詞建好資料表與類別，上線後卻發現系統處處格格不入——業務規則互相矛盾、例外狀況層出不窮，最後程式碼變成難以維護的補丁集合。 Eric Evans 在經典著作《領域驅動設計（Domain-Driven Design）》第一章便直指核心：優秀的軟體設計始於「消化知識（Knowledge Crunching）」。本文整理第">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2021-12-14T14:22:22.000Z">
-<meta property="article:modified_time" content="2025-01-26T11:58:29.376Z">
+<meta property="article:modified_time" content="2026-12-14T04:58:37.400Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="DDD">
+<meta property="article:tag" content="領域驅動設計">
+<meta property="article:tag" content="軟體設計">
+<meta property="article:tag" content="領域模型">
+<meta property="article:tag" content="知識消化">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2021/12/14/2021/December/%E9%A0%98%E5%9F%9F%E9%A9%85%E5%8B%95%E8%A8%AD%E8%A8%88-ch-1-%E6%B6%88%E5%8C%96%E7%9F%A5%E8%AD%98/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2021/12/14/2021/December/%E9%A0%98%E5%9F%9F%E9%A9%85%E5%8B%95%E8%A8%AD%E8%A8%88-ch-1-%E6%B6%88%E5%8C%96%E7%9F%A5%E8%AD%98/","path":"2021/12/14/2021/December/領域驅動設計-ch-1-消化知識/","title":"領域驅動設計 - 消化知識"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2021/12/14/2021/December/%E9%A0%98%E5%9F%9F%E9%A9%85%E5%8B%95%E8%A8%AD%E8%A8%88-ch-1-%E6%B6%88%E5%8C%96%E7%9F%A5%E8%AD%98/","path":"2021/12/14/2021/December/領域驅動設計-ch-1-消化知識/","title":"領域驅動設計（DDD）筆記 Ch.1：消化知識與有效建模"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>領域驅動設計 - 消化知識 | 利醬の休憩房</title>
+<title>領域驅動設計（DDD）筆記 Ch.1：消化知識與有效建模 | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -146,7 +151,10 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%B0%A1%E4%BB%8B"><span class="nav-number">1.</span> <span class="nav-text">簡介</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%9C%89%E6%95%88%E7%9A%84%E5%BB%BA%E6%A8%A1"><span class="nav-number">2.</span> <span class="nav-text">有效的建模</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#reference"><span class="nav-number">3.</span> <span class="nav-text">Reference</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E7%82%BA%E4%BD%95%E7%85%A7%E6%9C%AC%E5%AE%A3%E7%A7%91%E5%AF%AB%E5%87%BA%E7%9A%84%E7%B3%BB%E7%B5%B1%E7%B8%BD%E6%98%AF%E5%81%8F%E9%9B%A2%E6%A5%AD%E5%8B%99%E6%9C%AC%E8%B3%AA"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：為何照本宣科寫出的系統總是偏離業務本質？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E9%A0%98%E5%9F%9F%E9%A9%85%E5%8B%95%E8%A8%AD%E8%A8%88%E5%85%A8%E6%9B%B8%E6%9E%B6%E6%A7%8B%E7%B0%A1%E4%BB%8B"><span class="nav-number">2.</span> <span class="nav-text">二、《領域驅動設計》全書架構簡介</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E6%9C%89%E6%95%88%E5%BB%BA%E6%A8%A1%E7%9A%84%E5%9B%9B%E5%A4%A7%E6%A0%B8%E5%BF%83%E8%A6%81%E7%B4%A0"><span class="nav-number">3.</span> <span class="nav-text">三、有效建模的四大核心要素</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%9F%A5%E8%AD%98%E6%B6%88%E5%8C%96knowledge-crunching"><span class="nav-number">3.1.</span> <span class="nav-text">1. 知識消化（Knowledge
+Crunching）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8C%81%E7%BA%8C%E5%AD%B8%E7%BF%92continuous-learning"><span class="nav-number">3.2.</span> <span class="nav-text">2. 持續學習（Continuous
+Learning）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%9F%A5%E8%AD%98%E8%A8%AD%E8%A8%88knowledge-rich-design"><span class="nav-number">3.3.</span> <span class="nav-text">3. 知識設計（Knowledge-Rich
+Design）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%B7%B1%E5%B1%A4%E6%A8%A1%E5%9E%8Bdeep-models"><span class="nav-number">3.4.</span> <span class="nav-text">4. 深層模型（Deep Models）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E5%8F%83%E8%80%83%E8%B3%87%E6%96%99"><span class="nav-number">4.</span> <span class="nav-text">四、參考資料</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -170,7 +178,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">659</span>
+        <span class="site-state-item-count">679</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -227,12 +235,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="領域驅動設計 - 消化知識 | 利醬の休憩房">
+      <meta itemprop="name" content="領域驅動設計（DDD）筆記 Ch.1：消化知識與有效建模 | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          領域驅動設計 - 消化知識
+          領域驅動設計（DDD）筆記 Ch.1：消化知識與有效建模
         </h1>
 
         <div class="post-meta-container">
@@ -250,7 +258,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2025-01-26 19:58:29" itemprop="dateModified" datetime="2025-01-26T19:58:29+08:00">2025-01-26</time>
+      <time title="修改時間：2026-12-14 12:58:37" itemprop="dateModified" datetime="2026-12-14T12:58:37+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -273,14 +281,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>542</span>
+      <span>1.7k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>1 分鐘</span>
+      <span>3 分鐘</span>
     </span>
 </div>
 
@@ -290,40 +298,92 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><h1 id="簡介">簡介</h1>
-<p>I 運用領域模型 II 領域模型建構區塊 III 透過重構加深理解 IV
-戰略設計</p>
+    <div class="post-body" itemprop="articleBody"><p>在大型業務系統的開發過程中，工程師常常拿到厚厚一疊需求規格書，照著文件上的名詞建好資料表與類別，上線後卻發現系統處處格格不入——業務規則互相矛盾、例外狀況層出不窮，最後程式碼變成難以維護的補丁集合。</p>
+<p>Eric Evans 在經典著作《領域驅動設計（Domain-Driven
+Design）》第一章便直指核心：優秀的軟體設計始於「<strong>消化知識（Knowledge
+Crunching）</strong>」。本文整理第一章的核心觀念，探討開發團隊如何與領域專家協作，從繁雜的業務資訊中淬鍊出真正有用的深層模型。</p>
 <span id="more"></span>
-<h1 id="有效的建模">有效的建模</h1>
+<h2 id="一痛點分析為何照本宣科寫出的系統總是偏離業務本質">一、痛點分析：為何照本宣科寫出的系統總是偏離業務本質？</h2>
 <ol type="1">
-<li>知識消化 : 屬於永無止境的知識探索
-好的程式設計會自然而然地抽象並開發出一個可完成更多工作的模型</li>
+<li><strong>知識散落四處導致錯誤假設</strong>：專案知識往往零散地分佈在各式文件、會議紀錄與資深人員的腦中，團隊經常因為「不知道自己不知道什麼」，而在開發時做出錯誤假設。</li>
+<li><strong>只做表面的「名詞提取」</strong>：許多開發者把建模簡化成從規格書中找出名詞當作類別、動詞當作方法，卻未真正理解背後的業務規則與邏輯關聯，導致模型流於表面。</li>
+<li><strong>業務規則之間潛藏矛盾與盲點</strong>：原始需求規格常常存在彼此衝突或不夠嚴謹的地方，若開發者只被動接收需求、不與領域專家反覆對話，這些矛盾就會直接被寫進程式碼裡。</li>
+<li><strong>模型與實作脫節</strong>：隨著團隊對領域的理解加深，若沒有同步重構程式碼來反映新的模型洞見，系統架構就會逐漸腐化，失去支撐業務演進的能力。</li>
 </ol>
-<p>將團隊的知識轉化為有價值的模型
-團隊成員知識消化，知識去蕪存菁重塑有用的形式
-由於分析師和程式設計師將自己的知識輸入模型
-因此模型更加嚴密、抽象且簡潔，進而實作提供更大的支持
-領域專家將知識輸入到模型中，反映出業務的深層知識，使業務原則得以抽象</p>
-<ol start="2" type="1">
-<li><p>持續學習 : 那些知識是真正需要的知識 ?
-專案知識夾雜在分散文件中，往往因為不知道的東西究竟有多少，而做出錯誤的假設
-增進特定領域知識</p></li>
-<li><p>知識設計 : 並非單純發現名詞，
-透過軟體專家緊密合作消化知識的過程，才使的規則得以澄清和充實，
-進一步消除規則之間的矛盾，刪除一些無用的規則</p></li>
+<h2 id="二領域驅動設計全書架構簡介">二、《領域驅動設計》全書架構簡介</h2>
+<p>在進入第一章「消化知識」之前，先鳥瞰《領域驅動設計》全書的四個核心篇章：</p>
+<ol type="1">
+<li><strong>I.
+運用領域模型</strong>：建立團隊共同語言，將領域知識轉化為可落地的模型。</li>
+<li><strong>II. 領域模型建構區塊</strong>：介紹 Entity、Value
+Object、Service、Aggregate、Repository 等核心設計模式。</li>
+<li><strong>III.
+透過重構加深理解</strong>：在持續迭代與重構中，發掘更具洞察力的深層模型。</li>
+<li><strong>IV. 戰略設計</strong>：處理大型複雜系統的邊界劃分（Bounded
+Context）與上下文映射。</li>
 </ol>
-<p>領域專家: 1.反覆研究所有的規則 2.解決規格之間的矛盾
-3.常識彌補規則的不足</p>
-<ol start="4" type="1">
-<li>深層模型 有用的模型很少停留在表面，
-隨著領域和應用程式需求的理解逐步加深， 丟棄最初看起來很重要的表面元素，
-一開始不可能發現的巧妙抽象漸漸浮出水面， 恰恰切中問題的要害</li>
-</ol>
-<p>知識消化的模型能夠反映出知識的深層理解
-模型發生改變的同時，開發人員對實作進行重構
-即時反映出模型的變化，如此以來知識合併到應用程式中</p>
-<h1 id="reference">Reference</h1>
-<p>領域驅動設計 ch 1 - 消化知識</p>
+<h2 id="三有效建模的四大核心要素">三、有效建模的四大核心要素</h2>
+<h3 id="知識消化knowledge-crunching">1. 知識消化（Knowledge
+Crunching）</h3>
+<p>知識消化是一場永無止境的探索過程。好的程式設計會自然而然地進行抽象，並演化出一個能以更簡潔結構完成更多工作的模型。</p>
+<ul>
+<li><strong>團隊共同淬鍊</strong>：將團隊成員的知識去蕪存菁，重塑為有價值的模型形式。</li>
+<li><strong>雙向知識輸入</strong>：
+<ul>
+<li><strong>分析師與程式設計師</strong>將技術與抽象思維注入模型，使其更加嚴密、簡潔，為實作提供堅實支撐。</li>
+<li><strong>領域專家</strong>將深層的業務經驗輸入模型，使核心業務原則得以被清楚抽象與表達。</li>
+</ul></li>
+</ul>
+<h3 id="持續學習continuous-learning">2. 持續學習（Continuous
+Learning）</h3>
+<p>建模的起點往往伴隨著大量未知。開發團隊必須不斷追問：<strong>「哪些知識才是這個問題真正需要的知識？」</strong></p>
+<p>由於專案知識常夾雜在分散的文件之中，團隊唯有保持持續學習的態度、主動增進特定領域知識，才能逐步消除盲區，避免因資訊不足而做出錯誤的架構假設。</p>
+<h3 id="知識設計knowledge-rich-design">3. 知識設計（Knowledge-Rich
+Design）</h3>
+<p>建模絕非單純的「在需求文件裡尋找名詞」，而是透過軟體專家與領域專家的緊密合作，在消化知識的過程中澄清並充實業務規則，進一步消除規則之間的矛盾、果斷刪去無用的規則。</p>
+<p>在這個過程中，<strong>領域專家</strong>扮演三大關鍵角色： 1.
+<strong>反覆研究所有業務規則</strong>，確認每條規範的真正意圖。 2.
+<strong>解決規格之間的矛盾</strong>，釐清優先順序與邊界條件。 3.
+<strong>以實務常識彌補規則的不足</strong>，找出規格書中未明寫但實際運作不可或缺的邏輯。</p>
+<h3 id="深層模型deep-models">4. 深層模型（Deep Models）</h3>
+<p>真正有用的模型很少停留在表象。隨著團隊對領域與應用程式需求的理解逐步加深，許多最初看起來很重要的表面元素反而會被丟棄；取而代之的，是一開始不可能發現、卻恰恰切中問題要害的巧妙抽象。</p>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">階段特徵</th>
+<th style="text-align: left;">表面模型（初期）</th>
+<th style="text-align: left;">深層模型（經知識消化後）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>設計來源</strong></td>
+<td style="text-align: left;">直接對應需求文件名詞與畫面欄位</td>
+<td style="text-align: left;">團隊與領域專家反覆對話與抽象的成果</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>規則處理</strong></td>
+<td style="text-align: left;">堆疊大量例外判斷，規則彼此可能矛盾</td>
+<td style="text-align: left;">規則清晰一致，刪除冗餘與無用條件</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>與程式碼關係</strong></td>
+<td style="text-align: left;">僅停留在文件圖表，與實作逐漸脫節</td>
+<td style="text-align: left;">模型演變時同步重構程式碼，讓知識直接融入應用程式</td>
+</tr>
+</tbody>
+</table>
+<p>當模型隨著理解加深而改變時，開發人員應同步對實作進行重構，即時反映模型的變化。如此一來，團隊所消化的領域知識才能真正合併並沉澱到應用程式之中。</p>
+<h2 id="四參考資料">四、參考資料</h2>
+<ul>
+<li>Eric Evans，《領域驅動設計（Domain-Driven Design）》Ch.
+1：消化知識</li>
+</ul>
 
     </div>
 
@@ -332,18 +392,25 @@
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/DDD/" rel="tag"># DDD</a>
+              <a href="/tags/%E9%A0%98%E5%9F%9F%E9%A9%85%E5%8B%95%E8%A8%AD%E8%A8%88/" rel="tag"># 領域驅動設計</a>
+              <a href="/tags/%E8%BB%9F%E9%AB%94%E8%A8%AD%E8%A8%88/" rel="tag"># 軟體設計</a>
+              <a href="/tags/%E9%A0%98%E5%9F%9F%E6%A8%A1%E5%9E%8B/" rel="tag"># 領域模型</a>
+              <a href="/tags/%E7%9F%A5%E8%AD%98%E6%B6%88%E5%8C%96/" rel="tag"># 知識消化</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2021/12/12/2021/December/Visual%20Studio%20Code%20%E7%96%91%E9%9B%A3%E9%9B%9C%E7%97%87/" rel="prev" title="Visual Studio Code 疑難雜症">
-                  <i class="fa fa-angle-left"></i> Visual Studio Code 疑難雜症
+                <a href="/2021/12/12/2021/December/Visual%20Studio%20Code%20%E7%96%91%E9%9B%A3%E9%9B%9C%E7%97%87/" rel="prev" title="Visual Studio Code 疑難雜症排解、必裝套件與效率快捷鍵整理">
+                  <i class="fa fa-angle-left"></i> Visual Studio Code 疑難雜症排解、必裝套件與效率快捷鍵整理
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2021/12/16/2021/December/%E7%89%A9%E4%BB%B6%E5%B0%8E%E5%90%91%E8%A8%AD%E8%A8%88%E5%9F%BA%E6%9C%AC%E5%8E%9F%E5%89%87-SOLID/" rel="next" title="SOLID Principle">
-                  SOLID Principle <i class="fa fa-angle-right"></i>
+                <a href="/2021/12/16/2021/December/%E7%89%A9%E4%BB%B6%E5%B0%8E%E5%90%91%E8%A8%AD%E8%A8%88%E5%9F%BA%E6%9C%AC%E5%8E%9F%E5%89%87-SOLID/" rel="next" title="物件導向設計基本原則：SOLID 五大原則解析與 Java 實戰範例">
+                  物件導向設計基本原則：SOLID 五大原則解析與 Java 實戰範例 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -375,13 +442,13 @@
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">511k</span>
+    <span title="總字數">521k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">15:29</span>
+    <span title="所需總閱讀時間">15:46</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

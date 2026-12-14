@@ -21,15 +21,15 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="在兼顧硬體壽命、散熱噪音與極低維護成本（Set and Forget）的前提下，本文紀錄利用單台高階個人工作站的閒置算力進行 GPU + CPU 雙挖，並透過自動化中轉與低費率出金路線，在台灣住宅電價環境下達成穩定每月正淨利的實測數據與成本評估。">
+    <meta name="description" content="手邊有一台搭載 Intel Core Ultra 7 265K 與 NVIDIA RTX 5090 的高階個人工作站，平常跑完模型訓練或下班後就處於閒置狀態，不禁讓人好奇：若在「兼顧硬體壽命、散熱噪音、且極低維護成本（Set and Forget）」的前提下拿來進行 GPU + CPU 雙挖，在台灣住宅電價環境下到底能不能賺出穩定正淨利？ 本文完整紀錄這套單卡高階工作站實際雙挖 Pear">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Intel Core Ultra 7 265K + RTX 5090 雙挖盈利能力實測與出金成本分析">
 <meta property="og:url" content="https://leonicehot.github.io/2026/12/06/2026/December/Intel-Core-Ultra-7-265K-RTX-5090-%E9%9B%99%E6%8C%96%E7%9B%88%E5%88%A9%E8%83%BD%E5%8A%9B/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="在兼顧硬體壽命、散熱噪音與極低維護成本（Set and Forget）的前提下，本文紀錄利用單台高階個人工作站的閒置算力進行 GPU + CPU 雙挖，並透過自動化中轉與低費率出金路線，在台灣住宅電價環境下達成穩定每月正淨利的實測數據與成本評估。">
+<meta property="og:description" content="手邊有一台搭載 Intel Core Ultra 7 265K 與 NVIDIA RTX 5090 的高階個人工作站，平常跑完模型訓練或下班後就處於閒置狀態，不禁讓人好奇：若在「兼顧硬體壽命、散熱噪音、且極低維護成本（Set and Forget）」的前提下拿來進行 GPU + CPU 雙挖，在台灣住宅電價環境下到底能不能賺出穩定正淨利？ 本文完整紀錄這套單卡高階工作站實際雙挖 Pear">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-06T14:54:12.000Z">
-<meta property="article:modified_time" content="2026-12-06T16:05:33.704Z">
+<meta property="article:modified_time" content="2026-12-14T05:03:17.224Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="RTX 5090">
 <meta property="article:tag" content="Core Ultra 7 265K">
@@ -152,9 +152,9 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%A1%AC%E9%AB%94%E8%88%87%E8%BB%9F%E9%AB%94%E9%85%8D%E5%82%99"><span class="nav-number">1.</span> <span class="nav-text">一、硬體與軟體配備</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E7%9B%AE%E5%89%8D%E7%9B%88%E5%88%A9%E8%83%BD%E5%8A%9B%E8%88%87%E6%B7%A8%E5%88%A9%E8%A9%A6%E7%AE%97"><span class="nav-number">2.</span> <span class="nav-text">二、目前盈利能力與淨利試算</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E6%90%AD%E9%85%8D%E7%A4%A6%E6%B1%A0%E4%B8%AD%E8%BD%89%E6%9C%8D%E5%8B%99%E6%89%8B%E7%BA%8C%E8%B2%BB%E5%88%92%E5%BE%97%E4%BE%86%E5%97%8E"><span class="nav-number">3.</span> <span class="nav-text">三、搭配礦池中轉服務：手續費划得來嗎？</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%84%E9%A0%85%E8%B2%BB%E7%94%A8%E6%8B%86%E8%A7%A3"><span class="nav-number">3.1.</span> <span class="nav-text">1. 各項費用拆解</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B7%AF%E7%B7%9A%E6%88%90%E6%9C%AC%E5%B0%8D%E7%85%A7%E4%BB%A5%E6%9C%88%E6%94%B6-155.6-usdt-%E8%A8%88%E7%AE%97"><span class="nav-number">3.2.</span> <span class="nav-text">2. 路線成本對照（以月收
-155.6 USDT 計算）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E7%A2%BA%E4%BF%9D%E6%9C%80%E5%88%92%E7%AE%97%E7%9A%84-2-%E5%80%8B%E5%87%BA%E9%87%91%E5%AE%88%E5%89%87"><span class="nav-number">4.</span> <span class="nav-text">四、確保「最划算」的 2
-個出金守則</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E5%B0%8F%E7%B5%90%E8%88%87%E6%8F%90%E9%86%92"><span class="nav-number">5.</span> <span class="nav-text">五、小結與提醒</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E5%80%8B%E4%BA%BA%E5%B7%A5%E4%BD%9C%E7%AB%99%E9%96%92%E7%BD%AE%E7%AE%97%E5%8A%9B%E6%8C%96%E7%A4%A6%E7%9A%84%E5%9B%9B%E5%A4%A7%E5%AF%A6%E5%8B%99%E9%9B%A3%E9%A1%8C"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：個人工作站閒置算力挖礦的四大實務難題</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E7%A1%AC%E9%AB%94%E8%88%87%E8%BB%9F%E9%AB%94%E9%85%8D%E5%82%99"><span class="nav-number">2.</span> <span class="nav-text">二、硬體與軟體配備</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E7%9B%AE%E5%89%8D%E7%9B%88%E5%88%A9%E8%83%BD%E5%8A%9B%E8%88%87%E6%B7%A8%E5%88%A9%E8%A9%A6%E7%AE%97"><span class="nav-number">3.</span> <span class="nav-text">三、目前盈利能力與淨利試算</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E6%90%AD%E9%85%8D%E7%A4%A6%E6%B1%A0%E4%B8%AD%E8%BD%89%E6%9C%8D%E5%8B%99%E6%89%8B%E7%BA%8C%E8%B2%BB%E5%88%92%E5%BE%97%E4%BE%86%E5%97%8E"><span class="nav-number">4.</span> <span class="nav-text">四、搭配礦池中轉服務：手續費划得來嗎？</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%84%E9%A0%85%E8%B2%BB%E7%94%A8%E6%8B%86%E8%A7%A3"><span class="nav-number">4.1.</span> <span class="nav-text">1. 各項費用拆解</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B7%AF%E7%B7%9A%E6%88%90%E6%9C%AC%E5%B0%8D%E7%85%A7%E4%BB%A5%E6%9C%88%E6%94%B6-155.6-usdt-%E8%A8%88%E7%AE%97"><span class="nav-number">4.2.</span> <span class="nav-text">2. 路線成本對照（以月收
+155.6 USDT 計算）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E7%A2%BA%E4%BF%9D%E6%9C%80%E5%88%92%E7%AE%97%E7%9A%84-2-%E5%80%8B%E5%87%BA%E9%87%91%E5%AE%88%E5%89%87"><span class="nav-number">5.</span> <span class="nav-text">五、確保「最划算」的 2
+個出金守則</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E5%B0%8F%E7%B5%90%E8%88%87%E6%8F%90%E9%86%92"><span class="nav-number">6.</span> <span class="nav-text">六、小結與提醒</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -178,7 +178,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">659</span>
+        <span class="site-state-item-count">679</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -258,7 +258,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-07 00:05:33" itemprop="dateModified" datetime="2026-12-07T00:05:33+08:00">2026-12-07</time>
+      <time title="修改時間：2026-12-14 13:03:17" itemprop="dateModified" datetime="2026-12-14T13:03:17+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -281,14 +281,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>1.8k</span>
+      <span>2.2k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>3 分鐘</span>
+      <span>4 分鐘</span>
     </span>
 </div>
 
@@ -298,13 +298,28 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><blockquote>
-<p>在兼顧硬體壽命、散熱噪音與極低維護成本（Set and
-Forget）的前提下，本文紀錄利用單台高階個人工作站的閒置算力進行 GPU + CPU
-雙挖，並透過自動化中轉與低費率出金路線，在台灣住宅電價環境下達成穩定每月正淨利的實測數據與成本評估。</p>
-</blockquote>
+    <div class="post-body" itemprop="articleBody"><p>手邊有一台搭載 <strong>Intel Core Ultra 7 265K</strong> 與
+<strong>NVIDIA RTX 5090</strong>
+的高階個人工作站，平常跑完模型訓練或下班後就處於閒置狀態，不禁讓人好奇：若在「兼顧硬體壽命、散熱噪音、且極低維護成本（Set
+and Forget）」的前提下拿來進行 GPU + CPU
+雙挖，在台灣住宅電價環境下到底能不能賺出穩定正淨利？</p>
+<p>本文完整紀錄這套單卡高階工作站實際雙挖 <strong>Pearl (PRL)</strong>
+與 <strong>Monero (XMR)</strong> 的毛收益、電費扣減、Kryptex
+帳號自動中轉成本，以及轉回台灣 MAX 交易所的低費率出金實測評估。</p>
 <span id="more"></span>
-<h2 id="一硬體與軟體配備">一、硬體與軟體配備</h2>
+<h2 id="一痛點分析個人工作站閒置算力挖礦的四大實務難題">一、痛點分析：個人工作站閒置算力挖礦的四大實務難題</h2>
+<p>對非專業礦場的單卡工作站玩家而言，想靠閒置算力穩定變現通常會卡在四個現實痛點：</p>
+<ol type="1">
+<li><strong>硬體高負載與壽命焦慮</strong>：旗艦顯卡滿載功耗與廢熱驚人，若未妥善設定功耗牆與溫控上限，長期
+24 小時運轉容易造成散熱噪音擾人、元件老化加速甚至電源負載過高。</li>
+<li><strong>台灣累進電價吃掉微薄毛利</strong>：台灣住宅電價採夏月／非夏月累進級距，若未將整機實際功耗納入精算，看似亮眼的毛收益扣掉電費後可能所剩無幾。</li>
+<li><strong>小幣種變現流程繁瑣</strong>：收益較高的 GPU 小幣（如
+PRL）往往無法在台灣本土交易所直接交易，自己維護原生錢包、註冊海外交易所、手動掛單賣幣的時間與管理成本極高。</li>
+<li><strong>鏈上提領手續費暗藏陷阱</strong>：單卡月收規模僅約百餘美元，若出金頻率過高或誤選
+ERC-20、TRC-20 等高費率網路，單次固定手續費就會直接吞噬大半利潤。</li>
+</ol>
+<hr>
+<h2 id="二硬體與軟體配備">二、硬體與軟體配備</h2>
 <ul>
 <li><strong>硬體配置</strong>：Intel Core Ultra 7 265K（20 核，分配 18
 執行緒挖礦）＋ NVIDIA GeForce RTX 5090（功耗限制 420W，溫控上限
@@ -318,7 +333,7 @@ CPU 挖 <strong>Monero (XMR)</strong></li>
 帳號自動換匯出金</li>
 <li><strong>匯率基準</strong>：1 CNY ≈ 4.96 TWD、1 USDT ≈ 32.5 TWD</li>
 </ul>
-<h2 id="二目前盈利能力與淨利試算">二、目前盈利能力與淨利試算</h2>
+<h2 id="三目前盈利能力與淨利試算">三、目前盈利能力與淨利試算</h2>
 <p>依據 Kryptex 後台實測顯示數據（<strong>￥1,019.48／月 ·
 ￥32.89／天</strong>）：</p>
 <table>
@@ -371,7 +386,7 @@ CPU 挖 <strong>Monero (XMR)</strong></li>
 </tr>
 </tbody>
 </table>
-<h2 id="三搭配礦池中轉服務手續費划得來嗎">三、搭配礦池中轉服務：手續費划得來嗎？</h2>
+<h2 id="四搭配礦池中轉服務手續費划得來嗎">四、搭配礦池中轉服務：手續費划得來嗎？</h2>
 <p><strong>結論：非常划得來。</strong></p>
 <p>以目前月收約 <strong>NT$ 5,057（約 155.6 USDT）</strong>
 的單卡規模來看，使用 Kryptex
@@ -446,7 +461,7 @@ USDT）且<strong>一個月僅提領一次</strong>，成本約 <strong>NT$
 </tr>
 </tbody>
 </table>
-<h2 id="四確保最划算的-2-個出金守則">四、確保「最划算」的 2
+<h2 id="五確保最划算的-2-個出金守則">五、確保「最划算」的 2
 個出金守則</h2>
 <ol type="1">
 <li><strong>累積滿額再一次提領（建議每月提領一次）</strong>
@@ -465,7 +480,7 @@ USDT）且<strong>一個月僅提領一次</strong>，成本約 <strong>NT$
 USDT）</strong>，以免單次提幣費吃掉數百元台幣。</li>
 </ul></li>
 </ol>
-<h2 id="五小結與提醒">五、小結與提醒</h2>
+<h2 id="六小結與提醒">六、小結與提醒</h2>
 <p>整體而言，將 RTX 5090 限電在 420W 搭配 Intel Core Ultra 7 265K
 進行雙挖，並配合 Kryptex 自動中轉與 MAX
 低費率出金，是目前單卡高階工作站在「收益、溫控壽命、省事度」三者之間相當平衡的配置。</p>
@@ -531,13 +546,13 @@ USDT）</strong>，以免單次提幣費吃掉數百元台幣。</li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">511k</span>
+    <span title="總字數">521k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">15:29</span>
+    <span title="所需總閱讀時間">15:46</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

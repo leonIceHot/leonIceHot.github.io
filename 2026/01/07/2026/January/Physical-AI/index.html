@@ -21,15 +21,15 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="系統性介紹 Physical AI（實體人工智慧）與具身智慧（Embodied AI）的核心定義、閉環控制數學模型、多模態感知、Sim-to-Real、世界模型與 VLA 基礎模型，並盤點典型應用與工程挑戰。">
+    <meta name="description" content="今天的大型語言模型已經能寫出流暢的程式碼、通過律師與醫師考試，但若請它走進廚房「把桌上微濕的玻璃杯穩穩端起來，放進水槽旁而不滑落」，絕大多數數位 AI 卻束手無策。原因很簡單：物理世界充滿重力、摩擦力、形變與不可預測的接觸反饋，容錯率遠低於螢幕裡的文字生成。 Physical AI（實體人工智慧） 正是為了跨越這道鴻溝而生——讓數位大腦與機器人、感測器及致動器深度融合。本文將系統性解析">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Physical AI（實體人工智慧）：數位大腦與物理世界的融合">
 <meta property="og:url" content="https://leonicehot.github.io/2026/01/07/2026/January/Physical-AI/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="系統性介紹 Physical AI（實體人工智慧）與具身智慧（Embodied AI）的核心定義、閉環控制數學模型、多模態感知、Sim-to-Real、世界模型與 VLA 基礎模型，並盤點典型應用與工程挑戰。">
+<meta property="og:description" content="今天的大型語言模型已經能寫出流暢的程式碼、通過律師與醫師考試，但若請它走進廚房「把桌上微濕的玻璃杯穩穩端起來，放進水槽旁而不滑落」，絕大多數數位 AI 卻束手無策。原因很簡單：物理世界充滿重力、摩擦力、形變與不可預測的接觸反饋，容錯率遠低於螢幕裡的文字生成。 Physical AI（實體人工智慧） 正是為了跨越這道鴻溝而生——讓數位大腦與機器人、感測器及致動器深度融合。本文將系統性解析">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-01-07T06:01:35.000Z">
-<meta property="article:modified_time" content="2026-12-06T16:26:12.216Z">
+<meta property="article:modified_time" content="2026-12-14T05:01:59.891Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="Physical AI">
 <meta property="article:tag" content="Robotics">
@@ -264,11 +264,12 @@ mjx-container[display="true"] + br {
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BB%80%E9%BA%BC%E6%98%AF-physical-ai"><span class="nav-number">1.</span> <span class="nav-text">1. 什麼是 Physical AI？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%A0%B8%E5%BF%83%E6%95%B8%E5%AD%B8%E6%A8%A1%E5%9E%8B%E5%BE%9E%E9%9D%9C%E6%85%8B%E6%98%A0%E5%B0%84%E5%88%B0%E5%8B%95%E6%85%8B%E9%96%89%E7%92%B0"><span class="nav-number">2.</span> <span class="nav-text">2.
-核心數學模型：從靜態映射到動態閉環</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#physical-ai-%E7%9A%84%E5%9B%9B%E5%A4%A7%E9%97%9C%E9%8D%B5%E6%8A%80%E8%A1%93"><span class="nav-number">3.</span> <span class="nav-text">3. Physical AI 的四大關鍵技術</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A4%9A%E6%A8%A1%E6%85%8B%E6%84%9F%E7%9F%A5multimodal-perception"><span class="nav-number">3.1.</span> <span class="nav-text">3.1 多模態感知（Multimodal
-Perception）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A8%A1%E6%93%AC%E5%88%B0%E7%8F%BE%E5%AF%A6%E7%9A%84%E9%81%B7%E7%A7%BBsim-to-real"><span class="nav-number">3.2.</span> <span class="nav-text">3.2
-模擬到現實的遷移（Sim-to-Real）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A9%9F%E5%99%A8%E4%BA%BA%E5%9F%BA%E7%A4%8E%E6%A8%A1%E5%9E%8Bvlavision-language-action"><span class="nav-number">3.3.</span> <span class="nav-text">3.3
-機器人基礎模型（VLA：Vision-Language-Action）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8Bworld-models"><span class="nav-number">3.4.</span> <span class="nav-text">3.4 世界模型（World Models）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BB%A3%E8%A1%A8%E6%80%A7%E6%87%89%E7%94%A8%E9%A0%98%E5%9F%9F"><span class="nav-number">4.</span> <span class="nav-text">4. 代表性應用領域</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%82%81%E5%90%91%E6%99%AE%E5%8F%8A%E7%9A%84%E4%B8%89%E5%A4%A7%E6%8C%91%E6%88%B0"><span class="nav-number">5.</span> <span class="nav-text">5. 邁向普及的三大挑戰</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%B8%BD%E7%B5%90"><span class="nav-number">6.</span> <span class="nav-text">6. 總結</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#reference"><span class="nav-number">7.</span> <span class="nav-text">Reference</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E7%82%BA%E4%BB%80%E9%BA%BC%E6%8A%8A%E6%95%B8%E4%BD%8D-ai-%E7%9B%B4%E6%8E%A5%E6%90%AC%E9%80%B2%E7%9C%9F%E5%AF%A6%E4%B8%96%E7%95%8C%E8%A1%8C%E4%B8%8D%E9%80%9A"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：為什麼把數位
+AI 直接搬進真實世界行不通？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E4%BB%80%E9%BA%BC%E6%98%AF-physical-ai"><span class="nav-number">2.</span> <span class="nav-text">二、什麼是 Physical AI？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E6%A0%B8%E5%BF%83%E6%95%B8%E5%AD%B8%E6%A8%A1%E5%9E%8B%E5%BE%9E%E9%9D%9C%E6%85%8B%E6%98%A0%E5%B0%84%E5%88%B0%E5%8B%95%E6%85%8B%E9%96%89%E7%92%B0"><span class="nav-number">3.</span> <span class="nav-text">三、核心數學模型：從靜態映射到動態閉環</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9Bphysical-ai-%E7%9A%84%E5%9B%9B%E5%A4%A7%E9%97%9C%E9%8D%B5%E6%8A%80%E8%A1%93"><span class="nav-number">4.</span> <span class="nav-text">四、Physical AI
+的四大關鍵技術</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A4%9A%E6%A8%A1%E6%85%8B%E6%84%9F%E7%9F%A5multimodal-perception"><span class="nav-number">4.1.</span> <span class="nav-text">4.1 多模態感知（Multimodal
+Perception）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A8%A1%E6%93%AC%E5%88%B0%E7%8F%BE%E5%AF%A6%E7%9A%84%E9%81%B7%E7%A7%BBsim-to-real"><span class="nav-number">4.2.</span> <span class="nav-text">4.2
+模擬到現實的遷移（Sim-to-Real）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A9%9F%E5%99%A8%E4%BA%BA%E5%9F%BA%E7%A4%8E%E6%A8%A1%E5%9E%8Bvlavision-language-action"><span class="nav-number">4.3.</span> <span class="nav-text">4.3
+機器人基礎模型（VLA：Vision-Language-Action）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8Bworld-models"><span class="nav-number">4.4.</span> <span class="nav-text">4.4 世界模型（World Models）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E4%BB%A3%E8%A1%A8%E6%80%A7%E6%87%89%E7%94%A8%E9%A0%98%E5%9F%9F"><span class="nav-number">5.</span> <span class="nav-text">五、代表性應用領域</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E9%82%81%E5%90%91%E6%99%AE%E5%8F%8A%E7%9A%84%E4%B8%89%E5%A4%A7%E6%8C%91%E6%88%B0"><span class="nav-number">6.</span> <span class="nav-text">六、邁向普及的三大挑戰</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E7%B8%BD%E7%B5%90"><span class="nav-number">7.</span> <span class="nav-text">七、總結</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#reference"><span class="nav-number">8.</span> <span class="nav-text">Reference</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -292,7 +293,7 @@ Perception）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">659</span>
+        <span class="site-state-item-count">679</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -372,7 +373,7 @@ Perception）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-07 00:26:12" itemprop="dateModified" datetime="2026-12-07T00:26:12+08:00">2026-12-07</time>
+      <time title="修改時間：2026-12-14 13:01:59" itemprop="dateModified" datetime="2026-12-14T13:01:59+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -395,14 +396,14 @@ Perception）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>4.5k</span>
+      <span>5k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>8 分鐘</span>
+      <span>9 分鐘</span>
     </span>
 </div>
 
@@ -412,19 +413,30 @@ Perception）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link
     
     
     
-    <div class="post-body" itemprop="articleBody"><blockquote>
-<p>系統性介紹 Physical AI（實體人工智慧）與具身智慧（Embodied
+    <div class="post-body" itemprop="articleBody"><p>今天的大型語言模型已經能寫出流暢的程式碼、通過律師與醫師考試，但若請它走進廚房「把桌上微濕的玻璃杯穩穩端起來，放進水槽旁而不滑落」，絕大多數數位
+AI
+卻束手無策。原因很簡單：物理世界充滿重力、摩擦力、形變與不可預測的接觸反饋，容錯率遠低於螢幕裡的文字生成。</p>
+<p><strong>Physical AI（實體人工智慧）</strong>
+正是為了跨越這道鴻溝而生——讓數位大腦與機器人、感測器及致動器深度融合。本文將系統性解析
+Physical AI 與具身智慧（Embodied
 AI）的核心定義、閉環控制數學模型、多模態感知、Sim-to-Real、世界模型與
 VLA 基礎模型，並盤點典型應用與工程挑戰。</p>
-</blockquote>
 <span id="more"></span>
+<h2 id="一痛點分析為什麼把數位-ai-直接搬進真實世界行不通">一、痛點分析：為什麼把數位
+AI 直接搬進真實世界行不通？</h2>
+<p>從數位空間跨越到物理空間，AI
+系統必須直面四個與傳統生成式模型截然不同的核心痛點：</p>
+<ol type="1">
+<li><strong>非結構化環境的不確定性</strong>：工廠固定軌道與程式化點位容易掌握，但真實居家、農地或開放道路的光照、物件擺放、摩擦係數與外力干擾瞬息萬變，傳統規則式控制極難泛化。</li>
+<li><strong>高昂且不可逆的試錯代價</strong>：對話式 AI
+產生幻覺只需重新生成即可；但機器人或自駕車一旦做出錯誤動作，輕則夾碎物件、損毀昂貴致動器，重則釀成嚴重的人身安全事故。</li>
+<li><strong>真實物理互動資料極度稀缺</strong>：網際網路提供了近乎無窮的文字與圖片，卻幾乎沒有「雙手施加多少力道才能剛好轉開瓶蓋」的力覺、觸覺與關節軌跡資料，且不同硬體構型間難以共用。</li>
+<li><strong>即時閉環控制的嚴苛延遲要求</strong>：物理世界不會等模型慢慢思考，系統必須在毫秒級時間內完成多模態感知、策略推理與馬達力矩修正的連續閉環。</li>
+</ol>
 <hr>
+<h2 id="二什麼是-physical-ai">二、什麼是 Physical AI？</h2>
 <p><strong>Physical AI（實體人工智慧）</strong>
 是指將人工智慧應用於真實世界、具身（Embodied）的實體系統，使其能在物理環境中進行感知、推理、規劃與控制，並以閉環方式完成複雜任務。它的核心在於「<strong>學習驅動的實體行為</strong>」，高度強調跨場景泛化、即時可靠性與物理安全性。</p>
-<p>相較於存在於螢幕與伺服器上的對話式模型，Physical AI
-標誌著數位大腦正式與機器人、感測器及致動器深度融合，讓 AI
-從「處理資訊」跨足到「改變物理世界」。</p>
-<h2 id="什麼是-physical-ai">1. 什麼是 Physical AI？</h2>
 <p>傳統的
 AI（如大型語言模型或下棋系統）主要在數位空間中處理文字、影像或符號，屬於「認知型
 AI」；而 <strong>Physical AI</strong> 則是<strong>具身智慧（Embodied
@@ -480,8 +492,7 @@ Control）</strong>：系統持續執行「感知（Sensing）→ 決策（Plann
 </tbody>
 </table>
 <hr>
-<h2 id="核心數學模型從靜態映射到動態閉環">2.
-核心數學模型：從靜態映射到動態閉環</h2>
+<h2 id="三核心數學模型從靜態映射到動態閉環">三、核心數學模型：從靜態映射到動態閉環</h2>
 <p>若用數學概念對比，傳統 AI 大多可視為一個靜態映射函數 <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.566ex;" xmlns="http://www.w3.org/2000/svg" width="8.424ex" height="2.262ex" role="img" focusable="false" viewbox="0 -750 3723.6 1000"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D466" d="M21 287Q21 301 36 335T84 406T158 442Q199 442 224 419T250 355Q248 336 247 334Q247 331 231 288T198 191T182 105Q182 62 196 45T238 27Q261 27 281 38T312 61T339 94Q339 95 344 114T358 173T377 247Q415 397 419 404Q432 431 462 431Q475 431 483 424T494 412T496 403Q496 390 447 193T391 -23Q363 -106 294 -155T156 -205Q111 -205 77 -183T43 -117Q43 -95 50 -80T69 -58T89 -48T106 -45Q150 -45 150 -87Q150 -107 138 -122T115 -142T102 -147L99 -148Q101 -153 118 -160T152 -167H160Q177 -167 186 -165Q219 -156 247 -127T290 -65T313 -9T321 21L315 17Q309 13 296 6T270 -6Q250 -11 231 -11Q185 -11 150 11T104 82Q103 89 103 113Q103 170 138 262T173 379Q173 380 173 381Q173 390 173 393T169 400T158 404H154Q131 404 112 385T82 344T65 302T57 280Q55 278 41 278H27Q21 284 21 287Z"/></g><g data-mml-node="mo" transform="translate(767.8,0)"><path data-c="3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"/></g><g data-mml-node="mi" transform="translate(1823.6,0)"><path data-c="1D453" d="M118 -162Q120 -162 124 -164T135 -167T147 -168Q160 -168 171 -155T187 -126Q197 -99 221 27T267 267T289 382V385H242Q195 385 192 387Q188 390 188 397L195 425Q197 430 203 430T250 431Q298 431 298 432Q298 434 307 482T319 540Q356 705 465 705Q502 703 526 683T550 630Q550 594 529 578T487 561Q443 561 443 603Q443 622 454 636T478 657L487 662Q471 668 457 668Q445 668 434 658T419 630Q412 601 403 552T387 469T380 433Q380 431 435 431Q480 431 487 430T498 424Q499 420 496 407T491 391Q489 386 482 386T428 385H372L349 263Q301 15 282 -47Q255 -132 212 -173Q175 -205 139 -205Q107 -205 81 -186T55 -132Q55 -95 76 -78T118 -61Q162 -61 162 -103Q162 -122 151 -136T127 -157L118 -162Z"/></g><g data-mml-node="mo" transform="translate(2373.6,0)"><path data-c="28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"/></g><g data-mml-node="mi" transform="translate(2762.6,0)"><path data-c="1D465" d="M52 289Q59 331 106 386T222 442Q257 442 286 424T329 379Q371 442 430 442Q467 442 494 420T522 361Q522 332 508 314T481 292T458 288Q439 288 427 299T415 328Q415 374 465 391Q454 404 425 404Q412 404 406 402Q368 386 350 336Q290 115 290 78Q290 50 306 38T341 26Q378 26 414 59T463 140Q466 150 469 151T485 153H489Q504 153 504 145Q504 144 502 134Q486 77 440 33T333 -11Q263 -11 227 52Q186 -10 133 -10H127Q78 -10 57 16T35 71Q35 103 54 123T99 143Q142 143 142 101Q142 81 130 66T107 46T94 41L91 40Q91 39 97 36T113 29T132 26Q168 26 194 71Q203 87 217 139T245 247T261 313Q266 340 266 352Q266 380 251 392T217 404Q177 404 142 372T93 290Q91 281 88 280T72 278H58Q52 284 52 289Z"/></g><g data-mml-node="mo" transform="translate(3334.6,0)"><path data-c="29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"/></g></g></g></svg></mjx-container></span>（輸入資料 <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.025ex;" xmlns="http://www.w3.org/2000/svg" width="1.294ex" height="1.025ex" role="img" focusable="false" viewbox="0 -442 572 453"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D465" d="M52 289Q59 331 106 386T222 442Q257 442 286 424T329 379Q371 442 430 442Q467 442 494 420T522 361Q522 332 508 314T481 292T458 288Q439 288 427 299T415 328Q415 374 465 391Q454 404 425 404Q412 404 406 402Q368 386 350 336Q290 115 290 78Q290 50 306 38T341 26Q378 26 414 59T463 140Q466 150 469 151T485 153H489Q504 153 504 145Q504 144 502 134Q486 77 440 33T333 -11Q263 -11 227 52Q186 -10 133 -10H127Q78 -10 57 16T35 71Q35 103 54 123T99 143Q142 143 142 101Q142 81 130 66T107 46T94 41L91 40Q91 39 97 36T113 29T132 26Q168 26 194 71Q203 87 217 139T245 247T261 313Q266 340 266 352Q266 380 251 392T217 404Q177 404 142 372T93 290Q91 281 88 280T72 278H58Q52 284 52 289Z"/></g></g></g></svg></mjx-container></span>，輸出預測 <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.464ex;" xmlns="http://www.w3.org/2000/svg" width="1.109ex" height="1.464ex" role="img" focusable="false" viewbox="0 -442 490 647"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D466" d="M21 287Q21 301 36 335T84 406T158 442Q199 442 224 419T250 355Q248 336 247 334Q247 331 231 288T198 191T182 105Q182 62 196 45T238 27Q261 27 281 38T312 61T339 94Q339 95 344 114T358 173T377 247Q415 397 419 404Q432 431 462 431Q475 431 483 424T494 412T496 403Q496 390 447 193T391 -23Q363 -106 294 -155T156 -205Q111 -205 77 -183T43 -117Q43 -95 50 -80T69 -58T89 -48T106 -45Q150 -45 150 -87Q150 -107 138 -122T115 -142T102 -147L99 -148Q101 -153 118 -160T152 -167H160Q177 -167 186 -165Q219 -156 247 -127T290 -65T313 -9T321 21L315 17Q309 13 296 6T270 -6Q250 -11 231 -11Q185 -11 150 11T104 82Q103 89 103 113Q103 170 138 262T173 379Q173 380 173 381Q173 390 173 393T169 400T158 404H154Q131 404 112 385T82 344T65 302T57 280Q55 278 41 278H27Q21 284 21 287Z"/></g></g></g></svg></mjx-container></span>）。</p>
 <p>而 Physical AI
 則是一個<strong>與環境持續耦合的動態閉環系統</strong>，由「AI
@@ -504,9 +515,10 @@ Control）</strong>：系統持續執行「感知（Sensing）→ 決策（Plann
 <p>這個閉環結構揭示了 Physical AI 最棘手的本質：系統無法完全預知 <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.023ex;" xmlns="http://www.w3.org/2000/svg" width="1.061ex" height="1.618ex" role="img" focusable="false" viewbox="0 -705 469 715"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D703" d="M35 200Q35 302 74 415T180 610T319 704Q320 704 327 704T339 705Q393 701 423 656Q462 596 462 495Q462 380 417 261T302 66T168 -10H161Q125 -10 99 10T60 63T41 130T35 200ZM383 566Q383 668 330 668Q294 668 260 623T204 521T170 421T157 371Q206 370 254 370L351 371Q352 372 359 404T375 484T383 566ZM113 132Q113 26 166 26Q181 26 198 36T239 74T287 161T335 307L340 324H145Q145 321 136 286T120 208T113 132Z"/></g></g></g></svg></mjx-container></span>，因此策略 <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.025ex;" xmlns="http://www.w3.org/2000/svg" width="1.29ex" height="1ex" role="img" focusable="false" viewbox="0 -431 570 442"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D70B" d="M132 -11Q98 -11 98 22V33L111 61Q186 219 220 334L228 358H196Q158 358 142 355T103 336Q92 329 81 318T62 297T53 285Q51 284 38 284Q19 284 19 294Q19 300 38 329T93 391T164 429Q171 431 389 431Q549 431 553 430Q573 423 573 402Q573 371 541 360Q535 358 472 358H408L405 341Q393 269 393 222Q393 170 402 129T421 65T431 37Q431 20 417 5T381 -10Q370 -10 363 -7T347 17T331 77Q330 86 330 121Q330 170 339 226T357 318T367 358H269L268 354Q268 351 249 275T206 114T175 17Q164 -11 132 -11Z"/></g></g></g></svg></mjx-container></span> 必須根據最新的 <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.471ex;" xmlns="http://www.w3.org/2000/svg" width="3.907ex" height="1.468ex" role="img" focusable="false" viewbox="0 -441 1726.9 649"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msub"><g data-mml-node="mi"><path data-c="1D45C" d="M201 -11Q126 -11 80 38T34 156Q34 221 64 279T146 380Q222 441 301 441Q333 441 341 440Q354 437 367 433T402 417T438 387T464 338T476 268Q476 161 390 75T201 -11ZM121 120Q121 70 147 48T206 26Q250 26 289 58T351 142Q360 163 374 216T388 308Q388 352 370 375Q346 405 306 405Q243 405 195 347Q158 303 140 230T121 120Z"/></g><g data-mml-node="TeXAtom" transform="translate(518,-150) scale(0.707)" data-mjx-texclass="ORD"><g data-mml-node="mi"><path data-c="1D461" d="M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z"/></g><g data-mml-node="mo" transform="translate(361,0)"><path data-c="2B" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z"/></g><g data-mml-node="mn" transform="translate(1139,0)"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"/></g></g></g></g></g></svg></mjx-container></span>
 即時修正動作，才能在充滿不確定性的真實環境中穩定完成任務。</p>
 <hr>
-<h2 id="physical-ai-的四大關鍵技術">3. Physical AI 的四大關鍵技術</h2>
+<h2 id="四physical-ai-的四大關鍵技術">四、Physical AI
+的四大關鍵技術</h2>
 <p>要讓機器真正具備適應複雜環境的實體智慧，需要跨領域技術的整合：</p>
-<h3 id="多模態感知multimodal-perception">3.1 多模態感知（Multimodal
+<h3 id="多模態感知multimodal-perception">4.1 多模態感知（Multimodal
 Perception）</h3>
 <p>實體操作無法僅靠單一攝影機視覺完成，必須融合多種物理感測訊號：</p>
 <ul>
@@ -516,7 +528,7 @@ Sensing）</strong>：感知接觸面的軟硬、粗糙度與微細滑動，是�
 <li><strong>力覺／力矩感測（Force / Torque
 Sensing）</strong>：量測施加於環境或物件上的力量大小，避免夾碎脆弱物體或組裝卡死。</li>
 </ul>
-<h3 id="模擬到現實的遷移sim-to-real">3.2
+<h3 id="模擬到現實的遷移sim-to-real">4.2
 模擬到現實的遷移（Sim-to-Real）</h3>
 <p>在真實世界直接用強化學習訓練機器人，不僅耗時費力，試錯過程更可能損毀昂貴硬體。因此
 Physical AI 通常先在高速物理引擎（如 <strong>NVIDIA Isaac
@@ -528,17 +540,17 @@ Gap）</strong>。</li>
 <li><strong>主流解法</strong>：透過<strong>領域隨機化（Domain
 Randomization）</strong>，在訓練過程中隨機擾動光照、紋理、重量與摩擦係數等物理參數，迫使模型學會對環境變化具備強健性的策略。</li>
 </ul>
-<h3 id="機器人基礎模型vlavision-language-action">3.3
+<h3 id="機器人基礎模型vlavision-language-action">4.3
 機器人基礎模型（VLA：Vision-Language-Action）</h3>
 <p>借鏡大型語言模型（LLM）與視覺語言模型（VLM）的成功，近年興起的
 <strong>VLA（視覺-語言-動作）</strong>
 模型直接將多模態理解與底層控制串聯起來。使用者只需下達自然語言指令（例如：「把桌上的藍色蘋果放進籃子裡」），模型即可結合即時視覺輸入，端到端輸出連續的機械手臂控制動作。</p>
-<h3 id="世界模型world-models">3.4 世界模型（World Models）</h3>
+<h3 id="世界模型world-models">4.4 世界模型（World Models）</h3>
 <p>為了讓機器人在動手前具備「物理常識」與推演能力，<strong>世界模型</strong>（如
 NVIDIA Cosmos
 等架構）透過學習大量物理動態影片與互動資料，能根據當前狀態與候選動作預測未來數秒的物理演化結果，同時為訓練生成高擬真、多樣化的合成物理情境資料。</p>
 <hr>
-<h2 id="代表性應用領域">4. 代表性應用領域</h2>
+<h2 id="五代表性應用領域">五、代表性應用領域</h2>
 <ol type="1">
 <li><strong>人形機器人（Humanoid Robots）</strong>：如 Tesla
 Optimus、Figure AI
@@ -552,7 +564,7 @@ AI，必須在高速移動下即時處理複雜交通流、極端氣候與突發
 <li><strong>精準農業</strong>：自動化巡檢與採摘機器人，能在非結構化的自然農地環境中辨識成熟度，並以適當力道採收而不損傷果實。</li>
 </ol>
 <hr>
-<h2 id="邁向普及的三大挑戰">5. 邁向普及的三大挑戰</h2>
+<h2 id="六邁向普及的三大挑戰">六、邁向普及的三大挑戰</h2>
 <p>儘管軟體演算法突飛猛進，Physical AI
 距離大規模落地仍有三大瓶頸待突破：</p>
 <ul>
@@ -563,7 +575,7 @@ Filter）與模型對齊是首要前提。</li>
 <li><strong>真實互動資料匱乏</strong>：與網際網路上近乎無窮的文字圖片不同，真實世界的「操作軌跡與觸覺資料」（例如轉開不同鬆緊度瓶蓋的手感與力道變化）收集成本極高，且難以在不同構型的硬體間直接共用。</li>
 </ul>
 <hr>
-<h2 id="總結">6. 總結</h2>
+<h2 id="七總結">七、總結</h2>
 <p>Physical AI 代表人工智慧發展的下一個關鍵前沿，標誌著 AI
 從數位世界的「理解與生成」正式走向實體世界的「感知與行動」。正如 NVIDIA
 執行長黃仁勳所言：</p>
@@ -667,13 +679,13 @@ Computing Surveys</em>, 57(7), 1–36.</li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">511k</span>
+    <span title="總字數">521k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">15:29</span>
+    <span title="所需總閱讀時間">15:46</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

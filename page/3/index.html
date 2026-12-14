@@ -279,7 +279,7 @@ mjx-container[display="true"] + br {
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">659</span>
+        <span class="site-state-item-count">679</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -731,7 +731,7 @@ Windows 軟體在 Linux 上的相依性地獄，想看 Claude Code
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-07 00:12:27" itemprop="dateModified" datetime="2026-12-07T00:12:27+08:00">2026-12-07</time>
+      <time title="修改時間：2026-12-14 13:02:21" itemprop="dateModified" datetime="2026-12-14T13:02:21+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -758,14 +758,14 @@ Windows 軟體在 Linux 上的相依性地獄，想看 Claude Code
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>3.1k</span>
+      <span>3.7k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>6 分鐘</span>
+      <span>7 分鐘</span>
     </span>
 </div>
 
@@ -776,16 +776,19 @@ Windows 軟體在 Linux 上的相依性地獄，想看 Claude Code
     
     
     <div class="post-body" itemprop="articleBody">
-          <blockquote>
-<p>學習率（Learning Rate,
-LR）是訓練深度學習模型時最關鍵的超參數：設太小收斂極慢，設太大則容易梯度爆炸。<strong><code>lr_find()</code></strong>
-是一套自動尋找合適學習率區間的工具，其理論基礎來自 <strong>Leslie N.
-Smith 提出的 Learning Rate Range
-Test（學習率範圍測試）</strong>。本文從數學原理出發，提供
+          <p>訓練深度學習模型時，許多開發者都遇過這樣的窘境：滿懷期待地啟動
+EfficientNet 或 Transformer 訓練，結果第一個 Epoch 的 Loss 就直接爆炸成
+<code>NaN</code>，或是跑了數小時 Loss
+卻像死水一樣紋風不動。與其靠直覺反覆猜測
+<code>1e-2</code>、<code>1e-3</code> 或 <code>1e-4</code> 浪費大量 GPU
+時間，<strong><code>lr_find()</code></strong>
+提供了一套有理論依據的自動化解法。</p>
+<p>其背後的 <strong>Learning Rate Range Test（學習率範圍測試）</strong>
+由 Leslie N. Smith
+提出，能在數十秒內透過極短的預測試掃描出最佳學習率區間。本文將從數學原理出發，提供
 <strong>PyTorch Lightning</strong> 與 <strong>純
 PyTorch（<code>torch-lr-finder</code>）</strong>
-兩種完整實作範例，並整理曲線判讀法則與常見問題排查指南。</p>
-</blockquote>
+兩種完整實作範例，並整理 Loss–LR 曲線判讀法則與常見問題排查指南。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2026/04/18/2026/April/Learning-Rate-Range-Test/#more" rel="contents">
@@ -855,7 +858,7 @@ PyTorch（<code>torch-lr-finder</code>）</strong>
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-07 00:13:37" itemprop="dateModified" datetime="2026-12-07T00:13:37+08:00">2026-12-07</time>
+      <time title="修改時間：2026-12-14 13:03:07" itemprop="dateModified" datetime="2026-12-14T13:03:07+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -882,14 +885,14 @@ PyTorch（<code>torch-lr-finder</code>）</strong>
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>1.8k</span>
+      <span>2.4k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>3 分鐘</span>
+      <span>4 分鐘</span>
     </span>
 </div>
 
@@ -900,10 +903,15 @@ PyTorch（<code>torch-lr-finder</code>）</strong>
     
     
     <div class="post-body" itemprop="articleBody">
-          <blockquote>
-<p>快速認識 Python 生態系最常用的文件格式
-reStructuredText（.rst），包含主要用途、核心特色、與 Markdown
-的差異比較、常用語法範例與編輯器推薦。</p></blockquote>
+          <p>當你為了研究原始碼或提交 PR，克隆了 Django、Flask 或 NumPy 等知名
+Python 開源專案，打開 <code>docs/</code> 資料夾卻發現裡面既不是熟悉的
+Markdown（<code>.md</code>），也不是純 HTML，而是一整排副檔名為
+<code>.rst</code> 的檔案——裡頭滿是 <code>=====</code> 標題底線與
+<code>.. note::</code> 指令。</p>
+<p>這正是 Python 生態系最核心的官方文件格式
+<strong>reStructuredText（<code>.rst</code>）</strong>。本文將帶你快速認識
+<code>.rst</code> 的定位與用途、與 Markdown
+的本質差異、最常踩雷的語法細節，以及高效率的編輯器工作流。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2026/04/16/2026/April/reStructuredText/#more" rel="contents">
@@ -955,7 +963,7 @@ reStructuredText（.rst），包含主要用途、核心特色、與 Markdown
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2026/04/15/2026/April/Upgrading-to-a-new-Ubuntu-Long-Term-Support-LTS-release-like-26-04-1/" class="post-title-link" itemprop="url">How to Upgrade to Ubuntu 26.04 LTS via the Command Line</a>
+          <a href="/2026/04/15/2026/April/Upgrading-to-a-new-Ubuntu-Long-Term-Support-LTS-release-like-26-04-1/" class="post-title-link" itemprop="url">Ubuntu 26.04 LTS 命令列升級完整指南（How to Upgrade via CLI）</a>
         </h2>
 
         <div class="post-meta-container">
@@ -973,7 +981,7 @@ reStructuredText（.rst），包含主要用途、核心特色、與 Markdown
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-07 00:14:19" itemprop="dateModified" datetime="2026-12-07T00:14:19+08:00">2026-12-07</time>
+      <time title="修改時間：2026-12-14 13:03:07" itemprop="dateModified" datetime="2026-12-14T13:03:07+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -1000,14 +1008,14 @@ reStructuredText（.rst），包含主要用途、核心特色、與 Markdown
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>3.6k</span>
+      <span>2.4k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>7 分鐘</span>
+      <span>4 分鐘</span>
     </span>
 </div>
 
@@ -1018,11 +1026,13 @@ reStructuredText（.rst），包含主要用途、核心特色、與 Markdown
     
     
     <div class="post-body" itemprop="articleBody">
-          <blockquote>
-<p>Upgrading to a new Ubuntu Long Term Support (LTS) release is
-straightforward, provided you prepare your environment properly before
-starting.</p>
-</blockquote>
+          <p>無論你維護的是日常開發用的 Linux
+工作站，還是部署在雲端機房的正式伺服器，每逢 Ubuntu
+推出全新長期支援版（Long Term Support, LTS），都代表著新版 Linux
+核心、更新的工具鏈與長達數年的安全性維護。然而，圖形化更新工具在遠端伺服器上無法使用，也常在升級中途因套件衝突而卡住。</p>
+<p>只要事前做好環境檢查，透過命令列（CLI）將現有的 Ubuntu 24.04 LTS 或
+25.10 升級至 <strong>Ubuntu 26.04
+LTS</strong>，反而是桌面與伺服器環境中最穩定、可控的做法。本文將一步步帶你完成升級前準備、安全升級流程與重開機後的版本驗證。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2026/04/15/2026/April/Upgrading-to-a-new-Ubuntu-Long-Term-Support-LTS-release-like-26-04-1/#more" rel="contents">
@@ -1092,7 +1102,7 @@ starting.</p>
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-07 00:15:06" itemprop="dateModified" datetime="2026-12-07T00:15:06+08:00">2026-12-07</time>
+      <time title="修改時間：2026-12-14 13:03:07" itemprop="dateModified" datetime="2026-12-14T13:03:07+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -1119,14 +1129,14 @@ starting.</p>
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>3.5k</span>
+      <span>3.9k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>6 分鐘</span>
+      <span>7 分鐘</span>
     </span>
 </div>
 
@@ -1137,11 +1147,14 @@ starting.</p>
     
     
     <div class="post-body" itemprop="articleBody">
-          <blockquote>
-<p>深入淺出解析 SLAM（Simultaneous Localization and
-Mapping）的五階段核心流程、LiDAR 與視覺 SLAM 差異、語義與神經 SLAM（NeRF
-/ 3DGS）演進，以及在邊緣裝置與世界模型中的關鍵角色。</p>
-</blockquote>
+          <p>想像把一台掃地機器人、一架室內無人機，或是你手上的 AR
+眼鏡放進一間從未踏足的新房間：現場沒有 GPS
+訊號，系統裡也沒有預載任何平面圖。它該如何在移動的每一瞬間，一邊描繪周圍牆面與障礙物的地圖，一邊精準掌握自己身處何方？</p>
+<p>這正是機器人學與電腦視覺領域的核心基石——<strong>SLAM（Simultaneous
+Localization and
+Mapping，同步定位與地圖構建）</strong>。本文將系統化解析 SLAM
+的五階段架構、LiDAR 與視覺 SLAM 的技術權衡、結合深度學習的語義與神經
+SLAM（NeRF / 3DGS）演進，以及它在邊緣運算與世界模型中的關鍵角色。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2026/04/10/2026/April/SLAM/#more" rel="contents">
@@ -1330,7 +1343,7 @@ Models）</strong>是人工智慧與機器人領域中極具野心的核心概�
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-07 00:16:37" itemprop="dateModified" datetime="2026-12-07T00:16:37+08:00">2026-12-07</time>
+      <time title="修改時間：2026-12-14 13:02:21" itemprop="dateModified" datetime="2026-12-14T13:02:21+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -1357,14 +1370,14 @@ Models）</strong>是人工智慧與機器人領域中極具野心的核心概�
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>2.4k</span>
+      <span>2.9k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>4 分鐘</span>
+      <span>5 分鐘</span>
     </span>
 </div>
 
@@ -1375,13 +1388,14 @@ Models）</strong>是人工智慧與機器人領域中極具野心的核心概�
     
     
     <div class="post-body" itemprop="articleBody">
-          <blockquote>
-<p>介紹裝置端訓練（On-Device Training,
-ODT）的核心優勢、主流框架支援（LiteRT、ONNX Runtime、Core
-ML）、記憶體與算力挑戰解法（PEFT /
-LoRA、梯度累加），以及與聯邦學習的整合架構。</p>
-</blockquote>
-<h2 id="section"></h2>
+          <p>每位使用者的說話口音、輸入習慣與居家光線環境都獨一無二，但當你想讓手機上的
+AI
+越用越懂使用者時，卻立刻面臨兩難：把聊天紀錄、私密照片或健康數據傳回雲端微調，既有嚴重的隱私與法規風險，在離線環境下也完全無法運作。</p>
+<p><strong>裝置端訓練（On-Device Training, ODT）</strong> 正是邊緣 AI
+繼裝置端推論之後的下一個關鍵演進。本文將深入介紹 ODT
+的核心優勢、主流框架支援現況（LiteRT、ONNX Runtime、Core
+ML）、記憶體與算力瓶頸解法，以及與聯邦學習（Federated
+Learning）的協作架構。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2026/04/09/2026/April/On-device-Training/#more" rel="contents">
@@ -1451,7 +1465,7 @@ LoRA、梯度累加），以及與聯邦學習的整合架構。</p>
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-07 00:17:37" itemprop="dateModified" datetime="2026-12-07T00:17:37+08:00">2026-12-07</time>
+      <time title="修改時間：2026-12-14 13:02:21" itemprop="dateModified" datetime="2026-12-14T13:02:21+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -1478,14 +1492,14 @@ LoRA、梯度累加），以及與聯邦學習的整合架構。</p>
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>5.4k</span>
+      <span>5.8k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>10 分鐘</span>
+      <span>11 分鐘</span>
     </span>
 </div>
 
@@ -1496,9 +1510,14 @@ LoRA、梯度累加），以及與聯邦學習的整合架構。</p>
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>深入淺出介紹 Edge AI 核心壓縮技術「模型量化（Model
-Quantization）」，涵蓋三大優勢、線性量化與反量化數學原理、PTQ 與 QAT
-差異，以及 FP32、FP16、INT8、INT4 到 INT2 的完整格式選型指南。</p>
+          <p>當你在雲端伺服器上用 FP32
+訓練出一套表現亮眼的視覺模型或語言模型，準備打包部署到智慧型手機或邊緣裝置時，現實往往會立刻給你一記重擊：模型檔案動輒數百
+MB 塞爆 App
+安裝包、推論畫面嚴重卡頓，跑不到幾分鐘機身就開始發燙降頻。</p>
+<p><strong>模型量化（Model Quantization）</strong>
+正是為了解決這類落地難題而生的核心壓縮與加速技術。本文將從邊緣部署痛點出發，完整解析線性量化與反量化的數學原理、PTQ
+與 QAT 的流程差異，以及 FP32、FP16、INT8、INT4 到 INT2
+的實務選型指南。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2026/04/09/2026/April/Model-Quantization/#more" rel="contents">
@@ -1547,13 +1566,13 @@ Quantization）」，涵蓋三大優勢、線性量化與反量化數學原理�
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">511k</span>
+    <span title="總字數">521k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">15:29</span>
+    <span title="所需總閱讀時間">15:46</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動
