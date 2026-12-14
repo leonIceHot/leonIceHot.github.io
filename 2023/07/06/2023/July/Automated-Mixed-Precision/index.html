@@ -21,26 +21,31 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="簡介 自動混合精度（Automated Mixed Precision）是一種優化技術，用於加速深度學習模型的訓練過程。該技術通常應用於具有浮點計算的神經網絡模型，旨在在保持訓練模型準確性的同時，提高訓練速度和計算效率。">
+    <meta name="description" content="訓練大型深度學習模型時，開發者最常遇到兩大瓶頸：一是顯示卡記憶體（VRAM）動輒爆滿，被迫縮小批次大小（Batch Size）；二是單次訓練動輒耗費數小時甚至數天，嚴重拖慢實驗迭代速度。 自動混合精度（Automated Mixed Precision，簡稱 AMP）正是現代深度學習框架中最實用的訓練加速利器。它無需大幅改寫模型架構，就能在維持與全精度訓練相當的準確率與收斂穩定度前提下，大幅">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Automated Mixed Precision">
+<meta property="og:title" content="自動混合精度訓練（Automated Mixed Precision, AMP）：原理、優勢與資源整理">
 <meta property="og:url" content="https://leonicehot.github.io/2023/07/06/2023/July/Automated-Mixed-Precision/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="簡介 自動混合精度（Automated Mixed Precision）是一種優化技術，用於加速深度學習模型的訓練過程。該技術通常應用於具有浮點計算的神經網絡模型，旨在在保持訓練模型準確性的同時，提高訓練速度和計算效率。">
+<meta property="og:description" content="訓練大型深度學習模型時，開發者最常遇到兩大瓶頸：一是顯示卡記憶體（VRAM）動輒爆滿，被迫縮小批次大小（Batch Size）；二是單次訓練動輒耗費數小時甚至數天，嚴重拖慢實驗迭代速度。 自動混合精度（Automated Mixed Precision，簡稱 AMP）正是現代深度學習框架中最實用的訓練加速利器。它無需大幅改寫模型架構，就能在維持與全精度訓練相當的準確率與收斂穩定度前提下，大幅">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2023-07-06T02:07:04.000Z">
-<meta property="article:modified_time" content="2026-04-09T15:07:07.702Z">
+<meta property="article:modified_time" content="2026-12-14T04:43:01.584Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="Deep Learning">
+<meta property="article:tag" content="Automated Mixed Precision">
+<meta property="article:tag" content="FP16">
+<meta property="article:tag" content="Model Training">
+<meta property="article:tag" content="GPU Optimization">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2023/07/06/2023/July/Automated-Mixed-Precision/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/07/06/2023/July/Automated-Mixed-Precision/","path":"2023/07/06/2023/July/Automated-Mixed-Precision/","title":"Automated Mixed Precision"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/07/06/2023/July/Automated-Mixed-Precision/","path":"2023/07/06/2023/July/Automated-Mixed-Precision/","title":"自動混合精度訓練（Automated Mixed Precision, AMP）：原理、優勢與資源整理"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Automated Mixed Precision | 利醬の休憩房</title>
+<title>自動混合精度訓練（Automated Mixed Precision, AMP）：原理、優勢與資源整理 | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -146,7 +151,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%B0%A1%E4%BB%8B"><span class="nav-number">1.</span> <span class="nav-text">簡介</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E8%83%8C%E6%99%AF"><span class="nav-number">2.</span> <span class="nav-text">背景</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#reference"><span class="nav-number">3.</span> <span class="nav-text">Reference</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E5%85%A8%E5%96%AE%E7%B2%BE%E5%BA%A6fp32%E8%A8%93%E7%B7%B4%E7%82%BA%E4%BD%95%E6%95%88%E7%8E%87%E5%8F%97%E9%99%90"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：全單精度（FP32）訓練為何效率受限？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E8%87%AA%E5%8B%95%E6%B7%B7%E5%90%88%E7%B2%BE%E5%BA%A6amp%E7%9A%84%E6%A0%B8%E5%BF%83%E9%81%8B%E4%BD%9C%E6%A9%9F%E5%88%B6"><span class="nav-number">2.</span> <span class="nav-text">二、自動混合精度（AMP）的核心運作機制</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E5%B0%8E%E5%85%A5-amp-%E7%9A%84%E4%B8%89%E5%A4%A7%E6%A0%B8%E5%BF%83%E5%84%AA%E5%8B%A2"><span class="nav-number">3.</span> <span class="nav-text">三、導入 AMP 的三大核心優勢</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E5%BB%B6%E4%BC%B8%E9%96%B1%E8%AE%80%E8%88%87%E5%8F%83%E8%80%83%E8%B3%87%E6%96%99"><span class="nav-number">4.</span> <span class="nav-text">四、延伸閱讀與參考資料</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -159,7 +164,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -170,7 +175,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -227,12 +232,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Automated Mixed Precision | 利醬の休憩房">
+      <meta itemprop="name" content="自動混合精度訓練（Automated Mixed Precision, AMP）：原理、優勢與資源整理 | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Automated Mixed Precision
+          自動混合精度訓練（Automated Mixed Precision, AMP）：原理、優勢與資源整理
         </h1>
 
         <div class="post-meta-container">
@@ -250,7 +255,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-04-09 23:07:07" itemprop="dateModified" datetime="2026-04-09T23:07:07+08:00">2026-04-09</time>
+      <time title="修改時間：2026-12-14 12:43:01" itemprop="dateModified" datetime="2026-12-14T12:43:01+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -277,14 +282,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>1.1k</span>
+      <span>1.6k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>2 分鐘</span>
+      <span>3 分鐘</span>
     </span>
 </div>
 
@@ -294,34 +299,93 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><h1 id="簡介">簡介</h1>
-<p>自動混合精度（Automated Mixed
-Precision）是一種優化技術，用於加速深度學習模型的訓練過程。該技術通常應用於具有浮點計算的神經網絡模型，旨在在保持訓練模型準確性的同時，提高訓練速度和計算效率。
-<span id="more"></span></p>
-<h1 id="背景">背景</h1>
-<p>傳統上，深度學習模型使用單精度（32位）浮點數來表示權重和計算中間結果。然而，單精度浮點數在儲存和計算方面需要更多的記憶體和計算資源。為了提高效率，自動混合精度技術將模型的某些計算部分轉換為半精度（16位）浮點數，同時保留關鍵的計算部分使用單精度浮點數。</p>
-<p>自動混合精度的核心思想是在訓練過程中動態地選擇最佳精度來執行計算。它利用數據和計算的敏感性，將能夠容忍較低精度的計算部分轉換為半精度，從而節省記憶體和計算資源。同時，關鍵的計算部分保留在單精度中，以確保模型的準確性和收斂性。</p>
-<p>自動混合精度的優點包括：</p>
+    <div class="post-body" itemprop="articleBody"><p>訓練大型深度學習模型時，開發者最常遇到兩大瓶頸：一是顯示卡記憶體（VRAM）動輒爆滿，被迫縮小批次大小（Batch
+Size）；二是單次訓練動輒耗費數小時甚至數天，嚴重拖慢實驗迭代速度。</p>
+<p><strong>自動混合精度（Automated Mixed Precision，簡稱
+AMP）</strong>正是現代深度學習框架中最實用的訓練加速利器。它無需大幅改寫模型架構，就能在維持與全精度訓練相當的準確率與收斂穩定度前提下，大幅降低記憶體佔用並成倍提升
+GPU 運算效率。</p>
+<span id="more"></span>
+<h2 id="一痛點分析全單精度fp32訓練為何效率受限">一、痛點分析：全單精度（FP32）訓練為何效率受限？</h2>
+<p>傳統深度學習預設採用單精度浮點數（32-bit Floating
+Point，FP32）儲存權重、活化值與梯度，但在現代大型網路訓練中會引發以下問題：</p>
 <ol type="1">
-<li><p>加速訓練速度：使用半精度浮點數可以減少記憶體和計算需求，從而加速模型的訓練速度。</p></li>
-<li><p>節省資源：半精度浮點數需要較少的存儲空間和計算資源，可以節省硬件成本。</p></li>
-<li><p>保持準確性：自動混合精度技術通過保留關鍵計算部分的單精度精度，確保模型在準確性上不受影響。</p></li>
+<li><strong>記憶體頻寬與容量瓶頸</strong>：FP32 每個數值佔用 4
+個位元組，隨著模型參數量與輸入解析度攀升，記憶體佔用暴增，限制了可使用的批次大小與網路深度。</li>
+<li><strong>無法充分發揮現代 GPU Tensor Cores
+效能</strong>：現代硬體加速器（如 NVIDIA Tensor Cores）針對 16
+位元（FP16 / BF16）矩陣運算進行了高度最佳化，純 FP32
+訓練無法釋放硬體的峰值算力。</li>
+<li><strong>直接全面降為 FP16
+容易導致數值不穩定</strong>：若將整個訓練流程粗暴改為半精度（FP16），由於其數值表示範圍較窄，極易發生梯度下溢（Underflow，微小梯度變為
+0）或數值溢位（Overflow，產生 NaN），導致模型無法收斂。</li>
+<li><strong>手動管理各層精度過於繁瑣</strong>：逐層手動指定哪些運算用
+FP16、哪些用 FP32 不僅容易出錯，也大幅增加程式碼維護成本。</li>
 </ol>
-<p>自動混合精度技術已經被廣泛應用於深度學習框架中，如NVIDIA的Apex、TensorFlow的Automatic
-Mixed
-Precision等。通過使用自動混合精度，研究人員和開發人員可以在訓練過程中提高效率，同時確保模型的準確性和收斂性。</p>
-<h1 id="reference">Reference</h1>
+<hr>
+<h2 id="二自動混合精度amp的核心運作機制">二、自動混合精度（AMP）的核心運作機制</h2>
+<p>自動混合精度的核心思想，是在訓練過程中<strong>依據運算對數值精度的敏感度，自動分配
+FP16 與 FP32 的執行比例</strong>，兼具速度與收斂穩定性：</p>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">精度類型</th>
+<th style="text-align: left;">適用運算與儲存項目</th>
+<th style="text-align: left;">核心目的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>半精度（FP16 /
+16-bit）</strong></td>
+<td style="text-align: left;">卷積（Convolution）、矩陣乘法（GEMM）等計算密集型運算與多數中間活化值</td>
+<td style="text-align: left;">減少一半記憶體佔用與頻寬需求，並啟用
+Tensor Cores 加速運算。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>單精度（FP32 /
+32-bit）</strong></td>
+<td style="text-align: left;">主權重（Master
+Weights）、損失函數（Loss）、歸一化層（BatchNorm /
+LayerNorm）與累加操作</td>
+<td style="text-align: left;">避免數值溢位與捨入誤差，確保微小梯度更新能正確累積並維持收斂品質。</td>
+</tr>
+</tbody>
+</table>
+<p>此外，主流 AMP 實作通常還會搭配<strong>動態損失縮放（Dynamic Loss
+Scaling）</strong>機制：在反向傳播前先將損失值放大，避免微小梯度在 FP16
+範圍內下溢歸零，待梯度計算完成並轉回 FP32 更新權重前再縮放回原比例。</p>
+<hr>
+<h2 id="三導入-amp-的三大核心優勢">三、導入 AMP 的三大核心優勢</h2>
 <ol type="1">
-<li><p>Micikevicius, P., Narang, S., Alben, J., Diamos, G., Elsen, E.,
-Garcia, D., … &amp; Wu, H. (2017). Mixed precision training. arXiv
-preprint arXiv:1710.03740.</p></li>
-<li><p>ECCV 2020 Tutorial on Accelerating Computer Vision with Mixed
-Precision
-https://nvlabs.github.io/eccv2020-mixed-precision-tutorial/</p></li>
-<li><p>AUTOMATIC MIXED PRECISION
-https://pytorch.org/tutorials/recipes/recipes/amp_recipe.html</p></li>
-<li><p>CUDA AUTOMATIC MIXED PRECISION EXAMPLES
-https://pytorch.org/docs/stable/notes/amp_examples.html#dataparallel-in-a-single-process</p></li>
+<li><strong>顯著加速訓練速度</strong>：透過半精度運算降低資料搬運延遲並觸發硬體加速單元，大幅縮短每個
+Epoch 的訓練時間。</li>
+<li><strong>大幅節省記憶體與硬體成本</strong>：FP16 權重與活化值僅佔
+FP32 一半空間，讓相同 GPU 能容納更大的批次大小或更深的模型架構。</li>
+<li><strong>維持與 FP32
+同等的模型準確率</strong>：透過自動保留關鍵運算於單精度並結合損失縮放，幾乎不損及最終模型的收斂表現與預測準確度。</li>
+</ol>
+<p>目前自動混合精度已成為主流深度學習框架的標準內建功能，包括
+<strong>PyTorch（<code>torch.cuda.amp</code>）</strong>、<strong>TensorFlow（Automatic
+Mixed Precision）</strong> 以及 <strong>NVIDIA
+Apex</strong>，只需極少程式碼即可啟用。</p>
+<hr>
+<h2 id="四延伸閱讀與參考資料">四、延伸閱讀與參考資料</h2>
+<ol type="1">
+<li>Micikevicius, P., Narang, S., Alben, J., Diamos, G., Elsen, E.,
+Garcia, D., … &amp; Wu, H. (2017). <em>Mixed precision training</em>.
+arXiv preprint arXiv:1710.03740.</li>
+<li><a target="_blank" rel="noopener" href="https://nvlabs.github.io/eccv2020-mixed-precision-tutorial/">ECCV
+2020 Tutorial on Accelerating Computer Vision with Mixed
+Precision</a></li>
+<li><a target="_blank" rel="noopener" href="https://pytorch.org/tutorials/recipes/recipes/amp_recipe.html">PyTorch
+Recipes: Automatic Mixed Precision</a></li>
+<li><a target="_blank" rel="noopener" href="https://pytorch.org/docs/stable/notes/amp_examples.html#dataparallel-in-a-single-process">PyTorch
+Docs: CUDA Automatic Mixed Precision Examples</a></li>
 </ol>
 
     </div>
@@ -331,18 +395,25 @@ https://pytorch.org/docs/stable/notes/amp_examples.html#dataparallel-in-a-single
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Deep-Learning/" rel="tag"># Deep Learning</a>
+              <a href="/tags/Automated-Mixed-Precision/" rel="tag"># Automated Mixed Precision</a>
+              <a href="/tags/FP16/" rel="tag"># FP16</a>
+              <a href="/tags/Model-Training/" rel="tag"># Model Training</a>
+              <a href="/tags/GPU-Optimization/" rel="tag"># GPU Optimization</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2023/06/30/2023/June/Optimization%20in%20Deep%20Learning/" rel="prev" title="Optimization in Deep Learning">
-                  <i class="fa fa-angle-left"></i> Optimization in Deep Learning
+                <a href="/2023/06/30/2023/June/Optimization%20in%20Deep%20Learning/" rel="prev" title="深度學習最佳化（Optimization in Deep Learning）：從資料預處理、最佳化器到泛化與穩健性完整指南">
+                  <i class="fa fa-angle-left"></i> 深度學習最佳化（Optimization in Deep Learning）：從資料預處理、最佳化器到泛化與穩健性完整指南
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2023/07/06/2023/July/Automated-Machine-Learning/" rel="next" title="Automated Machine Learning">
-                  Automated Machine Learning <i class="fa fa-angle-right"></i>
+                <a href="/2023/07/06/2023/July/Automated-Machine-Learning/" rel="next" title="自動機器學習（AutoML）：自動化建模流程與主流開源框架總覽">
+                  自動機器學習（AutoML）：自動化建模流程與主流開源框架總覽 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -374,13 +445,13 @@ https://pytorch.org/docs/stable/notes/amp_examples.html#dataparallel-in-a-single
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

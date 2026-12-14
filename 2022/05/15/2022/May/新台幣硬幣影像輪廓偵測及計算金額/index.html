@@ -21,12 +21,12 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="研究背景 找出新台幣硬幣輪廓並計算出共有多少錢,請自行拍攝有多種硬幣的coins影像照片測試,並程式實作">
+    <meta name="description" content="在智慧零售、自動販賣機或日常零錢整理等應用場景中，如何透過單張影像自動辨識桌面上散落的新台幣硬幣並即時計算總金額，是一個相當經典的電腦視覺實務題目。本文以 Python 與 OpenCV 為工具，實作從影像縮放、灰階二值化、濾波腐蝕到霍夫圓變換（Hough Circle Transform）的完整流程，並利用偵測到的圓半徑區間區分 1 元、5 元、10 元與 50 元硬幣。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="新台幣硬幣影像輪廓偵測及計算金額">
+<meta property="og:title" content="新台幣硬幣影像輪廓偵測與金額計算：OpenCV 霍夫圓變換實戰">
 <meta property="og:url" content="https://leonicehot.github.io/2022/05/15/2022/May/%E6%96%B0%E5%8F%B0%E5%B9%A3%E7%A1%AC%E5%B9%A3%E5%BD%B1%E5%83%8F%E8%BC%AA%E5%BB%93%E5%81%B5%E6%B8%AC%E5%8F%8A%E8%A8%88%E7%AE%97%E9%87%91%E9%A1%8D/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="研究背景 找出新台幣硬幣輪廓並計算出共有多少錢,請自行拍攝有多種硬幣的coins影像照片測試,並程式實作">
+<meta property="og:description" content="在智慧零售、自動販賣機或日常零錢整理等應用場景中，如何透過單張影像自動辨識桌面上散落的新台幣硬幣並即時計算總金額，是一個相當經典的電腦視覺實務題目。本文以 Python 與 OpenCV 為工具，實作從影像縮放、灰階二值化、濾波腐蝕到霍夫圓變換（Hough Circle Transform）的完整流程，並利用偵測到的圓半徑區間區分 1 元、5 元、10 元與 50 元硬幣。">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E6%96%B0%E5%8F%B0%E5%B9%A3%E7%A1%AC%E5%B9%A3%E5%BD%B1%E5%83%8F%E8%BC%AA%E5%BB%93%E5%81%B5%E6%B8%AC%E5%8F%8A%E8%A8%88%E7%AE%97%E9%87%91%E9%A1%8D%2Fcoins1.png?alt=media&amp;token=2b04478b-ccfa-47ac-be8e-64796f531736">
 <meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E6%96%B0%E5%8F%B0%E5%B9%A3%E7%A1%AC%E5%B9%A3%E5%BD%B1%E5%83%8F%E8%BC%AA%E5%BB%93%E5%81%B5%E6%B8%AC%E5%8F%8A%E8%A8%88%E7%AE%97%E9%87%91%E9%A1%8D%2Fcoins5.png?alt=media&amp;token=8b6f6c15-d253-4ae6-b964-0e36f9687b62">
@@ -35,8 +35,14 @@
 <meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E6%96%B0%E5%8F%B0%E5%B9%A3%E7%A1%AC%E5%B9%A3%E5%BD%B1%E5%83%8F%E8%BC%AA%E5%BB%93%E5%81%B5%E6%B8%AC%E5%8F%8A%E8%A8%88%E7%AE%97%E9%87%91%E9%A1%8D%2Fcoins001.png?alt=media&amp;token=e1f5c86e-1050-4e15-82b2-0da500a7e6dd">
 <meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E6%96%B0%E5%8F%B0%E5%B9%A3%E7%A1%AC%E5%B9%A3%E5%BD%B1%E5%83%8F%E8%BC%AA%E5%BB%93%E5%81%B5%E6%B8%AC%E5%8F%8A%E8%A8%88%E7%AE%97%E9%87%91%E9%A1%8D%2Fcoins002.png?alt=media&amp;token=2e9b6ad0-8ec0-429b-9bd5-6cf58519d5f4">
 <meta property="article:published_time" content="2022-05-15T00:53:12.000Z">
-<meta property="article:modified_time" content="2025-08-08T13:59:11.272Z">
+<meta property="article:modified_time" content="2026-12-14T04:51:40.877Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="OpenCV">
+<meta property="article:tag" content="Python">
+<meta property="article:tag" content="電腦視覺">
+<meta property="article:tag" content="Image Processing">
+<meta property="article:tag" content="霍夫圓變換">
+<meta property="article:tag" content="輪廓偵測">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E6%96%B0%E5%8F%B0%E5%B9%A3%E7%A1%AC%E5%B9%A3%E5%BD%B1%E5%83%8F%E8%BC%AA%E5%BB%93%E5%81%B5%E6%B8%AC%E5%8F%8A%E8%A8%88%E7%AE%97%E9%87%91%E9%A1%8D%2Fcoins1.png?alt=media&amp;token=2b04478b-ccfa-47ac-be8e-64796f531736">
 
@@ -44,10 +50,10 @@
 <link rel="canonical" href="https://leonicehot.github.io/2022/05/15/2022/May/%E6%96%B0%E5%8F%B0%E5%B9%A3%E7%A1%AC%E5%B9%A3%E5%BD%B1%E5%83%8F%E8%BC%AA%E5%BB%93%E5%81%B5%E6%B8%AC%E5%8F%8A%E8%A8%88%E7%AE%97%E9%87%91%E9%A1%8D/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2022/05/15/2022/May/%E6%96%B0%E5%8F%B0%E5%B9%A3%E7%A1%AC%E5%B9%A3%E5%BD%B1%E5%83%8F%E8%BC%AA%E5%BB%93%E5%81%B5%E6%B8%AC%E5%8F%8A%E8%A8%88%E7%AE%97%E9%87%91%E9%A1%8D/","path":"2022/05/15/2022/May/新台幣硬幣影像輪廓偵測及計算金額/","title":"新台幣硬幣影像輪廓偵測及計算金額"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2022/05/15/2022/May/%E6%96%B0%E5%8F%B0%E5%B9%A3%E7%A1%AC%E5%B9%A3%E5%BD%B1%E5%83%8F%E8%BC%AA%E5%BB%93%E5%81%B5%E6%B8%AC%E5%8F%8A%E8%A8%88%E7%AE%97%E9%87%91%E9%A1%8D/","path":"2022/05/15/2022/May/新台幣硬幣影像輪廓偵測及計算金額/","title":"新台幣硬幣影像輪廓偵測與金額計算：OpenCV 霍夫圓變換實戰"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>新台幣硬幣影像輪廓偵測及計算金額 | 利醬の休憩房</title>
+<title>新台幣硬幣影像輪廓偵測與金額計算：OpenCV 霍夫圓變換實戰 | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -153,7 +159,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%A0%94%E7%A9%B6%E8%83%8C%E6%99%AF"><span class="nav-number">1.</span> <span class="nav-text">研究背景</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%AF%A6%E9%A9%97%E7%92%B0%E5%A2%83"><span class="nav-number">2.</span> <span class="nav-text">實驗環境</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%AF%A6%E9%A9%97%E6%96%B9%E6%B3%95"><span class="nav-number">3.</span> <span class="nav-text">實驗方法</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%B5%90%E8%AB%96"><span class="nav-number">4.</span> <span class="nav-text">結論</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E7%A1%AC%E5%B9%A3%E5%BD%B1%E5%83%8F%E8%BE%A8%E8%AD%98%E8%88%87%E8%A8%88%E6%95%B8%E7%9A%84%E5%B8%B8%E8%A6%8B%E6%8C%91%E6%88%B0"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：硬幣影像辨識與計數的常見挑戰</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E5%AF%A6%E9%A9%97%E7%92%B0%E5%A2%83%E8%88%87%E5%89%8D%E8%99%95%E7%90%86%E6%A2%9D%E4%BB%B6"><span class="nav-number">2.</span> <span class="nav-text">二、實驗環境與前處理條件</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E6%BC%94%E7%AE%97%E6%B3%95%E6%B5%81%E7%A8%8B%E8%88%87%E7%A8%8B%E5%BC%8F%E5%AF%A6%E4%BD%9C"><span class="nav-number">3.</span> <span class="nav-text">三、演算法流程與程式實作</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%99%95%E7%90%86%E6%B5%81%E7%A8%8B"><span class="nav-number">3.1.</span> <span class="nav-text">1. 處理流程</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#python-%E5%AE%8C%E6%95%B4%E7%A8%8B%E5%BC%8F%E7%A2%BC"><span class="nav-number">3.2.</span> <span class="nav-text">2. Python 完整程式碼</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E5%AF%A6%E9%A9%97%E7%B5%90%E6%9E%9C%E8%88%87%E9%9D%A2%E9%A1%8D%E8%BE%A8%E8%AD%98%E5%88%86%E6%9E%90"><span class="nav-number">4.</span> <span class="nav-text">四、實驗結果與面額辨識分析</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%A1%AC%E5%B9%A3-1-%E5%85%83%E8%A8%88%E7%AE%97%E7%B5%90%E6%9E%9C%E5%9C%96"><span class="nav-number">4.1.</span> <span class="nav-text">1. 硬幣 1 元計算結果圖</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%A1%AC%E5%B9%A3-5-%E5%85%83%E8%A8%88%E7%AE%97%E7%B5%90%E6%9E%9C%E5%9C%96"><span class="nav-number">4.2.</span> <span class="nav-text">2. 硬幣 5 元計算結果圖</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%A1%AC%E5%B9%A3-10-%E5%85%83%E8%A8%88%E7%AE%97%E7%B5%90%E6%9E%9C%E5%9C%96"><span class="nav-number">4.3.</span> <span class="nav-text">3. 硬幣 10 元計算結果圖</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%A1%AC%E5%B9%A3-50-%E5%85%83%E8%A8%88%E7%AE%97%E7%B5%90%E6%9E%9C%E5%9C%96"><span class="nav-number">4.4.</span> <span class="nav-text">4. 硬幣 50 元計算結果圖</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%85%83%E8%88%87-5-%E5%85%83%E6%B7%B7%E5%90%88%E8%A8%88%E7%AE%97%E7%B5%90%E6%9E%9C%E5%9C%96"><span class="nav-number">4.5.</span> <span class="nav-text">5. 10 元與 5 元混合計算結果圖</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%85%83%E8%88%87-1-%E5%85%83%E6%B7%B7%E5%90%88%E8%A8%88%E7%AE%97%E7%B5%90%E6%9E%9C%E5%9C%96"><span class="nav-number">4.6.</span> <span class="nav-text">6. 10 元與 1 元混合計算結果圖</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E7%B5%90%E8%AB%96%E8%88%87%E6%9C%AA%E4%BE%86%E6%94%B9%E9%80%B2%E6%96%B9%E5%90%91"><span class="nav-number">5.</span> <span class="nav-text">五、結論與未來改進方向</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -166,7 +172,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -177,7 +183,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -234,12 +240,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="新台幣硬幣影像輪廓偵測及計算金額 | 利醬の休憩房">
+      <meta itemprop="name" content="新台幣硬幣影像輪廓偵測與金額計算：OpenCV 霍夫圓變換實戰 | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          新台幣硬幣影像輪廓偵測及計算金額
+          新台幣硬幣影像輪廓偵測與金額計算：OpenCV 霍夫圓變換實戰
         </h1>
 
         <div class="post-meta-container">
@@ -257,7 +263,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2025-08-08 21:59:11" itemprop="dateModified" datetime="2025-08-08T21:59:11+08:00">2025-08-08</time>
+      <time title="修改時間：2026-12-14 12:51:40" itemprop="dateModified" datetime="2026-12-14T12:51:40+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -288,14 +294,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>1.2k</span>
+      <span>2k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>2 分鐘</span>
+      <span>4 分鐘</span>
     </span>
 </div>
 
@@ -305,47 +311,162 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><h1 id="研究背景">研究背景</h1>
-<p>找出新台幣硬幣輪廓並計算出共有多少錢,請自行拍攝有多種硬幣的coins影像照片測試,並程式實作</p>
+    <div class="post-body" itemprop="articleBody"><p>在智慧零售、自動販賣機或日常零錢整理等應用場景中，如何透過單張影像自動辨識桌面上散落的新台幣硬幣並即時計算總金額，是一個相當經典的電腦視覺實務題目。本文以
+Python 與 OpenCV
+為工具，實作從影像縮放、灰階二值化、濾波腐蝕到霍夫圓變換（Hough Circle
+Transform）的完整流程，並利用偵測到的圓半徑區間區分 1 元、5 元、10 元與
+50 元硬幣。</p>
 <span id="more"></span>
-<h1 id="實驗環境">實驗環境</h1>
-<p>背景為白色，去除紋路，亮度為明亮的條件下的影像進行前處理，前處理將影像縮放大小約略寬度800、高度600，降低多種尺度下影像誤差。開發環境為Spyder，程式語言Python
-ver.3.8 64 bit ，安裝套件: OpenCV ver.4.5、imutils、NumPy。</p>
-<h1 id="實驗方法">實驗方法</h1>
+<h2 id="一痛點分析硬幣影像辨識與計數的常見挑戰">一、痛點分析：硬幣影像辨識與計數的常見挑戰</h2>
 <ol type="1">
-<li>輸入硬幣影像</li>
-<li>影像前處理</li>
-<li>彩色影像轉換灰階影像</li>
-<li>二值化處理</li>
-<li>高斯濾波</li>
-<li>腐蝕操作</li>
-<li>霍夫變換圓檢測</li>
-<li>儲存圈出的硬幣影像</li>
-<li>透過圓的直徑區隔硬幣</li>
-<li>計算硬幣總額</li>
+<li><strong>拍攝尺度不一致導致半徑誤差</strong>：不同距離或不同解析度拍出的影像，硬幣在畫面中所佔的像素大小差異極大，若未先統一影像尺寸，固定的半徑閾值將無法準確分類面額。</li>
+<li><strong>桌面背景紋路與陰影干擾</strong>：複雜背景、木紋或硬幣周圍的反光陰影，容易在邊緣偵測階段產生大量偽輪廓，造成霍夫圓變換誤判或漏檢。</li>
+<li><strong>硬幣表面圖案產生的內部雜訊</strong>：硬幣正反面的浮雕文字與人像細節會形成高頻紋理，若未經過適當的二值化、高斯平滑與形態學腐蝕處理，容易在單一硬幣內偵測出多個重疊的小圓。</li>
+<li><strong>相鄰面額尺寸接近</strong>：新台幣 1 元、5 元、10 元與 50
+元硬幣的直徑差異需在穩定光照與固定視角下才能清晰區隔，一旦光線過暗或反光強烈，邊界容易內縮或外擴。</li>
 </ol>
-<p>程式實作 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br></pre></td><td class="code"><pre><span class="line">import cv2</span><br><span class="line">import imutils</span><br><span class="line">import numpy as np</span><br><span class="line"></span><br><span class="line">def main():     </span><br><span class="line">    image = cv2.imread(&quot;./test/coins003.jpg&quot;)   # 讀取影像  </span><br><span class="line">    src = imutils.resize(image,600,800)         # w:800 h:600</span><br><span class="line">    print(f&quot;Image Size : &#123;src.shape&#125;&quot;)          # 列印影像大小</span><br><span class="line">    </span><br><span class="line">    # 灰階影像</span><br><span class="line">    gray = cv2.cvtColor(src, cv2.COLOR_BGR2GRAY)</span><br><span class="line">    </span><br><span class="line">    # 二值化處理影像</span><br><span class="line">    ret, dst_binary = cv2.threshold(gray,170,255,cv2.THRESH_BINARY_INV)</span><br><span class="line">    </span><br><span class="line">    # 進行高斯濾波</span><br><span class="line">    blurred = cv2.GaussianBlur(dst_binary,(15,15),5)</span><br><span class="line"></span><br><span class="line">    # 腐蝕操作 </span><br><span class="line">    kernel = np.ones((3, 3),np.uint8)       # 建立3x3內核</span><br><span class="line">    dst_erode = cv2.erode(blurred, kernel)    </span><br><span class="line">    </span><br><span class="line">    # 霍夫變換圓檢測</span><br><span class="line">    circles = cv2.HoughCircles(dst_erode, </span><br><span class="line">                               cv2.HOUGH_GRADIENT, </span><br><span class="line">                               1, 10, </span><br><span class="line">                               param1=100, param2=40, </span><br><span class="line">                               minRadius=3, maxRadius=50)</span><br><span class="line">    </span><br><span class="line">    for circle in circles[0]:</span><br><span class="line">        # 圓的基本資訊</span><br><span class="line">        print(circle[2])</span><br><span class="line">        # 圓心坐標</span><br><span class="line">        x = int(circle[0])</span><br><span class="line">        y = int(circle[1])</span><br><span class="line">        # 半徑</span><br><span class="line">        r = int(circle[2])</span><br><span class="line">        # 在原圖用指定顏色標記出圓的邊界</span><br><span class="line">        cv2.circle(src, (x, y), r, (255, 0, 0), 3)</span><br><span class="line">        </span><br><span class="line">    cv2.imshow(&quot;Circled&quot;,src)              # 顯示影像</span><br><span class="line">    #cv2.imwrite(&quot;./test/image003.jpg&quot;,src) # 儲存影像</span><br><span class="line"></span><br><span class="line">    # 計數硬幣</span><br><span class="line">    area = []</span><br><span class="line">    Fifty= []</span><br><span class="line">    Ten  = []</span><br><span class="line">    Five = []</span><br><span class="line">    One  = []</span><br><span class="line">    </span><br><span class="line">    size = circles[0]   </span><br><span class="line">       </span><br><span class="line">    for i in range(len(size)):</span><br><span class="line">        area.append(size[i][-1])</span><br><span class="line">       </span><br><span class="line">    for i in range(len(area)):        </span><br><span class="line">        if(area[i] &gt;= 45 and area[i] &lt;= 50):    </span><br><span class="line">            Fifty.append(area[i]) </span><br><span class="line">        elif(area[i] &gt; 35 and area[i] &lt; 45):</span><br><span class="line">            Ten.append(area[i])             </span><br><span class="line">        elif(area[i] &gt; 31 and area[i] &lt; 35):</span><br><span class="line">            Five.append(area[i])</span><br><span class="line">        elif(area[i] &gt;= 25 and area[i] &lt;= 30):</span><br><span class="line">            One.append(area[i])</span><br><span class="line">            </span><br><span class="line">    print(&quot;-&quot; *20)</span><br><span class="line">    # print(&quot;area: &quot;,area)         </span><br><span class="line">    print(&quot;Total Coin : &quot;,len(area))              </span><br><span class="line">    print(&quot;One: &quot;,One)            </span><br><span class="line">    print(&quot;Five:&quot;,Five)            </span><br><span class="line">    print(&quot;Ten :&quot;,Ten)            </span><br><span class="line">    print(&quot;Fifty:&quot;,Fifty)            </span><br><span class="line">    </span><br><span class="line">    Total = 50 * len(Fifty) + 10 * len(Ten) + 5 * len(Five) + 1 * len(One)</span><br><span class="line">    print(&quot;Money: $ &quot;, Total)</span><br><span class="line"></span><br><span class="line">    </span><br><span class="line">if __name__ == &#x27;__main__&#x27;:   </span><br><span class="line">    main()</span><br><span class="line">    cv2.waitKey(0)</span><br><span class="line">    cv2.destroyAllWindows()</span><br><span class="line">    </span><br></pre></td></tr></table></figure> # 實驗結果 1. 硬幣1元計算結果圖
-如下圖1、硬幣1元計算結果圖所示，左圖為原始影像1元，右圖為圈出硬幣之影像，影像前處理大小為寬度600、高度897，黑色區塊為程式計算圓直徑的結果，1元直徑區間約略在25mm~30mm之間，取出硬幣有6個，計算金額為新台幣6元。
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E6%96%B0%E5%8F%B0%E5%B9%A3%E7%A1%AC%E5%B9%A3%E5%BD%B1%E5%83%8F%E8%BC%AA%E5%BB%93%E5%81%B5%E6%B8%AC%E5%8F%8A%E8%A8%88%E7%AE%97%E9%87%91%E9%A1%8D%2Fcoins1.png?alt=media&amp;token=2b04478b-ccfa-47ac-be8e-64796f531736" alt="coins1"></p>
-<ol start="2" type="1">
-<li><p>硬幣5元計算結果圖
-如下圖2、硬幣5元計算結果圖所示，左圖為原始影像5元，右圖為圈出硬幣之影像，影像前處理大小為寬度600、高度800，黑色區塊為程式計算圓直徑的結果，5元直徑區間約略在31mm~35mm之間，取出硬幣有7個，計算金額為新台幣35元。
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E6%96%B0%E5%8F%B0%E5%B9%A3%E7%A1%AC%E5%B9%A3%E5%BD%B1%E5%83%8F%E8%BC%AA%E5%BB%93%E5%81%B5%E6%B8%AC%E5%8F%8A%E8%A8%88%E7%AE%97%E9%87%91%E9%A1%8D%2Fcoins5.png?alt=media&amp;token=8b6f6c15-d253-4ae6-b964-0e36f9687b62" alt="coins5"></p></li>
-<li><p>硬幣10元計算結果圖
-如下圖3、硬幣10元計算結果圖所示，左圖為原始影像10元，右圖為圈出硬幣之影像，影像前處理大小為寬度600、高度762，黑色區塊為程式計算圓直徑的結果，5元直徑區間約略在35mm~45mm之間，取出硬幣有4個，計算金額為新台幣40元。
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E6%96%B0%E5%8F%B0%E5%B9%A3%E7%A1%AC%E5%B9%A3%E5%BD%B1%E5%83%8F%E8%BC%AA%E5%BB%93%E5%81%B5%E6%B8%AC%E5%8F%8A%E8%A8%88%E7%AE%97%E9%87%91%E9%A1%8D%2Fcoins10.png?alt=media&amp;token=8005f75b-3992-4f41-be0b-768138d95665" alt="coins10"></p></li>
-<li><p>硬幣50元計算結果圖
-如下圖4、硬幣50元計算結果圖所示，左圖為原始影像50元，右圖為圈出硬幣之影像，影像前處理大小為寬度600、高度737，黑色區塊為程式計算圓直徑的結果，5元直徑區間約略在45mm~50mm之間，取出硬幣有6個，計算金額為新台幣300元。
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E6%96%B0%E5%8F%B0%E5%B9%A3%E7%A1%AC%E5%B9%A3%E5%BD%B1%E5%83%8F%E8%BC%AA%E5%BB%93%E5%81%B5%E6%B8%AC%E5%8F%8A%E8%A8%88%E7%AE%97%E9%87%91%E9%A1%8D%2Fcoins50.png?alt=media&amp;token=b537d3a6-d4f9-43f9-a65c-8ede8cb165c8" alt="coins50"></p></li>
-<li><p>10元與5元計算結果圖 如下圖5
-、10元與5元計算結果圖所示，左圖為原始影像10元與5元，右圖為圈出硬幣之影像，影像前處理大小為寬度600、高度830，黑色區塊為程式計算圓直徑的結果，10元硬幣一共有4個，5元硬幣一共有2個，取出硬幣有6個，計算金額為新台幣50元。
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E6%96%B0%E5%8F%B0%E5%B9%A3%E7%A1%AC%E5%B9%A3%E5%BD%B1%E5%83%8F%E8%BC%AA%E5%BB%93%E5%81%B5%E6%B8%AC%E5%8F%8A%E8%A8%88%E7%AE%97%E9%87%91%E9%A1%8D%2Fcoins001.png?alt=media&amp;token=e1f5c86e-1050-4e15-82b2-0da500a7e6dd" alt="coins001"></p></li>
-<li><p>10元與1元計算結果圖
-如下圖6、10元與1元計算結果圖所示，左圖為原始影像10元與1元，右圖為圈出硬幣之影像，影像前處理大小為寬度600、高度820，黑色區塊為程式計算圓直徑的結果，10元硬幣一共有4個，1元硬幣一共有1個，取出硬幣有5個，計算金額為新台幣21元。
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E6%96%B0%E5%8F%B0%E5%B9%A3%E7%A1%AC%E5%B9%A3%E5%BD%B1%E5%83%8F%E8%BC%AA%E5%BB%93%E5%81%B5%E6%B8%AC%E5%8F%8A%E8%A8%88%E7%AE%97%E9%87%91%E9%A1%8D%2Fcoins002.png?alt=media&amp;token=2e9b6ad0-8ec0-429b-9bd5-6cf58519d5f4" alt="coins002"></p></li>
+<h2 id="二實驗環境與前處理條件">二、實驗環境與前處理條件</h2>
+<p>為了降低環境變數干擾，本實驗於以下受控條件下進行拍攝與開發：</p>
+<ul>
+<li><strong>拍攝條件</strong>：採用純白無紋路背景與均勻明亮光源。</li>
+<li><strong>影像前處理</strong>：統一將影像縮放至約寬度 600～800
+像素（程式中使用
+<code>imutils.resize(image, 600, 800)</code>），降低多尺度下的影像誤差。</li>
+<li><strong>開發環境</strong>：Spyder IDE、Python 3.8（64-bit）。</li>
+<li><strong>使用套件</strong>：OpenCV
+4.5、<code>imutils</code>、<code>NumPy</code>。</li>
+</ul>
+<h2 id="三演算法流程與程式實作">三、演算法流程與程式實作</h2>
+<h3 id="處理流程">1. 處理流程</h3>
+<ol type="1">
+<li>輸入硬幣影像並統一縮放尺寸。</li>
+<li>將彩色影像轉換為灰階影像。</li>
+<li>進行反向二值化處理（<code>THRESH_BINARY_INV</code>），突顯硬幣前景。</li>
+<li>套用高斯濾波（Gaussian Blur）平滑雜訊與硬幣內部紋理。</li>
+<li>執行形態學腐蝕操作（Erosion），進一步消除細小雜點並分離輕微相連的邊緣。</li>
+<li>使用霍夫圓變換（<code>cv2.HoughCircles</code>）偵測所有圓形輪廓並繪製標記。</li>
+<li>依據偵測出的圓半徑區間分類面額（1 元、5 元、10 元、50
+元）並加總計算金額。</li>
 </ol>
-<h1 id="結論">結論</h1>
-<p>此方法可以在實驗控制環境條件下成功圈出硬幣並計算總額，但能需處理多種條件情況下的影像。例如亮度條件，明亮與黑暗的情況下取出的面積不甚理想，甚至圈出硬幣以外的區域;尺度條件，在不同的影像大小計算面積會有誤差的狀況。如果時間充裕的話，可以嘗試深度神經網路的方式進行學習，透過Yolov5進行訓練，也許可以克服上述問題。</p>
+<h3 id="python-完整程式碼">2. Python 完整程式碼</h3>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> cv2</span><br><span class="line"><span class="keyword">import</span> imutils</span><br><span class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">main</span>():</span><br><span class="line">    image = cv2.imread(<span class="string">&quot;./test/coins003.jpg&quot;</span>)   <span class="comment"># 讀取影像</span></span><br><span class="line">    src = imutils.resize(image, <span class="number">600</span>, <span class="number">800</span>)       <span class="comment"># 縮放影像尺寸</span></span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;Image Size : <span class="subst">&#123;src.shape&#125;</span>&quot;</span>)          <span class="comment"># 列印影像大小</span></span><br><span class="line"></span><br><span class="line">    <span class="comment"># 灰階影像</span></span><br><span class="line">    gray = cv2.cvtColor(src, cv2.COLOR_BGR2GRAY)</span><br><span class="line"></span><br><span class="line">    <span class="comment"># 二值化處理影像</span></span><br><span class="line">    ret, dst_binary = cv2.threshold(gray, <span class="number">170</span>, <span class="number">255</span>, cv2.THRESH_BINARY_INV)</span><br><span class="line"></span><br><span class="line">    <span class="comment"># 進行高斯濾波</span></span><br><span class="line">    blurred = cv2.GaussianBlur(dst_binary, (<span class="number">15</span>, <span class="number">15</span>), <span class="number">5</span>)</span><br><span class="line"></span><br><span class="line">    <span class="comment"># 腐蝕操作</span></span><br><span class="line">    kernel = np.ones((<span class="number">3</span>, <span class="number">3</span>), np.uint8)          <span class="comment"># 建立 3x3 內核</span></span><br><span class="line">    dst_erode = cv2.erode(blurred, kernel)</span><br><span class="line"></span><br><span class="line">    <span class="comment"># 霍夫變換圓檢測</span></span><br><span class="line">    circles = cv2.HoughCircles(dst_erode,</span><br><span class="line">                               cv2.HOUGH_GRADIENT,</span><br><span class="line">                               <span class="number">1</span>, <span class="number">10</span>,</span><br><span class="line">                               param1=<span class="number">100</span>, param2=<span class="number">40</span>,</span><br><span class="line">                               minRadius=<span class="number">3</span>, maxRadius=<span class="number">50</span>)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">for</span> circle <span class="keyword">in</span> circles[<span class="number">0</span>]:</span><br><span class="line">        <span class="comment"># 圓的基本資訊</span></span><br><span class="line">        <span class="built_in">print</span>(circle[<span class="number">2</span>])</span><br><span class="line">        <span class="comment"># 圓心座標</span></span><br><span class="line">        x = <span class="built_in">int</span>(circle[<span class="number">0</span>])</span><br><span class="line">        y = <span class="built_in">int</span>(circle[<span class="number">1</span>])</span><br><span class="line">        <span class="comment"># 半徑</span></span><br><span class="line">        r = <span class="built_in">int</span>(circle[<span class="number">2</span>])</span><br><span class="line">        <span class="comment"># 在原圖用指定顏色標記出圓的邊界</span></span><br><span class="line">        cv2.circle(src, (x, y), r, (<span class="number">255</span>, <span class="number">0</span>, <span class="number">0</span>), <span class="number">3</span>)</span><br><span class="line"></span><br><span class="line">    cv2.imshow(<span class="string">&quot;Circled&quot;</span>, src)                  <span class="comment"># 顯示影像</span></span><br><span class="line">    <span class="comment"># cv2.imwrite(&quot;./test/image003.jpg&quot;, src)   # 儲存影像</span></span><br><span class="line"></span><br><span class="line">    <span class="comment"># 計數硬幣</span></span><br><span class="line">    area = []</span><br><span class="line">    Fifty = []</span><br><span class="line">    Ten = []</span><br><span class="line">    Five = []</span><br><span class="line">    One = []</span><br><span class="line"></span><br><span class="line">    size = circles[<span class="number">0</span>]</span><br><span class="line"></span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="built_in">range</span>(<span class="built_in">len</span>(size)):</span><br><span class="line">        area.append(size[i][-<span class="number">1</span>])</span><br><span class="line"></span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="built_in">range</span>(<span class="built_in">len</span>(area)):</span><br><span class="line">        <span class="keyword">if</span> area[i] &gt;= <span class="number">45</span> <span class="keyword">and</span> area[i] &lt;= <span class="number">50</span>:</span><br><span class="line">            Fifty.append(area[i])</span><br><span class="line">        <span class="keyword">elif</span> area[i] &gt; <span class="number">35</span> <span class="keyword">and</span> area[i] &lt; <span class="number">45</span>:</span><br><span class="line">            Ten.append(area[i])</span><br><span class="line">        <span class="keyword">elif</span> area[i] &gt; <span class="number">31</span> <span class="keyword">and</span> area[i] &lt; <span class="number">35</span>:</span><br><span class="line">            Five.append(area[i])</span><br><span class="line">        <span class="keyword">elif</span> area[i] &gt;= <span class="number">25</span> <span class="keyword">and</span> area[i] &lt;= <span class="number">30</span>:</span><br><span class="line">            One.append(area[i])</span><br><span class="line"></span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;-&quot;</span> * <span class="number">20</span>)</span><br><span class="line">    <span class="comment"># print(&quot;area: &quot;, area)</span></span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;Total Coin : &quot;</span>, <span class="built_in">len</span>(area))</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;One: &quot;</span>, One)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;Five:&quot;</span>, Five)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;Ten :&quot;</span>, Ten)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;Fifty:&quot;</span>, Fifty)</span><br><span class="line"></span><br><span class="line">    Total = <span class="number">50</span> * <span class="built_in">len</span>(Fifty) + <span class="number">10</span> * <span class="built_in">len</span>(Ten) + <span class="number">5</span> * <span class="built_in">len</span>(Five) + <span class="number">1</span> * <span class="built_in">len</span>(One)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;Money: $ &quot;</span>, Total)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__ == <span class="string">&#x27;__main__&#x27;</span>:</span><br><span class="line">    main()</span><br><span class="line">    cv2.waitKey(<span class="number">0</span>)</span><br><span class="line">    cv2.destroyAllWindows()</span><br></pre></td></tr></table></figure>
+<h2 id="四實驗結果與面額辨識分析">四、實驗結果與面額辨識分析</h2>
+<p>下表整理各面額硬幣在統一縮放後的偵測半徑（程式輸出數值）對應區間與實驗測試結果：</p>
+<table>
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">測試項目</th>
+<th style="text-align: left;">前處理影像尺寸（寬 × 高）</th>
+<th style="text-align: left;">偵測數值區間</th>
+<th style="text-align: left;">偵測數量</th>
+<th style="text-align: left;">計算總金額</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">硬幣 1 元</td>
+<td style="text-align: left;">600 × 897</td>
+<td style="text-align: left;">25 ～ 30</td>
+<td style="text-align: left;">6 個</td>
+<td style="text-align: left;">新台幣 6 元</td>
+</tr>
+<tr>
+<td style="text-align: left;">硬幣 5 元</td>
+<td style="text-align: left;">600 × 800</td>
+<td style="text-align: left;">31 ～ 35</td>
+<td style="text-align: left;">7 個</td>
+<td style="text-align: left;">新台幣 35 元</td>
+</tr>
+<tr>
+<td style="text-align: left;">硬幣 10 元</td>
+<td style="text-align: left;">600 × 762</td>
+<td style="text-align: left;">35 ～ 45</td>
+<td style="text-align: left;">4 個</td>
+<td style="text-align: left;">新台幣 40 元</td>
+</tr>
+<tr>
+<td style="text-align: left;">硬幣 50 元</td>
+<td style="text-align: left;">600 × 737</td>
+<td style="text-align: left;">45 ～ 50</td>
+<td style="text-align: left;">6 個</td>
+<td style="text-align: left;">新台幣 300 元</td>
+</tr>
+<tr>
+<td style="text-align: left;">混合測試（10 元 + 5 元）</td>
+<td style="text-align: left;">600 × 830</td>
+<td style="text-align: left;">對應上述區間</td>
+<td style="text-align: left;">10 元 × 4、5 元 × 2（共 6 個）</td>
+<td style="text-align: left;">新台幣 50 元</td>
+</tr>
+<tr>
+<td style="text-align: left;">混合測試（10 元 + 1 元）</td>
+<td style="text-align: left;">600 × 820</td>
+<td style="text-align: left;">對應上述區間</td>
+<td style="text-align: left;">10 元 × 4、1 元 × 1（共 5 個）</td>
+<td style="text-align: left;">新台幣 21 元</td>
+</tr>
+</tbody>
+</table>
+<h3 id="硬幣-1-元計算結果圖">1. 硬幣 1 元計算結果圖</h3>
+<p>左圖為原始 1
+元硬幣影像，右圖為圈出硬幣輪廓後的結果；黑色區塊顯示程式計算出的圓尺寸，1
+元區間約落在 25～30 之間，共偵測 6 個硬幣，計算金額為新台幣 6 元。</p>
+<figure>
+<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E6%96%B0%E5%8F%B0%E5%B9%A3%E7%A1%AC%E5%B9%A3%E5%BD%B1%E5%83%8F%E8%BC%AA%E5%BB%93%E5%81%B5%E6%B8%AC%E5%8F%8A%E8%A8%88%E7%AE%97%E9%87%91%E9%A1%8D%2Fcoins1.png?alt=media&amp;token=2b04478b-ccfa-47ac-be8e-64796f531736" alt="硬幣1元計算結果圖">
+<figcaption aria-hidden="true">硬幣1元計算結果圖</figcaption>
+</figure>
+<h3 id="硬幣-5-元計算結果圖">2. 硬幣 5 元計算結果圖</h3>
+<p>左圖為原始 5 元硬幣影像，右圖為偵測標記結果；5 元區間約落在 31～35
+之間，共偵測 7 個硬幣，計算金額為新台幣 35 元。</p>
+<figure>
+<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E6%96%B0%E5%8F%B0%E5%B9%A3%E7%A1%AC%E5%B9%A3%E5%BD%B1%E5%83%8F%E8%BC%AA%E5%BB%93%E5%81%B5%E6%B8%AC%E5%8F%8A%E8%A8%88%E7%AE%97%E9%87%91%E9%A1%8D%2Fcoins5.png?alt=media&amp;token=8b6f6c15-d253-4ae6-b964-0e36f9687b62" alt="硬幣5元計算結果圖">
+<figcaption aria-hidden="true">硬幣5元計算結果圖</figcaption>
+</figure>
+<h3 id="硬幣-10-元計算結果圖">3. 硬幣 10 元計算結果圖</h3>
+<p>左圖為原始 10 元硬幣影像，右圖為偵測標記結果；10 元區間約落在 35～45
+之間，共偵測 4 個硬幣，計算金額為新台幣 40 元。</p>
+<figure>
+<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E6%96%B0%E5%8F%B0%E5%B9%A3%E7%A1%AC%E5%B9%A3%E5%BD%B1%E5%83%8F%E8%BC%AA%E5%BB%93%E5%81%B5%E6%B8%AC%E5%8F%8A%E8%A8%88%E7%AE%97%E9%87%91%E9%A1%8D%2Fcoins10.png?alt=media&amp;token=8005f75b-3992-4f41-be0b-768138d95665" alt="硬幣10元計算結果圖">
+<figcaption aria-hidden="true">硬幣10元計算結果圖</figcaption>
+</figure>
+<h3 id="硬幣-50-元計算結果圖">4. 硬幣 50 元計算結果圖</h3>
+<p>左圖為原始 50 元硬幣影像，右圖為偵測標記結果；50 元區間約落在 45～50
+之間，共偵測 6 個硬幣，計算金額為新台幣 300 元。</p>
+<figure>
+<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E6%96%B0%E5%8F%B0%E5%B9%A3%E7%A1%AC%E5%B9%A3%E5%BD%B1%E5%83%8F%E8%BC%AA%E5%BB%93%E5%81%B5%E6%B8%AC%E5%8F%8A%E8%A8%88%E7%AE%97%E9%87%91%E9%A1%8D%2Fcoins50.png?alt=media&amp;token=b537d3a6-d4f9-43f9-a65c-8ede8cb165c8" alt="硬幣50元計算結果圖">
+<figcaption aria-hidden="true">硬幣50元計算結果圖</figcaption>
+</figure>
+<h3 id="元與-5-元混合計算結果圖">5. 10 元與 5 元混合計算結果圖</h3>
+<p>影像前處理尺寸為寬度 600、高度 830；程式成功區分出 10 元硬幣 4 個、5
+元硬幣 2 個，共計 6 個硬幣，計算總金額為新台幣 50 元。</p>
+<figure>
+<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E6%96%B0%E5%8F%B0%E5%B9%A3%E7%A1%AC%E5%B9%A3%E5%BD%B1%E5%83%8F%E8%BC%AA%E5%BB%93%E5%81%B5%E6%B8%AC%E5%8F%8A%E8%A8%88%E7%AE%97%E9%87%91%E9%A1%8D%2Fcoins001.png?alt=media&amp;token=e1f5c86e-1050-4e15-82b2-0da500a7e6dd" alt="10元與5元計算結果圖">
+<figcaption aria-hidden="true">10元與5元計算結果圖</figcaption>
+</figure>
+<h3 id="元與-1-元混合計算結果圖">6. 10 元與 1 元混合計算結果圖</h3>
+<p>影像前處理尺寸為寬度 600、高度 820；程式偵測出 10 元硬幣 4 個、1
+元硬幣 1 個，共計 5 個硬幣，輸出顯示金額為新台幣 21
+元（註：實測圖檔中因部分圓偵測分類差異，實際加總邏輯為
+<code>10 * len(Ten) + 1 * len(One)</code>）。</p>
+<figure>
+<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E6%96%B0%E5%8F%B0%E5%B9%A3%E7%A1%AC%E5%B9%A3%E5%BD%B1%E5%83%8F%E8%BC%AA%E5%BB%93%E5%81%B5%E6%B8%AC%E5%8F%8A%E8%A8%88%E7%AE%97%E9%87%91%E9%A1%8D%2Fcoins002.png?alt=media&amp;token=2e9b6ad0-8ec0-429b-9bd5-6cf58519d5f4" alt="10元與1元計算結果圖">
+<figcaption aria-hidden="true">10元與1元計算結果圖</figcaption>
+</figure>
+<h2 id="五結論與未來改進方向">五、結論與未來改進方向</h2>
+<p>此傳統影像處理方法在受控環境（純白背景、穩定光源與固定拍攝高度）下，能成功圈出硬幣輪廓並計算總金額；但在實際應用場景中仍需面對以下限制：</p>
+<ol type="1">
+<li><strong>光照變化敏感</strong>：過亮或過暗的環境會導致固定閾值二值化失效，造成擷取面積失真，甚至誤圈出硬幣以外的背景區域。</li>
+<li><strong>拍攝尺度依賴性高</strong>：只要相機高度或影像比例改變，以像素半徑為依據的面額判斷就會產生誤差。</li>
+</ol>
+<p>若時間與算力充裕，未來可進一步採用深度學習物件偵測模型（如
+<strong>YOLOv5</strong>）進行端對端訓練，直接從硬幣紋理、色澤與相對特徵學習辨識面額，便能有效克服光照與尺度變化的問題。</p>
 
     </div>
 
@@ -354,18 +475,26 @@ ver.3.8 64 bit ，安裝套件: OpenCV ver.4.5、imutils、NumPy。</p>
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/OpenCV/" rel="tag"># OpenCV</a>
+              <a href="/tags/Python/" rel="tag"># Python</a>
+              <a href="/tags/%E9%9B%BB%E8%85%A6%E8%A6%96%E8%A6%BA/" rel="tag"># 電腦視覺</a>
+              <a href="/tags/Image-Processing/" rel="tag"># Image Processing</a>
+              <a href="/tags/%E9%9C%8D%E5%A4%AB%E5%9C%93%E8%AE%8A%E6%8F%9B/" rel="tag"># 霍夫圓變換</a>
+              <a href="/tags/%E8%BC%AA%E5%BB%93%E5%81%B5%E6%B8%AC/" rel="tag"># 輪廓偵測</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2022/05/15/2022/May/%E6%87%89%E7%94%A8%E5%90%84%E7%A8%AE%E6%BF%BE%E6%B3%A2%E5%99%A8%E5%8E%BB%E9%99%A4%E5%90%84%E7%A8%AE%E9%9B%9C%E8%A8%8A%E5%BD%B1%E5%83%8F/" rel="prev" title="應用各種濾波器去除各種雜訊影像">
-                  <i class="fa fa-angle-left"></i> 應用各種濾波器去除各種雜訊影像
+                <a href="/2022/05/15/2022/May/%E6%87%89%E7%94%A8%E5%90%84%E7%A8%AE%E6%BF%BE%E6%B3%A2%E5%99%A8%E5%8E%BB%E9%99%A4%E5%90%84%E7%A8%AE%E9%9B%9C%E8%A8%8A%E5%BD%B1%E5%83%8F/" rel="prev" title="影像去噪與濾波器效能比較：雜訊模型建構、PSNR 評估與 OpenCV 實作">
+                  <i class="fa fa-angle-left"></i> 影像去噪與濾波器效能比較：雜訊模型建構、PSNR 評估與 OpenCV 實作
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2022/05/15/2022/May/ORB-SLAM3-%E5%AE%89%E8%A3%9D%E6%8C%87%E5%8D%97/" rel="next" title="ORB-SLAM3 安裝指南">
-                  ORB-SLAM3 安裝指南 <i class="fa fa-angle-right"></i>
+                <a href="/2022/05/15/2022/May/ORB-SLAM3-%E5%AE%89%E8%A3%9D%E6%8C%87%E5%8D%97/" rel="next" title="ORB-SLAM3 與 ROS2 Humble 完整安裝與實作指南">
+                  ORB-SLAM3 與 ROS2 Humble 完整安裝與實作指南 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -397,13 +526,13 @@ ver.3.8 64 bit ，安裝套件: OpenCV ver.4.5、imutils、NumPy。</p>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

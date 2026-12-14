@@ -21,26 +21,31 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="本研究提出了一項綜合實證研究，深入探討了深度神經網絡（DNN）中各種隨機化技術之間的相互作用及其對學習性能的影響。已有研究表明，將隨機性引入 DNN 的訓練過程，通過各種方法在不同階段進行隨機化，對減少過擬合和提高泛化能力有顯著益處。然而，像權重噪聲、丟棄法（Dropout）等隨機化技術之間的交互作用尚未得到充分理解。因此，如何有效地結合這些方法以優化 DNN 性能仍然是一個挑戰。">
+    <meta name="description" content="在訓練深度神經網路（Deep Neural Networks, DNNs）時，我們經常會在流程中疊加各種隨機化技巧——從資料增強、隨機權重初始化，到模型內部的 Dropout 與權重雜訊——藉此抑制過擬合並提升泛化表現。然而，這些隨機化技術彼此之間究竟是「相輔相成」還是「互相干擾」？在不同最佳化器下該如何搭配才能發揮最大效益？本文整理了發表於 Information Sciences（20">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Randomness techniques in deep neural networks">
+<meta property="og:title" content="深度神經網路中的隨機化技術（Randomness Techniques in DNNs）論文筆記">
 <meta property="og:url" content="https://leonicehot.github.io/2024/10/31/2024/October/randomness-techniques-in-deep-neural-networks/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="本研究提出了一項綜合實證研究，深入探討了深度神經網絡（DNN）中各種隨機化技術之間的相互作用及其對學習性能的影響。已有研究表明，將隨機性引入 DNN 的訓練過程，通過各種方法在不同階段進行隨機化，對減少過擬合和提高泛化能力有顯著益處。然而，像權重噪聲、丟棄法（Dropout）等隨機化技術之間的交互作用尚未得到充分理解。因此，如何有效地結合這些方法以優化 DNN 性能仍然是一個挑戰。">
+<meta property="og:description" content="在訓練深度神經網路（Deep Neural Networks, DNNs）時，我們經常會在流程中疊加各種隨機化技巧——從資料增強、隨機權重初始化，到模型內部的 Dropout 與權重雜訊——藉此抑制過擬合並提升泛化表現。然而，這些隨機化技術彼此之間究竟是「相輔相成」還是「互相干擾」？在不同最佳化器下該如何搭配才能發揮最大效益？本文整理了發表於 Information Sciences（20">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2024-10-31T07:15:27.000Z">
-<meta property="article:modified_time" content="2024-12-28T15:27:05.628Z">
+<meta property="article:modified_time" content="2026-12-14T04:36:53.307Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="Deep Learning">
+<meta property="article:tag" content="Paper Notes">
+<meta property="article:tag" content="Randomness">
+<meta property="article:tag" content="Dropout">
+<meta property="article:tag" content="Hyperparameter Optimization">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2024/10/31/2024/October/randomness-techniques-in-deep-neural-networks/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2024/10/31/2024/October/randomness-techniques-in-deep-neural-networks/","path":"2024/10/31/2024/October/randomness-techniques-in-deep-neural-networks/","title":"Randomness techniques in deep neural networks"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2024/10/31/2024/October/randomness-techniques-in-deep-neural-networks/","path":"2024/10/31/2024/October/randomness-techniques-in-deep-neural-networks/","title":"深度神經網路中的隨機化技術（Randomness Techniques in DNNs）論文筆記"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Randomness techniques in deep neural networks | 利醬の休憩房</title>
+<title>深度神經網路中的隨機化技術（Randomness Techniques in DNNs）論文筆記 | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -146,7 +151,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#reference"><span class="nav-number">1.</span> <span class="nav-text">Reference</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E7%82%BA%E4%BB%80%E9%BA%BC%E9%9A%A8%E6%84%8F%E7%96%8A%E5%8A%A0%E9%9A%A8%E6%A9%9F%E5%8C%96%E6%8A%80%E8%A1%93%E6%9C%AA%E5%BF%85%E6%9C%89%E6%95%88"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：為什麼隨意疊加隨機化技術未必有效？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E8%AB%96%E6%96%87%E6%A0%B8%E5%BF%83%E6%96%B9%E6%B3%95%E8%88%87%E5%9B%9B%E5%A4%A7%E5%88%86%E9%A1%9E%E6%A1%86%E6%9E%B6"><span class="nav-number">2.</span> <span class="nav-text">二、論文核心方法與四大分類框架</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E5%A4%A7%E8%A6%8F%E6%A8%A1%E5%AF%A6%E8%AD%89%E5%AF%A6%E9%A9%97%E8%A8%AD%E8%A8%88"><span class="nav-number">3.</span> <span class="nav-text">三、大規模實證實驗設計</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E9%97%9C%E9%8D%B5%E7%A0%94%E7%A9%B6%E7%99%BC%E7%8F%BE"><span class="nav-number">4.</span> <span class="nav-text">四、關鍵研究發現</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E5%8F%83%E8%80%83%E8%B3%87%E6%96%99reference"><span class="nav-number">5.</span> <span class="nav-text">五、參考資料（Reference）</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -159,7 +164,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -170,7 +175,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -227,12 +232,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Randomness techniques in deep neural networks | 利醬の休憩房">
+      <meta itemprop="name" content="深度神經網路中的隨機化技術（Randomness Techniques in DNNs）論文筆記 | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Randomness techniques in deep neural networks
+          深度神經網路中的隨機化技術（Randomness Techniques in DNNs）論文筆記
         </h1>
 
         <div class="post-meta-container">
@@ -250,7 +255,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2024-12-28 23:27:05" itemprop="dateModified" datetime="2024-12-28T23:27:05+08:00">2024-12-28</time>
+      <time title="修改時間：2026-12-14 12:36:53" itemprop="dateModified" datetime="2026-12-14T12:36:53+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -273,14 +278,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>780</span>
+      <span>1.6k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>1 分鐘</span>
+      <span>3 分鐘</span>
     </span>
 </div>
 
@@ -290,25 +295,91 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>本研究提出了一項綜合實證研究，深入探討了深度神經網絡（DNN）中各種隨機化技術之間的相互作用及其對學習性能的影響。已有研究表明，將隨機性引入
-DNN
-的訓練過程，通過各種方法在不同階段進行隨機化，對減少過擬合和提高泛化能力有顯著益處。然而，像權重噪聲、<strong>丟棄法（Dropout）</strong>等隨機化技術之間的交互作用尚未得到充分理解。因此，如何有效地結合這些方法以優化
-DNN 性能仍然是一個挑戰。 <span id="more"></span> # 摘要
-為了解決這一問題，我們將現有的隨機化技術分為四個主要類別：分別在數據層面、模型結構層面、優化或學習過程層面引入隨機性。這一分類有助於識別當前隨機化機制的研究空白，並提出了兩種新的隨機化技術：將噪聲引入損失函數以及隨機遮掩梯度更新。</p>
-<p>在實證研究中，我們使用粒子群優化器（PSO）進行超參數優化（HPO），探索不同配置的空間，確定在何處以及注入多少隨機性能最大化
-DNN 性能。我們在標準計算機視覺基準數據集（MNIST、FASHION-MNIST、CIFAR10
-和 CIFAR100）上評估了各種隨機化技術對 DNN 架構的影響。經過超過 30,000
-個配置的評估，我們對隨機化技術之間的相互作用及其對 DNN
-性能的綜合影響進行了詳細分析。</p>
-<p>研究結果顯示，數據增強和權重初始化的隨機化是提高性能的主要因素。此外，相關性分析表明，不同的優化器（如
-Adam
-和帶動量的梯度下降法）在訓練過程中偏好不同類型的隨機化。完整的實現和生成的數據集已公開於
-GitHub 上。</p>
-<h1 id="reference">Reference</h1>
+    <div class="post-body" itemprop="articleBody"><p>在訓練深度神經網路（Deep Neural Networks,
+DNNs）時，我們經常會在流程中疊加各種隨機化技巧——從資料增強、隨機權重初始化，到模型內部的
+Dropout
+與權重雜訊——藉此抑制過擬合並提升泛化表現。然而，這些隨機化技術彼此之間究竟是「相輔相成」還是「互相干擾」？在不同最佳化器下該如何搭配才能發揮最大效益？本文整理了發表於
+<em>Information Sciences</em>（2024）的實證研究論文，透過超過 30,000
+組超參數實驗，揭開深度學習中隨機性交互作用的關鍵洞察。</p>
+<span id="more"></span>
+<h2 id="一痛點分析為什麼隨意疊加隨機化技術未必有效">一、痛點分析：為什麼隨意疊加隨機化技術未必有效？</h2>
+<p>在深度學習的實務調參中，關於隨機化技術（Randomization
+Techniques）的使用長期存在以下痛點：</p>
 <ol type="1">
-<li>Rolling the dice for better deep learning performance: A study of
-randomness techniques in deep neural networks
-https://www.sciencedirect.com/science/article/pii/S0020025524004134</li>
+<li><strong>缺乏系統性的交互作用理解</strong>：雖然單一技術（如
+Dropout、資料增強、權重雜訊）的有效性已被廣泛證實，但多種隨機化機制同時啟用時的協同或抵銷效應，過去始終缺乏全面性的實證剖析。</li>
+<li><strong>「在哪裡注入」與「注入多少」難以拿捏</strong>：隨機性過少容易過擬合，過多則會破壞訓練收斂，如何精準決定隨機化的介入階段與強度是一大挑戰。</li>
+<li><strong>忽略最佳化器（Optimizer）對隨機性的偏好差異</strong>：不同最佳化器（如
+Adam 與帶動量的
+SGD）對梯度與權重擾動的敏感度不同，套用同一套隨機化配置往往無法達到最佳效能。</li>
+</ol>
+<h2 id="二論文核心方法與四大分類框架">二、論文核心方法與四大分類框架</h2>
+<p>為了解決上述盲點，作者將現有的隨機化技術歸納為四大層面，藉此盤點現有研究空白並設計創新方法：</p>
+<table>
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">隨機化介入層面</th>
+<th style="text-align: left;">代表技術與說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1. 資料層面（Data
+Level）</strong></td>
+<td style="text-align: left;">資料增強（Data
+Augmentation）等輸入端隨機變換</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2. 模型結構層面（Architecture
+Level）</strong></td>
+<td style="text-align: left;">Dropout、權重初始化（Weight
+Initialization）、權重雜訊等</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3.
+最佳化／學習過程層面（Optimization / Learning Level）</strong></td>
+<td style="text-align: left;">隨機梯度下降（SGD）批次抽樣等訓練動態隨機性</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4.
+論文新提出的兩項隨機化技術</strong></td>
+<td style="text-align: left;">① <strong>在損失函數中引入雜訊（Noise in
+Loss Function）</strong><br>② <strong>隨機遮罩梯度更新（Randomly Masking
+Gradient Updates）</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="三大規模實證實驗設計">三、大規模實證實驗設計</h2>
+<p>為了在龐大的組合空間中客觀評估各種隨機化技術的綜合影響，作者設計了以下嚴謹的實驗流程：</p>
+<ul>
+<li><strong>超參數最佳化（HPO）策略</strong>：採用<strong>粒子群最佳化演算法（Particle
+Swarm Optimization,
+PSO）</strong>探索不同隨機化配置空間，自動搜尋「在何處注入」與「注入多少」隨機性最能提升模型效能。</li>
+<li><strong>評估基準資料集</strong>：涵蓋四大經典電腦視覺基準資料集——<code>MNIST</code>、<code>Fashion-MNIST</code>、<code>CIFAR-10</code>
+與 <code>CIFAR-100</code>。</li>
+<li><strong>實驗規模</strong>：累計評估超過 <strong>30,000
+組</strong>不同的隨機化與架構配置，進行詳盡的相關性與交互作用分析。</li>
+</ul>
+<h2 id="四關鍵研究發現">四、關鍵研究發現</h2>
+<ol type="1">
+<li><strong>資料增強與權重初始化是最大功臣</strong>：在眾多隨機化技術中，<strong>資料增強（Data
+Augmentation）</strong>與<strong>權重初始化的隨機性</strong>被證實是推動
+DNN 效能提升最核心的主因。</li>
+<li><strong>最佳化器對隨機化類型有明確偏好</strong>：相關性分析顯示，<strong>Adam</strong>
+與<strong>帶動量的梯度下降法（SGD with
+Momentum）</strong>在訓練過程中偏好不同類型的隨機化策略，實務調參時應依據所選用的最佳化器搭配對應的隨機化手段。</li>
+<li><strong>資源開源</strong>：論文完整的實作程式碼與實驗生成的資料集均已公開於
+GitHub，供學界與工程師進一步復現與研究。</li>
+</ol>
+<h2 id="五參考資料reference">五、參考資料（Reference）</h2>
+<ol type="1">
+<li><em>Rolling the dice for better deep learning performance: A study
+of randomness techniques in deep neural networks</em>（Information
+Sciences, 2024）：<a target="_blank" rel="noopener" href="https://www.sciencedirect.com/science/article/pii/S0020025524004134" class="uri">https://www.sciencedirect.com/science/article/pii/S0020025524004134</a></li>
 </ol>
 
     </div>
@@ -318,18 +389,25 @@ https://www.sciencedirect.com/science/article/pii/S0020025524004134</li>
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Deep-Learning/" rel="tag"># Deep Learning</a>
+              <a href="/tags/Paper-Notes/" rel="tag"># Paper Notes</a>
+              <a href="/tags/Randomness/" rel="tag"># Randomness</a>
+              <a href="/tags/Dropout/" rel="tag"># Dropout</a>
+              <a href="/tags/Hyperparameter-Optimization/" rel="tag"># Hyperparameter Optimization</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2024/10/31/2024/October/Deploy-a-React-Application-with-Nginx-on-Ubuntu-24.04%20LTS/" rel="prev" title="Deploy a React Application with Nginx on Ubuntu 24.04 LTS">
-                  <i class="fa fa-angle-left"></i> Deploy a React Application with Nginx on Ubuntu 24.04 LTS
+                <a href="/2024/10/31/2024/October/Deploy-a-React-Application-with-Nginx-on-Ubuntu-24.04%20LTS/" rel="prev" title="在 Ubuntu 24.04 LTS 使用 Nginx 部署 React 應用程式（TypeScript）">
+                  <i class="fa fa-angle-left"></i> 在 Ubuntu 24.04 LTS 使用 Nginx 部署 React 應用程式（TypeScript）
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2024/11/01/2024/Nomember/Model-Trustworthiness/" rel="next" title="Model Trustworthiness">
-                  Model Trustworthiness <i class="fa fa-angle-right"></i>
+                <a href="/2024/11/01/2024/Nomember/Model-Trustworthiness/" rel="next" title="論文筆記：醫師判斷能否提升 AI 模型可信度？（Model Trustworthiness）">
+                  論文筆記：醫師判斷能否提升 AI 模型可信度？（Model Trustworthiness） <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -361,13 +439,13 @@ https://www.sciencedirect.com/science/article/pii/S0020025524004134</li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

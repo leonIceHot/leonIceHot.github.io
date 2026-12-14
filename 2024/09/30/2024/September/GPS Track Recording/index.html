@@ -21,26 +21,32 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="Create maps using GPX files">
+    <meta name="description" content="在開發運動紀錄平台、登山路線分享網站或車隊管理系統時，常需要將 GPS 裝置或手機匯出的 .gpx 軌跡檔呈現在互動式網頁地圖上。透過 React 搭配開源地圖函式庫 Leaflet，開發者無須依賴昂貴的商用 API，就能快速打造流暢的軌跡檢視功能。 本文整理了在 React 專案中使用 react-leaflet 與 gpxparser 處理 GPX 軌跡檔的套件安裝流程，並彙整實作">
 <meta property="og:type" content="article">
-<meta property="og:title" content="GPS Track Recording">
+<meta property="og:title" content="使用 React 與 Leaflet 繪製 GPX 軌跡地圖（GPS Track Recording）">
 <meta property="og:url" content="https://leonicehot.github.io/2024/09/30/2024/September/GPS%20Track%20Recording/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="Create maps using GPX files">
+<meta property="og:description" content="在開發運動紀錄平台、登山路線分享網站或車隊管理系統時，常需要將 GPS 裝置或手機匯出的 .gpx 軌跡檔呈現在互動式網頁地圖上。透過 React 搭配開源地圖函式庫 Leaflet，開發者無須依賴昂貴的商用 API，就能快速打造流暢的軌跡檢視功能。 本文整理了在 React 專案中使用 react-leaflet 與 gpxparser 處理 GPX 軌跡檔的套件安裝流程，並彙整實作">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2024-09-30T14:05:02.000Z">
-<meta property="article:modified_time" content="2025-01-26T14:59:43.197Z">
+<meta property="article:modified_time" content="2026-12-14T04:36:02.900Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="React">
+<meta property="article:tag" content="Frontend">
+<meta property="article:tag" content="Data Visualization">
+<meta property="article:tag" content="Leaflet">
+<meta property="article:tag" content="GPX">
+<meta property="article:tag" content="GPS">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2024/09/30/2024/September/GPS%20Track%20Recording/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2024/09/30/2024/September/GPS%20Track%20Recording/","path":"2024/09/30/2024/September/GPS Track Recording/","title":"GPS Track Recording"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2024/09/30/2024/September/GPS%20Track%20Recording/","path":"2024/09/30/2024/September/GPS Track Recording/","title":"使用 React 與 Leaflet 繪製 GPX 軌跡地圖（GPS Track Recording）"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>GPS Track Recording | 利醬の休憩房</title>
+<title>使用 React 與 Leaflet 繪製 GPX 軌跡地圖（GPS Track Recording） | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -146,10 +152,11 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#add-the-package"><span class="nav-number">1.</span> <span class="nav-text">Add the package</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#read-the-gpx-file"><span class="nav-number">2.</span> <span class="nav-text">1.Read the gpx file</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#displaying-a-map-with-react-leaflet"><span class="nav-number">3.</span> <span class="nav-text">2.Displaying a map with
-React Leaflet</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#display-json-data-on-a-map-using-react-leaflet"><span class="nav-number">4.</span> <span class="nav-text">3.Display JSON
-data on a Map using React Leaflet</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#rendering-gpx-tracks-in-react"><span class="nav-number">5.</span> <span class="nav-text">4.Rendering GPX tracks in
-React</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E5%89%8D%E7%AB%AF%E6%95%B4%E5%90%88-gps-%E8%BB%8C%E8%B7%A1%E8%88%87%E5%9C%B0%E5%9C%96%E7%9A%84%E5%B8%B8%E8%A6%8B%E6%8C%91%E6%88%B0"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：前端整合
+GPS 軌跡與地圖的常見挑戰</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E7%92%B0%E5%A2%83%E5%BB%BA%E7%BD%AE%E8%88%87%E5%A5%97%E4%BB%B6%E5%AE%89%E8%A3%9D"><span class="nav-number">2.</span> <span class="nav-text">二、環境建置與套件安裝</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E5%AF%A6%E4%BD%9C%E6%AD%A5%E9%A9%9F%E8%88%87%E5%AF%A6%E7%94%A8%E5%B7%A5%E5%85%B7%E8%B3%87%E6%BA%90"><span class="nav-number">3.</span> <span class="nav-text">三、實作步驟與實用工具資源</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8F%96%E5%BE%97%E8%88%87%E7%B7%A8%E8%BC%AF-gpx-%E8%BB%8C%E8%B7%A1%E6%AA%94%E6%A1%88"><span class="nav-number">3.1.</span> <span class="nav-text">1. 取得與編輯 GPX 軌跡檔案</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8-react-leaflet-%E9%A1%AF%E7%A4%BA%E5%9F%BA%E7%A4%8E%E5%9C%B0%E5%9C%96"><span class="nav-number">3.2.</span> <span class="nav-text">2. 使用 React Leaflet
+顯示基礎地圖</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%95%B4%E5%90%88-json-%E5%9C%B0%E7%90%86%E8%B3%87%E6%96%99%E8%88%87%E7%B6%93%E7%B7%AF%E5%BA%A6%E6%9F%A5%E8%A9%A2"><span class="nav-number">3.3.</span> <span class="nav-text">3. 整合 JSON
+地理資料與經緯度查詢</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9C%A8-react-%E4%B8%AD%E8%A7%A3%E6%9E%90%E4%B8%A6%E6%B8%B2%E6%9F%93-gpx-%E8%BB%8C%E8%B7%A1"><span class="nav-number">3.4.</span> <span class="nav-text">4. 在 React 中解析並渲染 GPX
+軌跡</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E5%AF%A6%E4%BD%9C%E8%B3%87%E6%BA%90%E7%B8%BD%E8%A6%BD"><span class="nav-number">4.</span> <span class="nav-text">四、實作資源總覽</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -162,7 +169,7 @@ React</span></a></li></ol></div>
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -173,7 +180,7 @@ React</span></a></li></ol></div>
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -230,12 +237,12 @@ React</span></a></li></ol></div>
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="GPS Track Recording | 利醬の休憩房">
+      <meta itemprop="name" content="使用 React 與 Leaflet 繪製 GPX 軌跡地圖（GPS Track Recording） | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          GPS Track Recording
+          使用 React 與 Leaflet 繪製 GPX 軌跡地圖（GPS Track Recording）
         </h1>
 
         <div class="post-meta-container">
@@ -253,7 +260,7 @@ React</span></a></li></ol></div>
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2025-01-26 22:59:43" itemprop="dateModified" datetime="2025-01-26T22:59:43+08:00">2025-01-26</time>
+      <time title="修改時間：2026-12-14 12:36:02" itemprop="dateModified" datetime="2026-12-14T12:36:02+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -284,14 +291,14 @@ React</span></a></li></ol></div>
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>457</span>
+      <span>1.7k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>1 分鐘</span>
+      <span>3 分鐘</span>
     </span>
 </div>
 
@@ -301,24 +308,125 @@ React</span></a></li></ol></div>
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>Create maps using GPX files</p>
+    <div class="post-body" itemprop="articleBody"><p>在開發運動紀錄平台、登山路線分享網站或車隊管理系統時，常需要將 GPS
+裝置或手機匯出的 <code>.gpx</code> 軌跡檔呈現在互動式網頁地圖上。透過
+React 搭配開源地圖函式庫 Leaflet，開發者無須依賴昂貴的商用
+API，就能快速打造流暢的軌跡檢視功能。</p>
+<p>本文整理了在 React 專案中使用 <code>react-leaflet</code> 與
+<code>gpxparser</code> 處理 GPX
+軌跡檔的套件安裝流程，並彙整實作過程中必備的線上編輯器、座標查詢與教學資源。</p>
 <span id="more"></span>
-<h1 id="add-the-package">Add the package</h1>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">npm install react react-dom react-leaflet gpxparser</span><br><span class="line">npm install react-leaflet</span><br></pre></td></tr></table></figure>
-<h1 id="read-the-gpx-file">1.Read the gpx file</h1>
-<p>the online GPX file editor
-https://gpx.studio/#15.53/50.689611/11.296781</p>
-<h1 id="displaying-a-map-with-react-leaflet">2.Displaying a map with
-React Leaflet</h1>
-<p>React Leaflet Basics and Strava API
-https://www.youtube.com/playlist?list=PLO6KswO64zVs3XY63flkObOzMd8MMzXPx</p>
-<h1 id="display-json-data-on-a-map-using-react-leaflet">3.Display JSON
-data on a Map using React Leaflet</h1>
-<p>https://supercharge.info/changes</p>
-<p>Latitude and Longtitude Finder https://www.latlong.net/</p>
-<h1 id="rendering-gpx-tracks-in-react">4.Rendering GPX tracks in
-React</h1>
-<p>https://www.manuelkruisz.com/blog/posts/gpx-maps-react</p>
+<h2 id="一痛點分析前端整合-gps-軌跡與地圖的常見挑戰">一、痛點分析：前端整合
+GPS 軌跡與地圖的常見挑戰</h2>
+<p>在前端從零建置 GPX 軌跡地圖時，開發者經常會遇到以下痛點：</p>
+<ol type="1">
+<li><strong>GPX XML 格式解析繁瑣</strong>：GPX 檔案本質上是結構化的
+XML（包含
+<code>&lt;trk&gt;</code>、<code>&lt;trkseg&gt;</code>、<code>&lt;trkpt&gt;</code>
+與海拔、時間戳記等節點），若直接手動解析 DOM
+容易出錯，需要成熟的解析套件協助轉換為座標陣列。</li>
+<li><strong>React 與地圖引擎的生命週期整合</strong>：原生 Leaflet
+直接操作 DOM，與 React 的虛擬 DOM 更新機制不同，必須透過
+<code>react-leaflet</code> 封裝元件來正確管理地圖狀態與圖層重繪。</li>
+<li><strong>測試資料與座標驗證不易</strong>：開發初期若缺少合適的 GPX
+軌跡或 JSON
+地理資料，往往需要花費大量時間尋找測試檔、調整路線點位與核對經緯度。</li>
+<li><strong>教學與文件資源分散</strong>：從基礎地圖顯示、JSON
+標記疊加到完整的 GPX
+折線（Polyline）渲染，相關範例分散在不同文章與影音教程中，整合成本較高。</li>
+</ol>
+<h2 id="二環境建置與套件安裝">二、環境建置與套件安裝</h2>
+<p>在既有的 React 專案中，先安裝 <code>react-leaflet</code>（React 版
+Leaflet 元件）與 <code>gpxparser</code>（用於解析 GPX 檔案）：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npm install react react-dom react-leaflet gpxparser</span><br></pre></td></tr></table></figure>
+<blockquote>
+<p><strong>提示</strong>：<code>react-leaflet</code> 依賴底層的
+<code>leaflet</code> 套件與其 CSS 樣式檔，實作時請確認專案已正確引入
+Leaflet 的核心樣式，否則地圖圖磚可能會出現錯位。</p>
+</blockquote>
+<h2 id="三實作步驟與實用工具資源">三、實作步驟與實用工具資源</h2>
+<p>以下依照「準備軌跡資料 → 顯示基礎地圖 → 疊加地理資料 → 渲染 GPX
+軌跡」的順序，整理各階段的實用資源與參考指南：</p>
+<h3 id="取得與編輯-gpx-軌跡檔案">1. 取得與編輯 GPX 軌跡檔案</h3>
+<p>在開發與測試階段，可以使用線上 GPX 編輯器直接繪製、修剪或匯出測試用的
+<code>.gpx</code> 檔案，確認軌跡點位是否符合預期：</p>
+<ul>
+<li>線上 GPX 檔案編輯器：<a target="_blank" rel="noopener" href="https://gpx.studio/#15.53/50.689611/11.296781">gpx.studio</a></li>
+</ul>
+<h3 id="使用-react-leaflet-顯示基礎地圖">2. 使用 React Leaflet
+顯示基礎地圖</h3>
+<p>若尚未熟悉 <code>react-leaflet</code> 的基本元件結構（如
+<code>MapContainer</code>、<code>TileLayer</code>、<code>Marker</code>）以及如何結合運動平台（如
+Strava API）取得軌跡資料，可參考以下系列教學影片：</p>
+<ul>
+<li>影音教學：<a target="_blank" rel="noopener" href="https://www.youtube.com/playlist?list=PLO6KswO64zVs3XY63flkObOzMd8MMzXPx">React
+Leaflet Basics and Strava API（YouTube 播放清單）</a></li>
+</ul>
+<h3 id="整合-json-地理資料與經緯度查詢">3. 整合 JSON
+地理資料與經緯度查詢</h3>
+<p>在進階應用中，除了繪製軌跡線外，通常還會疊加 JSON
+格式的地標點位資料，或手動校正特定地點的經緯度座標：</p>
+<ul>
+<li>JSON 地理資料範例參考：<a target="_blank" rel="noopener" href="https://supercharge.info/changes">supercharge.info/changes</a></li>
+<li>經緯度查詢工具（Latitude and Longitude Finder）：<a target="_blank" rel="noopener" href="https://www.latlong.net/">latlong.net</a></li>
+</ul>
+<h3 id="在-react-中解析並渲染-gpx-軌跡">4. 在 React 中解析並渲染 GPX
+軌跡</h3>
+<p>完成前置準備後，即可透過 <code>gpxparser</code> 讀取
+<code>.gpx</code> 內容、萃取經緯度陣列，並搭配 React Leaflet 的
+<code>Polyline</code> 元件將完整路線繪製於地圖上：</p>
+<ul>
+<li>完整實作教學：<a target="_blank" rel="noopener" href="https://www.manuelkruisz.com/blog/posts/gpx-maps-react">Rendering
+GPX tracks in React（Manuel Kruisz）</a></li>
+</ul>
+<h2 id="四實作資源總覽">四、實作資源總覽</h2>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">開發階段</th>
+<th style="text-align: left;">工具 / 套件 / 資源</th>
+<th style="text-align: left;">主要用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>套件安裝</strong></td>
+<td style="text-align: left;"><code>react-leaflet</code>、<code>gpxparser</code></td>
+<td style="text-align: left;">在 React 中嵌入 Leaflet 地圖並解析 GPX XML
+軌跡檔</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>資料準備</strong></td>
+<td style="text-align: left;"><code>gpx.studio</code></td>
+<td style="text-align: left;">線上建立、檢視與編輯測試用
+<code>.gpx</code> 軌跡檔</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>地圖基礎</strong></td>
+<td style="text-align: left;">React Leaflet Basics &amp; Strava API
+播放清單</td>
+<td style="text-align: left;">熟悉 React Leaflet 元件用法與外部運動 API
+串接</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>座標校正</strong></td>
+<td style="text-align: left;"><code>latlong.net</code>、<code>supercharge.info</code></td>
+<td style="text-align: left;">查詢特定地點經緯度並參考 JSON
+地理資料呈現方式</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>軌跡渲染</strong></td>
+<td style="text-align: left;">Rendering GPX tracks in React</td>
+<td style="text-align: left;">將解析後的 GPX
+座標點繪製為互動式地圖軌跡</td>
+</tr>
+</tbody>
+</table>
 
     </div>
 
@@ -327,18 +435,26 @@ React</h1>
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/React/" rel="tag"># React</a>
+              <a href="/tags/Frontend/" rel="tag"># Frontend</a>
+              <a href="/tags/Data-Visualization/" rel="tag"># Data Visualization</a>
+              <a href="/tags/Leaflet/" rel="tag"># Leaflet</a>
+              <a href="/tags/GPX/" rel="tag"># GPX</a>
+              <a href="/tags/GPS/" rel="tag"># GPS</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2024/09/22/2024/September/Common%20Dimensionality%20Reduction%20Methods/" rel="prev" title="Common Dimensionality Reduction Methods - PCA, t-SNE, UMAP">
-                  <i class="fa fa-angle-left"></i> Common Dimensionality Reduction Methods - PCA, t-SNE, UMAP
+                <a href="/2024/09/22/2024/September/Common%20Dimensionality%20Reduction%20Methods/" rel="prev" title="常見降維方法解析：PCA、t-SNE 與 UMAP 比較（Common Dimensionality Reduction Methods）">
+                  <i class="fa fa-angle-left"></i> 常見降維方法解析：PCA、t-SNE 與 UMAP 比較（Common Dimensionality Reduction Methods）
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2024/10/13/2024/October/Methods%20for%20File%20Transfer%20Between%20Ubuntu%20and%20Windows/" rel="next" title="Methods for File Transfer Between Ubuntu and Windows">
-                  Methods for File Transfer Between Ubuntu and Windows <i class="fa fa-angle-right"></i>
+                <a href="/2024/10/13/2024/October/Methods%20for%20File%20Transfer%20Between%20Ubuntu%20and%20Windows/" rel="next" title="Ubuntu 與 Windows 跨平台檔案傳輸：FTP、FTPS、SFTP 原理與實作工具">
+                  Ubuntu 與 Windows 跨平台檔案傳輸：FTP、FTPS、SFTP 原理與實作工具 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -370,13 +486,13 @@ React</h1>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

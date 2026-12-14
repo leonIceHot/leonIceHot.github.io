@@ -21,26 +21,32 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="NPU (Neural Processing Unit)，中文稱為「神經網路處理單元」，是一種專門為了加速人工智慧 (AI) 和機器學習 (Machine Learning) 運算而設計的微處理器。 如果說 CPU 是通才，GPU 是繪圖專家，那麼 NPU 就是專門為 AI 數學運算打造的數學天才。">
+    <meta name="description" content="當生成式 AI 與電腦視覺模型逐步從雲端下放到筆電（AI PC）、智慧型手機與機器人等終端裝置時，開發者馬上會遇到現實瓶頸：用 CPU 跑推論延遲太高，開獨立 GPU 又面臨耗電、發熱與續航力驟降的問題。NPU（Neural Processing Unit，神經網路處理單元） 正是為了在低功耗下高效執行 AI 數學運算而生的專用微處理器。 如果說 CPU 是通才、GPU 是繪圖專家，那">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Neural Processing Unit">
+<meta property="og:title" content="Neural Processing Unit (NPU) 原理與跨平台部署指南">
 <meta property="og:url" content="https://leonicehot.github.io/2025/12/22/2025/December/Neural-Processing-Unit/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="NPU (Neural Processing Unit)，中文稱為「神經網路處理單元」，是一種專門為了加速人工智慧 (AI) 和機器學習 (Machine Learning) 運算而設計的微處理器。 如果說 CPU 是通才，GPU 是繪圖專家，那麼 NPU 就是專門為 AI 數學運算打造的數學天才。">
+<meta property="og:description" content="當生成式 AI 與電腦視覺模型逐步從雲端下放到筆電（AI PC）、智慧型手機與機器人等終端裝置時，開發者馬上會遇到現實瓶頸：用 CPU 跑推論延遲太高，開獨立 GPU 又面臨耗電、發熱與續航力驟降的問題。NPU（Neural Processing Unit，神經網路處理單元） 正是為了在低功耗下高效執行 AI 數學運算而生的專用微處理器。 如果說 CPU 是通才、GPU 是繪圖專家，那">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2025-12-22T03:01:45.000Z">
-<meta property="article:modified_time" content="2026-04-09T15:17:06.258Z">
+<meta property="article:modified_time" content="2026-12-14T04:22:47.631Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="Edge AI">
+<meta property="article:tag" content="NPU">
+<meta property="article:tag" content="AI PC">
+<meta property="article:tag" content="Physical AI">
+<meta property="article:tag" content="ONNX Runtime">
+<meta property="article:tag" content="Core ML">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2025/12/22/2025/December/Neural-Processing-Unit/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2025/12/22/2025/December/Neural-Processing-Unit/","path":"2025/12/22/2025/December/Neural-Processing-Unit/","title":"Neural Processing Unit"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2025/12/22/2025/December/Neural-Processing-Unit/","path":"2025/12/22/2025/December/Neural-Processing-Unit/","title":"Neural Processing Unit (NPU) 原理與跨平台部署指南"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Neural Processing Unit | 利醬の休憩房</title>
+<title>Neural Processing Unit (NPU) 原理與跨平台部署指南 | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -258,9 +264,15 @@ mjx-container[display="true"] + br {
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%82%BA%E4%BB%80%E9%BA%BC%E6%88%91%E5%80%91%E9%9C%80%E8%A6%81-npu"><span class="nav-number">1.</span> <span class="nav-text">為什麼我們需要 NPU？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#npu-%E7%9A%84%E9%81%8B%E4%BD%9C%E5%8E%9F%E7%90%86%E7%9F%A9%E9%99%A3%E9%81%8B%E7%AE%97%E7%9A%84%E5%8A%A0%E9%80%9F%E5%99%A8"><span class="nav-number">2.</span> <span class="nav-text">NPU
-的運作原理：矩陣運算的加速器</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#npu-%E5%9C%A8-ai-pc-%E5%92%8C-physical-ai-%E4%B8%AD%E7%9A%84%E8%A7%92%E8%89%B2"><span class="nav-number">3.</span> <span class="nav-text">NPU 在 AI PC 和 Physical
-AI 中的角色</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#a.-ai-pc-ai-%E9%9B%BB%E8%85%A6"><span class="nav-number">3.1.</span> <span class="nav-text">A. AI PC (AI 電腦)</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#b.-physical-ai-%E5%AF%A6%E9%AB%94-ai"><span class="nav-number">3.2.</span> <span class="nav-text">B. Physical AI (實體 AI)</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#c.-%E6%99%BA%E6%85%A7%E5%9E%8B%E6%89%8B%E6%A9%9F"><span class="nav-number">3.3.</span> <span class="nav-text">C. 智慧型手機</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E7%9A%84-npu-%E8%A1%93%E8%AA%9E%E8%88%87%E6%8C%87%E6%A8%99"><span class="nav-number">4.</span> <span class="nav-text">常見的 NPU 術語與指標</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%B8%BD%E7%B5%90%E8%99%95%E7%90%86%E5%99%A8%E4%B8%89%E8%B6%B3%E9%BC%8E%E7%AB%8B%E7%9A%84%E6%99%82%E4%BB%A3"><span class="nav-number">5.</span> <span class="nav-text">總結：處理器三足鼎立的時代</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#common-system"><span class="nav-number">6.</span> <span class="nav-text">Common System</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#desktop"><span class="nav-number">6.1.</span> <span class="nav-text">Desktop:</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#cpu"><span class="nav-number">6.1.1.</span> <span class="nav-text">CPU</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#os"><span class="nav-number">6.2.</span> <span class="nav-text">OS</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#mobile"><span class="nav-number">6.3.</span> <span class="nav-text">Mobile</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#android"><span class="nav-number">6.3.1.</span> <span class="nav-text">Android</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#ios"><span class="nav-number">6.3.2.</span> <span class="nav-text">IOS</span></a></li></ol></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#reference"><span class="nav-number">7.</span> <span class="nav-text">Reference</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E7%82%BA%E4%BB%80%E9%BA%BC%E6%88%91%E5%80%91%E9%9C%80%E8%A6%81-npu%E5%B0%8E%E5%85%A5%E6%99%82%E5%8F%88%E6%9C%83%E9%81%87%E5%88%B0%E4%BB%80%E9%BA%BC%E5%95%8F%E9%A1%8C"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：為什麼我們需要
+NPU？導入時又會遇到什麼問題？</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%82%B3%E7%B5%B1%E8%99%95%E7%90%86%E5%99%A8%E5%9C%A8%E7%B5%82%E7%AB%AF-ai-%E6%8E%A8%E8%AB%96%E7%9A%84%E7%93%B6%E9%A0%B8"><span class="nav-number">1.1.</span> <span class="nav-text">1. 傳統處理器在終端 AI
+推論的瓶頸</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%96%8B%E7%99%BC%E8%80%85%E5%AF%A6%E5%8B%99%E5%B0%8E%E5%85%A5-npu-%E7%9A%84%E5%B8%B8%E8%A6%8B%E7%97%9B%E9%BB%9E"><span class="nav-number">1.2.</span> <span class="nav-text">2. 開發者實務導入 NPU
+的常見痛點</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8Cnpu-%E7%9A%84%E6%A0%B8%E5%BF%83%E5%84%AA%E5%8B%A2%E8%88%87%E9%81%8B%E4%BD%9C%E5%8E%9F%E7%90%86"><span class="nav-number">2.</span> <span class="nav-text">二、NPU 的核心優勢與運作原理</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#npu-%E7%9A%84%E4%B8%89%E5%A4%A7%E5%84%AA%E5%8B%A2"><span class="nav-number">2.1.</span> <span class="nav-text">NPU 的三大優勢</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%9F%A9%E9%99%A3%E9%81%8B%E7%AE%97%E5%8A%A0%E9%80%9F%E5%99%A8%E5%8E%9F%E7%90%86"><span class="nav-number">2.2.</span> <span class="nav-text">矩陣運算加速器原理</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89npu-%E5%9C%A8%E4%B8%89%E5%A4%A7%E6%87%89%E7%94%A8%E5%A0%B4%E6%99%AF%E7%9A%84%E8%A7%92%E8%89%B2"><span class="nav-number">3.</span> <span class="nav-text">三、NPU 在三大應用場景的角色</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#ai-pcai-%E9%9B%BB%E8%85%A6"><span class="nav-number">3.1.</span> <span class="nav-text">1. AI PC（AI 電腦）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#physical-ai%E5%AF%A6%E9%AB%94-ai"><span class="nav-number">3.2.</span> <span class="nav-text">2. Physical AI（實體 AI）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%99%BA%E6%85%A7%E5%9E%8B%E6%89%8B%E6%A9%9F"><span class="nav-number">3.3.</span> <span class="nav-text">3. 智慧型手機</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E5%B8%B8%E8%A6%8B-npu-%E8%A1%93%E8%AA%9E%E8%88%87%E8%99%95%E7%90%86%E5%99%A8%E5%AE%9A%E4%BD%8D%E6%AF%94%E8%BC%83"><span class="nav-number">4.</span> <span class="nav-text">四、常見 NPU
+術語與處理器定位比較</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%97%9C%E9%8D%B5%E8%A1%93%E8%AA%9E"><span class="nav-number">4.1.</span> <span class="nav-text">關鍵術語</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#cpugpu-%E8%88%87-npu-%E8%A7%92%E8%89%B2%E7%B8%BD%E8%A6%BD"><span class="nav-number">4.2.</span> <span class="nav-text">CPU、GPU 與 NPU 角色總覽</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E8%B7%A8%E5%B9%B3%E5%8F%B0-npu-%E9%96%8B%E7%99%BC%E8%88%87%E9%83%A8%E7%BD%B2%E5%AF%A6%E5%8B%99%E6%B5%81%E7%A8%8B"><span class="nav-number">5.</span> <span class="nav-text">五、跨平台 NPU
+開發與部署實務流程</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%80%9A%E7%94%A8%E5%9B%9B%E6%AD%A5%E9%A9%9F%E9%81%A9%E7%94%A8%E5%A4%9A%E6%95%B8-npu-%E5%B9%B3%E5%8F%B0"><span class="nav-number">5.1.</span> <span class="nav-text">通用四步驟（適用多數 NPU
+平台）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#desktopwindows-linux"><span class="nav-number">5.2.</span> <span class="nav-text">1. Desktop（Windows &#x2F; Linux）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#mobileandroid%E4%BB%A5-galaxy-s25-ultra-%E7%82%BA%E4%BE%8B"><span class="nav-number">5.3.</span> <span class="nav-text">2. Mobile：Android（以
+Galaxy S25 Ultra 為例）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#mobileios%E4%BB%A5-iphone-15-apple-neural-engine-%E7%82%BA%E4%BE%8B"><span class="nav-number">5.4.</span> <span class="nav-text">3.
+Mobile：iOS（以 iPhone 15 &#x2F; Apple Neural Engine 為例）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#reference"><span class="nav-number">6.</span> <span class="nav-text">Reference</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -273,7 +285,7 @@ AI 中的角色</span></a><ol class="nav-child"><li class="nav-item nav-level-3"
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -284,7 +296,7 @@ AI 中的角色</span></a><ol class="nav-child"><li class="nav-item nav-level-3"
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -341,12 +353,12 @@ AI 中的角色</span></a><ol class="nav-child"><li class="nav-item nav-level-3"
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Neural Processing Unit | 利醬の休憩房">
+      <meta itemprop="name" content="Neural Processing Unit (NPU) 原理與跨平台部署指南 | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Neural Processing Unit
+          Neural Processing Unit (NPU) 原理與跨平台部署指南
         </h1>
 
         <div class="post-meta-container">
@@ -364,7 +376,7 @@ AI 中的角色</span></a><ol class="nav-child"><li class="nav-item nav-level-3"
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-04-09 23:17:06" itemprop="dateModified" datetime="2026-04-09T23:17:06+08:00">2026-04-09</time>
+      <time title="修改時間：2026-12-14 12:22:47" itemprop="dateModified" datetime="2026-12-14T12:22:47+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -391,7 +403,7 @@ AI 中的角色</span></a><ol class="nav-child"><li class="nav-item nav-level-3"
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>3.9k</span>
+      <span>3.7k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
@@ -408,178 +420,213 @@ AI 中的角色</span></a><ol class="nav-child"><li class="nav-item nav-level-3"
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>NPU (Neural Processing
-Unit)，中文稱為「神經網路處理單元」，是一種專門為了加速人工智慧 (AI)
-和機器學習 (Machine Learning) 運算而設計的微處理器。</p>
-<p>如果說 CPU 是通才，GPU 是繪圖專家，那麼 NPU 就是專門為 AI
-數學運算打造的數學天才。 <span id="more"></span></p>
-<h2 id="為什麼我們需要-npu">為什麼我們需要 NPU？</h2>
-<p>在 NPU 出現之前，AI 運算主要依賴 CPU 和 GPU，但它們面臨瓶頸：</p>
-<p><strong>CPU (中央處理器)：</strong>
-擅長序列處理和邏輯控制，但核心數少，處理大量並行運算（矩陣乘法）效率低下。
-<strong>GPU (圖形處理器)：</strong>
-雖然擅長並行運算，但功耗較高，且架構主要為圖形渲染設計，對於某些 AI 推論
-(Inference) 任務來說，能效比（Performance per Watt）不是最佳。</p>
-<p><strong>NPU 的優勢在於：</strong> 1. <strong>高效率：</strong>
-專門針對神經網路的「乘積累加運算 (MAC)」進行硬體優化。 2.
-<strong>低功耗：</strong> 在處理相同 AI 任務時，NPU 的耗電量遠低於
-GPU，這對手機、筆電等電池供電設備至關重要。 3.
-<strong>專用架構：</strong> 內建專用的快取 (Cache)
-和資料流架構，減少資料搬運的延遲。</p>
-<h2 id="npu-的運作原理矩陣運算的加速器">NPU
-的運作原理：矩陣運算的加速器</h2>
-<p>深度學習的核心基本上就是無數個矩陣乘法 (Matrix Multiplication)。</p>
-<p>假設我們要計算神經網路的一層： <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.186ex;" xmlns="http://www.w3.org/2000/svg" width="15.159ex" height="1.731ex" role="img" focusable="false" viewbox="0 -683 6700.4 765"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D44C" d="M66 637Q54 637 49 637T39 638T32 641T30 647T33 664T42 682Q44 683 56 683Q104 680 165 680Q288 680 306 683H316Q322 677 322 674T320 656Q316 643 310 637H298Q242 637 242 624Q242 619 292 477T343 333L346 336Q350 340 358 349T379 373T411 410T454 461Q546 568 561 587T577 618Q577 634 545 637Q528 637 528 647Q528 649 530 661Q533 676 535 679T549 683Q551 683 578 682T657 680Q684 680 713 681T746 682Q763 682 763 673Q763 669 760 657T755 643Q753 637 734 637Q662 632 617 587Q608 578 477 424L348 273L322 169Q295 62 295 57Q295 46 363 46Q379 46 384 45T390 35Q390 33 388 23Q384 6 382 4T366 1Q361 1 324 1T232 2Q170 2 138 2T102 1Q84 1 84 9Q84 14 87 24Q88 27 89 30T90 35T91 39T93 42T96 44T101 45T107 45T116 46T129 46Q168 47 180 50T198 63Q201 68 227 171L252 274L129 623Q128 624 127 625T125 627T122 629T118 631T113 633T105 634T96 635T83 636T66 637Z"/></g><g data-mml-node="mo" transform="translate(1040.8,0)"><path data-c="3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"/></g><g data-mml-node="mi" transform="translate(2096.6,0)"><path data-c="1D44A" d="M436 683Q450 683 486 682T553 680Q604 680 638 681T677 682Q695 682 695 674Q695 670 692 659Q687 641 683 639T661 637Q636 636 621 632T600 624T597 615Q597 603 613 377T629 138L631 141Q633 144 637 151T649 170T666 200T690 241T720 295T759 362Q863 546 877 572T892 604Q892 619 873 628T831 637Q817 637 817 647Q817 650 819 660Q823 676 825 679T839 682Q842 682 856 682T895 682T949 681Q1015 681 1034 683Q1048 683 1048 672Q1048 666 1045 655T1038 640T1028 637Q1006 637 988 631T958 617T939 600T927 584L923 578L754 282Q586 -14 585 -15Q579 -22 561 -22Q546 -22 542 -17Q539 -14 523 229T506 480L494 462Q472 425 366 239Q222 -13 220 -15T215 -19Q210 -22 197 -22Q178 -22 176 -15Q176 -12 154 304T131 622Q129 631 121 633T82 637H58Q51 644 51 648Q52 671 64 683H76Q118 680 176 680Q301 680 313 683H323Q329 677 329 674T327 656Q322 641 318 637H297Q236 634 232 620Q262 160 266 136L501 550L499 587Q496 629 489 632Q483 636 447 637Q428 637 422 639T416 648Q416 650 418 660Q419 664 420 669T421 676T424 680T428 682T436 683Z"/></g><g data-mml-node="mo" transform="translate(3366.8,0)"><path data-c="22C5" d="M78 250Q78 274 95 292T138 310Q162 310 180 294T199 251Q199 226 182 208T139 190T96 207T78 250Z"/></g><g data-mml-node="mi" transform="translate(3867,0)"><path data-c="1D44B" d="M42 0H40Q26 0 26 11Q26 15 29 27Q33 41 36 43T55 46Q141 49 190 98Q200 108 306 224T411 342Q302 620 297 625Q288 636 234 637H206Q200 643 200 645T202 664Q206 677 212 683H226Q260 681 347 681Q380 681 408 681T453 682T473 682Q490 682 490 671Q490 670 488 658Q484 643 481 640T465 637Q434 634 411 620L488 426L541 485Q646 598 646 610Q646 628 622 635Q617 635 609 637Q594 637 594 648Q594 650 596 664Q600 677 606 683H618Q619 683 643 683T697 681T738 680Q828 680 837 683H845Q852 676 852 672Q850 647 840 637H824Q790 636 763 628T722 611T698 593L687 584Q687 585 592 480L505 384Q505 383 536 304T601 142T638 56Q648 47 699 46Q734 46 734 37Q734 35 732 23Q728 7 725 4T711 1Q708 1 678 1T589 2Q528 2 496 2T461 1Q444 1 444 10Q444 11 446 25Q448 35 450 39T455 44T464 46T480 47T506 54Q523 62 523 64Q522 64 476 181L429 299Q241 95 236 84Q232 76 232 72Q232 53 261 47Q262 47 267 47T273 46Q276 46 277 46T280 45T283 42T284 35Q284 26 282 19Q279 6 276 4T261 1Q258 1 243 1T201 2T142 2Q64 2 42 0Z"/></g><g data-mml-node="mo" transform="translate(4941.2,0)"><path data-c="2B" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z"/></g><g data-mml-node="mi" transform="translate(5941.4,0)"><path data-c="1D435" d="M231 637Q204 637 199 638T194 649Q194 676 205 682Q206 683 335 683Q594 683 608 681Q671 671 713 636T756 544Q756 480 698 429T565 360L555 357Q619 348 660 311T702 219Q702 146 630 78T453 1Q446 0 242 0Q42 0 39 2Q35 5 35 10Q35 17 37 24Q42 43 47 45Q51 46 62 46H68Q95 46 128 49Q142 52 147 61Q150 65 219 339T288 628Q288 635 231 637ZM649 544Q649 574 634 600T585 634Q578 636 493 637Q473 637 451 637T416 636H403Q388 635 384 626Q382 622 352 506Q352 503 351 500L320 374H401Q482 374 494 376Q554 386 601 434T649 544ZM595 229Q595 273 572 302T512 336Q506 337 429 337Q311 337 310 336Q310 334 293 263T258 122L240 52Q240 48 252 48T333 46Q422 46 429 47Q491 54 543 105T595 229Z"/></g></g></g></svg></mjx-container></span></p>
-<p>其中： <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: 0;" xmlns="http://www.w3.org/2000/svg" width="1.928ex" height="1.545ex" role="img" focusable="false" viewbox="0 -683 852 683"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D44B" d="M42 0H40Q26 0 26 11Q26 15 29 27Q33 41 36 43T55 46Q141 49 190 98Q200 108 306 224T411 342Q302 620 297 625Q288 636 234 637H206Q200 643 200 645T202 664Q206 677 212 683H226Q260 681 347 681Q380 681 408 681T453 682T473 682Q490 682 490 671Q490 670 488 658Q484 643 481 640T465 637Q434 634 411 620L488 426L541 485Q646 598 646 610Q646 628 622 635Q617 635 609 637Q594 637 594 648Q594 650 596 664Q600 677 606 683H618Q619 683 643 683T697 681T738 680Q828 680 837 683H845Q852 676 852 672Q850 647 840 637H824Q790 636 763 628T722 611T698 593L687 584Q687 585 592 480L505 384Q505 383 536 304T601 142T638 56Q648 47 699 46Q734 46 734 37Q734 35 732 23Q728 7 725 4T711 1Q708 1 678 1T589 2Q528 2 496 2T461 1Q444 1 444 10Q444 11 446 25Q448 35 450 39T455 44T464 46T480 47T506 54Q523 62 523 64Q522 64 476 181L429 299Q241 95 236 84Q232 76 232 72Q232 53 261 47Q262 47 267 47T273 46Q276 46 277 46T280 45T283 42T284 35Q284 26 282 19Q279 6 276 4T261 1Q258 1 243 1T201 2T142 2Q64 2 42 0Z"/></g></g></g></svg></mjx-container></span> 是輸入數據向量。 <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.05ex;" xmlns="http://www.w3.org/2000/svg" width="2.371ex" height="1.595ex" role="img" focusable="false" viewbox="0 -683 1048 705"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D44A" d="M436 683Q450 683 486 682T553 680Q604 680 638 681T677 682Q695 682 695 674Q695 670 692 659Q687 641 683 639T661 637Q636 636 621 632T600 624T597 615Q597 603 613 377T629 138L631 141Q633 144 637 151T649 170T666 200T690 241T720 295T759 362Q863 546 877 572T892 604Q892 619 873 628T831 637Q817 637 817 647Q817 650 819 660Q823 676 825 679T839 682Q842 682 856 682T895 682T949 681Q1015 681 1034 683Q1048 683 1048 672Q1048 666 1045 655T1038 640T1028 637Q1006 637 988 631T958 617T939 600T927 584L923 578L754 282Q586 -14 585 -15Q579 -22 561 -22Q546 -22 542 -17Q539 -14 523 229T506 480L494 462Q472 425 366 239Q222 -13 220 -15T215 -19Q210 -22 197 -22Q178 -22 176 -15Q176 -12 154 304T131 622Q129 631 121 633T82 637H58Q51 644 51 648Q52 671 64 683H76Q118 680 176 680Q301 680 313 683H323Q329 677 329 674T327 656Q322 641 318 637H297Q236 634 232 620Q262 160 266 136L501 550L499 587Q496 629 489 632Q483 636 447 637Q428 637 422 639T416 648Q416 650 418 660Q419 664 420 669T421 676T424 680T428 682T436 683Z"/></g></g></g></svg></mjx-container></span> 是權重矩陣 (Weights)。 <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: 0;" xmlns="http://www.w3.org/2000/svg" width="1.717ex" height="1.545ex" role="img" focusable="false" viewbox="0 -683 759 683"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D435" d="M231 637Q204 637 199 638T194 649Q194 676 205 682Q206 683 335 683Q594 683 608 681Q671 671 713 636T756 544Q756 480 698 429T565 360L555 357Q619 348 660 311T702 219Q702 146 630 78T453 1Q446 0 242 0Q42 0 39 2Q35 5 35 10Q35 17 37 24Q42 43 47 45Q51 46 62 46H68Q95 46 128 49Q142 52 147 61Q150 65 219 339T288 628Q288 635 231 637ZM649 544Q649 574 634 600T585 634Q578 636 493 637Q473 637 451 637T416 636H403Q388 635 384 626Q382 622 352 506Q352 503 351 500L320 374H401Q482 374 494 376Q554 386 601 434T649 544ZM595 229Q595 273 572 302T512 336Q506 337 429 337Q311 337 310 336Q310 334 293 263T258 122L240 52Q240 48 252 48T333 46Q422 46 429 47Q491 54 543 105T595 229Z"/></g></g></g></svg></mjx-container></span> 是偏差 (Bias)。 <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: 0;" xmlns="http://www.w3.org/2000/svg" width="1.726ex" height="1.545ex" role="img" focusable="false" viewbox="0 -683 763 683"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D44C" d="M66 637Q54 637 49 637T39 638T32 641T30 647T33 664T42 682Q44 683 56 683Q104 680 165 680Q288 680 306 683H316Q322 677 322 674T320 656Q316 643 310 637H298Q242 637 242 624Q242 619 292 477T343 333L346 336Q350 340 358 349T379 373T411 410T454 461Q546 568 561 587T577 618Q577 634 545 637Q528 637 528 647Q528 649 530 661Q533 676 535 679T549 683Q551 683 578 682T657 680Q684 680 713 681T746 682Q763 682 763 673Q763 669 760 657T755 643Q753 637 734 637Q662 632 617 587Q608 578 477 424L348 273L322 169Q295 62 295 57Q295 46 363 46Q379 46 384 45T390 35Q390 33 388 23Q384 6 382 4T366 1Q361 1 324 1T232 2Q170 2 138 2T102 1Q84 1 84 9Q84 14 87 24Q88 27 89 30T90 35T91 39T93 42T96 44T101 45T107 45T116 46T129 46Q168 47 180 50T198 63Q201 68 227 171L252 274L129 623Q128 624 127 625T125 627T122 629T118 631T113 633T105 634T96 635T83 636T66 637Z"/></g></g></g></svg></mjx-container></span> 是輸出結果。</p>
-<p>傳統 CPU 在計算 <span class="math display"><mjx-container class="MathJax" jax="SVG" display="true"><svg style="vertical-align: -0.05ex;" xmlns="http://www.w3.org/2000/svg" width="5.933ex" height="1.595ex" role="img" focusable="false" viewbox="0 -683 2622.4 705"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D44A" d="M436 683Q450 683 486 682T553 680Q604 680 638 681T677 682Q695 682 695 674Q695 670 692 659Q687 641 683 639T661 637Q636 636 621 632T600 624T597 615Q597 603 613 377T629 138L631 141Q633 144 637 151T649 170T666 200T690 241T720 295T759 362Q863 546 877 572T892 604Q892 619 873 628T831 637Q817 637 817 647Q817 650 819 660Q823 676 825 679T839 682Q842 682 856 682T895 682T949 681Q1015 681 1034 683Q1048 683 1048 672Q1048 666 1045 655T1038 640T1028 637Q1006 637 988 631T958 617T939 600T927 584L923 578L754 282Q586 -14 585 -15Q579 -22 561 -22Q546 -22 542 -17Q539 -14 523 229T506 480L494 462Q472 425 366 239Q222 -13 220 -15T215 -19Q210 -22 197 -22Q178 -22 176 -15Q176 -12 154 304T131 622Q129 631 121 633T82 637H58Q51 644 51 648Q52 671 64 683H76Q118 680 176 680Q301 680 313 683H323Q329 677 329 674T327 656Q322 641 318 637H297Q236 634 232 620Q262 160 266 136L501 550L499 587Q496 629 489 632Q483 636 447 637Q428 637 422 639T416 648Q416 650 418 660Q419 664 420 669T421 676T424 680T428 682T436 683Z"/></g><g data-mml-node="mo" transform="translate(1270.2,0)"><path data-c="22C5" d="M78 250Q78 274 95 292T138 310Q162 310 180 294T199 251Q199 226 182 208T139 190T96 207T78 250Z"/></g><g data-mml-node="mi" transform="translate(1770.4,0)"><path data-c="1D44B" d="M42 0H40Q26 0 26 11Q26 15 29 27Q33 41 36 43T55 46Q141 49 190 98Q200 108 306 224T411 342Q302 620 297 625Q288 636 234 637H206Q200 643 200 645T202 664Q206 677 212 683H226Q260 681 347 681Q380 681 408 681T453 682T473 682Q490 682 490 671Q490 670 488 658Q484 643 481 640T465 637Q434 634 411 620L488 426L541 485Q646 598 646 610Q646 628 622 635Q617 635 609 637Q594 637 594 648Q594 650 596 664Q600 677 606 683H618Q619 683 643 683T697 681T738 680Q828 680 837 683H845Q852 676 852 672Q850 647 840 637H824Q790 636 763 628T722 611T698 593L687 584Q687 585 592 480L505 384Q505 383 536 304T601 142T638 56Q648 47 699 46Q734 46 734 37Q734 35 732 23Q728 7 725 4T711 1Q708 1 678 1T589 2Q528 2 496 2T461 1Q444 1 444 10Q444 11 446 25Q448 35 450 39T455 44T464 46T480 47T506 54Q523 62 523 64Q522 64 476 181L429 299Q241 95 236 84Q232 76 232 72Q232 53 261 47Q262 47 267 47T273 46Q276 46 277 46T280 45T283 42T284 35Q284 26 282 19Q279 6 276 4T261 1Q258 1 243 1T201 2T142 2Q64 2 42 0Z"/></g></g></g></svg></mjx-container></span>
-時，可能需要多次讀取記憶體並執行多次指令。<strong>NPU
-則擁有巨大的並行乘法器陣列 (Multiply-Accumulate
-Units)</strong>，能夠在一個時鐘週期內同時完成成千上萬次這種 <span class="math display"><mjx-container class="MathJax" jax="SVG" display="true"><svg style="vertical-align: -0.186ex;" xmlns="http://www.w3.org/2000/svg" width="8.678ex" height="1.756ex" role="img" focusable="false" viewbox="0 -694 3835.9 776"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D44E" d="M33 157Q33 258 109 349T280 441Q331 441 370 392Q386 422 416 422Q429 422 439 414T449 394Q449 381 412 234T374 68Q374 43 381 35T402 26Q411 27 422 35Q443 55 463 131Q469 151 473 152Q475 153 483 153H487Q506 153 506 144Q506 138 501 117T481 63T449 13Q436 0 417 -8Q409 -10 393 -10Q359 -10 336 5T306 36L300 51Q299 52 296 50Q294 48 292 46Q233 -10 172 -10Q117 -10 75 30T33 157ZM351 328Q351 334 346 350T323 385T277 405Q242 405 210 374T160 293Q131 214 119 129Q119 126 119 118T118 106Q118 61 136 44T179 26Q217 26 254 59T298 110Q300 114 325 217T351 328Z"/></g><g data-mml-node="mo" transform="translate(751.2,0)"><path data-c="D7" d="M630 29Q630 9 609 9Q604 9 587 25T493 118L389 222L284 117Q178 13 175 11Q171 9 168 9Q160 9 154 15T147 29Q147 36 161 51T255 146L359 250L255 354Q174 435 161 449T147 471Q147 480 153 485T168 490Q173 490 175 489Q178 487 284 383L389 278L493 382Q570 459 587 475T609 491Q630 491 630 471Q630 464 620 453T522 355L418 250L522 145Q606 61 618 48T630 29Z"/></g><g data-mml-node="mi" transform="translate(1751.4,0)"><path data-c="1D44F" d="M73 647Q73 657 77 670T89 683Q90 683 161 688T234 694Q246 694 246 685T212 542Q204 508 195 472T180 418L176 399Q176 396 182 402Q231 442 283 442Q345 442 383 396T422 280Q422 169 343 79T173 -11Q123 -11 82 27T40 150V159Q40 180 48 217T97 414Q147 611 147 623T109 637Q104 637 101 637H96Q86 637 83 637T76 640T73 647ZM336 325V331Q336 405 275 405Q258 405 240 397T207 376T181 352T163 330L157 322L136 236Q114 150 114 114Q114 66 138 42Q154 26 178 26Q211 26 245 58Q270 81 285 114T318 219Q336 291 336 325Z"/></g><g data-mml-node="mo" transform="translate(2402.7,0)"><path data-c="2B" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z"/></g><g data-mml-node="mi" transform="translate(3402.9,0)"><path data-c="1D450" d="M34 159Q34 268 120 355T306 442Q362 442 394 418T427 355Q427 326 408 306T360 285Q341 285 330 295T319 325T330 359T352 380T366 386H367Q367 388 361 392T340 400T306 404Q276 404 249 390Q228 381 206 359Q162 315 142 235T121 119Q121 73 147 50Q169 26 205 26H209Q321 26 394 111Q403 121 406 121Q410 121 419 112T429 98T420 83T391 55T346 25T282 0T202 -11Q127 -11 81 37T34 159Z"/></g></g></g></svg></mjx-container></span> 的運算。</p>
-<h2 id="npu-在-ai-pc-和-physical-ai-中的角色">NPU 在 AI PC 和 Physical
-AI 中的角色</h2>
-<p>隨著 AI 應用的普及，NPU 的地位急劇上升，特別是在以下領域：</p>
-<h3 id="a.-ai-pc-ai-電腦">A. AI PC (AI 電腦)</h3>
-<p>微軟定義的 AI PC 要求必須配備算力達到 <strong>40 TOPS (Trillion
-Operations Per Second)</strong> 以上的 NPU。 * <strong>用途：</strong>
-在不連網的情況下，本機執行 Microsoft
-Copilot、自動去背、即時視訊模糊、語音降噪。 *
-<strong>代表產品：</strong> Intel Core Ultra (Meteor Lake/Lunar Lake),
-AMD Ryzen AI, Qualcomm Snapdragon X Elite, Apple M 系列晶片 (Neural
-Engine)。</p>
-<h3 id="b.-physical-ai-實體-ai">B. Physical AI (實體 AI)</h3>
-<p>在機器人與邊緣裝置中，NPU 是大腦的關鍵部分。 *
-<strong>即時性：</strong> 機器人看到障礙物必須在毫秒級內反應，NPU
-的低延遲特性至關重要。 * <strong>離線運行：</strong>
-自駕車或工廠機器人不能依賴不穩定的雲端網路，必須靠本地端的 NPU
-進行推論。</p>
-<h3 id="c.-智慧型手機">C. 智慧型手機</h3>
+    <div class="post-body" itemprop="articleBody"><p>當生成式 AI 與電腦視覺模型逐步從雲端下放到筆電（AI
+PC）、智慧型手機與機器人等終端裝置時，開發者馬上會遇到現實瓶頸：用 CPU
+跑推論延遲太高，開獨立 GPU
+又面臨耗電、發熱與續航力驟降的問題。<strong>NPU（Neural Processing
+Unit，神經網路處理單元）</strong> 正是為了在低功耗下高效執行 AI
+數學運算而生的專用微處理器。</p>
+<p>如果說 CPU 是通才、GPU 是繪圖專家，那 NPU 就是專為 AI
+矩陣運算打造的加速器。本文將介紹 NPU 的運作原理、關鍵效能指標，並整理
+Windows/Linux、Android 與 iOS 三大平台的實務開發部署流程。</p>
+<span id="more"></span>
+<h2 id="一痛點分析為什麼我們需要-npu導入時又會遇到什麼問題">一、痛點分析：為什麼我們需要
+NPU？導入時又會遇到什麼問題？</h2>
+<h3 id="傳統處理器在終端-ai-推論的瓶頸">1. 傳統處理器在終端 AI
+推論的瓶頸</h3>
+<p>在 NPU 普及之前，AI 運算主要依賴 CPU 與
+GPU，但在邊緣與行動裝置上各有局限：</p>
 <ul>
-<li><strong>用途：</strong> 臉部解鎖
-(FaceID)、夜景模式攝影運算、即時翻譯、語音助理喚醒。</li>
+<li><strong>CPU（中央處理器）</strong>：擅長序列邏輯控制，但核心數少，面對深度學習大量平行的矩陣乘法時效率低下。</li>
+<li><strong>GPU（圖形處理器）</strong>：雖然擅長大規模並行運算，但功耗與發熱量高，架構原生為圖形渲染設計，在手機、輕薄筆電等電池供電裝置上執行持續性推論（Inference）時，能效比（Performance
+per Watt）並非最佳。</li>
 </ul>
-<h2 id="常見的-npu-術語與指標">常見的 NPU 術語與指標</h2>
+<h3 id="開發者實務導入-npu-的常見痛點">2. 開發者實務導入 NPU
+的常見痛點</h3>
+<p>即使硬體已經內建 NPU，真正要把模型跑在 NPU 上仍有三大門檻：</p>
+<ol type="1">
+<li><strong>算子不支援導致悄悄 Fallback</strong>：模型裡只要包含 NPU
+不支援的自訂或冷門算子，推論引擎就會將部分節點退回 CPU/GPU
+執行，造成資料頻繁搬移、速度不升反降。</li>
+<li><strong>低精度量化的準確度折損</strong>：多數 NPU 以 INT8
+整數運算效能最佳，但從 FP32
+直接量化若未做好校正（Calibration），容易導致模型掉點。</li>
+<li><strong>跨平台工具鏈碎片化</strong>：Intel、Qualcomm、Apple
+等各家晶片都有獨立的 Runtime 與編譯流程（OpenVINO、NNAPI/QNN、Core
+ML），部署與效能剖析方式各自不同。</li>
+</ol>
+<hr>
+<h2 id="二npu-的核心優勢與運作原理">二、NPU 的核心優勢與運作原理</h2>
+<h3 id="npu-的三大優勢">NPU 的三大優勢</h3>
+<ol type="1">
+<li><strong>高效率</strong>：針對神經網路核心的「乘積累加運算（MAC,
+Multiply-Accumulate）」進行專用硬體電路優化。</li>
+<li><strong>低功耗</strong>：執行相同 AI 推論任務時，耗電量遠低於
+GPU，大幅延長行動裝置續航。</li>
+<li><strong>專用資料流架構</strong>：內建專用快取（Cache）與資料流設計，降低記憶體存取延遲。</li>
+</ol>
+<h3 id="矩陣運算加速器原理">矩陣運算加速器原理</h3>
+<p>深度學習的核心本質上是大量矩陣乘法（Matrix
+Multiplication）。以神經網路的單一線性層為例：</p>
+<p><span class="math display"><mjx-container class="MathJax" jax="SVG" display="true"><svg style="vertical-align: -0.186ex;" xmlns="http://www.w3.org/2000/svg" width="15.159ex" height="1.731ex" role="img" focusable="false" viewbox="0 -683 6700.4 765"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D44C" d="M66 637Q54 637 49 637T39 638T32 641T30 647T33 664T42 682Q44 683 56 683Q104 680 165 680Q288 680 306 683H316Q322 677 322 674T320 656Q316 643 310 637H298Q242 637 242 624Q242 619 292 477T343 333L346 336Q350 340 358 349T379 373T411 410T454 461Q546 568 561 587T577 618Q577 634 545 637Q528 637 528 647Q528 649 530 661Q533 676 535 679T549 683Q551 683 578 682T657 680Q684 680 713 681T746 682Q763 682 763 673Q763 669 760 657T755 643Q753 637 734 637Q662 632 617 587Q608 578 477 424L348 273L322 169Q295 62 295 57Q295 46 363 46Q379 46 384 45T390 35Q390 33 388 23Q384 6 382 4T366 1Q361 1 324 1T232 2Q170 2 138 2T102 1Q84 1 84 9Q84 14 87 24Q88 27 89 30T90 35T91 39T93 42T96 44T101 45T107 45T116 46T129 46Q168 47 180 50T198 63Q201 68 227 171L252 274L129 623Q128 624 127 625T125 627T122 629T118 631T113 633T105 634T96 635T83 636T66 637Z"/></g><g data-mml-node="mo" transform="translate(1040.8,0)"><path data-c="3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"/></g><g data-mml-node="mi" transform="translate(2096.6,0)"><path data-c="1D44A" d="M436 683Q450 683 486 682T553 680Q604 680 638 681T677 682Q695 682 695 674Q695 670 692 659Q687 641 683 639T661 637Q636 636 621 632T600 624T597 615Q597 603 613 377T629 138L631 141Q633 144 637 151T649 170T666 200T690 241T720 295T759 362Q863 546 877 572T892 604Q892 619 873 628T831 637Q817 637 817 647Q817 650 819 660Q823 676 825 679T839 682Q842 682 856 682T895 682T949 681Q1015 681 1034 683Q1048 683 1048 672Q1048 666 1045 655T1038 640T1028 637Q1006 637 988 631T958 617T939 600T927 584L923 578L754 282Q586 -14 585 -15Q579 -22 561 -22Q546 -22 542 -17Q539 -14 523 229T506 480L494 462Q472 425 366 239Q222 -13 220 -15T215 -19Q210 -22 197 -22Q178 -22 176 -15Q176 -12 154 304T131 622Q129 631 121 633T82 637H58Q51 644 51 648Q52 671 64 683H76Q118 680 176 680Q301 680 313 683H323Q329 677 329 674T327 656Q322 641 318 637H297Q236 634 232 620Q262 160 266 136L501 550L499 587Q496 629 489 632Q483 636 447 637Q428 637 422 639T416 648Q416 650 418 660Q419 664 420 669T421 676T424 680T428 682T436 683Z"/></g><g data-mml-node="mo" transform="translate(3366.8,0)"><path data-c="22C5" d="M78 250Q78 274 95 292T138 310Q162 310 180 294T199 251Q199 226 182 208T139 190T96 207T78 250Z"/></g><g data-mml-node="mi" transform="translate(3867,0)"><path data-c="1D44B" d="M42 0H40Q26 0 26 11Q26 15 29 27Q33 41 36 43T55 46Q141 49 190 98Q200 108 306 224T411 342Q302 620 297 625Q288 636 234 637H206Q200 643 200 645T202 664Q206 677 212 683H226Q260 681 347 681Q380 681 408 681T453 682T473 682Q490 682 490 671Q490 670 488 658Q484 643 481 640T465 637Q434 634 411 620L488 426L541 485Q646 598 646 610Q646 628 622 635Q617 635 609 637Q594 637 594 648Q594 650 596 664Q600 677 606 683H618Q619 683 643 683T697 681T738 680Q828 680 837 683H845Q852 676 852 672Q850 647 840 637H824Q790 636 763 628T722 611T698 593L687 584Q687 585 592 480L505 384Q505 383 536 304T601 142T638 56Q648 47 699 46Q734 46 734 37Q734 35 732 23Q728 7 725 4T711 1Q708 1 678 1T589 2Q528 2 496 2T461 1Q444 1 444 10Q444 11 446 25Q448 35 450 39T455 44T464 46T480 47T506 54Q523 62 523 64Q522 64 476 181L429 299Q241 95 236 84Q232 76 232 72Q232 53 261 47Q262 47 267 47T273 46Q276 46 277 46T280 45T283 42T284 35Q284 26 282 19Q279 6 276 4T261 1Q258 1 243 1T201 2T142 2Q64 2 42 0Z"/></g><g data-mml-node="mo" transform="translate(4941.2,0)"><path data-c="2B" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z"/></g><g data-mml-node="mi" transform="translate(5941.4,0)"><path data-c="1D435" d="M231 637Q204 637 199 638T194 649Q194 676 205 682Q206 683 335 683Q594 683 608 681Q671 671 713 636T756 544Q756 480 698 429T565 360L555 357Q619 348 660 311T702 219Q702 146 630 78T453 1Q446 0 242 0Q42 0 39 2Q35 5 35 10Q35 17 37 24Q42 43 47 45Q51 46 62 46H68Q95 46 128 49Q142 52 147 61Q150 65 219 339T288 628Q288 635 231 637ZM649 544Q649 574 634 600T585 634Q578 636 493 637Q473 637 451 637T416 636H403Q388 635 384 626Q382 622 352 506Q352 503 351 500L320 374H401Q482 374 494 376Q554 386 601 434T649 544ZM595 229Q595 273 572 302T512 336Q506 337 429 337Q311 337 310 336Q310 334 293 263T258 122L240 52Q240 48 252 48T333 46Q422 46 429 47Q491 54 543 105T595 229Z"/></g></g></g></svg></mjx-container></span></p>
+<p>其中： * <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: 0;" xmlns="http://www.w3.org/2000/svg" width="1.928ex" height="1.545ex" role="img" focusable="false" viewbox="0 -683 852 683"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D44B" d="M42 0H40Q26 0 26 11Q26 15 29 27Q33 41 36 43T55 46Q141 49 190 98Q200 108 306 224T411 342Q302 620 297 625Q288 636 234 637H206Q200 643 200 645T202 664Q206 677 212 683H226Q260 681 347 681Q380 681 408 681T453 682T473 682Q490 682 490 671Q490 670 488 658Q484 643 481 640T465 637Q434 634 411 620L488 426L541 485Q646 598 646 610Q646 628 622 635Q617 635 609 637Q594 637 594 648Q594 650 596 664Q600 677 606 683H618Q619 683 643 683T697 681T738 680Q828 680 837 683H845Q852 676 852 672Q850 647 840 637H824Q790 636 763 628T722 611T698 593L687 584Q687 585 592 480L505 384Q505 383 536 304T601 142T638 56Q648 47 699 46Q734 46 734 37Q734 35 732 23Q728 7 725 4T711 1Q708 1 678 1T589 2Q528 2 496 2T461 1Q444 1 444 10Q444 11 446 25Q448 35 450 39T455 44T464 46T480 47T506 54Q523 62 523 64Q522 64 476 181L429 299Q241 95 236 84Q232 76 232 72Q232 53 261 47Q262 47 267 47T273 46Q276 46 277 46T280 45T283 42T284 35Q284 26 282 19Q279 6 276 4T261 1Q258 1 243 1T201 2T142 2Q64 2 42 0Z"/></g></g></g></svg></mjx-container></span>：輸入資料向量 * <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.05ex;" xmlns="http://www.w3.org/2000/svg" width="2.371ex" height="1.595ex" role="img" focusable="false" viewbox="0 -683 1048 705"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D44A" d="M436 683Q450 683 486 682T553 680Q604 680 638 681T677 682Q695 682 695 674Q695 670 692 659Q687 641 683 639T661 637Q636 636 621 632T600 624T597 615Q597 603 613 377T629 138L631 141Q633 144 637 151T649 170T666 200T690 241T720 295T759 362Q863 546 877 572T892 604Q892 619 873 628T831 637Q817 637 817 647Q817 650 819 660Q823 676 825 679T839 682Q842 682 856 682T895 682T949 681Q1015 681 1034 683Q1048 683 1048 672Q1048 666 1045 655T1038 640T1028 637Q1006 637 988 631T958 617T939 600T927 584L923 578L754 282Q586 -14 585 -15Q579 -22 561 -22Q546 -22 542 -17Q539 -14 523 229T506 480L494 462Q472 425 366 239Q222 -13 220 -15T215 -19Q210 -22 197 -22Q178 -22 176 -15Q176 -12 154 304T131 622Q129 631 121 633T82 637H58Q51 644 51 648Q52 671 64 683H76Q118 680 176 680Q301 680 313 683H323Q329 677 329 674T327 656Q322 641 318 637H297Q236 634 232 620Q262 160 266 136L501 550L499 587Q496 629 489 632Q483 636 447 637Q428 637 422 639T416 648Q416 650 418 660Q419 664 420 669T421 676T424 680T428 682T436 683Z"/></g></g></g></svg></mjx-container></span>：權重矩陣（Weights） * <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: 0;" xmlns="http://www.w3.org/2000/svg" width="1.717ex" height="1.545ex" role="img" focusable="false" viewbox="0 -683 759 683"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D435" d="M231 637Q204 637 199 638T194 649Q194 676 205 682Q206 683 335 683Q594 683 608 681Q671 671 713 636T756 544Q756 480 698 429T565 360L555 357Q619 348 660 311T702 219Q702 146 630 78T453 1Q446 0 242 0Q42 0 39 2Q35 5 35 10Q35 17 37 24Q42 43 47 45Q51 46 62 46H68Q95 46 128 49Q142 52 147 61Q150 65 219 339T288 628Q288 635 231 637ZM649 544Q649 574 634 600T585 634Q578 636 493 637Q473 637 451 637T416 636H403Q388 635 384 626Q382 622 352 506Q352 503 351 500L320 374H401Q482 374 494 376Q554 386 601 434T649 544ZM595 229Q595 273 572 302T512 336Q506 337 429 337Q311 337 310 336Q310 334 293 263T258 122L240 52Q240 48 252 48T333 46Q422 46 429 47Q491 54 543 105T595 229Z"/></g></g></g></svg></mjx-container></span>：偏差項（Bias） * <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: 0;" xmlns="http://www.w3.org/2000/svg" width="1.726ex" height="1.545ex" role="img" focusable="false" viewbox="0 -683 763 683"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D44C" d="M66 637Q54 637 49 637T39 638T32 641T30 647T33 664T42 682Q44 683 56 683Q104 680 165 680Q288 680 306 683H316Q322 677 322 674T320 656Q316 643 310 637H298Q242 637 242 624Q242 619 292 477T343 333L346 336Q350 340 358 349T379 373T411 410T454 461Q546 568 561 587T577 618Q577 634 545 637Q528 637 528 647Q528 649 530 661Q533 676 535 679T549 683Q551 683 578 682T657 680Q684 680 713 681T746 682Q763 682 763 673Q763 669 760 657T755 643Q753 637 734 637Q662 632 617 587Q608 578 477 424L348 273L322 169Q295 62 295 57Q295 46 363 46Q379 46 384 45T390 35Q390 33 388 23Q384 6 382 4T366 1Q361 1 324 1T232 2Q170 2 138 2T102 1Q84 1 84 9Q84 14 87 24Q88 27 89 30T90 35T91 39T93 42T96 44T101 45T107 45T116 46T129 46Q168 47 180 50T198 63Q201 68 227 171L252 274L129 623Q128 624 127 625T125 627T122 629T118 631T113 633T105 634T96 635T83 636T66 637Z"/></g></g></g></svg></mjx-container></span>：輸出結果</p>
+<p>傳統 CPU 計算 <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.05ex;" xmlns="http://www.w3.org/2000/svg" width="5.933ex" height="1.595ex" role="img" focusable="false" viewbox="0 -683 2622.4 705"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D44A" d="M436 683Q450 683 486 682T553 680Q604 680 638 681T677 682Q695 682 695 674Q695 670 692 659Q687 641 683 639T661 637Q636 636 621 632T600 624T597 615Q597 603 613 377T629 138L631 141Q633 144 637 151T649 170T666 200T690 241T720 295T759 362Q863 546 877 572T892 604Q892 619 873 628T831 637Q817 637 817 647Q817 650 819 660Q823 676 825 679T839 682Q842 682 856 682T895 682T949 681Q1015 681 1034 683Q1048 683 1048 672Q1048 666 1045 655T1038 640T1028 637Q1006 637 988 631T958 617T939 600T927 584L923 578L754 282Q586 -14 585 -15Q579 -22 561 -22Q546 -22 542 -17Q539 -14 523 229T506 480L494 462Q472 425 366 239Q222 -13 220 -15T215 -19Q210 -22 197 -22Q178 -22 176 -15Q176 -12 154 304T131 622Q129 631 121 633T82 637H58Q51 644 51 648Q52 671 64 683H76Q118 680 176 680Q301 680 313 683H323Q329 677 329 674T327 656Q322 641 318 637H297Q236 634 232 620Q262 160 266 136L501 550L499 587Q496 629 489 632Q483 636 447 637Q428 637 422 639T416 648Q416 650 418 660Q419 664 420 669T421 676T424 680T428 682T436 683Z"/></g><g data-mml-node="mo" transform="translate(1270.2,0)"><path data-c="22C5" d="M78 250Q78 274 95 292T138 310Q162 310 180 294T199 251Q199 226 182 208T139 190T96 207T78 250Z"/></g><g data-mml-node="mi" transform="translate(1770.4,0)"><path data-c="1D44B" d="M42 0H40Q26 0 26 11Q26 15 29 27Q33 41 36 43T55 46Q141 49 190 98Q200 108 306 224T411 342Q302 620 297 625Q288 636 234 637H206Q200 643 200 645T202 664Q206 677 212 683H226Q260 681 347 681Q380 681 408 681T453 682T473 682Q490 682 490 671Q490 670 488 658Q484 643 481 640T465 637Q434 634 411 620L488 426L541 485Q646 598 646 610Q646 628 622 635Q617 635 609 637Q594 637 594 648Q594 650 596 664Q600 677 606 683H618Q619 683 643 683T697 681T738 680Q828 680 837 683H845Q852 676 852 672Q850 647 840 637H824Q790 636 763 628T722 611T698 593L687 584Q687 585 592 480L505 384Q505 383 536 304T601 142T638 56Q648 47 699 46Q734 46 734 37Q734 35 732 23Q728 7 725 4T711 1Q708 1 678 1T589 2Q528 2 496 2T461 1Q444 1 444 10Q444 11 446 25Q448 35 450 39T455 44T464 46T480 47T506 54Q523 62 523 64Q522 64 476 181L429 299Q241 95 236 84Q232 76 232 72Q232 53 261 47Q262 47 267 47T273 46Q276 46 277 46T280 45T283 42T284 35Q284 26 282 19Q279 6 276 4T261 1Q258 1 243 1T201 2T142 2Q64 2 42 0Z"/></g></g></g></svg></mjx-container></span>
+時需多次讀寫記憶體並逐條執行指令；而 <strong>NPU
+內建龐大的並行乘加器陣列（MAC
+Units）</strong>，能在單一時脈週期內同時完成成千上萬次 <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.186ex;" xmlns="http://www.w3.org/2000/svg" width="8.678ex" height="1.756ex" role="img" focusable="false" viewbox="0 -694 3835.9 776"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D44E" d="M33 157Q33 258 109 349T280 441Q331 441 370 392Q386 422 416 422Q429 422 439 414T449 394Q449 381 412 234T374 68Q374 43 381 35T402 26Q411 27 422 35Q443 55 463 131Q469 151 473 152Q475 153 483 153H487Q506 153 506 144Q506 138 501 117T481 63T449 13Q436 0 417 -8Q409 -10 393 -10Q359 -10 336 5T306 36L300 51Q299 52 296 50Q294 48 292 46Q233 -10 172 -10Q117 -10 75 30T33 157ZM351 328Q351 334 346 350T323 385T277 405Q242 405 210 374T160 293Q131 214 119 129Q119 126 119 118T118 106Q118 61 136 44T179 26Q217 26 254 59T298 110Q300 114 325 217T351 328Z"/></g><g data-mml-node="mo" transform="translate(751.2,0)"><path data-c="D7" d="M630 29Q630 9 609 9Q604 9 587 25T493 118L389 222L284 117Q178 13 175 11Q171 9 168 9Q160 9 154 15T147 29Q147 36 161 51T255 146L359 250L255 354Q174 435 161 449T147 471Q147 480 153 485T168 490Q173 490 175 489Q178 487 284 383L389 278L493 382Q570 459 587 475T609 491Q630 491 630 471Q630 464 620 453T522 355L418 250L522 145Q606 61 618 48T630 29Z"/></g><g data-mml-node="mi" transform="translate(1751.4,0)"><path data-c="1D44F" d="M73 647Q73 657 77 670T89 683Q90 683 161 688T234 694Q246 694 246 685T212 542Q204 508 195 472T180 418L176 399Q176 396 182 402Q231 442 283 442Q345 442 383 396T422 280Q422 169 343 79T173 -11Q123 -11 82 27T40 150V159Q40 180 48 217T97 414Q147 611 147 623T109 637Q104 637 101 637H96Q86 637 83 637T76 640T73 647ZM336 325V331Q336 405 275 405Q258 405 240 397T207 376T181 352T163 330L157 322L136 236Q114 150 114 114Q114 66 138 42Q154 26 178 26Q211 26 245 58Q270 81 285 114T318 219Q336 291 336 325Z"/></g><g data-mml-node="mo" transform="translate(2402.7,0)"><path data-c="2B" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z"/></g><g data-mml-node="mi" transform="translate(3402.9,0)"><path data-c="1D450" d="M34 159Q34 268 120 355T306 442Q362 442 394 418T427 355Q427 326 408 306T360 285Q341 285 330 295T319 325T330 359T352 380T366 386H367Q367 388 361 392T340 400T306 404Q276 404 249 390Q228 381 206 359Q162 315 142 235T121 119Q121 73 147 50Q169 26 205 26H209Q321 26 394 111Q403 121 406 121Q410 121 419 112T429 98T420 83T391 55T346 25T282 0T202 -11Q127 -11 81 37T34 159Z"/></g></g></g></svg></mjx-container></span>
+運算，大幅壓低推論延遲。</p>
+<hr>
+<h2 id="三npu-在三大應用場景的角色">三、NPU 在三大應用場景的角色</h2>
+<h3 id="ai-pcai-電腦">1. AI PC（AI 電腦）</h3>
+<p>微軟定義的 Copilot+ PC 要求配備算力達 <strong>40 TOPS</strong> 以上的
+NPU： * <strong>常見用途</strong>：離線執行本機 AI
+助理、視訊會議即時去背、背景模糊、眼神接觸修正與語音降噪。 *
+<strong>代表平台</strong>：Intel Core Ultra（Meteor Lake / Lunar Lake /
+Arrow Lake）、AMD Ryzen AI、Qualcomm Snapdragon X Elite、Apple M
+系列晶片（Neural Engine）。</p>
+<h3 id="physical-ai實體-ai">2. Physical AI（實體 AI）</h3>
+<p>在機器人與自駕車等邊緣裝置中，NPU 扮演即時決策大腦： *
+<strong>低延遲即時性</strong>：偵測障礙物與路徑規劃需在毫秒級完成反應。
+*
+<strong>離線可靠性</strong>：工廠機器人與載具無法依賴不穩定的雲端連線，必須在本地完成推論。</p>
+<h3 id="智慧型手機">3. 智慧型手機</h3>
 <ul>
-<li><strong>TOPS (Trillion Operations Per Second)：</strong> 這是衡量
-NPU 效能的最常見單位。代表每秒能進行多少兆次運算。
-<ul>
-<li><em>例如：Snapdragon X Elite 的 NPU 算力約為 45 TOPS。</em></li>
-</ul></li>
-<li><strong>INT8 / FP16：</strong> NPU 支援的資料精度。
-<ul>
-<li><strong>INT8 (8-bit 整數)：</strong>
-精度較低但速度極快，省電，適合手機端的 AI 推論。</li>
-<li><strong>FP16 (16-bit 浮點數)：</strong>
-精度較高，適合需要準確度的運算。</li>
-</ul></li>
-<li><strong>異質運算 (Heterogeneous Computing)：</strong> 現代系統會協調
-CPU、GPU 和 NPU。
-<ul>
-<li><em>CPU 負責啟動程式 <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.025ex;" xmlns="http://www.w3.org/2000/svg" width="2.262ex" height="1.181ex" role="img" focusable="false" viewbox="0 -511 1000 522"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mo"><path data-c="2192" d="M56 237T56 250T70 270H835Q719 357 692 493Q692 494 692 496T691 499Q691 511 708 511H711Q720 511 723 510T729 506T732 497T735 481T743 456Q765 389 816 336T935 261Q944 258 944 250Q944 244 939 241T915 231T877 212Q836 186 806 152T761 85T740 35T732 4Q730 -6 727 -8T711 -11Q691 -11 691 0Q691 7 696 25Q728 151 835 230H70Q56 237 56 250Z"/></g></g></g></svg></mjx-container></span> GPU 負責大型訓練或高負載渲染
-<span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.025ex;" xmlns="http://www.w3.org/2000/svg" width="2.262ex" height="1.181ex" role="img" focusable="false" viewbox="0 -511 1000 522"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mo"><path data-c="2192" d="M56 237T56 250T70 270H835Q719 357 692 493Q692 494 692 496T691 499Q691 511 708 511H711Q720 511 723 510T729 506T732 497T735 481T743 456Q765 389 816 336T935 261Q944 258 944 250Q944 244 939 241T915 231T877 212Q836 186 806 152T761 85T740 35T732 4Q730 -6 727 -8T711 -11Q691 -11 691 0Q691 7 696 25Q728 151 835 230H70Q56 237 56 250Z"/></g></g></g></svg></mjx-container></span> NPU 負責持續性的背景 AI
-任務（如視訊會議眼神接觸修正）。</em></li>
-</ul></li>
+<li><strong>常見用途</strong>：臉部辨識解鎖（Face
+ID）、計算攝影與夜景增強、離線即時翻譯與語音喚醒。</li>
 </ul>
-<h2 id="總結處理器三足鼎立的時代">總結：處理器三足鼎立的時代</h2>
-<p>計算機架構已經從過去的 CPU 獨大，演變為 <strong>CPU + GPU +
-NPU</strong> 的黃金三角：</p>
+<hr>
+<h2 id="四常見-npu-術語與處理器定位比較">四、常見 NPU
+術語與處理器定位比較</h2>
+<h3 id="關鍵術語">關鍵術語</h3>
+<ul>
+<li><strong>TOPS（Trillion Operations Per Second）</strong>：衡量 NPU
+算力的常用單位，代表每秒可執行多少兆次運算（例如 Snapdragon X Elite 的
+NPU 約為 45 TOPS）。</li>
+<li><strong>INT8 / FP16</strong>：NPU 常見的運算精度。
+<ul>
+<li><strong>INT8（8-bit
+整數）</strong>：速度最快、最省電，是終端推論主流。</li>
+<li><strong>FP16（16-bit
+浮點數）</strong>：保留較高精度，適合對數值敏感的模型。</li>
+</ul></li>
+<li><strong>異質運算（Heterogeneous Computing）</strong>：由系統動態協調
+CPU、GPU 與 NPU 分工——CPU 負責排程與控制 → GPU 負責高負載渲染或大型運算
+→ NPU 負責持續性的背景 AI 推論。</li>
+</ul>
+<h3 id="cpugpu-與-npu-角色總覽">CPU、GPU 與 NPU 角色總覽</h3>
 <table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
 <thead>
 <tr>
 <th style="text-align: left;">處理器</th>
 <th style="text-align: left;">專長</th>
-<th style="text-align: left;">AI 角色</th>
+<th style="text-align: left;">AI 角色定位</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align: left;"><strong>CPU</strong></td>
-<td style="text-align: left;">邏輯、控制、序列任務</td>
-<td style="text-align: left;">總指揮，處理小量或複雜邏輯的 AI</td>
+<td style="text-align: left;">邏輯判斷、控制、序列任務</td>
+<td style="text-align: left;">系統總指揮，處理小規模或複雜控制邏輯</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>GPU</strong></td>
-<td style="text-align: left;">大規模並行、浮點運算</td>
-<td style="text-align: left;">AI 模型「訓練 (Training)」的主力</td>
+<td style="text-align: left;">大規模並行、高精度浮點運算</td>
+<td style="text-align: left;">AI
+模型「訓練（Training）」與大型推論主力</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>NPU</strong></td>
-<td style="text-align: left;">矩陣運算、低功耗</td>
-<td style="text-align: left;">AI 模型「推論 (Inference)」的最佳選擇</td>
+<td style="text-align: left;">矩陣乘加運算、極致能效比</td>
+<td style="text-align: left;">終端裝置「推論（Inference）」的最佳選擇</td>
 </tr>
 </tbody>
 </table>
-<p>隨著 Physical AI 和生成式 AI 進入終端裝置，NPU 將像當年的 GPU
-一樣，成為所有電子產品的標準配備。</p>
-<h2 id="common-system">Common System</h2>
-<h3 id="desktop">Desktop:</h3>
-<h4 id="cpu">CPU</h4>
-<p>Intel NPU Core Ultra 7 265KF（Meteor/Lunar Lake）</p>
-<h3 id="os">OS</h3>
-<p>Windows Linux (Ubuntu 24.03.3 LTS) ### Software Framework OpenVINO™,
-WindowsML, DirectML, ONNX RT, WebNN ### General Process
-通用流程（不管哪家 NPU 都差不多）：<br>
-1. 先選模型與框架（如 PyTorch 或
-TensorFlow），將模型匯出成部署格式（常見為 ONNX 或 TFLite）， 2.
-接著進行 NPU 友善化處理——優先做 INT8 量化（多數 NPU
-推論以低精度為主），並避免或替換 NPU 不支援的算子以免被 fallback 到
-CPU/GPU； 3. 然後使用對應的 runtime 啟用 NPU 後端（ONNX Runtime 使用
-Execution Provider、TFLite 使用 Delegate，或依廠商提供的 SDK 如
-RKNN、Hailo、EdgeTPU 等進行編譯與部署）， 4. 最後驗證是否真的在 NPU
-上運行（檢查 runtime log 看哪些節點/算子被 offload，並比對 CPU 與 NPU 的
-latency）。</p>
-<h3 id="mobile">Mobile</h3>
-<h4 id="android">Android</h4>
+<hr>
+<h2 id="五跨平台-npu-開發與部署實務流程">五、跨平台 NPU
+開發與部署實務流程</h2>
+<h3 id="通用四步驟適用多數-npu-平台">通用四步驟（適用多數 NPU
+平台）</h3>
 <ol type="1">
-<li>Galaxy S25 Ultra</li>
-<li>Open Development Mode
-https://www.samsung.com/uk/support/mobile-devices/how-do-i-turn-on-the-developer-options-menu-on-my-samsung-galaxy-device/</li>
-<li>Process 在 Galaxy S25 Ultra 上做 NPU
-開發的通用實務流程是：先用設定頁或 adb（例如
-<code>adb shell getprop ro.board.platform</code> 等）確認手機 SoC
-與系統版本，接著準備 Android Studio（含 SDK/NDK）與
-adb、開啟手機的開發者選項與 USB
-偵錯，然後選擇推論堆疊—最容易跨平台的是走 Android NNAPI（通常透過
-TensorFlow Lite 的 NNAPI Delegate 讓系統自動把可支援算子下放到
-NPU），若需要更極致效能或特殊算子支援再改用 SoC/廠商專屬
-SDK（例如對應平台的工具鏈與 runtime）；模型端先在 PyTorch/TF
-訓練或取得模型後匯出成部署格式（常見 ONNX 或直接轉 TFLite），再做 NPU
-友善化與最佳化（優先 INT8 量化並用代表性資料校正、盡量使用 NPU
-支援的算子與資料格式、避免不支援算子以免 fallback 到 CPU/GPU、必要時做
-op fusion/graph 優化與輸入尺寸調整），在 App 端用對應 runtime
-啟用硬體後端（TFLite 加 NNAPI Delegate，或 ONNX Runtime 使用 Execution
-Provider，或改走廠商 runtime），最後用 runtime
-log/除錯訊息確認哪些節點真的被 offload 到 NPU，並以 A/B 測試比較 CPU vs
-NPU 的 latency、throughput 與功耗（可搭配 Android Studio
-Profiler/Perfetto）來定位瓶頸與迭代優化。</li>
+<li><strong>匯出標準格式</strong>：從 PyTorch 或 TensorFlow
+訓練好模型後，匯出為部署格式（常見為 ONNX 或 TFLite）。</li>
+<li><strong>NPU 友善化與量化</strong>：優先進行 INT8
+量化並使用代表性資料集校正；檢查並替換 NPU 不支援的算子，避免退回
+CPU/GPU。</li>
+<li><strong>掛載對應 Runtime 後端</strong>：透過 ONNX Runtime（Execution
+Provider）、TFLite（Delegate），或廠商專用 SDK（如
+OpenVINO、RKNN、Hailo、EdgeTPU）完成編譯與載入。</li>
+<li><strong>驗證 Offload 與效能基準</strong>：檢查 Runtime Log
+確認算子確實落在 NPU 執行，並比對 CPU 與 NPU
+的延遲（Latency）與功耗。</li>
 </ol>
-<h4 id="ios">IOS</h4>
+<hr>
+<h3 id="desktopwindows-linux">1. Desktop（Windows / Linux）</h3>
+<ul>
+<li><strong>參考硬體</strong>：Intel Core Ultra 7 265KF（Arrow
+Lake，內建 NPU）</li>
+<li><strong>作業系統</strong>：Windows / Linux（Ubuntu 24.04.3
+LTS）</li>
+<li><strong>常用推論框架</strong>：OpenVINO™、Windows ML、DirectML、ONNX
+Runtime、WebNN</li>
+</ul>
+<hr>
+<h3 id="mobileandroid以-galaxy-s25-ultra-為例">2. Mobile：Android（以
+Galaxy S25 Ultra 為例）</h3>
 <ol type="1">
-<li>iPhone 15</li>
-<li>Process 在 iPhone 15（使用 Apple Neural Engine, ANE）上做 NPU
-推論的通用流程是：先在開發機把模型從原始框架（PyTorch/TF/ONNX）用
-coremltools 轉成 Core ML
-格式（.mlmodel），並在轉換時做必要的優化與量化（常見為 float16 或 8‑bit
-靜態量化並用代表性資料做 calibration），注意避免或以 Core ML
-支援的方式改寫不支援的自訂算子，之後由 Xcode 編譯成 .mlmodelc
-以減少執行時開銷，將編譯後模型放入 app 資源並在程式中以
-MLModelConfiguration 設定 computeUnits = .all（或 .cpuAndGPU / .cpuOnly
-作比較）以啟用 ANE，使用自動生成的 model class 或 MLModel API
-進行同步／非同步推論與批次處理；驗證與剖析時用 Instruments（Time
-Profiler / Core ML instrument）、Xcode Console 與 A/B 測試（切換
-computeUnits）來比對 CPU/GPU/ANE latency
-與耗能，並檢查轉換或執行過程的相容性警告以確保沒有算子回落到
-CPU，若需更高效能可進一步在轉換階段做 operator fusion、調整資料
-layout（如 NHWC）、預熱模型（warm‑up）、以及重用記憶體與 batch
-策略；若你提供模型格式與類型（影像分類/物件檢測/語音/文本）我可以產出具體
-coremltools 轉換命令、量化範例與可直接貼入 Xcode 的 Swift 範例程式碼。
-—</li>
+<li><strong>環境與裝置確認</strong>：<a target="_blank" rel="noopener" href="https://www.samsung.com/uk/support/mobile-devices/how-do-i-turn-on-the-developer-options-menu-on-my-samsung-galaxy-device/">開啟手機開發者模式與
+USB 偵錯</a>，安裝 Android Studio（含 SDK/NDK）與 <code>adb</code>，並以
+<code>adb shell getprop ro.board.platform</code> 確認裝置 SoC
+與系統版本。</li>
+<li><strong>模型轉換與最佳化</strong>：將 PyTorch/TensorFlow 模型轉為
+ONNX 或 TFLite，進行 INT8 量化（搭配代表性資料校正）、算子融合（Op
+Fusion）與輸入尺寸調整，避開 NPU 不支援的算子。</li>
+<li><strong>選擇推論後端</strong>：
+<ul>
+<li><strong>跨平台優先</strong>：使用 TensorFlow Lite 搭配 <strong>NNAPI
+Delegate</strong>（或 ONNX Runtime 的 NNAPI Execution
+Provider），由系統自動將支援的算子下放到 NPU。</li>
+<li><strong>極致效能／特殊算子</strong>：改用 SoC 廠商專屬 SDK 與
+Runtime（如 Qualcomm QNN）。</li>
+</ul></li>
+<li><strong>驗證與效能剖析</strong>：透過 Runtime Log 確認節點是否成功
+Offload 至 NPU，並搭配 Android Studio Profiler / Perfetto 進行 CPU
+vs. NPU 的 A/B 測試，比對延遲、吞吐量與功耗。</li>
 </ol>
+<hr>
+<h3 id="mobileios以-iphone-15-apple-neural-engine-為例">3.
+Mobile：iOS（以 iPhone 15 / Apple Neural Engine 為例）</h3>
+<ol type="1">
+<li><strong>轉換為 Core ML 格式</strong>：在開發機使用
+<code>coremltools</code> 將 PyTorch/TF/ONNX 模型轉為 Core ML
+格式（<code>.mlmodel</code> / <code>.mlpackage</code>），並於轉換時進行
+FP16 或 8-bit 靜態量化（搭配校正資料），改寫 Core ML
+不支援的自訂算子。</li>
+<li><strong>編譯與設定運算單元</strong>：由 Xcode 編譯為
+<code>.mlmodelc</code> 降低執行開銷，於 App 中透過
+<code>MLModelConfiguration</code> 設定 <code>computeUnits = .all</code>
+啟用 ANE（亦可切換 <code>.cpuAndGPU</code> 或 <code>.cpuOnly</code>
+作為效能對照組）。</li>
+<li><strong>整合推論與最佳化</strong>：透過自動產生的 Model Class 或
+<code>MLModel</code> API
+執行同步／非同步推論；若需進一步壓低延遲，可搭配模型預熱（Warm-up）、記憶體重用與調整資料
+Layout（如 NHWC）。</li>
+<li><strong>驗證與效能剖析</strong>：使用 Xcode
+<strong>Instruments</strong>（Time Profiler 與 Core ML
+Instrument）檢查是否有算子因相容性回落至 CPU，並實測 CPU / GPU / ANE
+的延遲與耗能差異。</li>
+</ol>
+<hr>
 <h2 id="reference">Reference</h2>
 <ol type="1">
 <li>Wang, J., Liao, C., Li, D., Zhao, Z., Chen, J., &amp; Yang, K.
 (2025). An Efficient Large Kernel Convolution Network Designed for
-Neural Processing Unit. Engineering Applications of Artificial
-Intelligence, 142, 109887.</li>
+Neural Processing Unit. <em>Engineering Applications of Artificial
+Intelligence</em>, 142, 109887.</li>
 </ol>
 
     </div>
@@ -589,18 +636,26 @@ Intelligence, 142, 109887.</li>
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Edge-AI/" rel="tag"># Edge AI</a>
+              <a href="/tags/NPU/" rel="tag"># NPU</a>
+              <a href="/tags/AI-PC/" rel="tag"># AI PC</a>
+              <a href="/tags/Physical-AI/" rel="tag"># Physical AI</a>
+              <a href="/tags/ONNX-Runtime/" rel="tag"># ONNX Runtime</a>
+              <a href="/tags/Core-ML/" rel="tag"># Core ML</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2025/08/08/2025/August/Image-Pixel-to-Physical-Size-Conversion/" rel="prev" title="Image Pixel to Physical Size Conversion">
-                  <i class="fa fa-angle-left"></i> Image Pixel to Physical Size Conversion
+                <a href="/2025/08/08/2025/August/Image-Pixel-to-Physical-Size-Conversion/" rel="prev" title="影像像素與實際物理尺寸換算（Pixel-to-Physical Size Conversion）">
+                  <i class="fa fa-angle-left"></i> 影像像素與實際物理尺寸換算（Pixel-to-Physical Size Conversion）
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2025/12/29/2025/December/Latex-installation/" rel="next" title="Latex installation">
-                  Latex installation <i class="fa fa-angle-right"></i>
+                <a href="/2025/12/29/2025/December/Latex-installation/" rel="next" title="LaTeX 環境建置與本地編譯排錯指南（解決 stfloats.sty 缺失）">
+                  LaTeX 環境建置與本地編譯排錯指南（解決 stfloats.sty 缺失） <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -632,13 +687,13 @@ Intelligence, 142, 109887.</li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

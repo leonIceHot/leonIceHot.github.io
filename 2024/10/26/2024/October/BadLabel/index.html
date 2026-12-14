@@ -21,26 +21,31 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="標籤雜訊學習（Label-Noise Learning, LNL） 旨在處理含有雜訊標籤的訓練數據，進而提升模型的泛化能力。為了實現更具實用性的 LNL 演算法，研究者已提出多種標籤雜訊類型，從類別條件雜訊到實例依賴雜訊皆有探討。在本研究中提出了一種全新的標籤雜訊類型，稱為 BadLabel。這種雜訊類型可以顯著降低現有 LNL 演算法的性能。">
+    <meta name="description" content="在真實世界的機器學習專案中，訓練資料幾乎不可能完全乾淨，標註錯誤（Label Noise）往往會讓深度神經網路「死記硬背」錯誤樣本，嚴重破壞模型的泛化能力。雖然學界已提出許多標籤雜訊學習（Label-Noise Learning, LNL）演算法，但在 TPAMI 2024 論文《BadLabel》中，作者揭示了一個令人警醒的事實：現有的 LNL 方法在面對精心設計的對抗式標籤雜訊時其實非">
 <meta property="og:type" content="article">
-<meta property="og:title" content="BadLabel">
+<meta property="og:title" content="BadLabel 論文筆記：從對抗視角評估與強化標籤雜訊學習（Label-Noise Learning）">
 <meta property="og:url" content="https://leonicehot.github.io/2024/10/26/2024/October/BadLabel/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="標籤雜訊學習（Label-Noise Learning, LNL） 旨在處理含有雜訊標籤的訓練數據，進而提升模型的泛化能力。為了實現更具實用性的 LNL 演算法，研究者已提出多種標籤雜訊類型，從類別條件雜訊到實例依賴雜訊皆有探討。在本研究中提出了一種全新的標籤雜訊類型，稱為 BadLabel。這種雜訊類型可以顯著降低現有 LNL 演算法的性能。">
+<meta property="og:description" content="在真實世界的機器學習專案中，訓練資料幾乎不可能完全乾淨，標註錯誤（Label Noise）往往會讓深度神經網路「死記硬背」錯誤樣本，嚴重破壞模型的泛化能力。雖然學界已提出許多標籤雜訊學習（Label-Noise Learning, LNL）演算法，但在 TPAMI 2024 論文《BadLabel》中，作者揭示了一個令人警醒的事實：現有的 LNL 方法在面對精心設計的對抗式標籤雜訊時其實非">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2024-10-26T01:13:46.000Z">
-<meta property="article:modified_time" content="2024-12-28T15:27:26.154Z">
+<meta property="article:modified_time" content="2026-12-14T04:36:53.265Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="Deep Learning">
+<meta property="article:tag" content="Paper Notes">
+<meta property="article:tag" content="Label-Noise Learning">
+<meta property="article:tag" content="BadLabel">
+<meta property="article:tag" content="Adversarial Attack">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2024/10/26/2024/October/BadLabel/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2024/10/26/2024/October/BadLabel/","path":"2024/10/26/2024/October/BadLabel/","title":"BadLabel"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2024/10/26/2024/October/BadLabel/","path":"2024/10/26/2024/October/BadLabel/","title":"BadLabel 論文筆記：從對抗視角評估與強化標籤雜訊學習（Label-Noise Learning）"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>BadLabel | 利醬の休憩房</title>
+<title>BadLabel 論文筆記：從對抗視角評估與強化標籤雜訊學習（Label-Noise Learning） | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -146,8 +151,11 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#experiment"><span class="nav-number">1.</span> <span class="nav-text">Experiment</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#experiment-i-badlabel"><span class="nav-number">1.1.</span> <span class="nav-text">Experiment I BadLabel</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#experiment-ii"><span class="nav-number">1.2.</span> <span class="nav-text">Experiment II</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#lnl%E7%9A%84%E5%B8%B8%E8%A6%8B%E9%A1%9E%E5%9E%8B"><span class="nav-number">2.</span> <span class="nav-text">LNL的常見類型</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#conventional-synthetic-label-noises"><span class="nav-number">3.</span> <span class="nav-text">conventional synthetic
-label noises</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#reference"><span class="nav-number">4.</span> <span class="nav-text">Reference</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E7%82%BA%E4%BB%80%E9%BA%BC%E7%8F%BE%E6%9C%89-lnl-%E6%BC%94%E7%AE%97%E6%B3%95%E6%9C%83%E8%A2%AB-badlabel-%E6%93%8A%E6%BD%B0"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：為什麼現有
+LNL 演算法會被 BadLabel 擊潰？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E8%AB%96%E6%96%87%E6%A0%B8%E5%BF%83%E6%91%98%E8%A6%81"><span class="nav-number">2.</span> <span class="nav-text">二、論文核心摘要</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E5%AF%A6%E9%A9%97%E8%A8%AD%E5%AE%9A%E6%95%B4%E7%90%86"><span class="nav-number">3.</span> <span class="nav-text">三、實驗設定整理</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#experiment-i%E5%BB%BA%E6%A7%8B-badlabelalgorithms-i-crafting-the-badlabel"><span class="nav-number">3.1.</span> <span class="nav-text">1.
+Experiment I：建構 BadLabel（Algorithms I: Crafting the BadLabel）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#experiment-ii%E7%A9%A9%E5%81%A5%E8%A8%93%E7%B7%B4%E6%BC%94%E7%AE%97%E6%B3%95algorithms-ii"><span class="nav-number">3.2.</span> <span class="nav-text">2. Experiment
+II：穩健訓練演算法（Algorithms II）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E5%B8%B8%E8%A6%8B-lnl-%E6%BC%94%E7%AE%97%E6%B3%95%E8%84%88%E7%B5%A1%E6%95%B4%E7%90%86"><span class="nav-number">4.</span> <span class="nav-text">四、常見 LNL 演算法脈絡整理</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E8%A3%9C%E5%85%85%E5%90%8D%E8%A9%9E%E5%82%B3%E7%B5%B1%E5%90%88%E6%88%90%E6%A8%99%E7%B1%A4%E9%9B%9C%E8%A8%8Aconventional-synthetic-label-noises"><span class="nav-number">5.</span> <span class="nav-text">五、補充名詞：傳統合成標籤雜訊（Conventional
+Synthetic Label Noises）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E5%8F%83%E8%80%83%E8%B3%87%E6%96%99reference"><span class="nav-number">6.</span> <span class="nav-text">六、參考資料（Reference）</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -160,7 +168,7 @@ label noises</span></a></li><li class="nav-item nav-level-1"><a class="nav-link"
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -171,7 +179,7 @@ label noises</span></a></li><li class="nav-item nav-level-1"><a class="nav-link"
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -228,12 +236,12 @@ label noises</span></a></li><li class="nav-item nav-level-1"><a class="nav-link"
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="BadLabel | 利醬の休憩房">
+      <meta itemprop="name" content="BadLabel 論文筆記：從對抗視角評估與強化標籤雜訊學習（Label-Noise Learning） | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          BadLabel
+          BadLabel 論文筆記：從對抗視角評估與強化標籤雜訊學習（Label-Noise Learning）
         </h1>
 
         <div class="post-meta-container">
@@ -251,7 +259,7 @@ label noises</span></a></li><li class="nav-item nav-level-1"><a class="nav-link"
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2024-12-28 23:27:26" itemprop="dateModified" datetime="2024-12-28T23:27:26+08:00">2024-12-28</time>
+      <time title="修改時間：2026-12-14 12:36:53" itemprop="dateModified" datetime="2026-12-14T12:36:53+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -274,14 +282,14 @@ label noises</span></a></li><li class="nav-item nav-level-1"><a class="nav-link"
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>2.2k</span>
+      <span>2.9k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>4 分鐘</span>
+      <span>5 分鐘</span>
     </span>
 </div>
 
@@ -291,68 +299,136 @@ label noises</span></a></li><li class="nav-item nav-level-1"><a class="nav-link"
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>標籤雜訊學習（Label-Noise Learning, LNL）
-旨在處理含有雜訊標籤的訓練數據，進而提升模型的泛化能力。為了實現更具實用性的
-LNL
-演算法，研究者已提出多種標籤雜訊類型，從類別條件雜訊到實例依賴雜訊皆有探討。在本研究中提出了一種全新的標籤雜訊類型，稱為
-BadLabel。這種雜訊類型可以顯著降低現有 LNL 演算法的性能。 <span id="more"></span> #
-摘要 BadLabel
-基於對標準分類模型的標籤翻轉攻擊進行設計。具體而言，該方法選擇特定樣本並將其標籤翻轉為其他類別，使得干淨標籤和雜訊標籤的損失值變得難以區分。為應對
-BadLabel 所帶來的挑戰，我們提出了一種穩健的 LNL
-方法。此方法在每個訓練回合中以對抗方式擾動標籤，使得干淨標籤與噪聲標籤的損失值再次可區分。一旦選出一小部分（大多數為）干淨的標記數據後，我們即可應用半監督學習技術，以準確地訓練模型。</p>
-<p>實驗結果證明，現有的 LNL 演算法在面對新提出的 BadLabel
-雜訊類型時易受攻擊，作者提出的穩健 LNL
-方法能夠有效提高模型在各種標籤噪聲環境下的泛化性能。含有雜訊標籤的新數據集以及相關穩健
-LNL 演算法的源代碼已公開於 https://github.com/zjfheart/BadLabels。</p>
-<h1 id="experiment">Experiment</h1>
-<h2 id="experiment-i-badlabel">Experiment I BadLabel</h2>
-<p>Algorithms I Crafting the BadLabel - Backbone: - PreAct-ResNet18 -
-Loss Function: - cross-entropy - Optimizer: - SGD - momentun 0.9 -
-weight decay 0.0005 (5e-4) - Iteration T 120 - learning rate 0.1 -
-scheduler from 60 to 90 - Evaluation - DenseNet</p>
-<p>Dataset: - CIFAR10 - CIFAR100 - MNIST</p>
-<p>Noise Type: - Symmetric Noise - Asysmmetric Noise -
-Instance-Dependent Noise - Ours (BadLabel)</p>
-<h2 id="experiment-ii">Experiment II</h2>
-<p>Algorithms II Robust DivideMix</p>
-<h1 id="lnl的常見類型">LNL的常見類型</h1>
-<ul>
-<li>Negative LS: Understanding generalized label smoothing when learning
-with noisy labels
-<ul>
-<li>Reject</li>
-</ul></li>
-<li>[ICML2019] RoG: Robust inference via generative classifiers for
-handling noisy labels</li>
-<li>[ICML2019] AdaCorr: Error-bounded correction of noisy labels</li>
-<li>[ICML2020] Perr Loss: Peer loss functions: Learning from noisy
-labels without knowing noise rates</li>
-<li>[ECMLPKDD2023] PGDF: Sample prior guided robust model learning to
-suppress noisy labels</li>
-<li>[ICML2022] SOP: Robust training under label noise by
-over-parameterization</li>
-<li>[ICLR2020] DivideMix: Learning with Noisy Labels as Semi-supervised
-Learning</li>
-<li>[NeurIPS2020] ELR: Earlylearning regularization prevents
-memorization of noisy labels</li>
-<li>[NeurIPS2018] Co-Teaching: Co-teaching: Robust training of deep
-neural networks with extremely noisy labels</li>
-<li>[NeurIPS2019] T-Revision: Are anchor points really indispensable in
-label-noise learning?</li>
-<li>Bootstrapping：在模型訓練中結合預測標籤和真實標籤來更新模型，使其對雜訊更加健壯。</li>
-</ul>
-<h1 id="conventional-synthetic-label-noises">conventional synthetic
-label noises</h1>
-<p>傳統的合成標籤雜訊是指在資料集中刻意引入的標籤錯誤，主要用於研究目的，特別是評估機器學習模型在雜訊環境中的穩健性（抗噪性）。這些合成雜訊通常是可控且定義明確的，允許研究者系統性地研究雜訊對模型效能的影響，並測試處理雜訊的演算法。</p>
-<h1 id="reference">Reference</h1>
+    <div class="post-body" itemprop="articleBody"><p>在真實世界的機器學習專案中，訓練資料幾乎不可能完全乾淨，標註錯誤（Label
+Noise）往往會讓深度神經網路「死記硬背」錯誤樣本，嚴重破壞模型的泛化能力。雖然學界已提出許多標籤雜訊學習（Label-Noise
+Learning, LNL）演算法，但在 TPAMI 2024
+論文《BadLabel》中，作者揭示了一個令人警醒的事實：現有的 LNL
+方法在面對精心設計的對抗式標籤雜訊時其實非常脆弱。本文整理了該篇論文的核心概念、實驗設定與常見
+LNL 方法脈絡。</p>
+<span id="more"></span>
+<h2 id="一痛點分析為什麼現有-lnl-演算法會被-badlabel-擊潰">一、痛點分析：為什麼現有
+LNL 演算法會被 BadLabel 擊潰？</h2>
+<p>在標籤雜訊學習的研究與實務評估中，長期存在以下幾個關鍵痛點：</p>
 <ol type="1">
-<li><p>[TPAMI2024]-BadLabel: A Robust Perspective on Evaluating and
-Enhancing Label-Noise Learning
-https://ieeexplore.ieee.org/document/10404058</p></li>
-<li><p>Paper Benchmarks
-https://paperswithcode.com/task/learning-with-noisy-labels#benchmarks</p></li>
-<li><p>Paper Survey
-https://github.com/subeeshvasu/Awesome-Learning-with-Label-Noise</p></li>
+<li><strong>傳統合成雜訊過於理想化</strong>：過去常用的對稱雜訊（Symmetric
+Noise）、非對稱雜訊（Asymmetric
+Noise）或實例依賴雜訊（Instance-Dependent
+Noise），其標籤錯誤往往容易讓乾淨樣本與雜訊樣本在損失值（Loss）上呈現明顯區隔。</li>
+<li><strong>「小損失準則（Small-Loss Trick）」失效</strong>：多數主流
+LNL
+演算法依賴「乾淨樣本的損失值較小、雜訊樣本的損失值較大」這項假設來篩選樣本；一旦攻擊者刻意翻轉特定樣本的標籤，讓兩者的損失分佈重疊，既有篩選機制便會全面失靈。</li>
+<li><strong>缺乏針對最壞情況（Worst-Case）的穩健性評估</strong>：若只依賴隨機合成雜訊作為基準，容易高估
+LNL 演算法在真實惡意汙染或極端標註錯誤情境下的防禦能力。</li>
+</ol>
+<h2 id="二論文核心摘要">二、論文核心摘要</h2>
+<p><strong>BadLabel</strong>
+是一種基於標準分類模型<strong>標籤翻轉攻擊（Label-Flipping
+Attack）</strong>所設計的全新標籤雜訊類型：</p>
+<ul>
+<li><strong>攻擊機制</strong>：透過演算法刻意挑選特定樣本並將其標籤翻轉為其他類別，使乾淨標籤與雜訊標籤在訓練過程中的損失值（Loss）變得難以區分，從而顯著拉低現有
+LNL 演算法的效能。</li>
+<li><strong>防禦方法（Robust LNL）</strong>：為因應 BadLabel
+的挑戰，作者提出一種穩健的 LNL
+訓練框架。該方法在每個訓練回合中以<strong>對抗方式擾動標籤</strong>，重新拉開乾淨標籤與雜訊標籤之間的損失值差異；待成功篩選出一小部分高純度的乾淨標記資料後，再結合<strong>半監督學習（Semi-Supervised
+Learning）</strong>技術（如改進後的 Robust
+DivideMix）精準訓練模型。</li>
+<li><strong>實驗結論</strong>：現有 LNL 演算法在面對 BadLabel
+時極易受攻擊，而作者提出的穩健方法在各類標籤雜訊環境下皆能顯著提升模型泛化效能。</li>
+</ul>
+<p>論文公開之資料集與程式碼資源：<a target="_blank" rel="noopener" href="https://github.com/zjfheart/BadLabels">GitHub -
+zjfheart/BadLabels</a></p>
+<h2 id="三實驗設定整理">三、實驗設定整理</h2>
+<h3 id="experiment-i建構-badlabelalgorithms-i-crafting-the-badlabel">1.
+Experiment I：建構 BadLabel（Algorithms I: Crafting the BadLabel）</h3>
+<table>
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">項目</th>
+<th style="text-align: left;">設定內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Backbone</strong></td>
+<td style="text-align: left;">PreAct-ResNet18</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Loss Function</strong></td>
+<td style="text-align: left;">Cross-Entropy</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Optimizer</strong></td>
+<td style="text-align: left;">SGD（Momentum = <code>0.9</code>、Weight
+Decay = <code>5e-4</code>）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>訓練設定</strong></td>
+<td style="text-align: left;">Iteration <code>T = 120</code>、Learning
+Rate = <code>0.1</code>、Scheduler 區間 <code>60</code> 至
+<code>90</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Evaluation Model</strong></td>
+<td style="text-align: left;">DenseNet</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>資料集（Dataset）</strong></td>
+<td style="text-align: left;">CIFAR-10、CIFAR-100、MNIST</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>對比雜訊類型</strong></td>
+<td style="text-align: left;">Symmetric Noise、Asymmetric
+Noise、Instance-Dependent Noise、Ours (BadLabel)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="experiment-ii穩健訓練演算法algorithms-ii">2. Experiment
+II：穩健訓練演算法（Algorithms II）</h3>
+<ul>
+<li>核心方法：<strong>Robust
+DivideMix</strong>，結合對抗標籤擾動與半監督學習機制，在 BadLabel
+與傳統雜訊下進行防禦效能驗證。</li>
+</ul>
+<h2 id="四常見-lnl-演算法脈絡整理">四、常見 LNL 演算法脈絡整理</h2>
+<p>在閱讀 BadLabel 論文時，以下為相關領域中具代表性的 LNL 方法：</p>
+<ul>
+<li><strong>Negative LS</strong>：<em>Understanding generalized label
+smoothing when learning with noisy labels</em>（註：論文狀態
+Reject）</li>
+<li><strong>[NeurIPS 2018] Co-Teaching</strong>：<em>Co-teaching: Robust
+training of deep neural networks with extremely noisy labels</em></li>
+<li><strong>[ICML 2019] RoG</strong>：<em>Robust inference via
+generative classifiers for handling noisy labels</em></li>
+<li><strong>[ICML 2019] AdaCorr</strong>：<em>Error-bounded correction
+of noisy labels</em></li>
+<li><strong>[NeurIPS 2019] T-Revision</strong>：<em>Are anchor points
+really indispensable in label-noise learning?</em></li>
+<li><strong>[ICLR 2020] DivideMix</strong>：<em>Learning with Noisy
+Labels as Semi-supervised Learning</em></li>
+<li><strong>[ICML 2020] Peer Loss</strong>：<em>Peer loss functions:
+Learning from noisy labels without knowing noise rates</em></li>
+<li><strong>[NeurIPS 2020] ELR</strong>：<em>Early-learning
+regularization prevents memorization of noisy labels</em></li>
+<li><strong>[ICML 2022] SOP</strong>：<em>Robust training under label
+noise by over-parameterization</em></li>
+<li><strong>[ECML PKDD 2023] PGDF</strong>：<em>Sample prior guided
+robust model learning to suppress noisy labels</em></li>
+<li><strong>Bootstrapping</strong>：在訓練過程中結合模型預測標籤與原始標籤來更新參數，藉此提升對雜訊的容忍度。</li>
+</ul>
+<h2 id="五補充名詞傳統合成標籤雜訊conventional-synthetic-label-noises">五、補充名詞：傳統合成標籤雜訊（Conventional
+Synthetic Label Noises）</h2>
+<p>傳統的合成標籤雜訊是指在乾淨資料集中人為且可控地注入標籤錯誤，主要用於學術研究與基準測試，藉此系統性評估機器學習模型在不同雜訊比例與結構下的穩健性（抗噪能力）。相較之下，BadLabel
+則進一步從對抗攻擊的角度出發，補足了傳統合成雜訊在評估極端情況時的盲點。</p>
+<h2 id="六參考資料reference">六、參考資料（Reference）</h2>
+<ol type="1">
+<li>[TPAMI 2024] BadLabel: A Robust Perspective on Evaluating and
+Enhancing Label-Noise Learning：<a target="_blank" rel="noopener" href="https://ieeexplore.ieee.org/document/10404058" class="uri">https://ieeexplore.ieee.org/document/10404058</a></li>
+<li>Paper Benchmarks（Papers With Code）：<a target="_blank" rel="noopener" href="https://paperswithcode.com/task/learning-with-noisy-labels#benchmarks" class="uri">https://paperswithcode.com/task/learning-with-noisy-labels#benchmarks</a></li>
+<li>Paper Survey（Awesome Learning with Label Noise）：<a target="_blank" rel="noopener" href="https://github.com/subeeshvasu/Awesome-Learning-with-Label-Noise" class="uri">https://github.com/subeeshvasu/Awesome-Learning-with-Label-Noise</a></li>
 </ol>
 
     </div>
@@ -362,18 +438,25 @@ https://github.com/subeeshvasu/Awesome-Learning-with-Label-Noise</p></li>
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Deep-Learning/" rel="tag"># Deep Learning</a>
+              <a href="/tags/Paper-Notes/" rel="tag"># Paper Notes</a>
+              <a href="/tags/Label-Noise-Learning/" rel="tag"># Label-Noise Learning</a>
+              <a href="/tags/BadLabel/" rel="tag"># BadLabel</a>
+              <a href="/tags/Adversarial-Attack/" rel="tag"># Adversarial Attack</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2024/10/26/2024/October/Secure-Machine-Learning-System/" rel="prev" title="Secure Machine Learning System">
-                  <i class="fa fa-angle-left"></i> Secure Machine Learning System
+                <a href="/2024/10/26/2024/October/Secure-Machine-Learning-System/" rel="prev" title="安全的機器學習系統（Secure Machine Learning Systems）：五大威脅與八大防禦策略">
+                  <i class="fa fa-angle-left"></i> 安全的機器學習系統（Secure Machine Learning Systems）：五大威脅與八大防禦策略
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2024/10/26/2024/October/Challenges%20of%20Emerging%20Technologies/" rel="next" title="Challenges of Emerging Technologies">
-                  Challenges of Emerging Technologies <i class="fa fa-angle-right"></i>
+                <a href="/2024/10/26/2024/October/Challenges%20of%20Emerging%20Technologies/" rel="next" title="挑戰前瞻技術（Emerging Technologies）：從新手困境到終身學習的實戰指南">
+                  挑戰前瞻技術（Emerging Technologies）：從新手困境到終身學習的實戰指南 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -405,13 +488,13 @@ https://github.com/subeeshvasu/Awesome-Learning-with-Label-Noise</p></li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

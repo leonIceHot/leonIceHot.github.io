@@ -21,26 +21,32 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="背景 協助友人Linux 資料庫安裝，現場環境為Debian Linux 8， 當天並無SOP之東西，當場指令測試與系統安裝，並將測試結果寫成SOP，即時安裝部署。 此系統棘手部分為並非圖形介面，屬於文字介面， 此系統作為大專院校選課系統而使用，涵蓋整間資訊教室， 由於當年維護的人已經不幸離世，無留下任何資料，所以透過已知線索將環境建置起來。 安裝環境時，全程透過VMWare EXSI">
+    <meta name="description" content="本次協助友人為某大專院校的選課系統（涵蓋整間資訊教室）重建資料庫環境，現場主機為無圖形介面（純文字模式）的 Debian Linux 8。由於當年負責維護的人員已不幸離世且未留下任何交接文件，現場完全沒有 SOP 可循，只能透過既有線索邊測試指令、邊整理部署步驟。 全程透過 VMware ESXi 7.0 進行遠端連線與映像檔備份，耗時約 5 個多小時順利完成三大資料庫的基礎部署，後續">
 <meta property="og:type" content="article">
-<meta property="og:title" content="資訊系統部署">
+<meta property="og:title" content="資訊系統部署：Debian Linux 8 舊系統資料庫（MySQL、Oracle、Sybase）建置實戰">
 <meta property="og:url" content="https://leonicehot.github.io/2022/12/22/2022/December/%E8%B3%87%E8%A8%8A%E7%B3%BB%E7%B5%B1%E9%83%A8%E7%BD%B2/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="背景 協助友人Linux 資料庫安裝，現場環境為Debian Linux 8， 當天並無SOP之東西，當場指令測試與系統安裝，並將測試結果寫成SOP，即時安裝部署。 此系統棘手部分為並非圖形介面，屬於文字介面， 此系統作為大專院校選課系統而使用，涵蓋整間資訊教室， 由於當年維護的人已經不幸離世，無留下任何資料，所以透過已知線索將環境建置起來。 安裝環境時，全程透過VMWare EXSI">
+<meta property="og:description" content="本次協助友人為某大專院校的選課系統（涵蓋整間資訊教室）重建資料庫環境，現場主機為無圖形介面（純文字模式）的 Debian Linux 8。由於當年負責維護的人員已不幸離世且未留下任何交接文件，現場完全沒有 SOP 可循，只能透過既有線索邊測試指令、邊整理部署步驟。 全程透過 VMware ESXi 7.0 進行遠端連線與映像檔備份，耗時約 5 個多小時順利完成三大資料庫的基礎部署，後續">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2022-12-22T05:39:55.000Z">
-<meta property="article:modified_time" content="2024-12-11T10:57:35.124Z">
+<meta property="article:modified_time" content="2026-12-14T04:51:40.734Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="Linux">
+<meta property="article:tag" content="Debian">
+<meta property="article:tag" content="MySQL">
+<meta property="article:tag" content="Oracle">
+<meta property="article:tag" content="Sybase">
+<meta property="article:tag" content="系統部署">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2022/12/22/2022/December/%E8%B3%87%E8%A8%8A%E7%B3%BB%E7%B5%B1%E9%83%A8%E7%BD%B2/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2022/12/22/2022/December/%E8%B3%87%E8%A8%8A%E7%B3%BB%E7%B5%B1%E9%83%A8%E7%BD%B2/","path":"2022/12/22/2022/December/資訊系統部署/","title":"資訊系統部署"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2022/12/22/2022/December/%E8%B3%87%E8%A8%8A%E7%B3%BB%E7%B5%B1%E9%83%A8%E7%BD%B2/","path":"2022/12/22/2022/December/資訊系統部署/","title":"資訊系統部署：Debian Linux 8 舊系統資料庫（MySQL、Oracle、Sybase）建置實戰"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>資訊系統部署 | 利醬の休憩房</title>
+<title>資訊系統部署：Debian Linux 8 舊系統資料庫（MySQL、Oracle、Sybase）建置實戰 | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -146,7 +152,8 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E8%83%8C%E6%99%AF"><span class="nav-number">1.</span> <span class="nav-text">背景</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E8%B3%87%E6%96%99%E5%BA%AB%E5%AE%89%E8%A3%9D"><span class="nav-number">2.</span> <span class="nav-text">資料庫安裝</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#mysql"><span class="nav-number">2.1.</span> <span class="nav-text">mysql</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#oracle"><span class="nav-number">2.2.</span> <span class="nav-text">oracle</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#sybase"><span class="nav-number">2.3.</span> <span class="nav-text">sybase</span></a></li></ol></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E7%84%A1%E6%96%87%E4%BB%B6%E8%80%81%E8%88%8A-linux-%E7%B3%BB%E7%B5%B1%E9%87%8D%E5%BB%BA%E7%9A%84%E5%AF%A6%E6%88%B0%E9%9B%A3%E9%A1%8C"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：無文件老舊
+Linux 系統重建的實戰難題</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E8%B3%87%E6%96%99%E5%BA%AB%E5%AE%89%E8%A3%9D%E5%AF%A6%E4%BD%9C%E7%B4%80%E9%8C%84"><span class="nav-number">2.</span> <span class="nav-text">二、資料庫安裝實作紀錄</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#mysql-%E5%AE%89%E8%A3%9D"><span class="nav-number">2.1.</span> <span class="nav-text">1. MySQL 安裝</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#oracle-%E5%AE%89%E8%A3%9D"><span class="nav-number">2.2.</span> <span class="nav-text">2. Oracle 安裝</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#sybase-ase-%E5%AE%89%E8%A3%9D"><span class="nav-number">2.3.</span> <span class="nav-text">3. Sybase ASE 安裝</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E7%9B%B8%E9%97%9C%E5%AE%89%E8%A3%9D%E6%AA%94%E6%A1%88%E8%88%87%E5%8F%83%E8%80%83%E8%B3%87%E6%BA%90"><span class="nav-number">2.3.1.</span> <span class="nav-text">相關安裝檔案與參考資源</span></a></li></ol></li></ol></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -159,7 +166,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -170,7 +177,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -227,12 +234,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="資訊系統部署 | 利醬の休憩房">
+      <meta itemprop="name" content="資訊系統部署：Debian Linux 8 舊系統資料庫（MySQL、Oracle、Sybase）建置實戰 | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          資訊系統部署
+          資訊系統部署：Debian Linux 8 舊系統資料庫（MySQL、Oracle、Sybase）建置實戰
         </h1>
 
         <div class="post-meta-container">
@@ -250,7 +257,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2024-12-11 18:57:35" itemprop="dateModified" datetime="2024-12-11T18:57:35+08:00">2024-12-11</time>
+      <time title="修改時間：2026-12-14 12:51:40" itemprop="dateModified" datetime="2026-12-14T12:51:40+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -277,7 +284,7 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>937</span>
+      <span>1.1k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
@@ -294,32 +301,64 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><h1 id="背景">背景</h1>
-<p>協助友人Linux 資料庫安裝，現場環境為Debian Linux 8，
-當天並無SOP之東西，當場指令測試與系統安裝，並將測試結果寫成SOP，即時安裝部署。
-此系統棘手部分為並非圖形介面，屬於文字介面，
-此系統作為大專院校選課系統而使用，涵蓋整間資訊教室，
-由於當年維護的人已經不幸離世，無留下任何資料，所以透過已知線索將環境建置起來。
-安裝環境時，全程透過VMWare EXSI7.0連結Linux與鏡像備份，即可遠端操作。
-Linux透過wegt 下載資料時常故障，所以直接從瀏覽器下載資料，
-為了加快檔案傳輸，解壓縮的部分使用本地端先行解壓縮， 再透過 WinSCP 與
-FileZilla 將檔案傳送至遠端的Linux系統， 由於第一次使用Debian
-Linux，並做了這篇的紀錄， sybase Linux環境設定多到嚇人呀~~~~，
-全程耗時約5個多小時，後續由該公司接手Debian Linux 11的升級部分。
-<span id="more"></span></p>
-<h1 id="資料庫安裝">資料庫安裝</h1>
-<h2 id="mysql">mysql</h2>
-<p>http://repo.mysql.com/mysql-apt-config_0.8.13-1_all.deb</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">dpkg -i mysql.deb</span><br><span class="line">apt update</span><br><span class="line">apt install mysql-server</span><br></pre></td></tr></table></figure>
-<h2 id="oracle">oracle</h2>
-<p>打包：tar -xvzf 解包： tar xvf FileName.tar <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">bash setupo.sh</span><br><span class="line">reboot</span><br></pre></td></tr></table></figure></p>
-<h2 id="sybase">sybase</h2>
-<p>http://www.dbainfo.net/ase-v15-7-download-page.htm</p>
-<p>Sybase ASE 16.0 download and install on Linux platform
-https://www.youtube.com/watch?v=GY0x7BbrveA&amp;ab_channel=LearnSelf</p>
-<p>https://pan.baidu.com/s/10aJLz3hP-tCOHWBrktZjug#list/path=%2Fsharelink3694380806-996194041873477%2FASE15.7&amp;parentPath=%2Fsharelink3694380806-996194041873477</p>
-<p>https://hostmedia.uk/client/knowledgebase/201204230/How-to-install-a-.bin-file-using-SSH-on-UbuntuorCentOS.html</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">chmod +x setup.bin</span><br><span class="line">./setup.bin</span><br></pre></td></tr></table></figure>
+    <div class="post-body" itemprop="articleBody"><p>本次協助友人為某大專院校的選課系統（涵蓋整間資訊教室）重建資料庫環境，現場主機為無圖形介面（純文字模式）的
+<strong>Debian Linux
+8</strong>。由於當年負責維護的人員已不幸離世且未留下任何交接文件，現場完全沒有
+SOP 可循，只能透過既有線索邊測試指令、邊整理部署步驟。</p>
+<p>全程透過 <strong>VMware ESXi 7.0</strong>
+進行遠端連線與映像檔備份，耗時約 5
+個多小時順利完成三大資料庫的基礎部署，後續再交由維護廠商接手升級至
+Debian Linux
+11。本文將此次實戰過程中整理出的安裝指令與資源連結記錄下來，作為未來處理老舊
+Linux 環境的備忘錄。</p>
+<span id="more"></span>
+<h2 id="一痛點分析無文件老舊-linux-系統重建的實戰難題">一、痛點分析：無文件老舊
+Linux 系統重建的實戰難題</h2>
+<ol type="1">
+<li><strong>缺乏交接文件與標準作業程序（SOP）</strong>：原維護人員離世後無任何系統配置紀錄，必須仰賴現場線索反推軟體版本與相依套件，並即時撰寫
+SOP。</li>
+<li><strong>純文字介面操作門檻</strong>：現場 Debian Linux 8
+未安裝桌面環境，所有磁碟掛載、封包安裝與服務設定皆需在終端機以指令完成。</li>
+<li><strong>舊版系統下載工具異常</strong>：在老舊的 Debian 8
+環境中，直接使用 <code>wget</code>
+下載外部檔案時常發生連線失敗或憑證錯誤；因此改採本機瀏覽器下載並先行解壓縮，再透過
+<strong>WinSCP</strong> 與 <strong>FileZilla</strong>
+傳輸至遠端主機以加快部署速度。</li>
+<li><strong>多套異質資料庫環境設定繁瑣</strong>：需在同一套舊系統架構下依序處理
+MySQL、Oracle 與 Sybase ASE，其中 Sybase 在 Linux
+上的環境參數與設定步驟尤為龐雜。</li>
+</ol>
+<h2 id="二資料庫安裝實作紀錄">二、資料庫安裝實作紀錄</h2>
+<h3 id="mysql-安裝">1. MySQL 安裝</h3>
+<p>透過 MySQL 官方提供的 APT
+設定封包（<code>.deb</code>）加入套件庫後，再更新清單並安裝
+<code>mysql-server</code>：</p>
+<ul>
+<li>套件來源：<code>http://repo.mysql.com/mysql-apt-config_0.8.13-1_all.deb</code></li>
+</ul>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">dpkg -i mysql.deb</span><br><span class="line">apt update</span><br><span class="line">apt install mysql-server</span><br></pre></td></tr></table></figure>
+<h3 id="oracle-安裝">2. Oracle 安裝</h3>
+<p>將本機預先下載的安裝檔案傳送至伺服器後，使用 <code>tar</code>
+進行解壓縮（若需封裝備份可使用
+<code>tar -xvzf</code>），接著執行安裝腳本並重新開機使環境生效：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 打包備份常用指令：tar -xvzf &lt;ArchiveName.tar.gz&gt; &lt;TargetDir&gt;</span></span><br><span class="line"><span class="comment"># 解包指令</span></span><br><span class="line">tar xvf FileName.tar</span><br><span class="line"></span><br><span class="line"><span class="comment"># 執行安裝腳本並重啟系統</span></span><br><span class="line">bash setupo.sh</span><br><span class="line">reboot</span><br></pre></td></tr></table></figure>
+<h3 id="sybase-ase-安裝">3. Sybase ASE 安裝</h3>
+<p>Sybase ASE 在 Linux 環境下的安裝程式多為 <code>.bin</code>
+可執行檔，需先賦予執行權限（<code>chmod +x</code>）後再透過 SSH
+終端機啟動安裝精靈：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">chmod</span> +x setup.bin</span><br><span class="line">./setup.bin</span><br></pre></td></tr></table></figure>
+<h4 id="相關安裝檔案與參考資源">相關安裝檔案與參考資源</h4>
+<ul>
+<li><strong>ASE v15.7 下載整理頁面</strong>：<a target="_blank" rel="noopener" href="http://www.dbainfo.net/ase-v15-7-download-page.htm">dbainfo.net -
+ASE v15.7 Download Page</a></li>
+<li><strong>Sybase ASE 16.0 Linux 安裝教學影片</strong>：<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=GY0x7BbrveA&amp;ab_channel=LearnSelf">Sybase
+ASE 16.0 download and install on Linux platform（YouTube）</a></li>
+<li><strong>ASE 15.7 網盤備份連結</strong>：<a target="_blank" rel="noopener" href="https://pan.baidu.com/s/10aJLz3hP-tCOHWBrktZjug#list/path=%2Fsharelink3694380806-996194041873477%2FASE15.7&amp;parentPath=%2Fsharelink3694380806-996194041873477">百度網盤（ASE
+15.7）</a></li>
+<li><strong>SSH 安裝 <code>.bin</code> 檔案參考指南</strong>：<a target="_blank" rel="noopener" href="https://hostmedia.uk/client/knowledgebase/201204230/How-to-install-a-.bin-file-using-SSH-on-UbuntuorCentOS.html">How
+to install a .bin file using SSH on Ubuntu or
+CentOS（HostMedia）</a></li>
+</ul>
 
     </div>
 
@@ -328,18 +367,26 @@ https://www.youtube.com/watch?v=GY0x7BbrveA&amp;ab_channel=LearnSelf</p>
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Linux/" rel="tag"># Linux</a>
+              <a href="/tags/Debian/" rel="tag"># Debian</a>
+              <a href="/tags/MySQL/" rel="tag"># MySQL</a>
+              <a href="/tags/Oracle/" rel="tag"># Oracle</a>
+              <a href="/tags/Sybase/" rel="tag"># Sybase</a>
+              <a href="/tags/%E7%B3%BB%E7%B5%B1%E9%83%A8%E7%BD%B2/" rel="tag"># 系統部署</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2022/11/20/2022/November/%E5%BE%85%E8%80%83%E8%AD%89%E7%85%A7%E7%B3%BB%E5%88%97/" rel="prev" title="待考證照系列">
-                  <i class="fa fa-angle-left"></i> 待考證照系列
+                <a href="/2022/11/20/2022/November/%E5%BE%85%E8%80%83%E8%AD%89%E7%85%A7%E7%B3%BB%E5%88%97/" rel="prev" title="資訊領域待考證照系列：雲端、網路、資安與系統工程學習地圖">
+                  <i class="fa fa-angle-left"></i> 資訊領域待考證照系列：雲端、網路、資安與系統工程學習地圖
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2022/12/30/2022/December/FlutterFire-%E5%88%9D%E9%AB%94%E9%A9%97/" rel="next" title="FlutterFire 初體驗">
-                  FlutterFire 初體驗 <i class="fa fa-angle-right"></i>
+                <a href="/2022/12/30/2022/December/FlutterFire-%E5%88%9D%E9%AB%94%E9%A9%97/" rel="next" title="FlutterFire 初體驗：Flutter 串接 Firebase 完整安裝與環境設定">
+                  FlutterFire 初體驗：Flutter 串接 Firebase 完整安裝與環境設定 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -371,13 +418,13 @@ https://www.youtube.com/watch?v=GY0x7BbrveA&amp;ab_channel=LearnSelf</p>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

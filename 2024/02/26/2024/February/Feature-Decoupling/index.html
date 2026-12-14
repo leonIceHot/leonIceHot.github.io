@@ -21,26 +21,32 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="Feature decoupling is a technique used in machine learning and feature engineering to improve the performance and interpretability of models by separating correlated or redundant features into indep">
+    <meta name="description" content="在真實世界的資料集中，許多特徵往往彼此高度相關或糾纏在一起——例如感測器同時記錄的相近物理量、影像中交織的外觀與姿態資訊，或是表格資料中重複反映同一概念的多個欄位。若直接將這類高度耦合的特徵送入機器學習模型，不僅容易引發多重共線性，也會讓模型難以解釋與維護。 特徵解耦（Feature Decoupling）是機器學習與特徵工程中的重要技術，核心目標在於將相關或冗餘的特徵分離為彼此獨立的成分，在">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Feature Decoupling">
+<meta property="og:title" content="特徵解耦概念與常見方法解析（Feature Decoupling）">
 <meta property="og:url" content="https://leonicehot.github.io/2024/02/26/2024/February/Feature-Decoupling/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="Feature decoupling is a technique used in machine learning and feature engineering to improve the performance and interpretability of models by separating correlated or redundant features into indep">
+<meta property="og:description" content="在真實世界的資料集中，許多特徵往往彼此高度相關或糾纏在一起——例如感測器同時記錄的相近物理量、影像中交織的外觀與姿態資訊，或是表格資料中重複反映同一概念的多個欄位。若直接將這類高度耦合的特徵送入機器學習模型，不僅容易引發多重共線性，也會讓模型難以解釋與維護。 特徵解耦（Feature Decoupling）是機器學習與特徵工程中的重要技術，核心目標在於將相關或冗餘的特徵分離為彼此獨立的成分，在">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2024-02-26T07:00:47.000Z">
-<meta property="article:modified_time" content="2024-12-11T10:57:37.665Z">
+<meta property="article:modified_time" content="2026-12-14T04:36:50.802Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="PCA">
+<meta property="article:tag" content="Feature Engineering">
+<meta property="article:tag" content="Machine Learning">
+<meta property="article:tag" content="Feature Decoupling">
+<meta property="article:tag" content="ICA">
+<meta property="article:tag" content="Autoencoders">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2024/02/26/2024/February/Feature-Decoupling/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2024/02/26/2024/February/Feature-Decoupling/","path":"2024/02/26/2024/February/Feature-Decoupling/","title":"Feature Decoupling"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2024/02/26/2024/February/Feature-Decoupling/","path":"2024/02/26/2024/February/Feature-Decoupling/","title":"特徵解耦概念與常見方法解析（Feature Decoupling）"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Feature Decoupling | 利醬の休憩房</title>
+<title>特徵解耦概念與常見方法解析（Feature Decoupling） | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -133,7 +139,7 @@
   
   <aside class="sidebar">
 
-    <div class="sidebar-inner sidebar-overview-active">
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
       <ul class="sidebar-nav">
         <li class="sidebar-nav-toc">
           文章目錄
@@ -146,6 +152,9 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E7%89%B9%E5%BE%B5%E9%AB%98%E5%BA%A6%E7%9B%B8%E9%97%9C%E8%88%87%E8%80%A6%E5%90%88%E5%B8%B6%E4%BE%86%E7%9A%84%E5%95%8F%E9%A1%8C"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：特徵高度相關與耦合帶來的問題</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E5%B8%B8%E8%A6%8B%E7%9A%84%E7%89%B9%E5%BE%B5%E8%A7%A3%E8%80%A6%E6%96%B9%E6%B3%95"><span class="nav-number">2.</span> <span class="nav-text">二、常見的特徵解耦方法</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%BB%E6%88%90%E5%88%86%E5%88%86%E6%9E%90principal-component-analysis-pca"><span class="nav-number">2.1.</span> <span class="nav-text">1.
+主成分分析（Principal Component Analysis, PCA）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%8D%A8%E7%AB%8B%E6%88%90%E5%88%86%E5%88%86%E6%9E%90independent-component-analysis-ica"><span class="nav-number">2.2.</span> <span class="nav-text">2.
+獨立成分分析（Independent Component Analysis, ICA）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%A8%80%E7%96%8F%E7%B7%A8%E7%A2%BCsparse-coding"><span class="nav-number">2.3.</span> <span class="nav-text">3. 稀疏編碼（Sparse Coding）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%87%AA%E5%8B%95%E7%B7%A8%E7%A2%BC%E5%99%A8autoencoders"><span class="nav-number">2.4.</span> <span class="nav-text">4. 自動編碼器（Autoencoders）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E5%9B%9B%E7%A8%AE%E7%89%B9%E5%BE%B5%E8%A7%A3%E8%80%A6%E6%96%B9%E6%B3%95%E6%AF%94%E8%BC%83"><span class="nav-number">3.</span> <span class="nav-text">三、四種特徵解耦方法比較</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E7%B8%BD%E7%B5%90%E8%88%87%E5%AF%A6%E5%8B%99%E5%83%B9%E5%80%BC"><span class="nav-number">4.</span> <span class="nav-text">四、總結與實務價值</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -158,7 +167,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -169,7 +178,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -226,12 +235,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Feature Decoupling | 利醬の休憩房">
+      <meta itemprop="name" content="特徵解耦概念與常見方法解析（Feature Decoupling） | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Feature Decoupling
+          特徵解耦概念與常見方法解析（Feature Decoupling）
         </h1>
 
         <div class="post-meta-container">
@@ -249,7 +258,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2024-12-11 18:57:37" itemprop="dateModified" datetime="2024-12-11T18:57:37+08:00">2024-12-11</time>
+      <time title="修改時間：2026-12-14 12:36:50" itemprop="dateModified" datetime="2026-12-14T12:36:50+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -276,14 +285,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>2.3k</span>
+      <span>1.5k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>4 分鐘</span>
+      <span>3 分鐘</span>
     </span>
 </div>
 
@@ -293,52 +302,84 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>Feature decoupling is a technique used in machine learning and
-feature engineering to improve the performance and interpretability of
-models by separating correlated or redundant features into independent
-components. The main goal of feature decoupling is to simplify the
-representation of data while retaining the most relevant information for
-the task at hand. <span id="more"></span> # Overview Here’s an introduction to the
-key concepts and methods involved in feature decoupling:</p>
+    <div class="post-body" itemprop="articleBody"><p>在真實世界的資料集中，許多特徵往往彼此高度相關或糾纏在一起——例如感測器同時記錄的相近物理量、影像中交織的外觀與姿態資訊，或是表格資料中重複反映同一概念的多個欄位。若直接將這類高度耦合的特徵送入機器學習模型，不僅容易引發多重共線性，也會讓模型難以解釋與維護。</p>
+<p>特徵解耦（Feature
+Decoupling）是機器學習與特徵工程中的重要技術，核心目標在於<strong>將相關或冗餘的特徵分離為彼此獨立的成分</strong>，在保留關鍵任務資訊的同時簡化資料表徵。本文將說明特徵耦合帶來的痛點，並整理四種最常見的特徵解耦方法。</p>
+<span id="more"></span>
+<h2 id="一痛點分析特徵高度相關與耦合帶來的問題">一、痛點分析：特徵高度相關與耦合帶來的問題</h2>
+<p>當輸入資料的特徵彼此高度糾纏時，實務開發與建模過程通常會遇到以下三個痛點：</p>
 <ol type="1">
-<li><p>Correlated Features: In many datasets, features may exhibit high
-correlation with each other, which can lead to redundancy and
-multicollinearity issues. Feature decoupling aims to identify and
-separate such correlated features into independent components.</p></li>
-<li><p>Principal Component Analysis (PCA): PCA is a widely used
-technique for feature decoupling. It transforms the original features
-into a new set of orthogonal components (principal components) that
-capture the maximum variance in the data. By retaining only a subset of
-the principal components, PCA can effectively reduce the dimensionality
-of the feature space while preserving most of the information.</p></li>
-<li><p>Independent Component Analysis (ICA): ICA is another popular
-method for feature decoupling, particularly in signal processing and
-blind source separation tasks. Unlike PCA, which aims to maximize
-variance, ICA seeks to find statistically independent components in the
-data. By decomposing the data into independent sources, ICA can uncover
-hidden factors or patterns that may not be apparent in the original
-features.</p></li>
-<li><p>Sparse Coding: Sparse coding is a technique that encourages
-sparse representations of data by penalizing the number of non-zero
-coefficients in the representation. Sparse coding can be used for
-feature decoupling by promoting sparse activations of features, which
-can help identify the most discriminative and informative components of
-the data.</p></li>
-<li><p>Autoencoders: Autoencoders are neural network architectures that
-learn to reconstruct the input data from a compressed latent
-representation. By training an autoencoder to reconstruct the input
-features with minimal error, the bottleneck layer of the autoencoder can
-serve as a decoupled representation of the data, capturing the most
-salient features while discarding irrelevant or redundant
-information.</p></li>
+<li><strong>冗餘與多重共線性（Multicollinearity）</strong>：高度相關的特徵傳遞著重複資訊，容易導致線性或統計模型的參數估計不穩定，權重解讀失真。</li>
+<li><strong>模型可解釋性低落</strong>：當單一特徵維度同時混雜多種潛在因素時，研究者難以判斷模型預測究竟受到哪個因子驅動，也不利於後續的特徵控制與除錯。</li>
+<li><strong>運算負擔增加與泛化能力下降</strong>：冗餘維度不僅拖慢訓練與推論速度，也提高模型過度擬合雜訊的風險，削弱面對新資料時的泛化表現。</li>
 </ol>
-<p>Feature decoupling techniques can lead to more compact and
-interpretable representations of data, which can improve the
-performance, scalability, and generalization of machine learning models.
-By disentangling the underlying structure of the data, feature
-decoupling enables more efficient learning and inference, as well as
-better understanding of the underlying patterns and relationships in the
-data.</p>
+<h2 id="二常見的特徵解耦方法">二、常見的特徵解耦方法</h2>
+<p>依據資料型態與線性／非線性假設的不同，實務上常採用以下四種技術進行特徵解耦：</p>
+<h3 id="主成分分析principal-component-analysis-pca">1.
+主成分分析（Principal Component Analysis, PCA）</h3>
+<p>PCA
+是最廣泛使用的線性特徵解耦技術。它透過線性轉換將原始相關特徵映射為一組彼此正交（不相關）的新成分——即<strong>主成分（Principal
+Components）</strong>，並依資料變異數大小排序。藉由僅保留前幾個最具代表性的主成分，PCA
+能在保留大部分資訊的前提下有效降低特徵維度。</p>
+<h3 id="獨立成分分析independent-component-analysis-ica">2.
+獨立成分分析（Independent Component Analysis, ICA）</h3>
+<p>ICA 特別常見於訊號處理與盲訊號分離（Blind Source
+Separation，例如從混音中分離不同人聲）等任務。與 PCA
+追求「最大變異數與二階不相關」不同，ICA
+進一步尋求<strong>統計上彼此獨立（Statistically
+Independent）</strong>的潛在成分，因此更能揭露隱藏在原始特徵背後的獨立來源與結構模式。</p>
+<h3 id="稀疏編碼sparse-coding">3. 稀疏編碼（Sparse Coding）</h3>
+<p>稀疏編碼透過在最佳化目標中加入稀疏性懲罰項（限制表徵中非零係數的數量），迫使模型僅用少數幾個活躍的基底向量來重建輸入資料。這種稀疏激活特性有助於將複雜資料拆解為最具區辨力與資訊量的獨立成分。</p>
+<h3 id="自動編碼器autoencoders">4. 自動編碼器（Autoencoders）</h3>
+<p>自動編碼器是一種非線性的神經網路架構，透過「編碼器壓縮 → 瓶頸層表徵 →
+解碼器重建」的訓練方式，學習以最小重建誤差還原原始輸入。經過訓練後，位於中間的<strong>瓶頸層（Bottleneck
+Layer）</strong>即可作為解耦後的低維潛在表徵，有效萃取最顯著的特徵並過濾無關或冗餘資訊。</p>
+<h2 id="三四種特徵解耦方法比較">三、四種特徵解耦方法比較</h2>
+<table>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">方法</th>
+<th style="text-align: left;">核心目標</th>
+<th style="text-align: left;">線性 / 非線性</th>
+<th style="text-align: left;">主要特點與適用場景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>PCA（主成分分析）</strong></td>
+<td style="text-align: left;">最大化投影變異數，產生正交成分</td>
+<td style="text-align: left;">線性</td>
+<td style="text-align: left;">消除特徵線性相關、快速降維與去噪</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ICA（獨立成分分析）</strong></td>
+<td style="text-align: left;">尋找統計獨立的潛在訊號來源</td>
+<td style="text-align: left;">線性</td>
+<td style="text-align: left;">訊號處理、腦波／語音盲訊號分離、挖掘隱藏因子</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Sparse
+Coding（稀疏編碼）</strong></td>
+<td style="text-align: left;">限制非零係數數量，學習稀疏基底</td>
+<td style="text-align: left;">線性 / 非線性</td>
+<td style="text-align: left;">影像區塊特徵提取、突顯最具區辨力的局部成分</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Autoencoders（自動編碼器）</strong></td>
+<td style="text-align: left;">最小化輸入重建誤差，壓縮至瓶頸層</td>
+<td style="text-align: left;">非線性</td>
+<td style="text-align: left;">複雜高維非線性資料（如影像、序列）的特徵壓縮與解耦</td>
+</tr>
+</tbody>
+</table>
+<h2 id="四總結與實務價值">四、總結與實務價值</h2>
+<p>透過特徵解耦技術，我們能將雜亂且高度相關的原始特徵轉化為更精簡、獨立且具可解釋性的表徵。這不僅能顯著提升機器學習模型的訓練效率、可擴展性與泛化能力，也有助於資料科學家深入理解資料背後的潛在結構與關聯。</p>
 
     </div>
 
@@ -347,18 +388,26 @@ data.</p>
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/PCA/" rel="tag"># PCA</a>
+              <a href="/tags/Feature-Engineering/" rel="tag"># Feature Engineering</a>
+              <a href="/tags/Machine-Learning/" rel="tag"># Machine Learning</a>
+              <a href="/tags/Feature-Decoupling/" rel="tag"># Feature Decoupling</a>
+              <a href="/tags/ICA/" rel="tag"># ICA</a>
+              <a href="/tags/Autoencoders/" rel="tag"># Autoencoders</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2024/02/23/2024/February/Dual-Learning/" rel="prev" title="Dual Learning">
-                  <i class="fa fa-angle-left"></i> Dual Learning
+                <a href="/2024/02/23/2024/February/Dual-Learning/" rel="prev" title="對偶學習原理與雙模型互動機制解析（Dual Learning）">
+                  <i class="fa fa-angle-left"></i> 對偶學習原理與雙模型互動機制解析（Dual Learning）
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2024/09/22/2024/September/Common%20Dimensionality%20Reduction%20Methods/" rel="next" title="Common Dimensionality Reduction Methods - PCA, t-SNE, UMAP">
-                  Common Dimensionality Reduction Methods - PCA, t-SNE, UMAP <i class="fa fa-angle-right"></i>
+                <a href="/2024/09/22/2024/September/Common%20Dimensionality%20Reduction%20Methods/" rel="next" title="常見降維方法解析：PCA、t-SNE 與 UMAP 比較（Common Dimensionality Reduction Methods）">
+                  常見降維方法解析：PCA、t-SNE 與 UMAP 比較（Common Dimensionality Reduction Methods） <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -390,13 +439,13 @@ data.</p>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

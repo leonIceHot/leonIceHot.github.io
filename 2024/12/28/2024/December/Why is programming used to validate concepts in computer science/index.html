@@ -21,26 +21,31 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="在電腦科學領域中，常常需要「用程式來驗證」某些概念、演算法或系統的正確性。">
+    <meta name="description" content="在學習電腦科學或進行演算法研究時，許多人常會有一個疑問：既然演算法的正確性與時間複雜度已經可以在紙上透過數學推導證明，為什麼學術界與工程界仍不斷強調必須「用程式實際跑過一次」來驗證？ 事實上，從抽象理論到真實硬體運作之間存在著巨大的落差。本文將從可執行性、精確度、可重現性、實務效能與形式化驗證五個面向，說明為什麼寫程式驗證是電腦科學不可或缺的核心環節。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Why is programming used to validate concepts in computer science?">
+<meta property="og:title" content="為什麼電腦科學需要透過「寫程式」來驗證概念與演算法？">
 <meta property="og:url" content="https://leonicehot.github.io/2024/12/28/2024/December/Why%20is%20programming%20used%20to%20validate%20concepts%20in%20computer%20science/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="在電腦科學領域中，常常需要「用程式來驗證」某些概念、演算法或系統的正確性。">
+<meta property="og:description" content="在學習電腦科學或進行演算法研究時，許多人常會有一個疑問：既然演算法的正確性與時間複雜度已經可以在紙上透過數學推導證明，為什麼學術界與工程界仍不斷強調必須「用程式實際跑過一次」來驗證？ 事實上，從抽象理論到真實硬體運作之間存在著巨大的落差。本文將從可執行性、精確度、可重現性、實務效能與形式化驗證五個面向，說明為什麼寫程式驗證是電腦科學不可或缺的核心環節。">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2024-12-28T15:18:36.000Z">
-<meta property="article:modified_time" content="2025-01-26T14:51:35.692Z">
+<meta property="article:modified_time" content="2026-12-14T04:38:35.305Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="Software Engineering">
+<meta property="article:tag" content="Computer Science">
+<meta property="article:tag" content="Programming">
+<meta property="article:tag" content="Formal Verification">
+<meta property="article:tag" content="Research Methodology">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2024/12/28/2024/December/Why%20is%20programming%20used%20to%20validate%20concepts%20in%20computer%20science/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2024/12/28/2024/December/Why%20is%20programming%20used%20to%20validate%20concepts%20in%20computer%20science/","path":"2024/12/28/2024/December/Why is programming used to validate concepts in computer science/","title":"Why is programming used to validate concepts in computer science?"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2024/12/28/2024/December/Why%20is%20programming%20used%20to%20validate%20concepts%20in%20computer%20science/","path":"2024/12/28/2024/December/Why is programming used to validate concepts in computer science/","title":"為什麼電腦科學需要透過「寫程式」來驗證概念與演算法？"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Why is programming used to validate concepts in computer science? | 利醬の休憩房</title>
+<title>為什麼電腦科學需要透過「寫程式」來驗證概念與演算法？ | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -146,7 +151,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%AF%E5%9F%B7%E8%A1%8C%E6%80%A7%E8%88%87%E5%8F%AF%E6%93%8D%E4%BD%9C%E6%80%A7"><span class="nav-number">1.</span> <span class="nav-text">1. 可執行性與可操作性</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%B2%BE%E7%A2%BA%E5%BA%A6%E8%88%87%E9%81%BF%E5%85%8D%E4%BA%BA%E7%82%BA%E9%8C%AF%E8%AA%A4"><span class="nav-number">2.</span> <span class="nav-text">2. 精確度與避免人為錯誤</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%AF%E9%87%8D%E7%8F%BE%E8%88%87%E5%AE%A2%E8%A7%80%E6%80%A7"><span class="nav-number">3.</span> <span class="nav-text">3. 可重現與客觀性</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%95%88%E7%8E%87%E8%88%87%E6%87%89%E7%94%A8%E5%AF%A6%E9%9A%9B%E6%80%A7"><span class="nav-number">4.</span> <span class="nav-text">4. 效率與應用實際性</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%87%AA%E5%8B%95%E5%8C%96%E9%A9%97%E8%AD%89%E8%88%87%E5%BD%A2%E5%BC%8F%E6%96%B9%E6%B3%95"><span class="nav-number">5.</span> <span class="nav-text">5. 自動化驗證與形式方法</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%B5%90%E8%AB%96"><span class="nav-number">6.</span> <span class="nav-text">結論</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E5%8F%AA%E9%9D%A0%E7%B4%99%E4%B8%8A%E6%8E%A8%E5%B0%8E%E8%88%87%E7%90%86%E8%AB%96%E8%AD%89%E6%98%8E%E6%9C%89%E4%BB%80%E9%BA%BC%E7%9B%B2%E9%BB%9E"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：只靠紙上推導與理論證明有什麼盲點？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E5%8F%AF%E5%9F%B7%E8%A1%8C%E6%80%A7%E8%88%87%E5%8F%AF%E6%93%8D%E4%BD%9C%E6%80%A7%E8%AE%93%E7%90%86%E8%AB%96%E8%A8%AD%E8%A8%88%E7%9C%9F%E6%AD%A3%E8%90%BD%E5%9C%B0"><span class="nav-number">2.</span> <span class="nav-text">二、可執行性與可操作性：讓理論設計真正落地</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E7%B2%BE%E7%A2%BA%E5%BA%A6%E8%88%87%E8%87%AA%E5%8B%95%E5%8C%96%E6%B8%AC%E8%A9%A6%E5%85%8B%E6%9C%8D%E8%A4%87%E9%9B%9C%E5%BA%A6%E8%88%87%E4%BA%BA%E7%82%BA%E7%96%8F%E6%BC%8F"><span class="nav-number">3.</span> <span class="nav-text">三、精確度與自動化測試：克服複雜度與人為疏漏</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E5%8F%AF%E9%87%8D%E7%8F%BE%E6%80%A7%E8%88%87%E5%AE%A2%E8%A7%80%E6%80%A7%E5%BB%BA%E7%AB%8B%E7%A7%91%E5%AD%B8%E7%A0%94%E7%A9%B6%E7%9A%84%E9%87%8F%E5%8C%96%E4%BE%9D%E6%93%9A"><span class="nav-number">4.</span> <span class="nav-text">四、可重現性與客觀性：建立科學研究的量化依據</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E6%95%88%E8%83%BD%E8%A9%95%E4%BC%B0%E8%88%87%E5%BD%A2%E5%BC%8F%E5%8C%96%E9%A9%97%E8%AD%89%E5%BE%9E%E5%AF%A6%E5%8B%99%E6%B8%AC%E8%A9%A6%E5%88%B0%E5%9A%B4%E8%AC%B9%E8%AD%89%E6%98%8E"><span class="nav-number">5.</span> <span class="nav-text">五、效能評估與形式化驗證：從實務測試到嚴謹證明</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AF%A6%E5%8B%99%E6%95%88%E8%83%BD%E8%88%87%E5%A0%B4%E6%99%AF%E9%A9%97%E8%AD%89"><span class="nav-number">5.1.</span> <span class="nav-text">1. 實務效能與場景驗證</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%87%AA%E5%8B%95%E5%8C%96%E9%A9%97%E8%AD%89%E8%88%87%E5%BD%A2%E5%BC%8F%E5%8C%96%E6%96%B9%E6%B3%95"><span class="nav-number">5.2.</span> <span class="nav-text">2. 自動化驗證與形式化方法</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E7%B8%BD%E7%B5%90"><span class="nav-number">6.</span> <span class="nav-text">六、總結</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -159,7 +164,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -170,7 +175,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -227,12 +232,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Why is programming used to validate concepts in computer science? | 利醬の休憩房">
+      <meta itemprop="name" content="為什麼電腦科學需要透過「寫程式」來驗證概念與演算法？ | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Why is programming used to validate concepts in computer science?
+          為什麼電腦科學需要透過「寫程式」來驗證概念與演算法？
         </h1>
 
         <div class="post-meta-container">
@@ -250,7 +255,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2025-01-26 22:51:35" itemprop="dateModified" datetime="2025-01-26T22:51:35+08:00">2025-01-26</time>
+      <time title="修改時間：2026-12-14 12:38:35" itemprop="dateModified" datetime="2026-12-14T12:38:35+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -269,14 +274,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>839</span>
+      <span>1.6k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>2 分鐘</span>
+      <span>3 分鐘</span>
     </span>
 </div>
 
@@ -286,53 +291,55 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>在電腦科學領域中，常常需要「用程式來驗證」某些概念、演算法或系統的正確性。
-<span id="more"></span></p>
-<h2 id="可執行性與可操作性">1. 可執行性與可操作性</h2>
-<p>以下從幾個面向說明這樣做的原因： -
-<strong>理論設計的落地</strong><br>
-純粹在紙上推導或思考出的解法，並不保證在實際電腦環境中能正常運行。必須透過程式來測試，才能確定演算法或系統設計是否「可跑」、能否符合預期。</p>
+    <div class="post-body" itemprop="articleBody"><p>在學習電腦科學或進行演算法研究時，許多人常會有一個疑問：既然演算法的正確性與時間複雜度已經可以在紙上透過數學推導證明，為什麼學術界與工程界仍不斷強調必須「用程式實際跑過一次」來驗證？</p>
+<p>事實上，從抽象理論到真實硬體運作之間存在著巨大的落差。本文將從可執行性、精確度、可重現性、實務效能與形式化驗證五個面向，說明為什麼寫程式驗證是電腦科學不可或缺的核心環節。</p>
+<span id="more"></span>
+<h2 id="一痛點分析只靠紙上推導與理論證明有什麼盲點">一、痛點分析：只靠紙上推導與理論證明有什麼盲點？</h2>
+<p>若僅停留在白板設計或紙面數學推導，電腦科學研究與系統設計常會遭遇以下四大盲點：</p>
+<ol type="1">
+<li><strong>忽略真實硬體與環境限制</strong>：紙上推導通常假設無限記憶體或理想運算模型，實際部署時卻可能遭遇記憶體溢位（OOM）、快取未命中（Cache
+Miss）或數值精度誤差等問題。</li>
+<li><strong>人工推演難以涵蓋所有邊緣案例</strong>：當系統邏輯與狀態空間變得龐大時，人腦極易在重複驗算或極端輸入（Edge
+Cases）上產生疏漏與盲點。</li>
+<li><strong>缺乏客觀可量化的比較基準</strong>：若沒有可執行的實作與測試數據，不同演算法或系統架構在真實資料上的優劣便流於主觀臆測，難以進行嚴謹的科學對照。</li>
+<li><strong>理論複雜度不等於實務吞吐量</strong>：大 O
+記號隱藏了常數因子與 I/O
+成本，某些漸近複雜度看似優秀的演算法，在實際應用規模下反而可能出現嚴重的效能瓶頸。</li>
+</ol>
+<h2 id="二可執行性與可操作性讓理論設計真正落地">二、可執行性與可操作性：讓理論設計真正落地</h2>
 <ul>
-<li><strong>發現真實問題</strong><br>
-在實作過程中，往往會遇到理論上未考慮到的問題，如記憶體不足、複雜度超標、邏輯漏洞等。透過程式執行能更直接、具體地驗證並發現這些潛在問題。</li>
+<li><strong>驗證理論是否「可跑」</strong>：純粹在紙上推導出的架構或解法，並不保證能在真實電腦環境中如預期運作。透過撰寫程式實際編譯與執行，才能確認設計細節是否完備且邏輯自洽。</li>
+<li><strong>提前暴露隱藏缺陷</strong>：在動手實作的過程中，往往會浮現理論階段未曾考量的細節問題，例如記憶體不足、隱藏的邏輯漏洞、並發競爭條件（Race
+Condition）或實作複雜度超標等，能讓研究者及早修正。</li>
 </ul>
-<hr>
-<h2 id="精確度與避免人為錯誤">2. 精確度與避免人為錯誤</h2>
+<h2 id="三精確度與自動化測試克服複雜度與人為疏漏">三、精確度與自動化測試：克服複雜度與人為疏漏</h2>
 <ul>
-<li><p><strong>複雜性的挑戰</strong><br>
-大型系統或複雜演算法具有眾多邏輯與細節，僅憑手動推理或測試，極易遺漏邊緣案例或在重複驗算時出錯。</p></li>
-<li><p><strong>自動化測試</strong><br>
-使用程式驗證能快速、大規模且一致地執行測試，減少人為判斷錯誤與遺漏的風險。</p></li>
+<li><strong>突破人腦處理複雜度的上限</strong>：現代大型軟體系統與複雜演算法往往包含成千上萬條分支邏輯，僅靠人工逐步追蹤（Dry
+Run）幾乎不可能檢查完所有執行路徑。</li>
+<li><strong>大規模自動化驗證</strong>：透過單元測試、整合測試與壓力測試腳本，電腦能在極短時間內針對大量測試案例進行一致且精確的檢驗，大幅降低人為判斷失誤的風險。</li>
 </ul>
-<hr>
-<h2 id="可重現與客觀性">3. 可重現與客觀性</h2>
+<h2 id="四可重現性與客觀性建立科學研究的量化依據">四、可重現性與客觀性：建立科學研究的量化依據</h2>
 <ul>
-<li><p><strong>重複執行</strong><br>
-程式碼可以被不同的人、在不同的機器上重複執行。只要程式碼、編譯器與執行環境相同，就能得到相同結果。</p></li>
-<li><p><strong>客觀依據</strong><br>
-可重現的實驗結果在科學研究中相當重要。程式能提供一個客觀且量化的依據，讓研究人員檢驗、對照與討論。</p></li>
+<li><strong>跨環境重複執行</strong>：程式碼本身就是最精確的操作規範。只要程式碼、編譯器與執行環境一致，不同研究者在不同機器上執行，都能重現完全相同的結果。</li>
+<li><strong>提供客觀的科學證據</strong>：可重現性（Reproducibility）是科學研究的基石。透過程式產出的量化指標（如準確率、延遲、記憶體佔用），能為論文發表、同儕審查與技術選型提供無可爭議的客觀依據。</li>
 </ul>
-<hr>
-<h2 id="效率與應用實際性">4. 效率與應用實際性</h2>
+<h2 id="五效能評估與形式化驗證從實務測試到嚴謹證明">五、效能評估與形式化驗證：從實務測試到嚴謹證明</h2>
+<h3 id="實務效能與場景驗證">1. 實務效能與場景驗證</h3>
 <ul>
-<li><p><strong>評估效能</strong><br>
-理論上可行的演算法，在實際應用中可能出現效能瓶頸。程式能實際測量執行時間與資源使用量，提供客觀數據以進行調整或改良。</p></li>
-<li><p><strong>應用場景驗證</strong><br>
-在真實場景或大規模環境下測試程式，能更貼近實際需求，確保系統或演算法在實務上真的可行。</p></li>
+<li><strong>量測真實資源消耗</strong>：程式能直接測量演算法在真實硬體上的執行時間、CPU
+使用率與記憶體佔用，協助工程師定位瓶頸並進行針對性最佳化。</li>
+<li><strong>貼近真實應用規模</strong>：在真實資料集或大規模併發環境下進行測試，能確認系統是否具備投入生產環境的實用價值。</li>
 </ul>
-<hr>
-<h2 id="自動化驗證與形式方法">5. 自動化驗證與形式方法</h2>
-<ul>
-<li><p><strong>更嚴謹的驗證</strong><br>
-在形式化驗證 (Formal Verification)、模型檢查 (Model Checking)
-或自動定理證明 (Automated Theorem Proving)
-等領域，研究人員使用特定工具或程式，透過嚴格的數學方法驗證軟體或硬體系統的正確性。</p></li>
-<li><p><strong>避免人工審查疏漏</strong><br>
-這些工具能在極大範圍內自動檢驗每個可能的狀態或證明步驟，減少人為審查產生的遺漏或偏誤。</p></li>
-</ul>
-<hr>
-<h2 id="結論">結論</h2>
-<p>「用程式來驗證」在電腦科學中扮演著關鍵角色，透過執行程式或使用自動化驗證工具，不但可以提高系統或演算法的可靠度，也能在實務應用中更有效地評估效能，最終確保研究成果的正確性與可行性。</p>
+<h3 id="自動化驗證與形式化方法">2. 自動化驗證與形式化方法</h3>
+<p>除了傳統的測試執行外，電腦科學更發展出以程式輔助嚴謹數學證明的領域：
+- <strong>形式化驗證（Formal
+Verification）</strong>、<strong>模型檢查（Model Checking）</strong> 與
+<strong>自動定理證明（Automated Theorem
+Proving）</strong>：研究者透過專用驗證工具與程式，對硬體電路或關鍵軟體系統進行窮舉式的狀態空間檢驗與邏輯推導。
+-
+<strong>消除人工審查盲點</strong>：這類自動化工具能在極龐大的狀態範圍內嚴格檢驗每一個證明步驟，確保航空、金融或晶片設計等高安全需求系統的絕對正確性。</p>
+<h2 id="六總結">六、總結</h2>
+<p>「用程式來驗證」之所以在電腦科學中扮演無可取代的角色，正是因為它架起了<strong>抽象理論與真實世界之間的橋樑</strong>。無論是透過實作測試來揭露環境限制與效能瓶頸，或是借助形式化驗證工具確保系統的數學正確性，程式驗證都能大幅提升研究成果的可靠度、客觀性與實務可行性。</p>
 
     </div>
 
@@ -341,18 +348,25 @@
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Software-Engineering/" rel="tag"># Software Engineering</a>
+              <a href="/tags/Computer-Science/" rel="tag"># Computer Science</a>
+              <a href="/tags/Programming/" rel="tag"># Programming</a>
+              <a href="/tags/Formal-Verification/" rel="tag"># Formal Verification</a>
+              <a href="/tags/Research-Methodology/" rel="tag"># Research Methodology</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2024/12/11/2024/December/T-Revision/" rel="prev" title="T-Revision">
-                  <i class="fa fa-angle-left"></i> T-Revision
+                <a href="/2024/12/11/2024/December/T-Revision/" rel="prev" title="T-Revision 論文重點整理：無須錨點樣本的雜訊轉換矩陣修正法">
+                  <i class="fa fa-angle-left"></i> T-Revision 論文重點整理：無須錨點樣本的雜訊轉換矩陣修正法
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2024/12/28/2024/December/Software%20Engineering%20and%20Information%20Systems/" rel="next" title="Software Engineering and Information Systems">
-                  Software Engineering and Information Systems <i class="fa fa-angle-right"></i>
+                <a href="/2024/12/28/2024/December/Software%20Engineering%20and%20Information%20Systems/" rel="next" title="軟體工程（Software Engineering）與資訊系統（Information Systems）的核心差異解析">
+                  軟體工程（Software Engineering）與資訊系統（Information Systems）的核心差異解析 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -384,13 +398,13 @@
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

@@ -21,26 +21,31 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="簡介 分散式機器學習（Distributed Machine Learning）是指在多台機器或計算資源上進行機器學習模型的訓練。它涉及將訓練過程分成多個任務，並在不同的機器上同時執行，通常這些機器連接在一個分散式系統中。 在分散式機器學習中，每台機器處理部分資料或模型的一部分，它們通過協作來共同訓練模型。機器之間交換信息，例如模型參數或梯度，以確保同步和收斂。這種協作方法利用了多台機器的計">
+    <meta name="description" content="當你的訓練資料集從數萬筆膨脹到數千萬筆，模型參數量從數百萬躍升至數億甚至數百億時，單張 GPU 往往會立刻面臨「記憶體不足（OOM）」或「跑完一個 Epoch 要花上數天」的窘境。這時候，單靠調小 Batch Size 已經無法解決根本問題。 分散式機器學習（Distributed Machine Learning）正是為了解決大規模資料與巨型模型的運算瓶頸而生。它將訓練任務拆分至多張">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Distributed Machine Learning">
+<meta property="og:title" content="分散式機器學習（Distributed Machine Learning）與 PyTorch 多卡訓練實戰">
 <meta property="og:url" content="https://leonicehot.github.io/2023/06/16/2023/June/Distributed-Machine-Learning/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="簡介 分散式機器學習（Distributed Machine Learning）是指在多台機器或計算資源上進行機器學習模型的訓練。它涉及將訓練過程分成多個任務，並在不同的機器上同時執行，通常這些機器連接在一個分散式系統中。 在分散式機器學習中，每台機器處理部分資料或模型的一部分，它們通過協作來共同訓練模型。機器之間交換信息，例如模型參數或梯度，以確保同步和收斂。這種協作方法利用了多台機器的計">
+<meta property="og:description" content="當你的訓練資料集從數萬筆膨脹到數千萬筆，模型參數量從數百萬躍升至數億甚至數百億時，單張 GPU 往往會立刻面臨「記憶體不足（OOM）」或「跑完一個 Epoch 要花上數天」的窘境。這時候，單靠調小 Batch Size 已經無法解決根本問題。 分散式機器學習（Distributed Machine Learning）正是為了解決大規模資料與巨型模型的運算瓶頸而生。它將訓練任務拆分至多張">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2023-06-16T01:16:52.000Z">
-<meta property="article:modified_time" content="2024-12-11T10:57:36.442Z">
+<meta property="article:modified_time" content="2026-12-14T04:46:04.674Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="PyTorch">
+<meta property="article:tag" content="Distributed Machine Learning">
+<meta property="article:tag" content="Multi-GPU">
+<meta property="article:tag" content="DataLoader">
+<meta property="article:tag" content="DistributedDataParallel">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2023/06/16/2023/June/Distributed-Machine-Learning/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/06/16/2023/June/Distributed-Machine-Learning/","path":"2023/06/16/2023/June/Distributed-Machine-Learning/","title":"Distributed Machine Learning"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/06/16/2023/June/Distributed-Machine-Learning/","path":"2023/06/16/2023/June/Distributed-Machine-Learning/","title":"分散式機器學習（Distributed Machine Learning）與 PyTorch 多卡訓練實戰"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Distributed Machine Learning | 利醬の休憩房</title>
+<title>分散式機器學習（Distributed Machine Learning）與 PyTorch 多卡訓練實戰 | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -146,7 +151,13 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%B0%A1%E4%BB%8B"><span class="nav-number">1.</span> <span class="nav-text">簡介</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%84%AA%E9%BB%9E"><span class="nav-number">2.</span> <span class="nav-text">優點</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%AF%A6%E4%BD%9C"><span class="nav-number">3.</span> <span class="nav-text">實作</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#dataloader"><span class="nav-number">3.1.</span> <span class="nav-text">DataLoader</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#dataparallel"><span class="nav-number">3.2.</span> <span class="nav-text">DataParallel</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#distributeddataparallel"><span class="nav-number">3.3.</span> <span class="nav-text">DistributedDataParallel</span></a></li></ol></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E5%96%AE%E6%A9%9F%E5%96%AE%E5%8D%A1%E8%A8%93%E7%B7%B4%E9%9D%A2%E8%87%A8%E7%9A%84%E5%9B%9B%E5%A4%A7%E7%93%B6%E9%A0%B8"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：單機單卡訓練面臨的四大瓶頸</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E5%88%86%E6%95%A3%E5%BC%8F%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E7%9A%84%E6%A0%B8%E5%BF%83%E5%84%AA%E5%8B%A2"><span class="nav-number">2.</span> <span class="nav-text">二、分散式機器學習的核心優勢</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89pytorch-%E9%AB%98%E6%95%88%E8%B3%87%E6%96%99%E8%BC%89%E5%85%A5dataloader-%E9%97%9C%E9%8D%B5%E5%8F%83%E6%95%B8%E8%AA%BF%E6%A0%A1"><span class="nav-number">3.</span> <span class="nav-text">三、PyTorch
+高效資料載入：DataLoader 關鍵參數調校</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#pin_memory%E9%8E%96%E9%A0%81%E8%A8%98%E6%86%B6%E9%AB%94"><span class="nav-number">3.1.</span> <span class="nav-text">1.
+pin_memory（鎖頁記憶體）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#num_workers%E4%B8%A6%E8%A1%8C%E8%B3%87%E6%96%99%E8%BC%89%E5%85%A5%E8%A1%8C%E7%A8%8B%E6%95%B8"><span class="nav-number">3.2.</span> <span class="nav-text">2.
+num_workers（並行資料載入行程數）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9Bpytorch-%E5%A4%9A%E5%8D%A1%E8%A8%93%E7%B7%B4%E5%AF%A6%E4%BD%9Cdp-vs.-ddp"><span class="nav-number">4.</span> <span class="nav-text">四、PyTorch 多卡訓練實作：DP
+vs. DDP</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#nn.dataparallel%E5%96%AE%E6%A9%9F%E5%A4%9A%E5%8D%A1%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B"><span class="nav-number">4.1.</span> <span class="nav-text">1.
+nn.DataParallel（單機多卡快速上手）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#distributeddataparallel%E6%AD%A3%E5%BC%8F%E7%92%B0%E5%A2%83%E8%88%87%E5%A4%A7%E8%A6%8F%E6%A8%A1%E8%A8%93%E7%B7%B4%E9%A6%96%E9%81%B8"><span class="nav-number">4.2.</span> <span class="nav-text">2.
+DistributedDataParallel（正式環境與大規模訓練首選）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E7%B8%BD%E7%B5%90"><span class="nav-number">5.</span> <span class="nav-text">五、總結</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -159,7 +170,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -170,7 +181,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -227,12 +238,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Distributed Machine Learning | 利醬の休憩房">
+      <meta itemprop="name" content="分散式機器學習（Distributed Machine Learning）與 PyTorch 多卡訓練實戰 | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Distributed Machine Learning
+          分散式機器學習（Distributed Machine Learning）與 PyTorch 多卡訓練實戰
         </h1>
 
         <div class="post-meta-container">
@@ -250,7 +261,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2024-12-11 18:57:36" itemprop="dateModified" datetime="2024-12-11T18:57:36+08:00">2024-12-11</time>
+      <time title="修改時間：2026-12-14 12:46:04" itemprop="dateModified" datetime="2026-12-14T12:46:04+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -281,14 +292,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>2.4k</span>
+      <span>2.5k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>4 分鐘</span>
+      <span>5 分鐘</span>
     </span>
 </div>
 
@@ -298,75 +309,147 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><h1 id="簡介">簡介</h1>
+    <div class="post-body" itemprop="articleBody"><p>當你的訓練資料集從數萬筆膨脹到數千萬筆，模型參數量從數百萬躍升至數億甚至數百億時，單張
+GPU 往往會立刻面臨「記憶體不足（OOM）」或「跑完一個 Epoch
+要花上數天」的窘境。這時候，單靠調小 Batch Size
+已經無法解決根本問題。</p>
 <p>分散式機器學習（Distributed Machine
-Learning）是指在多台機器或計算資源上進行機器學習模型的訓練。它涉及將訓練過程分成多個任務，並在不同的機器上同時執行，通常這些機器連接在一個分散式系統中。</p>
-<p>在分散式機器學習中，每台機器處理部分資料或模型的一部分，它們通過協作來共同訓練模型。機器之間交換信息，例如模型參數或梯度，以確保同步和收斂。這種協作方法利用了多台機器的計算能力，實現更快速和高效的訓練。
-<span id="more"></span></p>
-<h1 id="優點">優點</h1>
-<p>分散式機器學習具有以下幾個優勢：</p>
+Learning）正是為了解決大規模資料與巨型模型的運算瓶頸而生。它將訓練任務拆分至多張
+GPU
+或多台運算節點上並行執行，並透過高效的參數或梯度同步機制協作收斂。本文將介紹分散式訓練的核心優勢，並聚焦於
+PyTorch 生態系中最常用的加速設定：<code>DataLoader</code>
+調校、<code>DataParallel</code> 與
+<code>DistributedDataParallel</code>。</p>
+<span id="more"></span>
+<h2 id="一痛點分析單機單卡訓練面臨的四大瓶頸">一、痛點分析：單機單卡訓練面臨的四大瓶頸</h2>
+<p>在模型與資料規模不斷擴張的現代深度學習開發中，單機單卡訓練會遇到以下四項明顯痛點：</p>
 <ol type="1">
-<li><p>可擴展性：通過在多台機器上分佈訓練過程，分散式機器學習能夠擴展到大規模資料和計算量。</p></li>
-<li><p>加速訓練時間：利用多台機器的並行處理能力，分散式機器學習能夠顯著減少訓練時間，提高效率。</p></li>
-<li><p>增加計算能力：分散式機器學習允許利用多台機器的計算資源，從而可以處理更大型的模型或更複雜的任務。</p></li>
-<li><p>增強可靠性：分散式機器學習具有冗余性，如果其中一台機器發生故障，其他機器仍然可以繼續訓練和工作。</p></li>
+<li><strong>訓練時間過長，拖慢實驗迭代</strong>：單張 GPU
+算力有限，若一次完整訓練需要耗費數天至數週，將大幅拉長超參數調校與架構驗證的週期。</li>
+<li><strong>GPU
+記憶體（VRAM）瓶頸</strong>：大型視覺或語言模型的權重、梯度與中間激活值（Activations）極易超出單卡
+VRAM 上限，迫使縮小 Batch Size，進而影響收斂穩定性。</li>
+<li><strong>資料讀取與 I/O 拖累 GPU 利用率</strong>：即使升級了高階
+GPU，若 CPU 資料載入與前處理速度跟不上，GPU
+仍會長時間處於閒置等待（Starvation）狀態。</li>
+<li><strong>單點故障與系統擴展性受限</strong>：單機環境缺乏容錯與水平擴展能力，面對跨機房或叢集級別的訓練任務時無法彈性調度運算資源。</li>
 </ol>
-<h1 id="實作">實作</h1>
-<p>要實現分散式機器學習，通常需要使用特定的分散式機器學習框架或庫，如TensorFlow的分散式訓練、PyTorch的分散式訓練等。這些框架提供了用於處理分散式機器學習的API和工具，包括資料並行處理、模型參數同步、通信和協調等功能。同時，配置和管理分散式機器學習所需的計算資源也是一個重要的挑戰，需要考慮網絡連接、資料分發和通信等方面的因素。</p>
-<h2 id="dataloader">DataLoader</h2>
+<h2 id="二分散式機器學習的核心優勢">二、分散式機器學習的核心優勢</h2>
+<p>透過多機多卡協作，分散式機器學習能為團隊帶來以下四項關鍵效益：</p>
 <ol type="1">
-<li>pin_momory pin_memory
-是在深度學習中常見的一個參數或選項，通常用於加速資料讀取。在使用 GPU
-進行深度學習訓練時，資料往往需要從主記憶體（RAM）中讀取到 GPU
-記憶體中進行計算。然而，主記憶體和 GPU
-記憶體之間的資料傳輸速度可能有所不同，其中主記憶體到 GPU
-記憶體的傳輸速度較慢。</li>
+<li><strong>高度可擴展性（Scalability）</strong>：可隨資料量與模型規模彈性增加
+GPU 或運算節點，突破單機硬體天花板。</li>
+<li><strong>大幅縮短訓練時間</strong>：運用多裝置的並行運算能力分攤前向與反向傳播負載，顯著加速收斂。</li>
+<li><strong>突破模型規模限制</strong>：彙整多張 GPU
+的算力與記憶體，使訓練更深、更複雜的大型架構成為可能。</li>
+<li><strong>增強系統可靠性</strong>：具備節點冗餘設計的分散式叢集在部分節點異常時，仍可透過檢查點（Checkpoint）與重調度機制維持訓練穩定。</li>
 </ol>
-<p>pin_memory
-參數可以在資料加載時用於將資料加載到主記憶體中的固定記憶體頁面（pinned
-memory）。這樣一來，在將資料從主記憶體傳輸到 GPU
-記憶體時，可以達到更高的傳輸速度，提高資料讀取的效率。</p>
-<p>通常，當使用具有 GPU
-加速的深度學習框架（如PyTorch或TensorFlow）時，可以在資料加載的過程中設置
-pin_memory=True，以啟用資料的固定記憶體頁面功能。這在處理大型資料集或穩健行程需要高效率資料讀取的情況下特別有用。</p>
-<p>需要注意的是，pin_memory 參數僅在使用 GPU
-計算時才有效，並且需要一定的額外記憶體來容納固定記憶體頁面。因此，在設置
-pin_memory=True 時需要確保系統具有足夠的可用記憶體。</p>
-<ol start="2" type="1">
-<li>num_worker
-在機器學習中，num_workers（工作行程數量）是指用於加載和處理資料的並行工作行程的數量。在訓練模型時，資料通常需要從存儲設備（如硬盤或固態硬盤）中讀取並進行預處理，然後才能傳遞到模型進行訓練。由於資料讀取和預處理是一個相對耗時的操作，使用多個工作行程可以加速資料的處理。</li>
-</ol>
-<p>num_workers的選擇取決於多個因素，包括資料的大小、資料的複雜性、設備的性能等。一般來說，如果資料集較小且預處理的操作較簡單，可以選擇較少的num_workers。而對於大型資料集或需要複雜預處理操作的情況，可以增加num_workers以加速資料處理的速度。</p>
-<p>然而，選擇適當的num_workers也需要考慮系統資源的限制。過多的工作行程可能會導致記憶體消耗過高或者系統負載過重，從而影響整體性能。因此，在選擇num_workers時，需要在加速資料處理的同時，保持系統的穩定性和平衡。</p>
-<p>需要注意的是，不同的機器學習框架和函式庫對於num_workers的使用方式可能有所不同。在使用特定框架或函式庫時，可以參考其相應的文檔或指南以了解如何正確配置num_workers的值。</p>
-<h2 id="dataparallel">DataParallel</h2>
-<p>Multi-GPU Training nn.DataParallel 是 PyTorch
-框架中提供的一個用於實現模型的資料並行處理的模塊。 它可以在多張 GPU
-上同時運行模型的訓練或推論過程。</p>
-<p>使用 nn.DataParallel 可以簡化實現模型的並行處理，只需將模型包裝在
-nn.DataParallel 中即可。例如： <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> torch</span><br><span class="line"><span class="keyword">import</span> torch.nn <span class="keyword">as</span> nn</span><br><span class="line"></span><br><span class="line"><span class="comment"># 創建模型</span></span><br><span class="line">model = MyModel()</span><br><span class="line"></span><br><span class="line"><span class="comment"># 將模型包裝在 nn.DataParallel 中</span></span><br><span class="line">model = nn.DataParallel(model)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 在 GPU 上進行訓練或推論</span></span><br><span class="line">inputs = torch.randn(<span class="number">10</span>, <span class="number">3</span>, <span class="number">224</span>, <span class="number">224</span>)  <span class="comment"># 假設有 10 筆輸入資料</span></span><br><span class="line">outputs = model(inputs)</span><br></pre></td></tr></table></figure></p>
-<h2 id="distributeddataparallel">DistributedDataParallel</h2>
-<p>DistributedDataParallel 是 PyTorch
-框架中提供的一個用於分散式訓練的模塊，用於在多個節點上的多個 GPU
-上執行模型的訓練。</p>
-<p>DistributedDataParallel 模塊擴展了 nn.DataParallel
-的功能，允許在多個節點之間進行分散式的訓練。每個節點上可以有多個
-GPU，並且這些 GPU
-可以在不同節點之間進行通信和同步。這使得可以實現更大規模的訓練，並在分散式環境中有效地使用多個計算資源。</p>
-<p>使用 DistributedDataParallel
-需要進行一些額外的設置和配置，包括初始化分散式環境、指定節點和 GPU
-的配置、設置通信後端等。以下是使用 DistributedDataParallel
-的一個簡單示例：</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> torch</span><br><span class="line"><span class="keyword">import</span> torch.nn <span class="keyword">as</span> nn</span><br><span class="line"><span class="keyword">import</span> torch.distributed <span class="keyword">as</span> dist</span><br><span class="line"><span class="keyword">from</span> torch.nn.parallel <span class="keyword">import</span> DistributedDataParallel</span><br><span class="line"></span><br><span class="line"><span class="comment"># 初始化分散式訓練環境</span></span><br><span class="line">dist.init_process_group(backend=<span class="string">&#x27;nccl&#x27;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 創建模型</span></span><br><span class="line">model = MyModel()</span><br><span class="line"></span><br><span class="line"><span class="comment"># 將模型包裝在 DistributedDataParallel 中</span></span><br><span class="line">model = DistributedDataParallel(model)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 在每個節點上設置 GPU</span></span><br><span class="line">device = torch.device(<span class="string">&#x27;cuda&#x27;</span>)</span><br><span class="line">model.to(device)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 在 GPU 上進行訓練</span></span><br><span class="line">inputs = torch.randn(<span class="number">10</span>, <span class="number">3</span>, <span class="number">224</span>, <span class="number">224</span>).to(device)  <span class="comment"># 假設有 10 筆輸入資料</span></span><br><span class="line">outputs = model(inputs)</span><br></pre></td></tr></table></figure>
-<p>在使用 DistributedDataParallel 時，需要注意以下幾點：</p>
-<p>需要在每個節點上初始化分散式訓練環境，以便進行節點間的通信和同步。</p>
-<p>模型需要在每個節點上進行設置，以確保在正確的 GPU 上運行。</p>
-<p>設備（device）需要在每個節點上進行設置，以確保資料和模型在正確的設備上進行處理。</p>
-<p>使用 DistributedDataParallel
-時，可能需要進行一些額外的設定和調整，以確保分散式訓練的正確運行，例如設置通信後端、調整通信的資料佈局等。</p>
-<p>總結來說，DistributedDataParallel
-是用於實現分散式訓練的重要模塊，可以在多個節點上的多個 GPU
-上同時進行模型訓練，提供了一種有效地利用分散式計算資源的方式。</p>
+<h2 id="三pytorch-高效資料載入dataloader-關鍵參數調校">三、PyTorch
+高效資料載入：DataLoader 關鍵參數調校</h2>
+<p>在進入多卡訓練前，首要任務是消除 CPU 到 GPU 的資料傳輸瓶頸。PyTorch
+的 <code>DataLoader</code> 提供了兩個極為實用的加速參數：</p>
+<h3 id="pin_memory鎖頁記憶體">1.
+<code>pin_memory</code>（鎖頁記憶體）</h3>
+<p>在 GPU 訓練流程中，資料必須先從系統主記憶體（RAM）複製到 GPU
+記憶體（VRAM）。若將
+<code>pin_memory=True</code>，資料會被載入主記憶體中的固定記憶體頁面（Pinned
+Memory / Page-locked Memory），讓 GPU 能透過 DMA（Direct Memory
+Access）直接高速存取，顯著提升 Host-to-Device 的傳輸頻寬。</p>
+<ul>
+<li><strong>適用時機</strong>：使用 GPU
+訓練且資料批次傳輸成為瓶頸時。</li>
+<li><strong>注意事項</strong>：此參數僅在 GPU
+運算時有效，且會佔用額外不可被作業系統置換（Swap）的實體主記憶體，開啟前須確認系統
+RAM 充足。</li>
+</ul>
+<h3 id="num_workers並行資料載入行程數">2.
+<code>num_workers</code>（並行資料載入行程數）</h3>
+<p><code>num_workers</code> 控制負責從硬碟／SSD
+讀取資料並執行前處理（如影像解碼、資料增強）的並行子行程數量。</p>
+<ul>
+<li><strong>設定原則</strong>：資料集小、前處理簡單時，設為較小數值即可；若資料龐大或前處理耗時，適當調高
+<code>num_workers</code> 可避免 GPU 等待資料。</li>
+<li><strong>注意事項</strong>：過多的 <code>num_workers</code> 會造成
+CPU 上下文切換開銷與記憶體用量暴增，甚至拖慢整體效能，建議依據 CPU
+核心數與系統記憶體進行壓測微調。</li>
+</ul>
+<h2 id="四pytorch-多卡訓練實作dp-vs.-ddp">四、PyTorch 多卡訓練實作：DP
+vs. DDP</h2>
+<p>PyTorch 提供兩種主要的資料並行（Data
+Parallelism）介面：<code>nn.DataParallel</code>（DP）與
+<code>DistributedDataParallel</code>（DDP），兩者在架構與適用場景上有顯著差異：</p>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">比較項目</th>
+<th style="text-align: left;"><code>nn.DataParallel</code> (DP)</th>
+<th style="text-align: left;"><code>DistributedDataParallel</code>
+(DDP)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>適用範圍</strong></td>
+<td style="text-align: left;">僅限單機多卡</td>
+<td style="text-align: left;">支援單機多卡與多機多卡（跨節點）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>執行模式</strong></td>
+<td style="text-align: left;">單行程多執行緒（受 Python GIL 限制）</td>
+<td style="text-align: left;">多行程（每張 GPU 對應獨立行程，無 GIL
+瓶頸）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>通訊與負載</strong></td>
+<td style="text-align: left;">主卡（GPU 0）負載較重，通訊開銷高</td>
+<td style="text-align: left;">採用 Ring-AllReduce
+等高效通訊，負載均衡</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>實作複雜度</strong></td>
+<td style="text-align: left;">極低（一行程式碼包裝即可）</td>
+<td style="text-align: left;">需初始化分散式環境與通訊後端</td>
+</tr>
+</tbody>
+</table>
+<h3 id="nn.dataparallel單機多卡快速上手">1.
+<code>nn.DataParallel</code>（單機多卡快速上手）</h3>
+<p><code>nn.DataParallel</code>
+可快速將單卡模型包裝為多卡運行，適合用於小規模測試或快速驗證：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> torch</span><br><span class="line"><span class="keyword">import</span> torch.nn <span class="keyword">as</span> nn</span><br><span class="line"></span><br><span class="line"><span class="comment"># 建立模型</span></span><br><span class="line">model = MyModel()</span><br><span class="line"></span><br><span class="line"><span class="comment"># 將模型包裝在 nn.DataParallel 中</span></span><br><span class="line">model = nn.DataParallel(model)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 在 GPU 上進行訓練或推論</span></span><br><span class="line">inputs = torch.randn(<span class="number">10</span>, <span class="number">3</span>, <span class="number">224</span>, <span class="number">224</span>)  <span class="comment"># 假設有 10 筆輸入資料</span></span><br><span class="line">outputs = model(inputs)</span><br></pre></td></tr></table></figure>
+<h3 id="distributeddataparallel正式環境與大規模訓練首選">2.
+<code>DistributedDataParallel</code>（正式環境與大規模訓練首選）</h3>
+<p><code>DistributedDataParallel</code>（DDP）擴展了跨節點與多行程的分散式能力，是目前
+PyTorch
+官方最推薦的多卡訓練方案。實作時需先初始化分散式行程群組（Process
+Group），並指定通訊後端（GPU 環境通常選用 <code>nccl</code>）：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> torch</span><br><span class="line"><span class="keyword">import</span> torch.nn <span class="keyword">as</span> nn</span><br><span class="line"><span class="keyword">import</span> torch.distributed <span class="keyword">as</span> dist</span><br><span class="line"><span class="keyword">from</span> torch.nn.parallel <span class="keyword">import</span> DistributedDataParallel</span><br><span class="line"></span><br><span class="line"><span class="comment"># 初始化分散式訓練環境</span></span><br><span class="line">dist.init_process_group(backend=<span class="string">&#x27;nccl&#x27;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 建立模型</span></span><br><span class="line">model = MyModel()</span><br><span class="line"></span><br><span class="line"><span class="comment"># 在每個節點上設置 GPU</span></span><br><span class="line">device = torch.device(<span class="string">&#x27;cuda&#x27;</span>)</span><br><span class="line">model.to(device)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 將模型包裝在 DistributedDataParallel 中</span></span><br><span class="line">model = DistributedDataParallel(model)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 在 GPU 上進行訓練</span></span><br><span class="line">inputs = torch.randn(<span class="number">10</span>, <span class="number">3</span>, <span class="number">224</span>, <span class="number">224</span>).to(device)  <span class="comment"># 假設有 10 筆輸入資料</span></span><br><span class="line">outputs = model(inputs)</span><br></pre></td></tr></table></figure>
+<p>使用 <code>DistributedDataParallel</code>
+時，務必留意以下實務細節：</p>
+<ul>
+<li><strong>分散式環境初始化</strong>：每個參與訓練的行程皆須正確呼叫
+<code>dist.init_process_group</code>，並配置一致的通訊後端（如
+<code>nccl</code>）與主節點位址。</li>
+<li><strong>裝置綁定順序</strong>：應先將模型移動至該行程對應的專屬
+GPU（<code>model.to(device)</code>），再以
+<code>DistributedDataParallel</code>
+包裝，確保梯度同步與張量位置正確。</li>
+<li><strong>資料分片搭配</strong>：實務上通常會配合
+<code>DistributedSampler</code> 切分訓練資料集，確保各張 GPU
+處理不重複的批次資料。</li>
+</ul>
+<h2 id="五總結">五、總結</h2>
+<p>分散式機器學習透過多卡與多節點協作，有效解決了現代深度學習面臨的算力與記憶體瓶頸。在
+PyTorch 實務開發中，建議先從 <code>DataLoader</code> 的
+<code>pin_memory</code> 與 <code>num_workers</code>
+著手消除資料讀取延遲，再依據硬體規模選擇 <code>DataParallel</code>
+快速驗證，或直接導入 <code>DistributedDataParallel</code>
+打造高吞吐、可水平擴展的正式訓練流程。</p>
 
     </div>
 
@@ -375,18 +458,25 @@ GPU，並且這些 GPU
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/PyTorch/" rel="tag"># PyTorch</a>
+              <a href="/tags/Distributed-Machine-Learning/" rel="tag"># Distributed Machine Learning</a>
+              <a href="/tags/Multi-GPU/" rel="tag"># Multi-GPU</a>
+              <a href="/tags/DataLoader/" rel="tag"># DataLoader</a>
+              <a href="/tags/DistributedDataParallel/" rel="tag"># DistributedDataParallel</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2023/06/15/2023/June/Image-Quality-Assessment/" rel="prev" title="Image Quality Assessment">
-                  <i class="fa fa-angle-left"></i> Image Quality Assessment
+                <a href="/2023/06/15/2023/June/Image-Quality-Assessment/" rel="prev" title="影像品質評估（Image Quality Assessment, IQA）分類與指標總覽">
+                  <i class="fa fa-angle-left"></i> 影像品質評估（Image Quality Assessment, IQA）分類與指標總覽
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2023/06/19/2023/June/Software-Deployment/" rel="next" title="Software Deployment">
-                  Software Deployment <i class="fa fa-angle-right"></i>
+                <a href="/2023/06/19/2023/June/Software-Deployment/" rel="next" title="軟體部署（Software Deployment）：標準流程、五大部署策略與服務導向架構解析">
+                  軟體部署（Software Deployment）：標準流程、五大部署策略與服務導向架構解析 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -418,13 +508,13 @@ GPU，並且這些 GPU
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

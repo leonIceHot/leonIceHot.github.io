@@ -21,26 +21,31 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="電腦視覺（Computer Vision）、影像處理（Image Processing）和圖形識別（Pattern Recognition）是三個密切相關的領域，它們在概念和應用上有重疊之處，但各自有不同的重點和目標。">
+    <meta name="description" content="剛踏入 AI 與影像相關領域時，我們經常同時看到電腦視覺（Computer Vision, CV）、影像處理（Image Processing, IP）以及模式識別／圖形識別（Pattern Recognition, PR）這三個名詞。它們在論文、課程與職缺描述中高度重疊，讓不少初學者一頭霧水：做影像去雜訊算電腦視覺嗎？人臉辨識屬於模式識別還是電腦視覺？本文將帶你釐清這三大領域的定義、技術">
 <meta property="og:type" content="article">
-<meta property="og:title" content="The Relationship Between Computer Vision, Image Processing, and Pattern Recognition">
+<meta property="og:title" content="電腦視覺（CV）、影像處理（IP）與模式識別（PR）的差異與關聯解析">
 <meta property="og:url" content="https://leonicehot.github.io/2024/10/18/2024/October/The%20Relationship%20Between%20Computer%20Vision,%20Image%20Processing,%20and%20Pattern%20Recognition/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="電腦視覺（Computer Vision）、影像處理（Image Processing）和圖形識別（Pattern Recognition）是三個密切相關的領域，它們在概念和應用上有重疊之處，但各自有不同的重點和目標。">
+<meta property="og:description" content="剛踏入 AI 與影像相關領域時，我們經常同時看到電腦視覺（Computer Vision, CV）、影像處理（Image Processing, IP）以及模式識別／圖形識別（Pattern Recognition, PR）這三個名詞。它們在論文、課程與職缺描述中高度重疊，讓不少初學者一頭霧水：做影像去雜訊算電腦視覺嗎？人臉辨識屬於模式識別還是電腦視覺？本文將帶你釐清這三大領域的定義、技術">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2024-10-18T04:37:18.000Z">
-<meta property="article:modified_time" content="2025-01-26T14:57:46.832Z">
+<meta property="article:modified_time" content="2026-12-14T04:37:42.537Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="Deep Learning">
+<meta property="article:tag" content="Computer Vision">
+<meta property="article:tag" content="Image Processing">
+<meta property="article:tag" content="Artificial Intelligence">
+<meta property="article:tag" content="Pattern Recognition">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2024/10/18/2024/October/The%20Relationship%20Between%20Computer%20Vision,%20Image%20Processing,%20and%20Pattern%20Recognition/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2024/10/18/2024/October/The%20Relationship%20Between%20Computer%20Vision,%20Image%20Processing,%20and%20Pattern%20Recognition/","path":"2024/10/18/2024/October/The Relationship Between Computer Vision, Image Processing, and Pattern Recognition/","title":"The Relationship Between Computer Vision, Image Processing, and Pattern Recognition"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2024/10/18/2024/October/The%20Relationship%20Between%20Computer%20Vision,%20Image%20Processing,%20and%20Pattern%20Recognition/","path":"2024/10/18/2024/October/The Relationship Between Computer Vision, Image Processing, and Pattern Recognition/","title":"電腦視覺（CV）、影像處理（IP）與模式識別（PR）的差異與關聯解析"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>The Relationship Between Computer Vision, Image Processing, and Pattern Recognition | 利醬の休憩房</title>
+<title>電腦視覺（CV）、影像處理（IP）與模式識別（PR）的差異與關聯解析 | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -146,8 +151,10 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E9%9B%BB%E8%85%A6%E8%A6%96%E8%A6%BAcomputer-vision"><span class="nav-number">1.</span> <span class="nav-text">電腦視覺（Computer Vision）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%BD%B1%E5%83%8F%E8%99%95%E7%90%86image-processing"><span class="nav-number">2.</span> <span class="nav-text">影像處理（Image Processing）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%9C%96%E5%BD%A2%E8%AD%98%E5%88%A5pattern-recognition"><span class="nav-number">3.</span> <span class="nav-text">圖形識別（Pattern
-Recognition）</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%B8%89%E8%80%85%E7%9A%84%E5%B7%AE%E7%95%B0%E8%88%87%E8%81%AF%E7%B9%AB"><span class="nav-number">4.</span> <span class="nav-text">三者的差異與聯繫：</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B0%88%E6%B3%A8%E9%BB%9E%E4%B8%8D%E5%90%8C"><span class="nav-number">4.1.</span> <span class="nav-text">專注點不同：</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B7%A5%E4%BD%9C%E7%AF%84%E5%9C%8D"><span class="nav-number">4.2.</span> <span class="nav-text">工作範圍：</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%87%89%E7%94%A8%E7%9A%84%E9%87%8D%E7%96%8A"><span class="nav-number">4.3.</span> <span class="nav-text">應用的重疊：</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%B8%BD%E7%B5%90"><span class="nav-number">5.</span> <span class="nav-text">總結：</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E7%82%BA%E4%BB%80%E9%BA%BC%E5%88%9D%E5%AD%B8%E8%80%85%E5%AE%B9%E6%98%93%E6%B7%B7%E6%B7%86%E9%80%99%E4%B8%89%E5%80%8B%E9%A0%98%E5%9F%9F"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：為什麼初學者容易混淆這三個領域？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E4%B8%89%E5%A4%A7%E9%A0%98%E5%9F%9F%E7%9A%84%E6%A0%B8%E5%BF%83%E5%AE%9A%E7%BE%A9%E8%88%87%E4%BB%BB%E5%8B%99%E9%87%8D%E9%BB%9E"><span class="nav-number">2.</span> <span class="nav-text">二、三大領域的核心定義與任務重點</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%9B%BB%E8%85%A6%E8%A6%96%E8%A6%BAcomputer-vision-cv"><span class="nav-number">2.1.</span> <span class="nav-text">1. 電腦視覺（Computer Vision,
+CV）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%BD%B1%E5%83%8F%E8%99%95%E7%90%86image-processing-ip"><span class="nav-number">2.2.</span> <span class="nav-text">2. 影像處理（Image Processing,
+IP）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A8%A1%E5%BC%8F%E8%AD%98%E5%88%A5%E5%9C%96%E5%BD%A2%E8%AD%98%E5%88%A5pattern-recognition-pr"><span class="nav-number">2.3.</span> <span class="nav-text">3.
+模式識別／圖形識別（Pattern Recognition, PR）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E4%B8%89%E8%80%85%E7%9A%84%E6%A0%B8%E5%BF%83%E5%B7%AE%E7%95%B0%E6%AF%94%E8%BC%83"><span class="nav-number">3.</span> <span class="nav-text">三、三者的核心差異比較</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E4%B8%89%E8%80%85%E5%9C%A8%E5%AF%A6%E5%8B%99%E4%B8%8A%E7%9A%84%E5%8D%94%E4%BD%9C%E9%97%9C%E4%BF%82"><span class="nav-number">4.</span> <span class="nav-text">四、三者在實務上的協作關係</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -160,7 +167,7 @@ Recognition）</span></a></li><li class="nav-item nav-level-1"><a class="nav-lin
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -171,7 +178,7 @@ Recognition）</span></a></li><li class="nav-item nav-level-1"><a class="nav-lin
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -228,12 +235,12 @@ Recognition）</span></a></li><li class="nav-item nav-level-1"><a class="nav-lin
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="The Relationship Between Computer Vision, Image Processing, and Pattern Recognition | 利醬の休憩房">
+      <meta itemprop="name" content="電腦視覺（CV）、影像處理（IP）與模式識別（PR）的差異與關聯解析 | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          The Relationship Between Computer Vision, Image Processing, and Pattern Recognition
+          電腦視覺（CV）、影像處理（IP）與模式識別（PR）的差異與關聯解析
         </h1>
 
         <div class="post-meta-container">
@@ -251,7 +258,7 @@ Recognition）</span></a></li><li class="nav-item nav-level-1"><a class="nav-lin
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2025-01-26 22:57:46" itemprop="dateModified" datetime="2025-01-26T22:57:46+08:00">2025-01-26</time>
+      <time title="修改時間：2026-12-14 12:37:42" itemprop="dateModified" datetime="2026-12-14T12:37:42+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -274,7 +281,7 @@ Recognition）</span></a></li><li class="nav-item nav-level-1"><a class="nav-lin
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>1.4k</span>
+      <span>1.6k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
@@ -291,59 +298,92 @@ Recognition）</span></a></li><li class="nav-item nav-level-1"><a class="nav-lin
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>電腦視覺（Computer Vision）、影像處理（Image
-Processing）和圖形識別（Pattern
-Recognition）是三個密切相關的領域，它們在概念和應用上有重疊之處，但各自有不同的重點和目標。
-<span id="more"></span></p>
-<h1 id="電腦視覺computer-vision">電腦視覺（Computer Vision）</h1>
+    <div class="post-body" itemprop="articleBody"><p>剛踏入 AI
+與影像相關領域時，我們經常同時看到<strong>電腦視覺（Computer Vision,
+CV）</strong>、<strong>影像處理（Image Processing,
+IP）</strong>以及<strong>模式識別／圖形識別（Pattern Recognition,
+PR）</strong>這三個名詞。它們在論文、課程與職缺描述中高度重疊，讓不少初學者一頭霧水：做影像去雜訊算電腦視覺嗎？人臉辨識屬於模式識別還是電腦視覺？本文將帶你釐清這三大領域的定義、技術重心，以及它們在真實系統中如何環環相扣。</p>
+<span id="more"></span>
+<h2 id="一痛點分析為什麼初學者容易混淆這三個領域">一、痛點分析：為什麼初學者容易混淆這三個領域？</h2>
+<p>在學習路徑與專案規劃上，若未先釐清 CV、IP 與 PR
+的分工，常會遇到以下痛點：</p>
+<ol type="1">
+<li><strong>技術選型方向模糊</strong>：面對「影像品質不佳」與「影像語意理解」兩類截然不同的問題，容易混用工具——例如在只需低階濾波與幾何校正的環節過度堆疊龐大的深度學習模型。</li>
+<li><strong>忽略前後端管線（Pipeline）的依賴關係</strong>：許多人直接訓練高階電腦視覺模型，卻忽略了前置「影像處理」對去雜訊與增強對比度的關鍵作用，導致模型輸入品質不佳、準確率停滯。</li>
+<li><strong>錯把模式識別侷限於影像領域</strong>：誤以為模式識別只用於圖片分析，忽略了它在語音辨識、自然語言處理與時間序列訊號分析中的通用理論基礎。</li>
+</ol>
+<h2 id="二三大領域的核心定義與任務重點">二、三大領域的核心定義與任務重點</h2>
+<h3 id="電腦視覺computer-vision-cv">1. 電腦視覺（Computer Vision,
+CV）</h3>
 <ul>
-<li><p>定義：電腦視覺是一個專注於讓機器能夠「看見」並理解影像或視訊內容的領域，其物體是模擬和自動化人類的視覺感知系統。</p></li>
-<li><p>重點：電腦視覺涵蓋從影像的獲取到高階解釋的所有過程。
-它不僅關注如何處理影像，還包括如何從影像中推斷有用的資訊，如物體檢測、場景理解、物體追蹤等。
-常用的技術包括深度學習、卷積神經網絡（CNN）等。</p></li>
-<li><p>應用：如人臉識別、自動駕駛、醫學影像診斷、工業檢測等。</p></li>
-<li><p>關鍵任務：場景重建、物體檢測、行為分析等。</p></li>
+<li><strong>定義</strong>：專注於讓機器「看見並理解」影像或視訊的高層次內容，目標是模擬與自動化人類的視覺感知系統。</li>
+<li><strong>技術重點</strong>：涵蓋從影像獲取到高階語意推斷的完整流程，主流技術包含深度學習與卷積神經網路（CNN）等。</li>
+<li><strong>關鍵任務</strong>：物件偵測、場景重建、物件追蹤、行為分析與語意理解。</li>
+<li><strong>常見應用</strong>：人臉辨識、自動駕駛感知、醫學影像輔助診斷、工業瑕疵檢測。</li>
 </ul>
-<h1 id="影像處理image-processing">影像處理（Image Processing）</h1>
+<h3 id="影像處理image-processing-ip">2. 影像處理（Image Processing,
+IP）</h3>
 <ul>
-<li><p>定義：影像處理是對數位影像進行技術性處理的學科，重點在於對影像的技術操作，使其變得更適合於特定用途或進一步的分析。</p></li>
-<li><p>重點：影像處理專注於低階影像操作，主要關注影像的處理和改進。常見操作包括去噪、平滑、濾波、影像增強、邊緣檢測、幾何變換等。影像處理本身不涉及對影像中內容的高階理解，只是為後續分析提供更佳的影像質量。</p></li>
-<li><p>應用：常應用於醫學影像、衛星影像處理、數位攝影中的影像修復等。</p></li>
-<li><p>關鍵任務：影像增強、去噪、濾波、格式轉換等。</p></li>
+<li><strong>定義</strong>：對數位影像進行技術性操作與轉換的學科，重點在於改善影像品質或調整格式，使其更適合人眼觀看或後續演算法分析。</li>
+<li><strong>技術重點</strong>：聚焦於<strong>低階像素操作</strong>，本身並不涉及對畫面內容的高階語意理解。</li>
+<li><strong>關鍵任務</strong>：去雜訊（Denoising）、平滑濾波、影像增強、邊緣偵測、幾何變換與格式轉換。</li>
+<li><strong>常見應用</strong>：醫學影像強化、衛星遙測影像校正、數位攝影修復。</li>
 </ul>
-<h1 id="圖形識別pattern-recognition">圖形識別（Pattern
-Recognition）</h1>
+<h3 id="模式識別圖形識別pattern-recognition-pr">3.
+模式識別／圖形識別（Pattern Recognition, PR）</h3>
 <ul>
-<li><p>定義：模式識別是一個研究如何讓機器自動識別資料中的模式和規律的領域。其物體是根據已知的資料進行分類或預測，專注於特徵的提取和分類器的設計。</p></li>
-<li><p>重點：模式識別的核心在於如何從資料（如影像、訊號或文字）中提取有用的特徵，並將這些特徵分類或識別出相應的模式。它依賴數學和統計模型，如貝葉斯分類、支持向量機（SVM）、隱馬爾可夫模型（HMM）等，現在也廣泛應用深度學習技術進行分類。</p></li>
-<li><p>應用：文字識別（如OCR）、語音識別、生物識別（如指紋識別）、醫學診斷（如腫瘤檢測）等。</p></li>
-<li><p>關鍵任務：分類、聚類、預測、模式匹配。</p></li>
+<li><strong>定義</strong>：研究如何讓機器從資料中自動發掘規律與模式，目標是依據已知資料進行分類或預測，核心在於<strong>特徵提取</strong>與<strong>分類器設計</strong>。</li>
+<li><strong>技術重點</strong>：依賴數學與統計學習模型，如貝葉斯分類器、支援向量機（SVM）、隱馬爾可夫模型（HMM），現今亦廣泛結合深度學習技術。</li>
+<li><strong>關鍵任務</strong>：分類（Classification）、聚類（Clustering）、預測與模式匹配。</li>
+<li><strong>常見應用</strong>：光學字元辨識（OCR）、語音辨識、指紋等生物特徵辨識、腫瘤影像輔助判別。</li>
 </ul>
-<h1 id="三者的差異與聯繫">三者的差異與聯繫：</h1>
-<h2 id="專注點不同">專注點不同：</h2>
-<ul>
-<li>電腦視覺專注於從影像或視訊資料中「理解」高層次的視覺資訊，是更高層次的應用，物體是模擬人類視覺系統。</li>
-<li>影像處理則主要處理影像的低階操作，如改善影像質量，使得後續的分析更精確或適合應用。</li>
-<li>模式識別專注於資料中模式的檢測和識別，這不僅限於影像，也可以應用於任何類型的資料（如語音、文字）。</li>
-</ul>
-<h2 id="工作範圍">工作範圍：</h2>
-<ul>
-<li>影像處理經常是電腦視覺的前置步驟，為影像分析和理解做準備。處理過的影像通常作為輸入，進一步應用於電腦視覺任務中。</li>
-<li>模式識別技術則在電腦視覺的「理解」階段發揮重要作用，幫助識別和分類影像中的特徵或物體。模式識別可以應用於電腦視覺系統中，但它也可用於其他領域（如語音識別或文本分析）。</li>
-</ul>
-<h2 id="應用的重疊">應用的重疊：</h2>
-<ul>
-<li>電腦視覺通常需要使用影像處理來提升影像質量，並結合模式識別來識別影像中的物體或場景。</li>
-<li>影像處理提供了基本的技術支持，無論是電腦視覺還是模式識別都依賴於其處理過的資料。</li>
-<li>模式識別技術，如分類器和特徵提取方法，廣泛應用於電腦視覺和其他資料處理應用中。</li>
-</ul>
-<h1 id="總結">總結：</h1>
-<ul>
-<li>電腦視覺關注如何理解和解釋影像或視訊，是一個高層次的應用領域。</li>
-<li>影像處理是處理和改善影像質量的技術，通常用於低層次的影像操作。</li>
-<li>模式識別則專注於自動識別資料中的模式和特徵，是用於影像、聲音、文本等多種類型資料分析的技術。</li>
-<li>這三者之間有許多交叉點，特別是在應用於影像相關問題時，通常一起工作來實現完整的分析和識別流程。</li>
-</ul>
+<h2 id="三三者的核心差異比較">三、三者的核心差異比較</h2>
+<table>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">比較維度</th>
+<th style="text-align: left;">影像處理（Image Processing）</th>
+<th style="text-align: left;">模式識別（Pattern Recognition）</th>
+<th style="text-align: left;">電腦視覺（Computer Vision）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>處理層次</strong></td>
+<td style="text-align: left;">低階像素級操作</td>
+<td style="text-align: left;">中高階特徵與統計分類</td>
+<td style="text-align: left;">高階視覺語意理解與推理</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>輸入與輸出</strong></td>
+<td style="text-align: left;">輸入影像 → 輸出改善後的影像</td>
+<td style="text-align: left;">輸入各類資料（影像／語音／文字）→
+輸出類別或模式</td>
+<td style="text-align: left;">輸入影像／視訊 →
+輸出場景理解、物件位置或決策資訊</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>核心目標</strong></td>
+<td style="text-align: left;">提升影像品質，為後續分析打底</td>
+<td style="text-align: left;">從資料中提取特徵並完成分類／預測</td>
+<td style="text-align: left;">模擬人類視覺系統，理解畫面中發生了什麼</td>
+</tr>
+</tbody>
+</table>
+<h2 id="四三者在實務上的協作關係">四、三者在實務上的協作關係</h2>
+<p>在實際的 AI
+影像系統中，這三個領域並非互斥，而是常串聯成一條完整的處理管線：</p>
+<ol type="1">
+<li><strong>影像處理作為前置基礎</strong>：先對原始影像進行去雜訊、對比增強或幾何校正，為後續分析提供高品質輸入。</li>
+<li><strong>模式識別提供分類與特徵引擎</strong>：從處理後的資料中提取關鍵特徵並完成類別判別（同時這套方法也能跨領域應用於聲音與文字資料）。</li>
+<li><strong>電腦視覺整合全局語意</strong>：結合影像處理的品質提升與模式識別的分類能力，最終實現對複雜場景與動態視訊的高層次理解。</li>
+</ol>
 
     </div>
 
@@ -352,18 +392,25 @@ Recognition）</h1>
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Deep-Learning/" rel="tag"># Deep Learning</a>
+              <a href="/tags/Computer-Vision/" rel="tag"># Computer Vision</a>
+              <a href="/tags/Image-Processing/" rel="tag"># Image Processing</a>
+              <a href="/tags/Artificial-Intelligence/" rel="tag"># Artificial Intelligence</a>
+              <a href="/tags/Pattern-Recognition/" rel="tag"># Pattern Recognition</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2024/10/18/2024/October/The%20Difference%20Between%20Computer%20Science%20and%20Software%20Engineering/" rel="prev" title="The Difference Between Computer Science and Software Engineering">
-                  <i class="fa fa-angle-left"></i> The Difference Between Computer Science and Software Engineering
+                <a href="/2024/10/18/2024/October/The%20Difference%20Between%20Computer%20Science%20and%20Software%20Engineering/" rel="prev" title="電腦科學（Computer Science）與軟體工程（Software Engineering）的核心差異與關聯">
+                  <i class="fa fa-angle-left"></i> 電腦科學（Computer Science）與軟體工程（Software Engineering）的核心差異與關聯
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2024/10/23/2024/October/Generalization/" rel="next" title="Generalization">
-                  Generalization <i class="fa fa-angle-right"></i>
+                <a href="/2024/10/23/2024/October/Generalization/" rel="next" title="機器學習模型的泛化能力（Generalization）：核心概念與六大影響因素">
+                  機器學習模型的泛化能力（Generalization）：核心概念與六大影響因素 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -395,13 +442,13 @@ Recognition）</h1>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

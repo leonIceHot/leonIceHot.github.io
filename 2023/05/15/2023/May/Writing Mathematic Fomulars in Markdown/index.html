@@ -21,26 +21,31 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="簡介 在編寫Markdown文件時，您可以使用上述方法來編輯LaTeX數學公式，並使用Markdown編輯器（如Typora、Visual Studio Code等）來預覽和呈現這些公式。">
+    <meta name="description" content="在撰寫機器學習、演算法或數理相關的技術筆記時，使用 LaTeX 語法在 Markdown 中編寫行內與區塊數學公式已是基本需求。雖然在 Typora 或 Visual Studio Code 等本地端編輯器中能順利預覽，但當文章發布到 Hexo 靜態部落格時，公式卻經常出現下標錯亂、反斜線消失或無法正確渲染的窘境。 本文將以 Hexo 部落格搭配 NexT 主題為例，完整示範如何將預設渲">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Writing Mathematic Fomulars in Markdown">
+<meta property="og:title" content="在 Hexo Markdown 中撰寫數學公式：Pandoc 與 MathJax 完整設定指南（Writing Mathematical Formulas in Markdown）">
 <meta property="og:url" content="https://leonicehot.github.io/2023/05/15/2023/May/Writing%20Mathematic%20Fomulars%20in%20Markdown/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="簡介 在編寫Markdown文件時，您可以使用上述方法來編輯LaTeX數學公式，並使用Markdown編輯器（如Typora、Visual Studio Code等）來預覽和呈現這些公式。">
+<meta property="og:description" content="在撰寫機器學習、演算法或數理相關的技術筆記時，使用 LaTeX 語法在 Markdown 中編寫行內與區塊數學公式已是基本需求。雖然在 Typora 或 Visual Studio Code 等本地端編輯器中能順利預覽，但當文章發布到 Hexo 靜態部落格時，公式卻經常出現下標錯亂、反斜線消失或無法正確渲染的窘境。 本文將以 Hexo 部落格搭配 NexT 主題為例，完整示範如何將預設渲">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2023-05-15T08:45:33.000Z">
-<meta property="article:modified_time" content="2026-12-08T05:52:29.412Z">
+<meta property="article:modified_time" content="2026-12-14T04:44:15.447Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="Hexo">
+<meta property="article:tag" content="Markdown">
+<meta property="article:tag" content="MathJax">
+<meta property="article:tag" content="Pandoc">
+<meta property="article:tag" content="LaTeX">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2023/05/15/2023/May/Writing%20Mathematic%20Fomulars%20in%20Markdown/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/05/15/2023/May/Writing%20Mathematic%20Fomulars%20in%20Markdown/","path":"2023/05/15/2023/May/Writing Mathematic Fomulars in Markdown/","title":"Writing Mathematic Fomulars in Markdown"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/05/15/2023/May/Writing%20Mathematic%20Fomulars%20in%20Markdown/","path":"2023/05/15/2023/May/Writing Mathematic Fomulars in Markdown/","title":"在 Hexo Markdown 中撰寫數學公式：Pandoc 與 MathJax 完整設定指南（Writing Mathematical Formulas in Markdown）"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Writing Mathematic Fomulars in Markdown | 利醬の休憩房</title>
+<title>在 Hexo Markdown 中撰寫數學公式：Pandoc 與 MathJax 完整設定指南（Writing Mathematical Formulas in Markdown） | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -258,10 +263,11 @@ mjx-container[display="true"] + br {
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%B0%A1%E4%BB%8B"><span class="nav-number">1.</span> <span class="nav-text">簡介</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%89%E8%A3%9D-hexo-renderer-pandoc"><span class="nav-number">1.1.</span> <span class="nav-text">安裝
-hexo-renderer-pandoc</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8D%B8%E8%BC%89%E5%85%B6%E4%BB%96%E6%B8%B2%E6%9F%93%E5%99%A8%E5%A6%82-hexo-renderer-marked"><span class="nav-number">1.2.</span> <span class="nav-text">卸載其他渲染器（如
-hexo-renderer-marked）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%A2%BA%E4%BF%9D%E5%B7%B2%E5%AE%89%E8%A3%9D-pandoc"><span class="nav-number">1.3.</span> <span class="nav-text">確保已安裝 Pandoc</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%85%8D%E7%BD%AE-_config.yml"><span class="nav-number">1.4.</span> <span class="nav-text">配置
-_config.yml</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%B8%AC%E8%A9%A6%E6%95%B8%E5%AD%B8%E5%85%AC%E5%BC%8F"><span class="nav-number">1.5.</span> <span class="nav-text">測試數學公式</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%B8%85%E7%90%86%E4%B8%A6%E7%94%9F%E6%88%90-hexo-%E7%B6%B2%E7%AB%99"><span class="nav-number">1.6.</span> <span class="nav-text">清理並生成 Hexo 網站</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%A2%BA%E8%AA%8D-mathjax-%E5%8A%A0%E8%BC%89"><span class="nav-number">1.7.</span> <span class="nav-text">確認 MathJax 加載</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%81%87%E5%88%B0%E5%95%8F%E9%A1%8C%E6%99%82%E7%9A%84%E8%AA%BF%E8%A9%A6"><span class="nav-number">1.8.</span> <span class="nav-text">遇到問題時的調試</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%8F%83%E8%80%83"><span class="nav-number">2.</span> <span class="nav-text">參考</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E7%82%BA%E4%BB%80%E9%BA%BC-hexo-%E9%A0%90%E8%A8%AD%E8%A8%AD%E5%AE%9A%E7%B6%93%E5%B8%B8%E5%B0%8E%E8%87%B4%E6%95%B8%E5%AD%B8%E5%85%AC%E5%BC%8F%E8%B7%91%E7%89%88"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：為什麼
+Hexo 預設設定經常導致數學公式跑版？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E5%88%87%E6%8F%9B%E8%87%B3-hexo-renderer-pandoc-%E7%9A%84%E5%AE%89%E8%A3%9D%E8%88%87%E8%A8%AD%E5%AE%9A%E6%AD%A5%E9%A9%9F"><span class="nav-number">2.</span> <span class="nav-text">二、切換至
+hexo-renderer-pandoc 的安裝與設定步驟</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%89%E8%A3%9D-hexo-renderer-pandoc"><span class="nav-number">2.1.</span> <span class="nav-text">1. 安裝
+hexo-renderer-pandoc</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%A7%BB%E9%99%A4%E8%A1%9D%E7%AA%81%E7%9A%84%E9%A0%90%E8%A8%AD%E6%B8%B2%E6%9F%93%E5%99%A8"><span class="nav-number">2.2.</span> <span class="nav-text">2. 移除衝突的預設渲染器</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%A2%BA%E8%AA%8D%E4%BD%9C%E6%A5%AD%E7%B3%BB%E7%B5%B1%E5%B7%B2%E5%AE%89%E8%A3%9D-pandoc"><span class="nav-number">2.3.</span> <span class="nav-text">3. 確認作業系統已安裝 Pandoc</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%A8%AD%E5%AE%9A-hexo-%E4%B8%BB%E8%A8%AD%E5%AE%9A%E6%AA%94-_config.yml"><span class="nav-number">2.4.</span> <span class="nav-text">4. 設定 Hexo 主設定檔
+_config.yml</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E5%BB%BA%E7%AB%8B%E6%B8%AC%E8%A9%A6%E6%96%87%E7%AB%A0%E8%88%87%E6%9C%AC%E5%9C%B0%E9%A0%90%E8%A6%BD"><span class="nav-number">3.</span> <span class="nav-text">三、建立測試文章與本地預覽</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%92%B0%E5%AF%AB%E6%95%B8%E5%AD%B8%E5%85%AC%E5%BC%8F%E6%B8%AC%E8%A9%A6%E6%96%87%E7%AB%A0"><span class="nav-number">3.1.</span> <span class="nav-text">1. 撰寫數學公式測試文章</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%B8%85%E7%90%86%E5%BF%AB%E5%8F%96%E4%B8%A6%E9%87%8D%E6%96%B0%E7%94%9F%E6%88%90%E7%B6%B2%E7%AB%99"><span class="nav-number">3.2.</span> <span class="nav-text">2. 清理快取並重新生成網站</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E7%A2%BA%E8%AA%8D%E4%B8%BB%E9%A1%8C%E6%AD%A3%E7%A2%BA%E8%BC%89%E5%85%A5-mathjax"><span class="nav-number">4.</span> <span class="nav-text">四、確認主題正確載入 MathJax</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E5%B8%B8%E8%A6%8B%E5%95%8F%E9%A1%8C%E9%99%A4%E9%8C%AF%E6%B8%85%E5%96%AE"><span class="nav-number">5.</span> <span class="nav-text">五、常見問題除錯清單</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E5%8F%83%E8%80%83%E8%B3%87%E6%BA%90"><span class="nav-number">6.</span> <span class="nav-text">六、參考資源</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -274,7 +280,7 @@ _config.yml</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" 
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -285,7 +291,7 @@ _config.yml</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" 
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -342,12 +348,12 @@ _config.yml</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" 
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Writing Mathematic Fomulars in Markdown | 利醬の休憩房">
+      <meta itemprop="name" content="在 Hexo Markdown 中撰寫數學公式：Pandoc 與 MathJax 完整設定指南（Writing Mathematical Formulas in Markdown） | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Writing Mathematic Fomulars in Markdown
+          在 Hexo Markdown 中撰寫數學公式：Pandoc 與 MathJax 完整設定指南（Writing Mathematical Formulas in Markdown）
         </h1>
 
         <div class="post-meta-container">
@@ -365,7 +371,7 @@ _config.yml</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" 
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-08 13:52:29" itemprop="dateModified" datetime="2026-12-08T13:52:29+08:00">2026-12-08</time>
+      <time title="修改時間：2026-12-14 12:44:15" itemprop="dateModified" datetime="2026-12-14T12:44:15+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -384,14 +390,14 @@ _config.yml</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" 
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>1.2k</span>
+      <span>1.7k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>2 分鐘</span>
+      <span>3 分鐘</span>
     </span>
 </div>
 
@@ -401,89 +407,108 @@ _config.yml</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" 
     
     
     
-    <div class="post-body" itemprop="articleBody"><h1 id="簡介">簡介</h1>
-<p>在編寫Markdown文件時，您可以使用上述方法來編輯LaTeX數學公式，並使用Markdown編輯器（如Typora、Visual
-Studio Code等）來預覽和呈現這些公式。 <span id="more"></span> ### 切換到
-hexo-renderer-pandoc</p>
-<p>切換到 <code>hexo-renderer-pandoc</code>
-是一個簡單的過程，下面是具體的步驟來完成安裝和配置：</p>
-<hr>
-<h2 id="安裝-hexo-renderer-pandoc"><strong>安裝
-<code>hexo-renderer-pandoc</code></strong></h2>
+    <div class="post-body" itemprop="articleBody"><p>在撰寫機器學習、演算法或數理相關的技術筆記時，使用 LaTeX 語法在
+Markdown 中編寫行內與區塊數學公式已是基本需求。雖然在 Typora 或 Visual
+Studio Code 等本地端編輯器中能順利預覽，但當文章發布到 Hexo
+靜態部落格時，公式卻經常出現下標錯亂、反斜線消失或無法正確渲染的窘境。</p>
+<p>本文將以 Hexo 部落格搭配 NexT
+主題為例，完整示範如何將預設渲染器切換為
+<code>hexo-renderer-pandoc</code>，並結合 MathJax v3
+完成設定與除錯，讓你的數學公式在網頁端精準無誤地呈現。</p>
+<span id="more"></span>
+<h2 id="一痛點分析為什麼-hexo-預設設定經常導致數學公式跑版">一、痛點分析：為什麼
+Hexo 預設設定經常導致數學公式跑版？</h2>
+<p>在 Hexo 中直接撰寫 LaTeX
+數學公式時，開發者常遇到以下四個典型痛點：</p>
 <ol type="1">
-<li><p>打開終端，進入您的 Hexo 項目目錄： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> /path/to/your/hexo-project</span><br></pre></td></tr></table></figure></p></li>
-<li><p>安裝 <code>hexo-renderer-pandoc</code>： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npm install hexo-renderer-pandoc --save</span><br></pre></td></tr></table></figure></p></li>
+<li><strong>預設渲染器語法衝突</strong>：Hexo 預設的
+<code>hexo-renderer-marked</code> 會將 LaTeX 中的底線 <code>_</code>
+誤判為斜體標籤 <code>&lt;em&gt;</code>，或將換行符號 <code>\\</code>
+轉義吃掉，導致多行矩陣與下標完全損毀。</li>
+<li><strong>多重渲染器共存引發異常</strong>：安裝新渲染器時若忘記移除原有的
+<code>hexo-renderer-marked</code>，兩者可能發生衝突，導致靜態頁面生成結果不如預期。</li>
+<li><strong>缺少底層 Pandoc
+執行檔</strong>：<code>hexo-renderer-pandoc</code> 僅是 Node.js
+外掛介面，若作業系統未正確安裝 Pandoc 並加入
+<code>PATH</code>，建置階段會直接報錯失敗。</li>
+<li><strong>主題未正確載入 MathJax
+腳本</strong>：即使後端已正確輸出公式標記，若前端主題（如 NexT）未開啟
+MathJax 引擎或未載入對應的 CDN 腳本，瀏覽器仍只會顯示原始的
+<code>$...$</code> 純文字。</li>
 </ol>
-<hr>
-<h2 id="卸載其他渲染器如-hexo-renderer-marked"><strong>卸載其他渲染器（如
-<code>hexo-renderer-marked</code>）</strong></h2>
-<p>Hexo 默認使用
-<code>hexo-renderer-marked</code>，如果安裝了其他渲染器，它可能會與
-<code>hexo-renderer-pandoc</code> 發生衝突。您需要卸載它們：</p>
+<h2 id="二切換至-hexo-renderer-pandoc-的安裝與設定步驟">二、切換至
+<code>hexo-renderer-pandoc</code> 的安裝與設定步驟</h2>
+<h3 id="安裝-hexo-renderer-pandoc">1. 安裝
+<code>hexo-renderer-pandoc</code></h3>
+<p>打開終端機並進入你的 Hexo 專案根目錄，安裝 Pandoc 渲染外掛：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> /path/to/your/hexo-project</span><br><span class="line">npm install hexo-renderer-pandoc --save</span><br></pre></td></tr></table></figure>
+<h3 id="移除衝突的預設渲染器">2. 移除衝突的預設渲染器</h3>
+<p>為避免與 Hexo 預設的 <code>hexo-renderer-marked</code>
+產生衝突，請先將其移除：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npm uninstall hexo-renderer-marked --save</span><br></pre></td></tr></table></figure>
-<hr>
-<h2 id="確保已安裝-pandoc"><strong>確保已安裝 Pandoc</strong></h2>
-<p><code>hexo-renderer-pandoc</code> 依賴於
-<strong>Pandoc</strong>，確保您已安裝它。</p>
-<ol type="1">
-<li><p>檢查 Pandoc 是否已安裝： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pandoc --version</span><br></pre></td></tr></table></figure></p></li>
-<li><p>如果未安裝，請根據您的操作系統安裝 Pandoc：</p>
+<h3 id="確認作業系統已安裝-pandoc">3. 確認作業系統已安裝 Pandoc</h3>
+<p><code>hexo-renderer-pandoc</code> 依賴系統層級的
+<strong>Pandoc</strong> 程式。請先檢查是否已安裝：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pandoc --version</span><br></pre></td></tr></table></figure>
+<p>若尚未安裝，請依作業系統選擇對應方式：</p>
 <ul>
-<li><strong>MacOS</strong>: <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">brew install pandoc</span><br></pre></td></tr></table></figure></li>
-<li><strong>Ubuntu/Debian</strong>: <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> apt-get install pandoc</span><br></pre></td></tr></table></figure></li>
-<li><strong>Windows</strong>: <a target="_blank" rel="noopener" href="https://pandoc.org/installing.html">下載 Pandoc</a>
-並添加到系統環境變量 PATH。</li>
-</ul></li>
-</ol>
-<hr>
-<h2 id="配置-_config.yml"><strong>配置
-<code>_config.yml</code></strong></h2>
-<p>在您的 Hexo 項目目錄下的主配置文件 <code>_config.yml</code>
-中，添加或修改 <code>pandoc</code> 配置：</p>
-<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">pandoc:</span></span><br><span class="line">  <span class="attr">filters:</span> []               <span class="comment"># 可選：Pandoc 過濾器（如不需要，保持空）</span></span><br><span class="line">  <span class="attr">ext:</span> [<span class="string">raw_html</span>]           <span class="comment"># 啟用 HTML 支持</span></span><br><span class="line">  <span class="attr">args:</span>                     <span class="comment"># 自定義 Pandoc 參數</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">--mathjax</span>             <span class="comment"># 啟用 MathJax 支持數學公式</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">--highlight-style=pygments</span>  <span class="comment"># 啟用語法高亮（可選）</span></span><br></pre></td></tr></table></figure>
-<hr>
-<h2 id="測試數學公式"><strong>測試數學公式</strong></h2>
-<p>創建一個測試文章（如
-<code>source/_posts/test-math.md</code>），並添加以下內容：</p>
-<figure class="highlight markdown"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">---</span><br><span class="line">title: Test Math with Pandoc</span><br><span class="line">date: 2024-12-11</span><br><span class="line"><span class="section">math: true</span></span><br><span class="line"><span class="section">---</span></span><br><span class="line"></span><br><span class="line">這是行內數學公式：$E = mc^2$</span><br><span class="line"></span><br><span class="line">這是塊級數學公式：</span><br><span class="line">$$</span><br><span class="line">\int<span class="emphasis">_0^\infty e^{-x^2} dx = \frac{\sqrt{\pi}}{2}</span></span><br><span class="line"><span class="emphasis">$$</span></span><br></pre></td></tr></table></figure>
-<hr>
-<h2 id="清理並生成-hexo-網站"><strong>清理並生成 Hexo 網站</strong></h2>
-<p>執行以下命令清理緩存並重新生成網站：</p>
+<li><strong>macOS</strong>： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">brew install pandoc</span><br></pre></td></tr></table></figure></li>
+<li><strong>Ubuntu / Debian</strong>： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> apt-get install pandoc</span><br></pre></td></tr></table></figure></li>
+<li><strong>Windows</strong>：前往 <a target="_blank" rel="noopener" href="https://pandoc.org/installing.html">Pandoc 官方安裝頁面</a>
+下載安裝程式，並確認已將執行檔路徑加入系統環境變數
+<code>PATH</code>。</li>
+</ul>
+<h3 id="設定-hexo-主設定檔-_config.yml">4. 設定 Hexo 主設定檔
+<code>_config.yml</code></h3>
+<p>開啟 Hexo 專案根目錄下的 <code>_config.yml</code>，新增或修改
+<code>pandoc</code> 相關設定：</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">pandoc:</span></span><br><span class="line">  <span class="attr">filters:</span> []                     <span class="comment"># 可選：Pandoc 過濾器（若無需求可維持空陣列）</span></span><br><span class="line">  <span class="attr">ext:</span> [<span class="string">raw_html</span>]                 <span class="comment"># 啟用原始 HTML 支援</span></span><br><span class="line">  <span class="attr">args:</span>                           <span class="comment"># 自訂 Pandoc 參數</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">--mathjax</span>                   <span class="comment"># 啟用 MathJax 數學公式支援</span></span><br><span class="line">    <span class="bullet">-</span> <span class="string">--highlight-style=pygments</span>  <span class="comment"># 啟用語法高亮（可選）</span></span><br></pre></td></tr></table></figure>
+<h2 id="三建立測試文章與本地預覽">三、建立測試文章與本地預覽</h2>
+<h3 id="撰寫數學公式測試文章">1. 撰寫數學公式測試文章</h3>
+<p>建立一篇測試文章（例如
+<code>source/_posts/test-math.md</code>），確認行內公式與區塊公式皆能正常運作：</p>
+<figure class="highlight markdown"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">---</span><br><span class="line">title: Test Math with Pandoc</span><br><span class="line">date: 2024-12-11</span><br><span class="line"><span class="section">math: true</span></span><br><span class="line"><span class="section">---</span></span><br><span class="line"></span><br><span class="line">這是行內數學公式：$E = mc^2$</span><br><span class="line"></span><br><span class="line">這是區塊級數學公式：</span><br><span class="line">$$</span><br><span class="line">\int<span class="emphasis">_0^\infty e^{-x^2} dx = \frac{\sqrt{\pi}}{2}</span></span><br><span class="line"><span class="emphasis">$$</span></span><br></pre></td></tr></table></figure>
+<h3 id="清理快取並重新生成網站">2. 清理快取並重新生成網站</h3>
+<p>執行以下指令清除舊快取並啟動本地預覽伺服器：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">hexo clean</span><br><span class="line">hexo generate</span><br><span class="line">hexo server</span><br></pre></td></tr></table></figure>
-<p>然後在瀏覽器中訪問
-<code>http://localhost:4000</code>，檢查數學公式是否正確顯示。</p>
-<hr>
-<h2 id="確認-mathjax-加載"><strong>確認 MathJax 加載</strong></h2>
-<p>如果公式仍未顯示，確保主題模板正確加載了 MathJax：</p>
+<p>接著開啟瀏覽器前往
+<code>http://localhost:4000</code>，確認頁面中的數學公式是否已正確排版顯示。</p>
+<h2 id="四確認主題正確載入-mathjax">四、確認主題正確載入 MathJax</h2>
+<p>若頁面仍顯示未渲染的 LaTeX 原始碼，請檢查主題設定是否已啟用
+MathJax：</p>
 <ol type="1">
-<li><p>打開主題配置文件（如
-<code>themes/next/_config.yml</code>）。</p></li>
-<li><p>確保啟用了 MathJax： <figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">math:</span></span><br><span class="line">  <span class="attr">enable:</span> <span class="literal">true</span></span><br><span class="line">  <span class="attr">engine:</span> <span class="string">mathjax</span></span><br><span class="line">  <span class="attr">mathjax:</span></span><br><span class="line">    <span class="attr">version:</span> <span class="number">3</span></span><br><span class="line">    <span class="attr">config:</span></span><br><span class="line">      <span class="attr">tex:</span></span><br><span class="line">        <span class="attr">inlineMath:</span></span><br><span class="line">          <span class="bullet">-</span> [<span class="string">"$"</span>, <span class="string">"$"</span>]</span><br><span class="line">          <span class="bullet">-</span> [<span class="string">"\\("</span>, <span class="string">"\\)"</span>]</span><br><span class="line">        <span class="attr">displayMath:</span></span><br><span class="line">          <span class="bullet">-</span> [<span class="string">"$$"</span>, <span class="string">"$$"</span>]</span><br><span class="line">          <span class="bullet">-</span> [<span class="string">"\\["</span>, <span class="string">"\\]"</span>]</span><br></pre></td></tr></table></figure></p></li>
-<li><p>確保 <code>MathJax</code> 的腳本被加載（如
-<code>layout/_partials/head.njk</code>）： <figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">script</span> <span class="attr">src</span>=<span class="string">"https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"</span>&gt;</span><span class="tag">&lt;/<span class="name">script</span>&gt;</span></span><br></pre></td></tr></table></figure></p></li>
+<li>開啟主題設定檔（以 NexT 主題為例，為
+<code>themes/next/_config.yml</code>）。</li>
+<li>確認 <code>math</code> 區塊已啟用 MathJax v3
+並設定正確的公式分隔符號：</li>
 </ol>
-<hr>
-<h2 id="遇到問題時的調試"><strong>遇到問題時的調試</strong></h2>
-<ol type="1">
-<li><p><strong>檢查是否正確加載 Pandoc</strong>： 查看生成過程中是否有與
-Pandoc 相關的錯誤： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">hexo generate --debug</span><br></pre></td></tr></table></figure></p></li>
-<li><p><strong>檢查瀏覽器控制台</strong>：</p>
-<ul>
-<li>檢查 MathJax 加載錯誤。</li>
-<li>確認公式是否正確分隔。</li>
-</ul></li>
-<li><p><strong>測試與其他渲染器的衝突</strong>： 確保 Hexo
-沒有同時安裝多個渲染器（例如 <code>hexo-renderer-marked</code> 和
-<code>hexo-renderer-pandoc</code>）。</p></li>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">math:</span></span><br><span class="line">  <span class="attr">enable:</span> <span class="literal">true</span></span><br><span class="line">  <span class="attr">engine:</span> <span class="string">mathjax</span></span><br><span class="line">  <span class="attr">mathjax:</span></span><br><span class="line">    <span class="attr">version:</span> <span class="number">3</span></span><br><span class="line">    <span class="attr">config:</span></span><br><span class="line">      <span class="attr">tex:</span></span><br><span class="line">        <span class="attr">inlineMath:</span></span><br><span class="line">          <span class="bullet">-</span> [<span class="string">"$"</span>, <span class="string">"$"</span>]</span><br><span class="line">          <span class="bullet">-</span> [<span class="string">"\\("</span>, <span class="string">"\\)"</span>]</span><br><span class="line">        <span class="attr">displayMath:</span></span><br><span class="line">          <span class="bullet">-</span> [<span class="string">"$$"</span>, <span class="string">"$$"</span>]</span><br><span class="line">          <span class="bullet">-</span> [<span class="string">"\\["</span>, <span class="string">"\\]"</span>]</span><br></pre></td></tr></table></figure>
+<ol start="3" type="1">
+<li>確認主題模板（如 <code>layout/_partials/head.njk</code>）已正確引入
+MathJax 腳本：</li>
 </ol>
-<h1 id="參考">參考</h1>
+<figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">script</span> <span class="attr">src</span>=<span class="string">"https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"</span>&gt;</span><span class="tag">&lt;/<span class="name">script</span>&gt;</span></span><br></pre></td></tr></table></figure>
+<h2 id="五常見問題除錯清單">五、常見問題除錯清單</h2>
 <ol type="1">
-<li><p>LATEX Mathematical Symbols
-https://www.cmor-faculty.rice.edu/~heinken/latex/symbols.pdf</p></li>
-<li><p>hexo 設定LaTex數學編輯
-https://blog.csdn.net/lx_ros/article/details/124240258</p></li>
-<li><p>Hexo 完美支持数学公式
-https://www.xianlongok.site/post/367fa45b/</p></li>
+<li><strong>檢查 Pandoc
+是否正常運作</strong>：透過除錯模式觀察靜態頁面建置日誌，確認有無 Pandoc
+相關報錯： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">hexo generate --debug</span><br></pre></td></tr></table></figure></li>
+<li><strong>檢查瀏覽器開發者工具主控台（Console）</strong>：確認 MathJax
+CDN 腳本是否成功載入，並檢查公式的 <code>$</code> 或 <code>$$</code>
+分隔符號是否成對閉合。</li>
+<li><strong>排查渲染器衝突</strong>：檢查
+<code>package.json</code>，確保專案內僅保留單一 Markdown
+渲染器（<code>hexo-renderer-pandoc</code>），未殘留
+<code>hexo-renderer-marked</code> 或其他渲染外掛。</li>
+</ol>
+<h2 id="六參考資源">六、參考資源</h2>
+<ol type="1">
+<li>LATEX Mathematical Symbols：<a target="_blank" rel="noopener" href="https://www.cmor-faculty.rice.edu/~heinken/latex/symbols.pdf">Rice
+University Symbols PDF</a></li>
+<li>hexo 設定 LaTeX 數學編輯：<a target="_blank" rel="noopener" href="https://blog.csdn.net/lx_ros/article/details/124240258">CSDN
+技術文章</a></li>
+<li>Hexo 完美支援數學公式：<a target="_blank" rel="noopener" href="https://www.xianlongok.site/post/367fa45b/">XianlongOK
+Blog</a></li>
 </ol>
 
     </div>
@@ -493,18 +518,25 @@ https://www.xianlongok.site/post/367fa45b/</p></li>
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Hexo/" rel="tag"># Hexo</a>
+              <a href="/tags/Markdown/" rel="tag"># Markdown</a>
+              <a href="/tags/MathJax/" rel="tag"># MathJax</a>
+              <a href="/tags/Pandoc/" rel="tag"># Pandoc</a>
+              <a href="/tags/LaTeX/" rel="tag"># LaTeX</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2023/05/09/2023/May/Knowledge-Distillation/" rel="prev" title="Knowledge Distillation">
-                  <i class="fa fa-angle-left"></i> Knowledge Distillation
+                <a href="/2023/05/09/2023/May/Knowledge-Distillation/" rel="prev" title="知識蒸餾（Knowledge Distillation）原理、三大分類與應用場景">
+                  <i class="fa fa-angle-left"></i> 知識蒸餾（Knowledge Distillation）原理、三大分類與應用場景
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2023/05/18/2023/May/Uncertainty/" rel="next" title="Uncertainty">
-                  Uncertainty <i class="fa fa-angle-right"></i>
+                <a href="/2023/05/18/2023/May/Uncertainty/" rel="next" title="深度學習中的不確定性（Uncertainty）：來源、分類與量化方法">
+                  深度學習中的不確定性（Uncertainty）：來源、分類與量化方法 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -536,13 +568,13 @@ https://www.xianlongok.site/post/367fa45b/</p></li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

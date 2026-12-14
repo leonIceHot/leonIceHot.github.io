@@ -21,26 +21,31 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="簡介 最近專案實作Web API的功能， 看著.Net Framework 升至 .Net Core ， 現在已經到.Net Core 7，c#版本已經到11， 這段期間的技術演進迅速，開始注意一些新的功能">
+    <meta name="description" content="近期在專案中實作 Web API 時，看著微軟技術生態從 .NET Framework 一路演進至 .NET Core，如今已邁入 .NET 7 與 C# 11。隨著版本快速迭代，無論是開發體驗、執行效能還是 API 設計模式都有顯著變化，本篇整理在實戰探索 ASP.NET Core 7 過程中的核心特性與必備開發技巧。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="ASP.Net Core 7 功能探索">
+<meta property="og:title" content="ASP.NET Core 7 功能探索">
 <meta property="og:url" content="https://leonicehot.github.io/2023/04/07/2023/April/ASP-Net-Core-7-%E5%8A%9F%E8%83%BD%E6%8E%A2%E7%B4%A2/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="簡介 最近專案實作Web API的功能， 看著.Net Framework 升至 .Net Core ， 現在已經到.Net Core 7，c#版本已經到11， 這段期間的技術演進迅速，開始注意一些新的功能">
+<meta property="og:description" content="近期在專案中實作 Web API 時，看著微軟技術生態從 .NET Framework 一路演進至 .NET Core，如今已邁入 .NET 7 與 C# 11。隨著版本快速迭代，無論是開發體驗、執行效能還是 API 設計模式都有顯著變化，本篇整理在實戰探索 ASP.NET Core 7 過程中的核心特性與必備開發技巧。">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2023-04-06T23:47:55.000Z">
-<meta property="article:modified_time" content="2024-12-11T10:57:35.162Z">
+<meta property="article:modified_time" content="2026-12-14T04:45:17.566Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="ASP.NET Core">
+<meta property="article:tag" content=".NET 7">
+<meta property="article:tag" content="C# 11">
+<meta property="article:tag" content="Web API">
+<meta property="article:tag" content="Minimal APIs">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2023/04/07/2023/April/ASP-Net-Core-7-%E5%8A%9F%E8%83%BD%E6%8E%A2%E7%B4%A2/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/04/07/2023/April/ASP-Net-Core-7-%E5%8A%9F%E8%83%BD%E6%8E%A2%E7%B4%A2/","path":"2023/04/07/2023/April/ASP-Net-Core-7-功能探索/","title":"ASP.Net Core 7 功能探索"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/04/07/2023/April/ASP-Net-Core-7-%E5%8A%9F%E8%83%BD%E6%8E%A2%E7%B4%A2/","path":"2023/04/07/2023/April/ASP-Net-Core-7-功能探索/","title":"ASP.NET Core 7 功能探索"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>ASP.Net Core 7 功能探索 | 利醬の休憩房</title>
+<title>ASP.NET Core 7 功能探索 | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -146,7 +151,12 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%B0%A1%E4%BB%8B"><span class="nav-number">1.</span> <span class="nav-text">簡介</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E8%83%8C%E6%99%AF%E4%BB%8B%E7%B4%B9"><span class="nav-number">2.</span> <span class="nav-text">背景介紹</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%95%99%E5%AD%B8"><span class="nav-number">3.</span> <span class="nav-text">教學</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%86%91%E8%AD%89%E6%9B%B4%E6%96%B0"><span class="nav-number">4.</span> <span class="nav-text">憑證更新</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#openapi"><span class="nav-number">5.</span> <span class="nav-text">OpenAPI</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#asp.net-core-c-11"><span class="nav-number">6.</span> <span class="nav-text">ASP.Net Core c# 11</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#references"><span class="nav-number">7.</span> <span class="nav-text">References</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E5%BE%9E-.net-framework-%E8%BD%89%E5%90%91-.net-7-%E7%9A%84%E9%96%8B%E7%99%BC%E6%8C%91%E6%88%B0"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：從
+.NET Framework 轉向 .NET 7 的開發挑戰</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8Casp.net-core-%E6%A0%B8%E5%BF%83%E6%9E%B6%E6%A7%8B%E8%88%87%E7%89%B9%E6%80%A7"><span class="nav-number">2.</span> <span class="nav-text">二、ASP.NET Core
+核心架構與特性</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E5%AF%A6%E6%88%B0%E9%96%8B%E7%99%BC%E5%BF%85%E5%82%99%E6%8A%80%E5%B7%A7"><span class="nav-number">3.</span> <span class="nav-text">三、實戰開發必備技巧</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9C%AC%E6%A9%9F-https-%E9%96%8B%E7%99%BC%E6%86%91%E8%AD%89%E7%AE%A1%E7%90%86"><span class="nav-number">3.1.</span> <span class="nav-text">1. 本機 HTTPS 開發憑證管理</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%80%8F%E8%A6%BD%E5%99%A8%E9%BB%91%E5%90%8D%E5%96%AE%E5%9F%A0%E8%99%9F%E8%88%87-launchsettings.json-%E8%A8%AD%E5%AE%9A"><span class="nav-number">3.2.</span> <span class="nav-text">2.
+瀏覽器黑名單埠號與 launchSettings.json 設定</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#hot-reload%E7%86%B1%E9%87%8D%E8%BC%89"><span class="nav-number">3.3.</span> <span class="nav-text">3. Hot Reload（熱重載）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B.net-7-%E6%96%B0%E7%89%B9%E6%80%A7%E8%88%87%E5%BB%B6%E4%BC%B8%E5%AD%B8%E7%BF%92%E8%B3%87%E6%BA%90"><span class="nav-number">4.</span> <span class="nav-text">四、.NET 7
+新特性與延伸學習資源</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#minimal-apisopenapi-%E8%88%87-c-11"><span class="nav-number">4.1.</span> <span class="nav-text">1. Minimal APIs、OpenAPI 與 C#
+11</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8E%A8%E8%96%A6%E5%85%A5%E9%96%80%E6%95%99%E5%AD%B8%E7%B3%BB%E5%88%97"><span class="nav-number">4.2.</span> <span class="nav-text">2. 推薦入門教學系列</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94references"><span class="nav-number">5.</span> <span class="nav-text">五、References</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -159,7 +169,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -170,7 +180,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -227,12 +237,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="ASP.Net Core 7 功能探索 | 利醬の休憩房">
+      <meta itemprop="name" content="ASP.NET Core 7 功能探索 | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          ASP.Net Core 7 功能探索
+          ASP.NET Core 7 功能探索
         </h1>
 
         <div class="post-meta-container">
@@ -250,7 +260,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2024-12-11 18:57:35" itemprop="dateModified" datetime="2024-12-11T18:57:35+08:00">2024-12-11</time>
+      <time title="修改時間：2026-12-14 12:45:17" itemprop="dateModified" datetime="2026-12-14T12:45:17+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -281,14 +291,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>2.7k</span>
+      <span>1.7k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>5 分鐘</span>
+      <span>3 分鐘</span>
     </span>
 </div>
 
@@ -298,83 +308,144 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><h1 id="簡介">簡介</h1>
-<p>最近專案實作Web API的功能， 看著.Net Framework 升至 .Net Core ，
-現在已經到.Net Core 7，c#版本已經到11，
-這段期間的技術演進迅速，開始注意一些新的功能 <span id="more"></span></p>
-<h1 id="背景介紹">背景介紹</h1>
-<p>ASP.NET Core 是一種開源的 Web 應用程序框架，是微軟開發的下一代
-ASP.NET 框架，用於構建跨平臺的 Web 應用程序和服務。</p>
-<p>以下是 ASP.NET Core 的一些主要特點：</p>
-<p>跨平臺支持：ASP.NET Core 可以在 Windows、macOS、Linux 上運行，支持
-.NET Core 和 .NET Framework 。</p>
-<p>開放原始碼：ASP.NET Core 是開放源碼的，並且擁有活躍的社區和支持。</p>
-<p>高性能：ASP.NET Core 可以通過最小化 HTTP
-請求和响應流量來提高性能，並且內置了內存緩存和分佈式緩存支持。</p>
-<p>模組化設計：ASP.NET Core 可以通過 NuGet
-包管理器添加或刪除模塊，使開發人員更容易地構建和擴展應用程序。</p>
-<p>支持多種開發模型：ASP.NET Core 支持 MVC、Web API、Razor Pages
-等多種開發模型，開發人員可以根據項目需要選擇合適的模型。</p>
-<p>內置依賴注入：ASP.NET Core
-內置依賴注入，使得開發人員可以更加方便地編寫可測試、可維護的代碼。</p>
-<p>安全性：ASP.NET Core
-內置安全性功能，包括身份驗證、授權、防止跨站請求等，可以保護應用程序免受各種安全威脅。</p>
-<p>總體來說，ASP.NET Core
-提供了一個強大而靈活的框架，使得開發人員可以快速地構建高性能、安全性、可測試的
-Web 應用程序和服務。</p>
-<h1 id="教學">教學</h1>
+    <div class="post-body" itemprop="articleBody"><p>近期在專案中實作 Web API 時，看著微軟技術生態從 .NET Framework
+一路演進至 .NET Core，如今已邁入 .NET 7 與 C#
+11。隨著版本快速迭代，無論是開發體驗、執行效能還是 API
+設計模式都有顯著變化，本篇整理在實戰探索 ASP.NET Core 7
+過程中的核心特性與必備開發技巧。</p>
+<span id="more"></span>
+<h2 id="一痛點分析從-.net-framework-轉向-.net-7-的開發挑戰">一、痛點分析：從
+.NET Framework 轉向 .NET 7 的開發挑戰</h2>
+<p>在實際導入或升級 ASP.NET Core 7 開發 Web API
+的過程中，開發團隊常會遇到以下幾個實務痛點：</p>
 <ol type="1">
-<li><p>ASP.Net Core Web API 入門教學
-https://blog.talllkai.com/ASPNETCore/Catalog</p></li>
-<li><p>我與 ASP.NET Core 的 30天 系列
-https://ithelp.ithome.com.tw/users/20129389/ironman/3185</p></li>
-<li><p>.NET Core MVC網頁應用開發 系列
-https://ithelp.ithome.com.tw/users/20107452/ironman/4561</p></li>
+<li><strong>跨平台與環境設定差異</strong>：傳統 .NET Framework 深度綁定
+Windows 與 IIS，轉向跨平台的 ASP.NET Core 後，需重新熟悉 CLI
+指令、專案結構與 Kestrel 伺服器設定。</li>
+<li><strong>本機 HTTPS
+憑證與埠號限制</strong>：本機開發常因自簽開發憑證過期或不受信任導致瀏覽器阻擋連線；若不慎指定到瀏覽器黑名單中的埠號，還會觸發
+<code>ERR_UNSAFE_PORT</code> 錯誤。</li>
+<li><strong>修改程式碼後的重啟成本</strong>：在頻繁調整 API
+邏輯與參數時，若每次修改都需手動停止並重新編譯啟動專案，將大幅拖慢開發迭代節奏。</li>
+<li><strong>傳統 Controller
+樣板過於冗長</strong>：對於輕量級微服務或單純的 API 端點，完整的 MVC
+Controller 結構顯得厚重，需要更精簡的開發模型（如 Minimal APIs）。</li>
 </ol>
-<h1 id="憑證更新">憑證更新</h1>
+<h2 id="二asp.net-core-核心架構與特性">二、ASP.NET Core
+核心架構與特性</h2>
+<p>ASP.NET Core 是微軟開發的開源、跨平台現代化 Web
+應用程式框架，專為建構高效能 Web 應用程式與 API
+服務所設計。其核心優勢如下：</p>
+<table>
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">核心特性</th>
+<th style="text-align: left;">說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>跨平台支援</strong></td>
+<td style="text-align: left;">可於 Windows、macOS 與 Linux
+上執行，擺脫單一作業系統限制。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>開放原始碼</strong></td>
+<td style="text-align: left;">原始碼完全開放，擁有活躍的開發者社群與持續更新的技術支援。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>高效能表現</strong></td>
+<td style="text-align: left;">透過精簡 HTTP
+請求與回應流程提升吞吐量，並內建記憶體快取與分散式快取支援。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>模組化設計</strong></td>
+<td style="text-align: left;">透過 NuGet
+套件管理器按需安裝或移除模組，降低應用程式體積並便於擴展。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>多元開發模型</strong></td>
+<td style="text-align: left;">支援 MVC、Web API、Razor Pages 與 Minimal
+APIs，可依專案規模彈性選擇。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>內建依賴注入（DI）</strong></td>
+<td style="text-align: left;">原生整合依賴注入容器，有助於撰寫低耦合、可測試且易於維護的程式碼。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>完善安全性</strong></td>
+<td style="text-align: left;">內建身分驗證（Authentication）、授權（Authorization）與防範跨站請求偽造（CSRF）等安全機制。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="三實戰開發必備技巧">三、實戰開發必備技巧</h2>
+<h3 id="本機-https-開發憑證管理">1. 本機 HTTPS 開發憑證管理</h3>
+<p>當本機執行 ASP.NET Core 專案遇到 HTTPS
+憑證過期或瀏覽器警告不受信任時，可透過 .NET CLI
+快速重置與驗證開發憑證：</p>
 <ul>
-<li>清除舊憑證 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">dotnet dev-certs https --clean</span><br></pre></td></tr></table></figure></li>
-<li>安裝新憑證 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">    dotnet dev-certs https --trust</span><br><span class="line">```  </span><br><span class="line">* 檢查到期日與檢察憑證是否受信任</span><br></pre></td></tr></table></figure> dotnet dev-certs https –check –trust
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line"># 黑名單的埠號</span><br><span class="line">HTTP Ports 會介於 5000-5300 之間，</span><br><span class="line">HTTPS Ports 會介於 7000-7300 之間</span><br><span class="line">儲存於Properties/launchSetting.json 檔案中</span><br></pre></td></tr></table></figure> const int kRestrictedPorts[] = { 1, // tcpmux 7, // echo
-9, // discard 11, // systat 13, // daytime 15, // netstat 17, // qotd
-19, // chargen 20, // ftp data 21, // ftp access 22, // ssh 23, //
-telnet 25, // smtp 37, // time 42, // name 43, // nicname 53, // domain
-69, // tftp 77, // priv-rjs 79, // finger 87, // ttylink 95, // supdup
-101, // hostriame 102, // iso-tsap 103, // gppitnp 104, // acr-nema 109,
-// pop2 110, // pop3 111, // sunrpc 113, // auth 115, // sftp 117, //
-uucp-path 119, // nntp 123, // NTP 135, // loc-srv /epmap 137, //
-netbios 139, // netbios 143, // imap2 161, // snmp 179, // BGP 389, //
-ldap 427, // SLP (Also used by Apple Filing Protocol) 465, // smtp+ssl
-512, // print / exec 513, // login 514, // shell 515, // printer 526, //
-tempo 530, // courier 531, // chat 532, // netnews 540, // uucp 548, //
-AFP (Apple Filing Protocol) 554, // rtsp 556, // remotefs 563, //
-nntp+ssl 587, // smtp (rfc6409) 601, // syslog-conn (rfc3195) 636, //
-ldap+ssl 989, // ftps-data 990, // ftps 993, // ldap+ssl 995, //
-pop3+ssl 1719, // h323gatestat 1720, // h323hostcall 1723, // pptp 2049,
-// nfs 3659, // apple-sasl / PasswordServer 4045, // lockd 5060, // sip
-5061, // sips 6000, // X11 6566, // sane-port 6665, // Alternate IRC
-[Apple addition] 6666, // Alternate IRC [Apple addition] 6667, //
-Standard IRC [Apple addition] 6668, // Alternate IRC [Apple addition]
-6669, // Alternate IRC [Apple addition] 6697, // IRC + TLS 10080, //
-Amanda }; <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"># Hop Reloaded  熱重載</span><br></pre></td></tr></table></figure> dotnet watch dotnet watch –no-hot-reload ``` #
-Minimal APIs</li>
-<li>Minimal APIs quick reference
-https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis?view=aspnetcore-7.0</li>
+<li><strong>清除舊憑證</strong></li>
 </ul>
-<h1 id="openapi">OpenAPI</h1>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">dotnet dev-certs https --clean</span><br></pre></td></tr></table></figure>
 <ul>
-<li>Swagger https://swagger.io/ https://www.openapis.org/</li>
+<li><strong>安裝並信任新憑證</strong></li>
 </ul>
-<h1 id="asp.net-core-c-11">ASP.Net Core c# 11</h1>
-<p>https://learn.microsoft.com/zh-tw/dotnet/csharp/whats-new/csharp-11</p>
-<h1 id="references">References</h1>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">dotnet dev-certs https --trust</span><br></pre></td></tr></table></figure>
+<ul>
+<li><strong>檢查到期日與憑證是否受信任</strong></li>
+</ul>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">dotnet dev-certs https --check --trust</span><br></pre></td></tr></table></figure>
+<h3 id="瀏覽器黑名單埠號與-launchsettings.json-設定">2.
+瀏覽器黑名單埠號與 <code>launchSettings.json</code> 設定</h3>
+<p>ASP.NET Core 專案預設的開發埠號儲存於
+<code>Properties/launchSettings.json</code> 檔案中：</p>
+<ul>
+<li><strong>HTTP Ports</strong>：預設介於
+<code>5000</code>–<code>5300</code> 之間</li>
+<li><strong>HTTPS Ports</strong>：預設介於
+<code>7000</code>–<code>7300</code> 之間</li>
+</ul>
+<p>自訂埠號時需特別避開瀏覽器（如 Chromium
+核心）列為不安全的黑名單埠號，否則瀏覽器會直接拒絕連線並回報
+<code>ERR_UNSAFE_PORT</code>：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">const</span> <span class="type">int</span> kRestrictedPorts[] = &#123;</span><br><span class="line">    <span class="number">1</span>,      <span class="comment">// tcpmux</span></span><br><span class="line">    <span class="number">7</span>,      <span class="comment">// echo</span></span><br><span class="line">    <span class="number">9</span>,      <span class="comment">// discard</span></span><br><span class="line">    <span class="number">11</span>,     <span class="comment">// systat</span></span><br><span class="line">    <span class="number">13</span>,     <span class="comment">// daytime</span></span><br><span class="line">    <span class="number">15</span>,     <span class="comment">// netstat</span></span><br><span class="line">    <span class="number">17</span>,     <span class="comment">// qotd</span></span><br><span class="line">    <span class="number">19</span>,     <span class="comment">// chargen</span></span><br><span class="line">    <span class="number">20</span>,     <span class="comment">// ftp data</span></span><br><span class="line">    <span class="number">21</span>,     <span class="comment">// ftp access</span></span><br><span class="line">    <span class="number">22</span>,     <span class="comment">// ssh</span></span><br><span class="line">    <span class="number">23</span>,     <span class="comment">// telnet</span></span><br><span class="line">    <span class="number">25</span>,     <span class="comment">// smtp</span></span><br><span class="line">    <span class="number">37</span>,     <span class="comment">// time</span></span><br><span class="line">    <span class="number">42</span>,     <span class="comment">// name</span></span><br><span class="line">    <span class="number">43</span>,     <span class="comment">// nicname</span></span><br><span class="line">    <span class="number">53</span>,     <span class="comment">// domain</span></span><br><span class="line">    <span class="number">69</span>,     <span class="comment">// tftp</span></span><br><span class="line">    <span class="number">77</span>,     <span class="comment">// priv-rjs</span></span><br><span class="line">    <span class="number">79</span>,     <span class="comment">// finger</span></span><br><span class="line">    <span class="number">87</span>,     <span class="comment">// ttylink</span></span><br><span class="line">    <span class="number">95</span>,     <span class="comment">// supdup</span></span><br><span class="line">    <span class="number">101</span>,    <span class="comment">// hostriame</span></span><br><span class="line">    <span class="number">102</span>,    <span class="comment">// iso-tsap</span></span><br><span class="line">    <span class="number">103</span>,    <span class="comment">// gppitnp</span></span><br><span class="line">    <span class="number">104</span>,    <span class="comment">// acr-nema</span></span><br><span class="line">    <span class="number">109</span>,    <span class="comment">// pop2</span></span><br><span class="line">    <span class="number">110</span>,    <span class="comment">// pop3</span></span><br><span class="line">    <span class="number">111</span>,    <span class="comment">// sunrpc</span></span><br><span class="line">    <span class="number">113</span>,    <span class="comment">// auth</span></span><br><span class="line">    <span class="number">115</span>,    <span class="comment">// sftp</span></span><br><span class="line">    <span class="number">117</span>,    <span class="comment">// uucp-path</span></span><br><span class="line">    <span class="number">119</span>,    <span class="comment">// nntp</span></span><br><span class="line">    <span class="number">123</span>,    <span class="comment">// NTP</span></span><br><span class="line">    <span class="number">135</span>,    <span class="comment">// loc-srv /epmap</span></span><br><span class="line">    <span class="number">137</span>,    <span class="comment">// netbios</span></span><br><span class="line">    <span class="number">139</span>,    <span class="comment">// netbios</span></span><br><span class="line">    <span class="number">143</span>,    <span class="comment">// imap2</span></span><br><span class="line">    <span class="number">161</span>,    <span class="comment">// snmp</span></span><br><span class="line">    <span class="number">179</span>,    <span class="comment">// BGP</span></span><br><span class="line">    <span class="number">389</span>,    <span class="comment">// ldap</span></span><br><span class="line">    <span class="number">427</span>,    <span class="comment">// SLP (Also used by Apple Filing Protocol)</span></span><br><span class="line">    <span class="number">465</span>,    <span class="comment">// smtp+ssl</span></span><br><span class="line">    <span class="number">512</span>,    <span class="comment">// print / exec</span></span><br><span class="line">    <span class="number">513</span>,    <span class="comment">// login</span></span><br><span class="line">    <span class="number">514</span>,    <span class="comment">// shell</span></span><br><span class="line">    <span class="number">515</span>,    <span class="comment">// printer</span></span><br><span class="line">    <span class="number">526</span>,    <span class="comment">// tempo</span></span><br><span class="line">    <span class="number">530</span>,    <span class="comment">// courier</span></span><br><span class="line">    <span class="number">531</span>,    <span class="comment">// chat</span></span><br><span class="line">    <span class="number">532</span>,    <span class="comment">// netnews</span></span><br><span class="line">    <span class="number">540</span>,    <span class="comment">// uucp</span></span><br><span class="line">    <span class="number">548</span>,    <span class="comment">// AFP (Apple Filing Protocol)</span></span><br><span class="line">    <span class="number">554</span>,    <span class="comment">// rtsp</span></span><br><span class="line">    <span class="number">556</span>,    <span class="comment">// remotefs</span></span><br><span class="line">    <span class="number">563</span>,    <span class="comment">// nntp+ssl</span></span><br><span class="line">    <span class="number">587</span>,    <span class="comment">// smtp (rfc6409)</span></span><br><span class="line">    <span class="number">601</span>,    <span class="comment">// syslog-conn (rfc3195)</span></span><br><span class="line">    <span class="number">636</span>,    <span class="comment">// ldap+ssl</span></span><br><span class="line">    <span class="number">989</span>,    <span class="comment">// ftps-data</span></span><br><span class="line">    <span class="number">990</span>,    <span class="comment">// ftps</span></span><br><span class="line">    <span class="number">993</span>,    <span class="comment">// ldap+ssl</span></span><br><span class="line">    <span class="number">995</span>,    <span class="comment">// pop3+ssl</span></span><br><span class="line">    <span class="number">1719</span>,   <span class="comment">// h323gatestat</span></span><br><span class="line">    <span class="number">1720</span>,   <span class="comment">// h323hostcall</span></span><br><span class="line">    <span class="number">1723</span>,   <span class="comment">// pptp</span></span><br><span class="line">    <span class="number">2049</span>,   <span class="comment">// nfs</span></span><br><span class="line">    <span class="number">3659</span>,   <span class="comment">// apple-sasl / PasswordServer</span></span><br><span class="line">    <span class="number">4045</span>,   <span class="comment">// lockd</span></span><br><span class="line">    <span class="number">5060</span>,   <span class="comment">// sip</span></span><br><span class="line">    <span class="number">5061</span>,   <span class="comment">// sips</span></span><br><span class="line">    <span class="number">6000</span>,   <span class="comment">// X11</span></span><br><span class="line">    <span class="number">6566</span>,   <span class="comment">// sane-port</span></span><br><span class="line">    <span class="number">6665</span>,   <span class="comment">// Alternate IRC [Apple addition]</span></span><br><span class="line">    <span class="number">6666</span>,   <span class="comment">// Alternate IRC [Apple addition]</span></span><br><span class="line">    <span class="number">6667</span>,   <span class="comment">// Standard IRC [Apple addition]</span></span><br><span class="line">    <span class="number">6668</span>,   <span class="comment">// Alternate IRC [Apple addition]</span></span><br><span class="line">    <span class="number">6669</span>,   <span class="comment">// Alternate IRC [Apple addition]</span></span><br><span class="line">    <span class="number">6697</span>,   <span class="comment">// IRC + TLS</span></span><br><span class="line">    <span class="number">10080</span>,  <span class="comment">// Amanda</span></span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+<h3 id="hot-reload熱重載">3. Hot Reload（熱重載）</h3>
+<p>透過 <code>dotnet watch</code>
+指令可在修改程式碼後即時套用變更，無需手動重新啟動應用程式，大幅提升開發效率；若特定情境下需停用熱重載改以完整重啟執行，可加上
+<code>--no-hot-reload</code> 參數：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 啟動檔案監控並開啟熱重載</span></span><br><span class="line">dotnet watch</span><br><span class="line"></span><br><span class="line"><span class="comment"># 啟動檔案監控但停用熱重載（變更時重新編譯重啟）</span></span><br><span class="line">dotnet watch --no-hot-reload</span><br></pre></td></tr></table></figure>
+<h2 id="四.net-7-新特性與延伸學習資源">四、.NET 7
+新特性與延伸學習資源</h2>
+<h3 id="minimal-apisopenapi-與-c-11">1. Minimal APIs、OpenAPI 與 C#
+11</h3>
+<ul>
+<li><strong>Minimal APIs 快速參考</strong>：<a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis?view=aspnetcore-7.0">Minimal
+APIs quick reference (ASP.NET Core 7.0)</a></li>
+<li><strong>OpenAPI 與 Swagger 文件</strong>：<a target="_blank" rel="noopener" href="https://swagger.io/">Swagger</a> / <a target="_blank" rel="noopener" href="https://www.openapis.org/">OpenAPI Initiative</a></li>
+<li><strong>C# 11 新功能總覽</strong>：<a target="_blank" rel="noopener" href="https://learn.microsoft.com/zh-tw/dotnet/csharp/whats-new/csharp-11">C#
+11 的新功能 - Microsoft Learn</a></li>
+</ul>
+<h3 id="推薦入門教學系列">2. 推薦入門教學系列</h3>
 <ol type="1">
-<li><p>ASP.NET Core 7 全新功能探索 - 保哥
-https://www.youtube.com/watch?v=N0W8BoVr0jk&amp;ab_channel=STUDY4</p></li>
-<li><p>開發與部署網站時需注意不要使用到 ERR_UNSAFE_PORT 不安全的埠號
-https://blog.miniasp.com/post/2022/05/02/Dont-use-ERR_UNSAFE_PORT-for-your-website</p></li>
-<li><p>port_util.cc
-https://chromium.googlesource.com/chromium/src.git/+/refs/heads/master/net/base/port_util.cc#52</p></li>
+<li><a target="_blank" rel="noopener" href="https://blog.talllkai.com/ASPNETCore/Catalog">ASP.Net Core
+Web API 入門教學</a></li>
+<li><a target="_blank" rel="noopener" href="https://ithelp.ithome.com.tw/users/20129389/ironman/3185">我與
+ASP.NET Core 的 30 天 系列</a></li>
+<li><a target="_blank" rel="noopener" href="https://ithelp.ithome.com.tw/users/20107452/ironman/4561">.NET
+Core MVC 網頁應用開發 系列</a></li>
+</ol>
+<h2 id="五references">五、References</h2>
+<ol type="1">
+<li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=N0W8BoVr0jk&amp;ab_channel=STUDY4">ASP.NET
+Core 7 全新功能探索 - 保哥 (STUDY4)</a></li>
+<li><a target="_blank" rel="noopener" href="https://blog.miniasp.com/post/2022/05/02/Dont-use-ERR_UNSAFE_PORT-for-your-website">開發與部署網站時需注意不要使用到
+ERR_UNSAFE_PORT 不安全的埠號 - The Will Will Web</a></li>
+<li><a target="_blank" rel="noopener" href="https://chromium.googlesource.com/chromium/src.git/+/refs/heads/master/net/base/port_util.cc#52">Chromium
+<code>port_util.cc</code></a></li>
 </ol>
 
     </div>
@@ -384,18 +455,25 @@ https://chromium.googlesource.com/chromium/src.git/+/refs/heads/master/net/base/
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/ASP-NET-Core/" rel="tag"># ASP.NET Core</a>
+              <a href="/tags/NET-7/" rel="tag"># .NET 7</a>
+              <a href="/tags/C-11/" rel="tag"># C# 11</a>
+              <a href="/tags/Web-API/" rel="tag"># Web API</a>
+              <a href="/tags/Minimal-APIs/" rel="tag"># Minimal APIs</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2023/04/06/2023/April/ASP.NET%20Core%20Web%20API%20with%20ReactJS%20And%20SQL%20Server/" rel="prev" title="ASP.NET Core Web API with ReactJS And SQL Server">
-                  <i class="fa fa-angle-left"></i> ASP.NET Core Web API with ReactJS And SQL Server
+                <a href="/2023/04/06/2023/April/ASP.NET%20Core%20Web%20API%20with%20ReactJS%20And%20SQL%20Server/" rel="prev" title="ASP.NET Core Web API with ReactJS and SQL Server 全端環境建置">
+                  <i class="fa fa-angle-left"></i> ASP.NET Core Web API with ReactJS and SQL Server 全端環境建置
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2023/04/07/2023/April/ASP.Net%20Core%20Web%20API%20%E4%B8%B2%E6%8E%A5%E9%81%87%E5%88%B0%E7%9A%84%E5%95%8F%E9%A1%8C/" rel="next" title="ASP.Net Core Web API 串接遇到的問題">
-                  ASP.Net Core Web API 串接遇到的問題 <i class="fa fa-angle-right"></i>
+                <a href="/2023/04/07/2023/April/ASP.Net%20Core%20Web%20API%20%E4%B8%B2%E6%8E%A5%E9%81%87%E5%88%B0%E7%9A%84%E5%95%8F%E9%A1%8C/" rel="next" title="ASP.NET Core Web API 串接常見問題與排解紀錄">
+                  ASP.NET Core Web API 串接常見問題與排解紀錄 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -427,13 +505,13 @@ https://chromium.googlesource.com/chromium/src.git/+/refs/heads/master/net/base/
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

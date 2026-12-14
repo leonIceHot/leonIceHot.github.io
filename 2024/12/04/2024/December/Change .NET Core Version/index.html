@@ -21,28 +21,33 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="切換 .NET 版本的方法">
+    <meta name="description" content="當開發機上同時維護多個 ASP.NET Core 專案時，常會遇到舊專案仍停留在 .NET 6 或 .NET 7，而新專案已經採用 .NET 8 的情境。由於 .NET CLI 預設會自動套用本機最新安裝的 SDK 版本，若未明確鎖定版本，往往會導致編譯警告、套件相容性錯誤，甚至與團隊其他成員或 CI&#x2F;CD 環境的建置結果不一致。 本文整理了透過 CLI 指令、global.json 設">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Change .NET Core Version">
+<meta property="og:title" content="切換 .NET Core &#x2F; .NET SDK 版本完整指南（global.json 與 Visual Studio）">
 <meta property="og:url" content="https://leonicehot.github.io/2024/12/04/2024/December/Change%20.NET%20Core%20Version/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="切換 .NET 版本的方法">
+<meta property="og:description" content="當開發機上同時維護多個 ASP.NET Core 專案時，常會遇到舊專案仍停留在 .NET 6 或 .NET 7，而新專案已經採用 .NET 8 的情境。由於 .NET CLI 預設會自動套用本機最新安裝的 SDK 版本，若未明確鎖定版本，往往會導致編譯警告、套件相容性錯誤，甚至與團隊其他成員或 CI&#x2F;CD 環境的建置結果不一致。 本文整理了透過 CLI 指令、global.json 設">
 <meta property="og:locale" content="zh_TW">
-<meta property="og:image" content="https://leonicehot.github.io/2024/12/04/2024/images/2024/%E5%88%87%E6%8F%9B-dotnet-%E7%89%88%E6%9C%AC/switch-net-version.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2024/%E5%88%87%E6%8F%9B-dotnet-%E7%89%88%E6%9C%AC/switch-net-version.png">
 <meta property="article:published_time" content="2024-12-04T15:14:02.000Z">
-<meta property="article:modified_time" content="2025-01-26T14:51:01.748Z">
+<meta property="article:modified_time" content="2026-12-14T04:36:41.794Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content=".NET Core">
+<meta property="article:tag" content=".NET SDK">
+<meta property="article:tag" content="global.json">
+<meta property="article:tag" content="Visual Studio">
+<meta property="article:tag" content="Backend">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://leonicehot.github.io/2024/12/04/2024/images/2024/%E5%88%87%E6%8F%9B-dotnet-%E7%89%88%E6%9C%AC/switch-net-version.png">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2024/%E5%88%87%E6%8F%9B-dotnet-%E7%89%88%E6%9C%AC/switch-net-version.png">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2024/12/04/2024/December/Change%20.NET%20Core%20Version/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2024/12/04/2024/December/Change%20.NET%20Core%20Version/","path":"2024/12/04/2024/December/Change .NET Core Version/","title":"Change .NET Core Version"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2024/12/04/2024/December/Change%20.NET%20Core%20Version/","path":"2024/12/04/2024/December/Change .NET Core Version/","title":"切換 .NET Core / .NET SDK 版本完整指南（global.json 與 Visual Studio）"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Change .NET Core Version | 利醬の休憩房</title>
+<title>切換 .NET Core / .NET SDK 版本完整指南（global.json 與 Visual Studio） | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -148,10 +153,16 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F"><span class="nav-number">1.</span> <span class="nav-text">步驟：</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8D%80%E5%9F%9F%E5%88%87%E6%8F%9B-.net-sdk-%E7%89%88%E6%9C%AC"><span class="nav-number"></span> <span class="nav-text">2. 區域切換 .NET SDK 版本</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-1"><span class="nav-number">1.</span> <span class="nav-text">步驟：</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%AA%A2%E6%9F%A5%E5%B7%B2%E5%AE%89%E8%A3%9D%E7%9A%84-.net-sdk-%E7%89%88%E6%9C%AC"><span class="nav-number"></span> <span class="nav-text">3. 檢查已安裝的 .NET SDK 版本</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%A2%BA%E8%AA%8D%E7%9B%AE%E5%89%8D%E4%BD%BF%E7%94%A8%E7%9A%84-sdk-%E7%89%88%E6%9C%AC%E8%88%87%E7%92%B0%E5%A2%83"><span class="nav-number"></span> <span class="nav-text">4. 確認目前使用的 SDK
-版本與環境</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%9B%B4%E6%96%B0%E8%88%87%E5%AE%89%E8%A3%9D%E4%B8%8D%E5%90%8C%E7%89%88%E6%9C%AC%E7%9A%84-.net-sdk"><span class="nav-number"></span> <span class="nav-text">5. 更新與安裝不同版本的 .NET
-SDK</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9C%A8-visual-studio-%E4%B8%AD%E5%88%87%E6%8F%9B-.net-%E7%89%88%E6%9C%AC%E5%A6%82%E6%9E%9C%E9%81%A9%E7%94%A8"><span class="nav-number"></span> <span class="nav-text">6. 在 Visual Studio
-中切換 .NET 版本（如果適用）</span></a></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E5%A4%9A%E5%B0%88%E6%A1%88%E4%B8%A6%E8%A1%8C%E9%96%8B%E7%99%BC%E7%9A%84-.net-sdk-%E7%89%88%E6%9C%AC%E8%A1%9D%E7%AA%81"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：多專案並行開發的
+.NET SDK 版本衝突</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E6%AA%A2%E6%9F%A5%E5%B7%B2%E5%AE%89%E8%A3%9D%E7%9A%84-.net-sdk-%E8%88%87%E7%9B%AE%E5%89%8D%E7%92%B0%E5%A2%83"><span class="nav-number">2.</span> <span class="nav-text">二、檢查已安裝的 .NET SDK
+與目前環境</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%88%97%E5%87%BA%E6%89%80%E6%9C%89%E5%B7%B2%E5%AE%89%E8%A3%9D%E7%9A%84-sdk-%E7%89%88%E6%9C%AC"><span class="nav-number">2.1.</span> <span class="nav-text">1. 列出所有已安裝的 SDK 版本</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9F%A5%E7%9C%8B%E7%9B%AE%E5%89%8D%E4%BD%BF%E7%94%A8%E7%9A%84-sdk-%E7%89%88%E6%9C%AC%E8%88%87%E8%A9%B3%E7%B4%B0%E7%92%B0%E5%A2%83%E8%B3%87%E8%A8%8A"><span class="nav-number">2.2.</span> <span class="nav-text">2. 查看目前使用的 SDK
+版本與詳細環境資訊</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E4%BD%BF%E7%94%A8-global.json-%E5%88%87%E6%8F%9B%E5%85%A8%E5%9F%9F%E8%88%87%E5%B0%88%E6%A1%88-sdk-%E7%89%88%E6%9C%AC"><span class="nav-number">3.</span> <span class="nav-text">三、使用 global.json
+切換全域與專案 SDK 版本</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%85%A8%E5%9F%9F%E5%88%87%E6%8F%9B%E4%BD%BF%E7%94%A8%E8%80%85%E6%A0%B9%E7%9B%AE%E9%8C%84%E6%88%96%E5%85%B1%E7%94%A8%E7%9A%84%E5%B7%A5%E4%BD%9C%E8%B3%87%E6%96%99%E5%A4%BE"><span class="nav-number">3.1.</span> <span class="nav-text">1.
+全域切換（使用者根目錄或共用的工作資料夾）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B0%88%E6%A1%88%E5%8D%80%E5%9F%9F%E5%88%87%E6%8F%9B%E5%96%AE%E4%B8%80%E5%B0%88%E6%A1%88%E7%8D%A8%E7%AB%8B%E9%8E%96%E5%AE%9A"><span class="nav-number">3.2.</span> <span class="nav-text">2.
+專案區域切換（單一專案獨立鎖定）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E5%AE%89%E8%A3%9D%E6%96%B0%E7%89%88%E6%9C%AC-sdk-%E8%88%87%E5%9C%A8-visual-studio-%E4%B8%AD%E5%88%87%E6%8F%9B%E7%9B%AE%E6%A8%99%E6%A1%86%E6%9E%B6"><span class="nav-number">4.</span> <span class="nav-text">四、安裝新版本
+SDK 與在 Visual Studio 中切換目標框架</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%8B%E8%BC%89%E4%B8%A6%E5%AE%89%E8%A3%9D%E4%B8%8D%E5%90%8C%E7%89%88%E6%9C%AC%E7%9A%84-.net-sdk"><span class="nav-number">4.1.</span> <span class="nav-text">1. 下載並安裝不同版本的 .NET
+SDK</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9C%A8-visual-studio-%E4%B8%AD%E5%88%87%E6%8F%9B%E5%B0%88%E6%A1%88%E7%9A%84-target-framework"><span class="nav-number">4.2.</span> <span class="nav-text">2. 在 Visual
+Studio 中切換專案的 Target Framework</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E7%B8%BD%E7%B5%90"><span class="nav-number">5.</span> <span class="nav-text">五、總結</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -164,7 +175,7 @@ SDK</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -175,7 +186,7 @@ SDK</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -232,12 +243,12 @@ SDK</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Change .NET Core Version | 利醬の休憩房">
+      <meta itemprop="name" content="切換 .NET Core &#x2F; .NET SDK 版本完整指南（global.json 與 Visual Studio） | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Change .NET Core Version
+          切換 .NET Core / .NET SDK 版本完整指南（global.json 與 Visual Studio）
         </h1>
 
         <div class="post-meta-container">
@@ -255,7 +266,7 @@ SDK</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2025-01-26 22:51:01" itemprop="dateModified" datetime="2025-01-26T22:51:01+08:00">2025-01-26</time>
+      <time title="修改時間：2026-12-14 12:36:41" itemprop="dateModified" datetime="2026-12-14T12:36:41+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -286,14 +297,14 @@ SDK</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>546</span>
+      <span>1.7k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>1 分鐘</span>
+      <span>3 分鐘</span>
     </span>
 </div>
 
@@ -303,48 +314,108 @@ SDK</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>切換 .NET 版本的方法 <span id="more"></span> ## 1. 全域切換 .NET SDK 版本</p>
-<p>若要在所有專案中全域切換至指定的 .NET SDK 版本，您可以使用
-<code>global.json</code> 檔案：</p>
-<h3 id="步驟"><strong>步驟：</strong></h3>
+    <div class="post-body" itemprop="articleBody"><p>當開發機上同時維護多個 ASP.NET Core 專案時，常會遇到舊專案仍停留在
+.NET 6 或 .NET 7，而新專案已經採用 .NET 8 的情境。由於 .NET CLI
+預設會自動套用本機最新安裝的 SDK
+版本，若未明確鎖定版本，往往會導致編譯警告、套件相容性錯誤，甚至與團隊其他成員或
+CI/CD 環境的建置結果不一致。</p>
+<p>本文整理了透過 CLI 指令、<code>global.json</code> 設定檔以及 Visual
+Studio 圖形介面，快速檢查並切換 .NET SDK
+版本的完整做法，幫助你在多版本環境下順暢開發。</p>
+<span id="more"></span>
+<h2 id="一痛點分析多專案並行開發的-.net-sdk-版本衝突">一、痛點分析：多專案並行開發的
+.NET SDK 版本衝突</h2>
+<p>在實務開發中，若未妥善管理本機的 .NET SDK
+版本，經常會面臨以下問題：</p>
 <ol type="1">
-<li><p>使用以下指令建立或更新 <code>global.json</code>，並設定為目標 SDK
-版本： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">dotnet new globaljson --sdk-version &lt;version&gt;</span><br></pre></td></tr></table></figure> 例如，切換到 .NET 8.0.204： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">dotnet new globaljson --sdk-version 8.0.204</span><br></pre></td></tr></table></figure></p></li>
-<li><p>驗證切換結果： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">dotnet --version</span><br></pre></td></tr></table></figure></p></li>
+<li><strong>新版 SDK 自動覆蓋舊專案建置行為</strong>：安裝新版 .NET SDK
+後，系統預設會以最新版執行
+<code>dotnet build</code>，可能引發舊專案的相容性錯誤或非預期的編譯警告。</li>
+<li><strong>團隊與 CI/CD 環境版本不一致</strong>：每位工程師本機安裝的
+SDK 版本不同，容易出現「在我電腦上可以編譯，上到 CI
+卻失敗」的窘境。</li>
+<li><strong>不確定本機已安裝哪些版本與實際作用路徑</strong>：當系統同時存在多個
+SDK 時，常不清楚目前終端機究竟套用了哪一個版本。</li>
+<li><strong>混淆 SDK 版本與專案目標框架（Target
+Framework）</strong>：切換 CLI 使用的 SDK
+版本，與修改專案實際編譯目標（如
+<code>net8.0</code>）是兩個不同層次的設定，需要分別處理。</li>
 </ol>
-<hr>
-<h2 id="區域切換-.net-sdk-版本">2. 區域切換 .NET SDK 版本</h2>
-<p>如果您只希望在特定專案或目錄下切換 SDK 版本，可以在專案的根目錄下建立
-<code>global.json</code> 檔案。</p>
-<h3 id="步驟-1"><strong>步驟：</strong></h3>
+<h2 id="二檢查已安裝的-.net-sdk-與目前環境">二、檢查已安裝的 .NET SDK
+與目前環境</h2>
+<p>在切換版本之前，建議先確認本機已安裝哪些 SDK
+版本，以及目前終端機實際使用的環境資訊。</p>
+<h3 id="列出所有已安裝的-sdk-版本">1. 列出所有已安裝的 SDK 版本</h3>
+<p>執行以下指令即可查看本機已安裝的所有 .NET SDK 版本與安裝路徑：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">dotnet --list-sdks</span><br></pre></td></tr></table></figure>
+<p>範例輸出：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">6.0.412 [C:\Program Files\dotnet\sdk]</span><br><span class="line">7.0.306 [C:\Program Files\dotnet\sdk]</span><br><span class="line">8.0.204 [C:\Program Files\dotnet\sdk]</span><br></pre></td></tr></table></figure>
+<h3 id="查看目前使用的-sdk-版本與詳細環境資訊">2. 查看目前使用的 SDK
+版本與詳細環境資訊</h3>
+<p>若想確認目前工作目錄所套用的 SDK
+版本、執行階段（Runtime）與環境變數細節，可執行：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">dotnet --info</span><br></pre></td></tr></table></figure>
+<h2 id="三使用-global.json-切換全域與專案-sdk-版本">三、使用 global.json
+切換全域與專案 SDK 版本</h2>
+<p>.NET CLI 會從目前執行的目錄開始，逐層向上尋找
+<code>global.json</code> 檔案，並依據其中指定的版本號選用對應的
+SDK。因此，我們可以透過放置 <code>global.json</code>
+的位置來控制套用範圍。</p>
+<h3 id="全域切換使用者根目錄或共用的工作資料夾">1.
+全域切換（使用者根目錄或共用的工作資料夾）</h3>
+<p>若希望某個總工作區（或所有未另外設定的專案）預設使用特定 SDK
+版本，可在上層共用目錄建立或更新 <code>global.json</code>：</p>
 <ol type="1">
-<li>在專案根目錄執行： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">dotnet new globaljson --sdk-version &lt;version&gt;</span><br></pre></td></tr></table></figure></li>
-<li>驗證當前的 .NET SDK 版本： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">dotnet --version</span><br></pre></td></tr></table></figure></li>
+<li><p>建立 <code>global.json</code> 並指定目標 SDK 版本：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">dotnet new globaljson --sdk-version &lt;version&gt;</span><br></pre></td></tr></table></figure>
+<p>例如，切換至 <code>.NET 8.0.204</code>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">dotnet new globaljson --sdk-version 8.0.204</span><br></pre></td></tr></table></figure></li>
+<li><p>驗證目前生效的版本：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">dotnet --version</span><br></pre></td></tr></table></figure></li>
 </ol>
-<hr>
-<h2 id="檢查已安裝的-.net-sdk-版本">3. 檢查已安裝的 .NET SDK 版本</h2>
-<p>可以使用以下指令列出本機已安裝的所有 SDK 版本： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">dotnet --list-sdks</span><br></pre></td></tr></table></figure></p>
-<p><strong>範例輸出：</strong> <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">6.0.412 [C:\Program Files\dotnet\sdk]</span><br><span class="line">7.0.306 [C:\Program Files\dotnet\sdk]</span><br><span class="line">8.0.204 [C:\Program Files\dotnet\sdk]</span><br></pre></td></tr></table></figure></p>
-<hr>
-<h2 id="確認目前使用的-sdk-版本與環境">4. 確認目前使用的 SDK
-版本與環境</h2>
-<p>若要查看目前的 .NET SDK 版本與環境資訊，可以執行： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">dotnet --info</span><br></pre></td></tr></table></figure></p>
-<p>這會顯示目前使用的 SDK 路徑、版本與環境變數的詳細資訊。</p>
-<hr>
-<h2 id="更新與安裝不同版本的-.net-sdk">5. 更新與安裝不同版本的 .NET
-SDK</h2>
-<p>若您需要安裝新的 .NET SDK 版本，可以從官方網站下載： - <a target="_blank" rel="noopener" href="https://dotnet.microsoft.com/download">.NET SDK 下載</a></p>
-<p>安裝完成後，您可以使用 <code>dotnet --list-sdks</code>
-來檢查是否成功安裝。</p>
-<hr>
-<h2 id="在-visual-studio-中切換-.net-版本如果適用">6. 在 Visual Studio
-中切換 .NET 版本（如果適用）</h2>
+<h3 id="專案區域切換單一專案獨立鎖定">2.
+專案區域切換（單一專案獨立鎖定）</h3>
+<p>若僅希望特定專案使用指定版本的 SDK（並建議將 <code>global.json</code>
+納入 Git
+版本控制以確保團隊環境一致），直接切換至該專案根目錄執行相同指令即可：</p>
 <ol type="1">
-<li><strong>右鍵點擊專案 &gt; 屬性</strong>。</li>
-<li>在 <strong>Application</strong> 或 <strong>應用程式</strong>
-分頁中，修改 <strong>Target Framework</strong>。</li>
-<li>選擇已安裝的 .NET 版本（例如 .NET 8.0）。 <img src="../../images/2024/切換-dotnet-版本/switch-net-version.png" alt="switch"></li>
+<li><p>在專案根目錄建立 <code>global.json</code>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">dotnet new globaljson --sdk-version &lt;version&gt;</span><br></pre></td></tr></table></figure></li>
+<li><p>確認該目錄下的版本已正確切換：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">dotnet --version</span><br></pre></td></tr></table></figure></li>
 </ol>
+<h2 id="四安裝新版本-sdk-與在-visual-studio-中切換目標框架">四、安裝新版本
+SDK 與在 Visual Studio 中切換目標框架</h2>
+<h3 id="下載並安裝不同版本的-.net-sdk">1. 下載並安裝不同版本的 .NET
+SDK</h3>
+<p>若 <code>dotnet --list-sdks</code>
+列表中缺少專案所需的版本，可前往微軟官方網站下載對應安裝檔： - <a target="_blank" rel="noopener" href="https://dotnet.microsoft.com/download">.NET SDK
+官方下載頁面</a></p>
+<p>安裝完成後，重新開啟終端機並執行
+<code>dotnet --list-sdks</code>，即可確認新版本是否已成功註冊。</p>
+<h3 id="在-visual-studio-中切換專案的-target-framework">2. 在 Visual
+Studio 中切換專案的 Target Framework</h3>
+<p>若使用 Visual Studio 進行開發，除了透過 <code>global.json</code> 控制
+SDK 版本外，也可以直接在專案屬性中修改目標框架（Target Framework）：</p>
+<ol type="1">
+<li>在「方案總管」中<strong>右鍵點擊專案 &gt;
+屬性（Properties）</strong>。</li>
+<li>切換至 <strong>Application（應用程式）</strong> 分頁，找到
+<strong>Target Framework（目標架構）</strong> 選項。</li>
+<li>從下拉選單中選擇本機已安裝的目標 .NET 版本（例如
+<code>.NET 8.0</code>）並儲存即可。</li>
+</ol>
+<figure>
+<img src="/images/2024/切換-dotnet-版本/switch-net-version.png" alt="switch">
+<figcaption aria-hidden="true">switch</figcaption>
+</figure>
+<h2 id="五總結">五、總結</h2>
+<p>面對多專案並行開發的 .NET 環境，建議養成以下操作習慣：先以
+<code>dotnet --list-sdks</code> 與 <code>dotnet --info</code>
+掌握本機狀態，再於各專案根目錄建立 <code>global.json</code> 鎖定 SDK
+版本並提交至版控；若需調整專案的目標執行環境，則可透過 Visual Studio
+的專案屬性（或直接編輯 <code>.csproj</code>）切換 Target
+Framework，即可徹底避免版本衝突問題。</p>
 
     </div>
 
@@ -353,18 +424,25 @@ SDK</h2>
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/NET-Core/" rel="tag"># .NET Core</a>
+              <a href="/tags/NET-SDK/" rel="tag"># .NET SDK</a>
+              <a href="/tags/global-json/" rel="tag"># global.json</a>
+              <a href="/tags/Visual-Studio/" rel="tag"># Visual Studio</a>
+              <a href="/tags/Backend/" rel="tag"># Backend</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2024/11/30/2024/Nomember/Event-Driven-Architecture-Request-Reply-Pattern/" rel="prev" title="Event-Driven Architecture">
-                  <i class="fa fa-angle-left"></i> Event-Driven Architecture
+                <a href="/2024/11/30/2024/Nomember/Event-Driven-Architecture-Request-Reply-Pattern/" rel="prev" title="事件驅動架構（EDA）：請求／回應模式（Request&#x2F;Reply Pattern）解析">
+                  <i class="fa fa-angle-left"></i> 事件驅動架構（EDA）：請求／回應模式（Request/Reply Pattern）解析
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2024/12/07/2024/December/Co-teaching/" rel="next" title="Co-teaching">
-                  Co-teaching <i class="fa fa-angle-right"></i>
+                <a href="/2024/12/07/2024/December/Co-teaching/" rel="next" title="Co-teaching 論文重點整理：極端標籤雜訊下的雙網路協同訓練">
+                  Co-teaching 論文重點整理：極端標籤雜訊下的雙網路協同訓練 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -396,13 +474,13 @@ SDK</h2>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

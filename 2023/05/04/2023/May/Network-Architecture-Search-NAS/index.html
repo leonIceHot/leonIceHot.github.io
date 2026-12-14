@@ -21,26 +21,31 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="簡介 Network Architecture Search (NAS) 是一種自動化的方法，用於搜索最佳神經網路架構以解決特定任務。NAS 旨在自動化神經網路的設計過程，以提高模型的性能和效能。 傳統上，神經網路的設計是由人工專家進行，他們根據經驗和直覺選擇網路結構和超參數。然而，隨著神經網路變得越來越複雜和多樣化，手動設計的過程變得困難且耗時。NAS 的目標是通過搜索算法自動探索最佳">
+    <meta name="description" content="過去設計一個頂尖的深度神經網路（例如 VGG、ResNet 或 Transformer），往往需要頂尖研究團隊憑藉多年經驗與直覺，歷經數個月的反覆試錯與調參，才能摸索出理想的層數、卷積核大小與跳躍連接方式。 隨著應用任務日益多元、邊緣硬體限制百花齊放，純靠人工手動設計架構已難以跟上需求。神經網路架構搜尋（Network Architecture Search, NAS）正是自動化機器學習（">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Network Architecture Search (NAS)">
+<meta property="og:title" content="神經網路架構搜尋（Network Architecture Search, NAS）原理、分類與應用">
 <meta property="og:url" content="https://leonicehot.github.io/2023/05/04/2023/May/Network-Architecture-Search-NAS/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="簡介 Network Architecture Search (NAS) 是一種自動化的方法，用於搜索最佳神經網路架構以解決特定任務。NAS 旨在自動化神經網路的設計過程，以提高模型的性能和效能。 傳統上，神經網路的設計是由人工專家進行，他們根據經驗和直覺選擇網路結構和超參數。然而，隨著神經網路變得越來越複雜和多樣化，手動設計的過程變得困難且耗時。NAS 的目標是通過搜索算法自動探索最佳">
+<meta property="og:description" content="過去設計一個頂尖的深度神經網路（例如 VGG、ResNet 或 Transformer），往往需要頂尖研究團隊憑藉多年經驗與直覺，歷經數個月的反覆試錯與調參，才能摸索出理想的層數、卷積核大小與跳躍連接方式。 隨著應用任務日益多元、邊緣硬體限制百花齊放，純靠人工手動設計架構已難以跟上需求。神經網路架構搜尋（Network Architecture Search, NAS）正是自動化機器學習（">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2023-05-04T00:36:12.000Z">
-<meta property="article:modified_time" content="2024-12-11T10:57:37.299Z">
+<meta property="article:modified_time" content="2026-12-14T04:43:15.075Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="Deep Learning">
+<meta property="article:tag" content="AutoML">
+<meta property="article:tag" content="Network Architecture Search">
+<meta property="article:tag" content="NAS">
+<meta property="article:tag" content="Neural Networks">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2023/05/04/2023/May/Network-Architecture-Search-NAS/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/05/04/2023/May/Network-Architecture-Search-NAS/","path":"2023/05/04/2023/May/Network-Architecture-Search-NAS/","title":"Network Architecture Search (NAS)"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/05/04/2023/May/Network-Architecture-Search-NAS/","path":"2023/05/04/2023/May/Network-Architecture-Search-NAS/","title":"神經網路架構搜尋（Network Architecture Search, NAS）原理、分類與應用"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Network Architecture Search (NAS) | 利醬の休憩房</title>
+<title>神經網路架構搜尋（Network Architecture Search, NAS）原理、分類與應用 | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -146,7 +151,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%B0%A1%E4%BB%8B"><span class="nav-number">1.</span> <span class="nav-text">簡介</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%AE%9A%E7%BE%A9"><span class="nav-number">2.</span> <span class="nav-text">定義</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F"><span class="nav-number">3.</span> <span class="nav-text">步驟</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%88%86%E9%A1%9E"><span class="nav-number">4.</span> <span class="nav-text">分類</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%87%89%E7%94%A8"><span class="nav-number">5.</span> <span class="nav-text">應用</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E4%BA%BA%E5%B7%A5%E8%A8%AD%E8%A8%88%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%E6%9E%B6%E6%A7%8B%E7%9A%84%E7%93%B6%E9%A0%B8"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：人工設計神經網路架構的瓶頸</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8Cnas-%E7%9A%84%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%88%87%E5%9F%B7%E8%A1%8C%E6%AD%A5%E9%A9%9F"><span class="nav-number">2.</span> <span class="nav-text">二、NAS 的核心概念與執行步驟</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89nas-%E7%9A%84%E5%9B%9B%E5%A4%A7%E4%B8%BB%E8%A6%81%E5%88%86%E9%A1%9E"><span class="nav-number">3.</span> <span class="nav-text">三、NAS 的四大主要分類</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9Bnas-%E7%9A%84%E5%85%B8%E5%9E%8B%E6%87%89%E7%94%A8%E9%A0%98%E5%9F%9F"><span class="nav-number">4.</span> <span class="nav-text">四、NAS 的典型應用領域</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E7%B8%BD%E7%B5%90"><span class="nav-number">5.</span> <span class="nav-text">五、總結</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -159,7 +164,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -170,7 +175,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -227,12 +232,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Network Architecture Search (NAS) | 利醬の休憩房">
+      <meta itemprop="name" content="神經網路架構搜尋（Network Architecture Search, NAS）原理、分類與應用 | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Network Architecture Search (NAS)
+          神經網路架構搜尋（Network Architecture Search, NAS）原理、分類與應用
         </h1>
 
         <div class="post-meta-container">
@@ -250,7 +255,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2024-12-11 18:57:37" itemprop="dateModified" datetime="2024-12-11T18:57:37+08:00">2024-12-11</time>
+      <time title="修改時間：2026-12-14 12:43:15" itemprop="dateModified" datetime="2026-12-14T12:43:15+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -298,76 +303,104 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><h1 id="簡介">簡介</h1>
-<p>Network Architecture Search (NAS)
-是一種自動化的方法，用於搜索最佳神經網路架構以解決特定任務。NAS
-旨在自動化神經網路的設計過程，以提高模型的性能和效能。</p>
-<p>傳統上，神經網路的設計是由人工專家進行，他們根據經驗和直覺選擇網路結構和超參數。然而，隨著神經網路變得越來越複雜和多樣化，手動設計的過程變得困難且耗時。NAS
-的目標是通過搜索算法自動探索最佳的網路架構，以提高網路的性能和效能。
-<span id="more"></span></p>
-<h1 id="定義">定義</h1>
-<p>Network Architecture Search (NAS)
-是一種自動化的方法，旨在自動搜索最佳的神經網路結構，以提高模型的性能和效能。傳統上，神經網路的設計是由人工專家進行，需要大量的經驗和時間。NAS
-的目標是通過使用優化算法或搜索策略，從大量的網路結構空間中自動搜索出最佳的結構。</p>
+    <div class="post-body" itemprop="articleBody"><p>過去設計一個頂尖的深度神經網路（例如 VGG、ResNet 或
+Transformer），往往需要頂尖研究團隊憑藉多年經驗與直覺，歷經數個月的反覆試錯與調參，才能摸索出理想的層數、卷積核大小與跳躍連接方式。</p>
+<p>隨著應用任務日益多元、邊緣硬體限制百花齊放，純靠人工手動設計架構已難以跟上需求。神經網路架構搜尋（Network
+Architecture Search,
+NAS）正是自動化機器學習（AutoML）的核心分支，它透過最佳化與搜尋演算法，自動在龐大的候選空間中探索出針對特定任務表現最佳的神經網路結構。</p>
+<span id="more"></span>
+<h2 id="一痛點分析人工設計神經網路架構的瓶頸">一、痛點分析：人工設計神經網路架構的瓶頸</h2>
+<p>在導入 NAS 之前，深度學習架構研發長期面臨以下四個痛點：</p>
+<ol type="1">
+<li><strong>高度依賴專家經驗與直覺</strong>：設計高效的網路拓撲需要深厚的領域知識，門檻極高且難以標準化複製。</li>
+<li><strong>試錯週期漫長、人力成本高昂</strong>：手動調整層數、通道數、連接方式與超參數的組合幾乎無窮無盡，每次驗證都需耗費大量時間。</li>
+<li><strong>跨任務與跨硬體移植性差</strong>：在 ImageNet
+上表現亮眼的網路結構，直接套用到醫療影像、語音辨識或低算力邊緣晶片時，往往不是過度龐大就是效能不佳。</li>
+<li><strong>難以跳脫人類既有的設計框架</strong>：人工設計容易受限於既有模組的思維慣性，可能錯過更精巧、違反直覺卻更高效的拓撲組合。</li>
+</ol>
+<h2 id="二nas-的核心概念與執行步驟">二、NAS 的核心概念與執行步驟</h2>
 <p>NAS
-的核心思想是通過搜索和評估各種不同的網路結構，以找到在特定任務或數據集上表現最好的網路結構。這種搜索過程可以在訓練過程中進行，也可以在獨立的搜索階段進行。</p>
-<p>NAS
-的搜索空間可以涵蓋網路的拓撲結構、層的數量、層的類型和超參數等。搜索空間可以非常龐大，包含了各種可能的網路結構組合。NAS
-使用各種優化算法、演化算法、強化學習等方法來探索和優化搜索空間，以找到最佳的網路結構。</p>
-<h1 id="步驟">步驟</h1>
-<p>下面是 Network Architecture Search (NAS) 的一般步驟：</p>
+的核心思想是將「設計神經網路」轉化為一個系統化的<strong>搜尋與最佳化問題</strong>：在預先定義的架構空間內，透過搜尋策略不斷生成候選網路結構，並依據特定任務的驗證指標（如準確度、推論延遲或記憶體佔用）進行評估與迭代，最終找出最優架構。</p>
+<p>一般的 NAS 流程包含以下五個步驟：</p>
 <ol type="1">
-<li><p>定義搜索空間：首先，需要定義神經網路的搜索空間，即可能的網路結構和超參數的組合。搜索空間的定義涉及網路層的類型（例如卷積層、循環層、全連接層等）、層之間的連接方式、層的數量和大小等。</p></li>
-<li><p>搜索策略：選擇一種搜索策略或優化算法，用於在搜索空間中找到最佳的網路結構。常見的搜索策略包括演化算法、遺傳算法、強化學習、梯度下降等。這些算法通常根據某種性能指標（如準確度、效能、存儲需求等）來評估和選擇網路結構。</p></li>
-<li><p>評估和訓練：對每個候選網路結構進行評估和訓練。這通常涉及在訓練數據集上對網路進行訓練，然後使用驗證數據集來評估其性能。</p></li>
-<li><p>更新和迭代：根據評估結果，更新搜索策略並進行迭代，以找到更好的網路結構。這可能涉及增加搜索空間的多樣性、調整搜索策略的參數等。</p></li>
-<li><p>模型評估和部署：最終，選擇最佳的網路結構，對其進行測試和評估，然後部署到實際應用中。</p></li>
+<li><strong>定義搜尋空間（Search
+Space）</strong>：界定候選神經網路的組成範圍與約束條件，包括可用的網路層類型（卷積層、循環層、全連接層、注意力層等）、層之間的連接方式、網路深度與寬度以及相關超參數。</li>
+<li><strong>選擇搜尋策略（Search
+Strategy）</strong>：決定如何在龐大的搜尋空間中高效探索候選架構。常見策略包含強化學習、演化演算法、貝葉斯最佳化與基於梯度的方法。</li>
+<li><strong>候選架構訓練與評估（Performance
+Estimation）</strong>：針對搜尋出的候選網路在訓練集上進行訓練，並以驗證集評估其目標指標（如準確率、FLOPs
+或延遲）。</li>
+<li><strong>回饋更新與迭代</strong>：根據評估結果回饋給搜尋策略，動態調整探索方向與多樣性，逐步收斂至更優異的架構組合。</li>
+<li><strong>最終模型驗證與部署</strong>：挑選搜尋出的最佳網路結構進行完整訓練與測試集驗證，最後部署至實際生產環境。</li>
 </ol>
-<p>需要注意的是，NAS
-的搜索空間可能非常大，因此需要有效的搜索策略和計算資源來進行搜索。此外，NAS
-還需要一個有效的評估和訓練框架來對每個候選網路結構進行訓練和評估。</p>
-<h1 id="分類">分類</h1>
-<p>Network Architecture Search (NAS)
-可以根據其方法和策略的不同，分為以下幾種類型：</p>
+<blockquote>
+<p>由於 NAS
+的搜尋空間極為龐大，實務上高度仰賴高效率的搜尋策略（如權重共享 One-Shot
+NAS）與精準的性能評估框架，以控制龐大的算力消耗。</p>
+</blockquote>
+<h2 id="三nas-的四大主要分類">三、NAS 的四大主要分類</h2>
+<p>依據所使用的搜尋演算法與探索機制，NAS 主要可分為以下四種類型：</p>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">分類</th>
+<th style="text-align: left;">核心方法與代表演算法</th>
+<th style="text-align: left;">運作特色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>最佳化演算法型 NAS</strong></td>
+<td style="text-align: left;">梯度下降（如
+DARTS）、貝葉斯最佳化、粒子群最佳化等。</td>
+<td style="text-align: left;">將離散架構搜尋連續化或以代理模型引導，依據性能回饋高效調整架構參數。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>強化學習型 NAS</strong></td>
+<td style="text-align: left;">策略梯度（REINFORCE）、近端策略最佳化（PPO）等。</td>
+<td style="text-align: left;">將架構生成視為序列決策問題，控制器生成網路結構，並以驗證準確度作為獎勵訊號（Reward）更新策略。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>演化型 NAS</strong></td>
+<td style="text-align: left;">遺傳演算法（Genetic
+Algorithm）等演化計算方法。</td>
+<td style="text-align: left;">將每個候選網路視為族群中的個體，透過適應度評估、交叉（Crossover）與突變（Mutation）不斷演化出更強結構。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>元學習型 NAS</strong></td>
+<td style="text-align: left;">MAML、Reptile
+等元學習（Meta-Learning）演算法。</td>
+<td style="text-align: left;">從多個相關任務的搜尋經驗中學習通用先驗，能針對全新任務快速生成具良好適應性的網路架構。</td>
+</tr>
+</tbody>
+</table>
+<p>實務上，上述四類方法並非完全獨立，研究界亦發展出多種混合型與硬體感知（Hardware-Aware）的
+NAS 變體，能同時兼顧模型精度與邊緣裝置延遲。</p>
+<h2 id="四nas-的典型應用領域">四、NAS 的典型應用領域</h2>
 <ol type="1">
-<li><p>優化算法型 NAS：這種 NAS
-方法使用優化算法來搜索最佳的網路結構。常見的優化算法包括演化算法（如遺傳算法、粒子群優化）、梯度下降和貝葉斯優化等。這些方法根據性能指標的反饋，進行網路結構的評估和調整，以找到最佳的結構。</p></li>
-<li><p>強化學習型 NAS：這種 NAS
-方法使用強化學習框架，將網路結構搜索視為一個策略學習問題。通常使用策略梯度方法或演算法（如
-REINFORCE、Proximal Policy
-Optimization）來優化策略，進而選擇最佳的網路結構。強化學習型 NAS
-通常使用獎勵信號來指導搜索過程，使網路結構在訓練過程中獲得更好的性能。</p></li>
-<li><p>演化型 NAS：這種 NAS
-方法基於演化算法的思想，使用遺傳算法或其他進化算法來進行網路結構的搜索。演化型
-NAS
-將不同的網路結構視為個體，使用交叉、突變等操作進行個體的演化和選擇，以找到性能較好的網路結構。這種方法通常需要設定合適的遺傳操作和適應度函數。</p></li>
-<li><p>範式學習型 NAS：這種 NAS
-方法利用範式學習（Meta-Learning）的思想，通過在多個相關任務上學習，從而尋找通用的網路結構。範式學習型
-NAS 使用元學習算法，例如 MAML（Model-Agnostic Meta-Learning）或
-Reptile，通過從多個任務的經驗中學習，生成適應於新任務的網路結構。</p></li>
+<li><strong>影像分類（Image Classification）</strong>：在 ImageNet
+等大型基準資料集上，NAS 已能自動搜尋出在精準度與參數量權衡上超越
+VGG、ResNet、Inception 等經典手工架構的卷積網路（如 NASNet、EfficientNet
+系列）。</li>
+<li><strong>物體偵測（Object Detection）</strong>：針對 COCO
+資料集自動搜尋特徵金字塔（FPN）與骨幹架構，發掘出優於傳統 Faster
+R-CNN、YOLO 手動設計的偵測網路。</li>
+<li><strong>語音辨識（Speech Recognition）</strong>：在 TIMIT
+等語音資料集上自動探索最適合聲學建模的循環神經網路結構，表現可超越傳統標準
+LSTM。</li>
+<li><strong>自然語言處理（NLP）</strong>：在 WMT14 機器翻譯等任務中，NAS
+可自動搜尋更高效的 Transformer 變體架構，相較傳統基於 LSTM
+的神經機器翻譯模型展現更佳效能與泛化能力。</li>
 </ol>
-<p>這些分類只是基於 NAS
-方法的一些常見特點，實際上，還存在其他變體和混合型的 NAS 方法，</p>
-<h1 id="應用">應用</h1>
-<p>Network Architecture Search (NAS)
-的應用非常廣泛，以下列舉幾個常見的應用：</p>
-<ol type="1">
-<li><p>影像分類：在圖像分類任務中，NAS
-可以搜索最佳的卷積神經網路結構。以 ImageNet 數據集為例，NAS
-可以自動搜索出比 VGG、ResNet、Inception 更好的網路結構。</p></li>
-<li><p>物體偵測：在目標檢測任務中，NAS
-可以搜索最佳的物體檢測網路結構。以 COCO 數據集為例，NAS 可以自動搜索出比
-Faster R-CNN、YOLO 更好的網路結構。</p></li>
-<li><p>語音識別：在語音識別任務中，NAS
-可以搜索最佳的循環神經網路結構。以 TIMIT 數據集為例，NAS
-可以自動搜索出比 LSTM 更好的網路結構。</p></li>
-<li><p>自然語言處理：在自然語言處理任務中，NAS 可以搜索最佳的
-Transformer 網路結構。以 WMT14 數據集為例，NAS 可以自動搜索出比基於 LSTM
-的神經機器翻譯模型更好的網路結構。</p></li>
-</ol>
-<p>總之，NAS
-可以應用於各種任務和數據集，自動搜索最佳的神經網路結構，提高模型的性能、效能和泛化能力。在實踐中，NAS
-可以減少人工設計的時間和成本，並且可以發現一些新穎且有效的網路結構，推動神經網路的發展。</p>
+<h2 id="五總結">五、總結</h2>
+<p>神經網路架構搜尋（NAS）大幅降低了深度學習模型設計對人工試錯的依賴。透過系統化探索搜尋空間，NAS
+不僅能針對特定任務與硬體約束量身打造高效架構，更能發掘出超越人類直覺的新穎網路拓撲，成為推動現代
+AutoML 與高效能 AI 落地的重要基石。</p>
 
     </div>
 
@@ -376,18 +409,25 @@ Transformer 網路結構。以 WMT14 數據集為例，NAS 可以自動搜索出
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Deep-Learning/" rel="tag"># Deep Learning</a>
+              <a href="/tags/AutoML/" rel="tag"># AutoML</a>
+              <a href="/tags/Network-Architecture-Search/" rel="tag"># Network Architecture Search</a>
+              <a href="/tags/NAS/" rel="tag"># NAS</a>
+              <a href="/tags/Neural-Networks/" rel="tag"># Neural Networks</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2023/05/03/2023/June/Model%20Compression%20and%20Acceleration%20for%20Deep%20Learning/" rel="prev" title="Model Compression and Acceleration for Deep Learning">
-                  <i class="fa fa-angle-left"></i> Model Compression and Acceleration for Deep Learning
+                <a href="/2023/05/03/2023/June/Model%20Compression%20and%20Acceleration%20for%20Deep%20Learning/" rel="prev" title="深度學習模型壓縮與加速（Model Compression and Acceleration）完整指南">
+                  <i class="fa fa-angle-left"></i> 深度學習模型壓縮與加速（Model Compression and Acceleration）完整指南
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2023/05/04/2023/June/JAX/" rel="next" title="JAX">
-                  JAX <i class="fa fa-angle-right"></i>
+                <a href="/2023/05/04/2023/June/JAX/" rel="next" title="JAX 深度解析：結合自動微分與 XLA 加速的高效能數值計算框架">
+                  JAX 深度解析：結合自動微分與 XLA 加速的高效能數值計算框架 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -419,13 +459,13 @@ Transformer 網路結構。以 WMT14 數據集為例，NAS 可以自動搜索出
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

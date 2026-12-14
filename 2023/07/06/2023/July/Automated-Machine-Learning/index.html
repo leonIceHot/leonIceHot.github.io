@@ -21,26 +21,31 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="簡介 自動機器學習（Automated Machine Learning，AutoML）是一種利用機器學習和人工智慧技術自動化機器學習流程的方法。它的目標是使機器學習模型的訓練和部署過程更加容易，降低對專業知識和手動調整的需求。">
+    <meta name="description" content="在企業推動資料科學專案時，建立一個可用的預測模型往往需要資深工程師反覆執行資料清洗、特徵工程、演算法挑選與無止盡的超參數微調（Hyperparameter Tuning）。這套流程不僅耗時數週，還高度依賴個人經驗，讓許多缺乏專職 AI 團隊的組織望之卻步。 自動機器學習（Automated Machine Learning，簡稱 AutoML）正是為了解決這個門檻而誕生的技術。它將傳統繁瑣">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Automated Machine Learning">
+<meta property="og:title" content="自動機器學習（AutoML）：自動化建模流程與主流開源框架總覽">
 <meta property="og:url" content="https://leonicehot.github.io/2023/07/06/2023/July/Automated-Machine-Learning/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="簡介 自動機器學習（Automated Machine Learning，AutoML）是一種利用機器學習和人工智慧技術自動化機器學習流程的方法。它的目標是使機器學習模型的訓練和部署過程更加容易，降低對專業知識和手動調整的需求。">
+<meta property="og:description" content="在企業推動資料科學專案時，建立一個可用的預測模型往往需要資深工程師反覆執行資料清洗、特徵工程、演算法挑選與無止盡的超參數微調（Hyperparameter Tuning）。這套流程不僅耗時數週，還高度依賴個人經驗，讓許多缺乏專職 AI 團隊的組織望之卻步。 自動機器學習（Automated Machine Learning，簡稱 AutoML）正是為了解決這個門檻而誕生的技術。它將傳統繁瑣">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2023-07-06T04:30:40.000Z">
-<meta property="article:modified_time" content="2024-12-11T10:57:36.096Z">
+<meta property="article:modified_time" content="2026-12-14T04:43:01.568Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="Machine Learning">
+<meta property="article:tag" content="AutoML">
+<meta property="article:tag" content="Hyperparameter Tuning">
+<meta property="article:tag" content="AutoGluon">
+<meta property="article:tag" content="Neural Architecture Search">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2023/07/06/2023/July/Automated-Machine-Learning/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/07/06/2023/July/Automated-Machine-Learning/","path":"2023/07/06/2023/July/Automated-Machine-Learning/","title":"Automated Machine Learning"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/07/06/2023/July/Automated-Machine-Learning/","path":"2023/07/06/2023/July/Automated-Machine-Learning/","title":"自動機器學習（AutoML）：自動化建模流程與主流開源框架總覽"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Automated Machine Learning | 利醬の休憩房</title>
+<title>自動機器學習（AutoML）：自動化建模流程與主流開源框架總覽 | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -146,7 +151,8 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%B0%A1%E4%BB%8B"><span class="nav-number">1.</span> <span class="nav-text">簡介</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E8%83%8C%E6%99%AF"><span class="nav-number">2.</span> <span class="nav-text">背景</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%84%AA%E9%BB%9E"><span class="nav-number">3.</span> <span class="nav-text">優點</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#automl-framework"><span class="nav-number">4.</span> <span class="nav-text">AutoML Framework</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E5%82%B3%E7%B5%B1%E4%BA%BA%E5%B7%A5%E5%BB%BA%E6%A8%A1%E9%9D%A2%E8%87%A8%E7%9A%84%E5%9B%9B%E5%80%8B%E6%A0%B8%E5%BF%83%E6%8C%91%E6%88%B0"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：傳統人工建模面臨的四個核心挑戰</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8Cautoml-%E7%9A%84%E6%A0%B8%E5%BF%83%E8%87%AA%E5%8B%95%E5%8C%96%E6%B5%81%E7%A8%8B"><span class="nav-number">2.</span> <span class="nav-text">二、AutoML 的核心自動化流程</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E5%B0%8E%E5%85%A5-automl-%E7%9A%84%E4%B8%89%E5%A4%A7%E6%A0%B8%E5%BF%83%E5%84%AA%E5%8B%A2"><span class="nav-number">3.</span> <span class="nav-text">三、導入 AutoML
+的三大核心優勢</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E4%B8%BB%E6%B5%81-automl-%E9%96%8B%E6%BA%90%E6%A1%86%E6%9E%B6%E7%B8%BD%E8%A6%BD"><span class="nav-number">4.</span> <span class="nav-text">四、主流 AutoML 開源框架總覽</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -159,7 +165,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -170,7 +176,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -227,12 +233,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Automated Machine Learning | 利醬の休憩房">
+      <meta itemprop="name" content="自動機器學習（AutoML）：自動化建模流程與主流開源框架總覽 | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Automated Machine Learning
+          自動機器學習（AutoML）：自動化建模流程與主流開源框架總覽
         </h1>
 
         <div class="post-meta-container">
@@ -250,7 +256,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2024-12-11 18:57:36" itemprop="dateModified" datetime="2024-12-11T18:57:36+08:00">2024-12-11</time>
+      <time title="修改時間：2026-12-14 12:43:01" itemprop="dateModified" datetime="2026-12-14T12:43:01+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -281,14 +287,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>750</span>
+      <span>1.7k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>1 分鐘</span>
+      <span>3 分鐘</span>
     </span>
 </div>
 
@@ -298,32 +304,114 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><h1 id="簡介">簡介</h1>
-<p>自動機器學習（Automated Machine
-Learning，AutoML）是一種利用機器學習和人工智慧技術自動化機器學習流程的方法。它的目標是使機器學習模型的訓練和部署過程更加容易，降低對專業知識和手動調整的需求。
-<span id="more"></span></p>
-<h1 id="背景">背景</h1>
-<p>傳統上，機器學習模型的訓練和調整是一個複雜且耗時的過程，需要專業的數據科學家或機器學習專家進行特徵工程、模型選擇、參數調整等工作。而自動機器學習的目的就是通過自動化這些步驟，使非專業的用戶能夠使用機器學習技術，並降低機器學習應用的門檻。</p>
-<p>自動機器學習的流程通常包括數據預處理、特徵工程、模型選擇、超參數調整和模型評估等步驟。AutoML工具和框架提供了自動化執行這些步驟的功能，根據給定的數據和任務，自動選擇合適的模型和參數設置，並生成優化的機器學習模型。</p>
-<h1 id="優點">優點</h1>
-<p>自動機器學習的優點包括：</p>
+    <div class="post-body" itemprop="articleBody"><p>在企業推動資料科學專案時，建立一個可用的預測模型往往需要資深工程師反覆執行資料清洗、特徵工程、演算法挑選與無止盡的超參數微調（Hyperparameter
+Tuning）。這套流程不僅耗時數週，還高度依賴個人經驗，讓許多缺乏專職 AI
+團隊的組織望之卻步。</p>
+<p><strong>自動機器學習（Automated Machine Learning，簡稱
+AutoML）</strong>正是為了解決這個門檻而誕生的技術。它將傳統繁瑣的建模流程系統化、自動化，讓開發者與領域專家能以更低的成本與門檻，快速產出高效能的機器學習模型。</p>
+<span id="more"></span>
+<h2 id="一痛點分析傳統人工建模面臨的四個核心挑戰">一、痛點分析：傳統人工建模面臨的四個核心挑戰</h2>
+<p>在導入 AutoML 之前，多數機器學習團隊常陷入以下瓶頸：</p>
 <ol type="1">
-<li><p>簡化流程：自動機器學習工具幫助用戶自動處理繁瑣的機器學習流程，從數據預處理到模型選擇和調整，使整個過程更加簡單和高效。</p></li>
-<li><p>提高效能：自動機器學習能夠自動搜索並選擇最佳模型和參數設置，從而提高模型的性能和預測能力。</p></li>
-<li><p>降低技術門檻：自動機器學習工具使非專業用戶也能夠應用機器學習技術，不需要深入理解機器學習算法和原理。</p></li>
+<li><strong>高度依賴稀缺專家</strong>：從特徵設計、模型架構選擇到超參數調整，每一步都需要具備深厚經驗的資料科學家手動試錯，人才培養與雇用成本高昂。</li>
+<li><strong>反覆調參耗時且容易陷入局部最佳解</strong>：面對龐大的演算法組合與超參數空間，人工網格搜尋（Grid
+Search）或經驗法則往往效率低下，難以找到全域最佳配置。</li>
+<li><strong>專案交付週期冗長</strong>：大量時間耗費在重複性的資料前處理與基準模型（Baseline）建置，壓縮了理解商業問題與驗證價值的時間。</li>
+<li><strong>非技術領域專家難以直接參與</strong>：熟悉業務邏輯的領域專家（如醫療、製造、金融分析師）雖最了解資料意涵，卻因程式與演算法門檻而無法自行建構模型。</li>
 </ol>
-<p>自動機器學習在實際應用中具有廣泛的潛力，特別是在數據科學領域。它可以幫助企業和組織快速構建高性能的機器學習模型，並在各種應用場景中實現數據驅動的決策和預測。自動機器學習工具和框架的發展也使機器學習變得更加普及和易於應用，將更多的人帶入了機器學習的領域，推動了數據科學的發展和應用的普及化。</p>
-<h1 id="automl-framework">AutoML Framework</h1>
+<hr>
+<h2 id="二automl-的核心自動化流程">二、AutoML 的核心自動化流程</h2>
+<p>AutoML
+透過自動搜尋與最佳化技術，將機器學習生命週期中的關鍵環節串聯為自動化管線（Pipeline）：</p>
 <ol type="1">
-<li>Auto-WEKA</li>
-<li>Hyperopt-sklearn</li>
-<li>TPOT</li>
-<li>Auto-sklearn</li>
-<li>Auto-keras</li>
-<li>Auto-Net2.0</li>
-<li>AutoGluon</li>
-<li>Auto-PyTorch</li>
+<li><strong>資料前處理（Data
+Preprocessing）</strong>：自動處理缺失值填補、類別變數編碼、數值標準化與異常值偵測。</li>
+<li><strong>特徵工程（Feature
+Engineering）</strong>：自動進行特徵生成、特徵轉換與特徵篩選，保留最具預測力的變數。</li>
+<li><strong>模型選擇（Model
+Selection）</strong>：依據資料型態與任務目標（分類、回歸、影像、表格資料等），自動評估並篩選合適的演算法或神經網路架構。</li>
+<li><strong>超參數最佳化（Hyperparameter Optimization,
+HPO）</strong>：運用貝葉斯最佳化、遺傳演算法或強化學習等策略，自動搜尋最佳參數組合。</li>
+<li><strong>模型評估與集成（Evaluation &amp;
+Ensembling）</strong>：自動執行交叉驗證（Cross-Validation），並常透過模型集成（Ensemble）進一步提升最終泛化效能。</li>
 </ol>
+<hr>
+<h2 id="三導入-automl-的三大核心優勢">三、導入 AutoML
+的三大核心優勢</h2>
+<ul>
+<li><strong>簡化開發流程、加速原型驗證</strong>：將繁瑣的前處理與調參交由系統執行，讓團隊能快速產出強健的基準模型，將精力集中在資料品質與商業決策上。</li>
+<li><strong>提升模型預測效能</strong>：透過系統性的演算法探索與自動化集成策略，AutoML
+往往能在有限時間內找到超越一般人工調校的高效能模型配置。</li>
+<li><strong>降低 AI
+技術門檻</strong>：大幅減少對底層演算法實作細節的依賴，讓更多跨領域團隊得以推動資料驅動（Data-driven）的應用落地。</li>
+</ul>
+<hr>
+<h2 id="四主流-automl-開源框架總覽">四、主流 AutoML 開源框架總覽</h2>
+<p>目前開源社群已發展出多個成熟的 AutoML
+框架，涵蓋傳統機器學習與深度學習領域：</p>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">框架名稱</th>
+<th style="text-align: left;">核心底層生態系</th>
+<th style="text-align: left;">主要特色與定位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Auto-WEKA</strong></td>
+<td style="text-align: left;">WEKA（Java）</td>
+<td style="text-align: left;">早期具代表性的 AutoML
+工具，結合貝葉斯最佳化自動挑選分類器與參數。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Hyperopt-sklearn</strong></td>
+<td style="text-align: left;">scikit-learn</td>
+<td style="text-align: left;">基於 Hyperopt
+的超參數與模型搜尋工具，專注於 scikit-learn 管線最佳化。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TPOT</strong></td>
+<td style="text-align: left;">scikit-learn</td>
+<td style="text-align: left;">採用遺傳程式設計（Genetic
+Programming）自動演化並輸出完整的 Python 建模管線程式碼。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Auto-sklearn</strong></td>
+<td style="text-align: left;">scikit-learn</td>
+<td style="text-align: left;">結合元學習（Meta-learning）、貝葉斯最佳化與自動模型集成，表現穩定。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>AutoKeras</strong></td>
+<td style="text-align: left;">Keras / TensorFlow</td>
+<td style="text-align: left;">專注於深度學習與神經架構搜尋（NAS），提供簡潔易用的高階
+API。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Auto-Net 2.0</strong></td>
+<td style="text-align: left;">PyTorch</td>
+<td style="text-align: left;">結合深度學習與自動超參數搜尋的早期開源框架，為
+Auto-PyTorch 的前身之一。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>AutoGluon</strong></td>
+<td style="text-align: left;">PyTorch / MXNet 等</td>
+<td style="text-align: left;">由 AWS
+開源，在表格、文字、影像與多模態資料上以極簡程式碼即可達成優異的多層堆疊集成效果。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Auto-PyTorch</strong></td>
+<td style="text-align: left;">PyTorch</td>
+<td style="text-align: left;">針對 PyTorch
+生態系設計，支援深度神經網路的自動化架構與超參數聯合搜尋。</td>
+</tr>
+</tbody>
+</table>
 
     </div>
 
@@ -332,18 +420,25 @@ Learning，AutoML）是一種利用機器學習和人工智慧技術自動化機
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Machine-Learning/" rel="tag"># Machine Learning</a>
+              <a href="/tags/AutoML/" rel="tag"># AutoML</a>
+              <a href="/tags/Hyperparameter-Tuning/" rel="tag"># Hyperparameter Tuning</a>
+              <a href="/tags/AutoGluon/" rel="tag"># AutoGluon</a>
+              <a href="/tags/Neural-Architecture-Search/" rel="tag"># Neural Architecture Search</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2023/07/06/2023/July/Automated-Mixed-Precision/" rel="prev" title="Automated Mixed Precision">
-                  <i class="fa fa-angle-left"></i> Automated Mixed Precision
+                <a href="/2023/07/06/2023/July/Automated-Mixed-Precision/" rel="prev" title="自動混合精度訓練（Automated Mixed Precision, AMP）：原理、優勢與資源整理">
+                  <i class="fa fa-angle-left"></i> 自動混合精度訓練（Automated Mixed Precision, AMP）：原理、優勢與資源整理
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2023/07/06/2023/July/Lightweight-Network-Models/" rel="next" title="Lightweight Deep Network Model">
-                  Lightweight Deep Network Model <i class="fa fa-angle-right"></i>
+                <a href="/2023/07/06/2023/July/Lightweight-Network-Models/" rel="next" title="輕量化深度網路模型（Lightweight Deep Network Models）：四大壓縮加速策略與經典文獻">
+                  輕量化深度網路模型（Lightweight Deep Network Models）：四大壓縮加速策略與經典文獻 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -375,13 +470,13 @@ Learning，AutoML）是一種利用機器學習和人工智慧技術自動化機
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

@@ -21,26 +21,32 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="FreeSurfer is a software suite used for the analysis and processing of neuroimaging data, particularly focusing on structural brain MRI scans. It’s an open-source software package developed by the A">
+    <meta name="description" content="在神經科學研究與臨床醫療影像分析中，處理結構性腦部核磁共振造影（Structural Brain MRI）往往需要進行精細的大腦皮質表面重建、體積分割與皮質厚度量測。由麻省總醫院（MGH）Athinoula A. Martinos 生物醫學影像中心與哈佛醫學院開發的開源套件 FreeSurfer，正是該領域最廣泛使用的標準工具之一。 本文將說明在 Ubuntu Linux 環境部署 Fr">
 <meta property="og:type" content="article">
-<meta property="og:title" content="FreeSurfer Installation">
+<meta property="og:title" content="Ubuntu 環境安裝與設定 FreeSurfer 完整指南（FreeSurfer Installation）">
 <meta property="og:url" content="https://leonicehot.github.io/2024/01/02/2024/January/FreeSurfer-Installation/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="FreeSurfer is a software suite used for the analysis and processing of neuroimaging data, particularly focusing on structural brain MRI scans. It’s an open-source software package developed by the A">
+<meta property="og:description" content="在神經科學研究與臨床醫療影像分析中，處理結構性腦部核磁共振造影（Structural Brain MRI）往往需要進行精細的大腦皮質表面重建、體積分割與皮質厚度量測。由麻省總醫院（MGH）Athinoula A. Martinos 生物醫學影像中心與哈佛醫學院開發的開源套件 FreeSurfer，正是該領域最廣泛使用的標準工具之一。 本文將說明在 Ubuntu Linux 環境部署 Fr">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2024-01-02T13:22:40.000Z">
-<meta property="article:modified_time" content="2025-08-09T12:00:54.731Z">
+<meta property="article:modified_time" content="2026-12-14T04:36:50.846Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="Ubuntu">
+<meta property="article:tag" content="MRI">
+<meta property="article:tag" content="Medical Image Processing">
+<meta property="article:tag" content="FreeSurfer">
+<meta property="article:tag" content="Neuroimaging">
+<meta property="article:tag" content="Freeview">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2024/01/02/2024/January/FreeSurfer-Installation/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2024/01/02/2024/January/FreeSurfer-Installation/","path":"2024/01/02/2024/January/FreeSurfer-Installation/","title":"FreeSurfer Installation"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2024/01/02/2024/January/FreeSurfer-Installation/","path":"2024/01/02/2024/January/FreeSurfer-Installation/","title":"Ubuntu 環境安裝與設定 FreeSurfer 完整指南（FreeSurfer Installation）"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>FreeSurfer Installation | 利醬の休憩房</title>
+<title>Ubuntu 環境安裝與設定 FreeSurfer 完整指南（FreeSurfer Installation） | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -146,8 +152,11 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#installation"><span class="nav-number">1.</span> <span class="nav-text">Installation</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#freeview"><span class="nav-number">2.</span> <span class="nav-text">freeview</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#qt-installation"><span class="nav-number">2.1.</span> <span class="nav-text">Qt Installation</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#view-the-console"><span class="nav-number">2.2.</span> <span class="nav-text">View the console</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#download-tutorial_data"><span class="nav-number">2.3.</span> <span class="nav-text">Download tutorial_data</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#introduction-to-freesurfer-output"><span class="nav-number">2.4.</span> <span class="nav-text">Introduction to Freesurfer
-Output</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#reference"><span class="nav-number">3.</span> <span class="nav-text">Reference</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E5%9C%A8-linux-%E7%92%B0%E5%A2%83%E9%83%A8%E7%BD%B2-freesurfer-%E7%9A%84%E5%B8%B8%E8%A6%8B%E9%9B%B7%E5%8D%80"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：在
+Linux 環境部署 FreeSurfer 的常見雷區</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8Cfreesurfer-%E6%A0%B8%E5%BF%83%E5%8A%9F%E8%83%BD%E7%B0%A1%E4%BB%8B"><span class="nav-number">2.</span> <span class="nav-text">二、FreeSurfer 核心功能簡介</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89ubuntu-%E5%AE%89%E8%A3%9D%E8%88%87%E8%A8%AD%E5%AE%9A%E6%AD%A5%E9%A9%9F"><span class="nav-number">3.</span> <span class="nav-text">三、Ubuntu 安裝與設定步驟</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%89%E8%A3%9D%E7%9B%B8%E4%BE%9D-shell-%E7%92%B0%E5%A2%83"><span class="nav-number">3.1.</span> <span class="nav-text">1. 安裝相依 Shell 環境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%8B%E8%BC%89-freesurfer-%E5%AE%89%E8%A3%9D%E6%AA%94"><span class="nav-number">3.2.</span> <span class="nav-text">2. 下載 FreeSurfer 安裝檔</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%A7%A3%E5%A3%93%E7%B8%AE%E6%AA%94%E6%A1%88"><span class="nav-number">3.3.</span> <span class="nav-text">3. 解壓縮檔案</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%94%B3%E8%AB%8B%E4%B8%A6%E6%94%BE%E7%BD%AE-license-%E6%AA%94%E6%A1%88"><span class="nav-number">3.4.</span> <span class="nav-text">4. 申請並放置 License 檔案</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%A8%AD%E5%AE%9A%E7%92%B0%E5%A2%83%E8%AE%8A%E6%95%B8"><span class="nav-number">3.5.</span> <span class="nav-text">5. 設定環境變數</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%A2%BA%E8%AA%8D%E7%92%B0%E5%A2%83%E8%BC%89%E5%85%A5%E6%88%90%E5%8A%9F"><span class="nav-number">3.6.</span> <span class="nav-text">6. 確認環境載入成功</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AA%A2%E6%9F%A5%E7%89%88%E6%9C%AC%E8%B3%87%E8%A8%8A"><span class="nav-number">3.7.</span> <span class="nav-text">7. 檢查版本資訊</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%B8%AC%E8%A9%A6%E6%A0%B8%E5%BF%83%E6%8C%87%E4%BB%A4%E8%88%87-recon-all-%E8%AA%AA%E6%98%8E"><span class="nav-number">3.8.</span> <span class="nav-text">8. 測試核心指令與
+recon-all 說明</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E8%A8%AD%E5%AE%9A-freeview-%E8%88%87%E8%BC%89%E5%85%A5%E6%95%99%E5%AD%B8%E8%B3%87%E6%96%99%E9%9B%86"><span class="nav-number">4.</span> <span class="nav-text">四、設定 Freeview
+與載入教學資料集</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%89%E8%A3%9D-qt5-%E7%9B%B8%E4%BE%9D%E5%A5%97%E4%BB%B6"><span class="nav-number">4.1.</span> <span class="nav-text">1. 安裝 Qt5 相依套件</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%95%9F%E5%8B%95-freeview-%E8%A6%96%E8%A6%BA%E5%8C%96%E4%BB%8B%E9%9D%A2"><span class="nav-number">4.2.</span> <span class="nav-text">2. 啟動 Freeview 視覺化介面</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%8B%E8%BC%89%E5%AE%98%E6%96%B9%E6%95%99%E5%AD%B8%E8%B3%87%E6%96%99%E9%9B%86tutorial_data"><span class="nav-number">4.3.</span> <span class="nav-text">3.
+下載官方教學資料集（tutorial_data）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AA%A2%E8%A6%96-freesurfer-%E8%BC%B8%E5%87%BA%E7%B5%90%E6%9E%9C"><span class="nav-number">4.4.</span> <span class="nav-text">4. 檢視 FreeSurfer 輸出結果</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E5%8F%83%E8%80%83%E8%B3%87%E6%96%99"><span class="nav-number">5.</span> <span class="nav-text">五、參考資料</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -160,7 +169,7 @@ Output</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-l
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -171,7 +180,7 @@ Output</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-l
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -228,12 +237,12 @@ Output</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-l
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="FreeSurfer Installation | 利醬の休憩房">
+      <meta itemprop="name" content="Ubuntu 環境安裝與設定 FreeSurfer 完整指南（FreeSurfer Installation） | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          FreeSurfer Installation
+          Ubuntu 環境安裝與設定 FreeSurfer 完整指南（FreeSurfer Installation）
         </h1>
 
         <div class="post-meta-container">
@@ -251,7 +260,7 @@ Output</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-l
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2025-08-09 20:00:54" itemprop="dateModified" datetime="2025-08-09T20:00:54+08:00">2025-08-09</time>
+      <time title="修改時間：2026-12-14 12:36:50" itemprop="dateModified" datetime="2026-12-14T12:36:50+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -282,14 +291,14 @@ Output</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-l
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>2.5k</span>
+      <span>2.2k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>5 分鐘</span>
+      <span>4 分鐘</span>
     </span>
 </div>
 
@@ -299,81 +308,129 @@ Output</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-l
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>FreeSurfer is a software suite used for the analysis and processing
-of neuroimaging data, particularly focusing on structural brain MRI
-scans. It’s an open-source software package developed by the Athinoula
-A. Martinos Center for Biomedical Imaging at Massachusetts General
-Hospital and Harvard Medical School. <span id="more"></span> # FreeSurfer This tool
-is primarily used for tasks such as cortical surface reconstruction,
-volumetric segmentation, subcortical structure analysis, and cortical
-thickness measurements. FreeSurfer employs a series of algorithms and
-processing steps to segment different brain structures, map the cortical
-surface, and provide quantitative information about brain anatomy.</p>
-<p>It is widely utilized in neuroscience research, clinical studies, and
-medical imaging to study brain anatomy, examine changes in brain
-structures related to various neurological disorders, and analyze brain
-development.</p>
-<p>The software operates through command-line tools and also provides a
-graphical user interface (GUI) called Freeview for visualization and
-manipulation of neuroimaging data. Its functionalities include the
-ability to generate 3D models of brain structures, visualize and analyze
-cortical thickness, surface area, and volume measurements, among other
-neuroimaging metrics.</p>
-<p>FreeSurfer has contributed significantly to the understanding of
-brain structure and function and is commonly used in studies related to
-Alzheimer’s disease, schizophrenia, multiple sclerosis, and other
-neurological conditions.<!--more--></p>
-<h1 id="installation">Installation</h1>
+    <div class="post-body" itemprop="articleBody"><p>在神經科學研究與臨床醫療影像分析中，處理結構性腦部核磁共振造影（Structural
+Brain
+MRI）往往需要進行精細的大腦皮質表面重建、體積分割與皮質厚度量測。由麻省總醫院（MGH）Athinoula
+A. Martinos 生物醫學影像中心與哈佛醫學院開發的開源套件
+<strong>FreeSurfer</strong>，正是該領域最廣泛使用的標準工具之一。</p>
+<p>本文將說明在 Ubuntu Linux 環境部署 FreeSurfer 7.4.0
+時最常踩到的環境雷區，並一步步帶你完成相依套件安裝、License
+設定、環境變數驗證、<code>recon-all</code> 測試與 Freeview
+視覺化工具啟動。</p>
+<span id="more"></span>
+<h2 id="一痛點分析在-linux-環境部署-freesurfer-的常見雷區">一、痛點分析：在
+Linux 環境部署 FreeSurfer 的常見雷區</h2>
+<p>初次在 Ubuntu 伺服器或工作站上安裝 FreeSurfer
+時，研究者經常會卡在以下四個環境問題：</p>
 <ol type="1">
-<li><p>Environment Installation caused by bad interpreter: No such file
-or directory <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">sudo add-apt-repository universe</span><br><span class="line">sudo apt update</span><br><span class="line">sudo apt install csh tcsh</span><br></pre></td></tr></table></figure></p></li>
-<li><p>Download FreeSurfer
-https://surfer.nmr.mgh.harvard.edu/fswiki/rel7downloads</p></li>
+<li><strong>缺少 <code>csh</code>/<code>tcsh</code>
+導致腳本無法執行</strong>：FreeSurfer 內部大量腳本依賴 C
+Shell，若系統未安裝 <code>csh</code> 與
+<code>tcsh</code>，執行指令時會直接報錯
+<code>bad interpreter: No such file or directory</code>。</li>
+<li><strong>遺漏 License
+檔案註冊與放置</strong>：即使程式本身已完整解壓縮，若未向官方免費註冊並將
+<code>license.txt</code> 放進 FreeSurfer
+路徑中，核心處理流程將無法啟動。</li>
+<li><strong>環境變數未正確載入</strong>：未設定
+<code>FREESURFER_HOME</code> 並執行
+<code>SetUpFreeSurfer.sh</code>，會導致終端機找不到
+<code>recon-all</code> 或 <code>freeview</code> 指令。</li>
+<li><strong>Freeview 缺乏 Qt5
+函式庫無法開啟介面</strong>：在無預裝桌面相依套件的 Ubuntu 環境下執行
+GUI 工具 <code>freeview</code>，常會遇到 Qt platform plugin
+初始化失敗的錯誤。</li>
 </ol>
+<h2 id="二freesurfer-核心功能簡介">二、FreeSurfer 核心功能簡介</h2>
+<p>FreeSurfer
+是一套專注於神經影像資料分析與處理的開源軟體，主要功能涵蓋：</p>
 <ul>
-<li>freesurfer-linux-ubuntu20_amd64-7.4.0.tar.gz</li>
+<li><strong>結構分析與量化</strong>：支援大腦皮質表面重建（Cortical
+Surface Reconstruction）、體積分割（Volumetric
+Segmentation）、皮質下結構分析（Subcortical Structure
+Analysis）以及皮質厚度、表面積與體積等定量指標計算。</li>
+<li><strong>操作介面</strong>：同時提供強大的命令列工具（CLI）與圖形化視覺介面
+<strong>Freeview</strong>，可建立大腦結構 3D
+模型並即時檢視影像與分割結果。</li>
+<li><strong>臨床與學術應用</strong>：廣泛應用於阿茲海默症（Alzheimer’s
+disease）、思覺失調症（Schizophrenia）、多發性硬化症（Multiple
+Sclerosis）等神經退化與精神疾病的大腦結構變化及發育研究。</li>
 </ul>
-<ol start="3" type="1">
-<li><p>Extract the file</p></li>
-<li><p>Add the license file
-https://link.zhihu.com/?target=https%3A//surfer.nmr.mgh.harvard.edu/registration.html</p></li>
-</ol>
-<p>Add the license.txt to your path.</p>
-<ol start="5" type="1">
-<li><p>Configurations <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">$ cd ~/freesurfer</span><br><span class="line">$ export FREESURFER_HOME=/home/cluster/freesurfer</span><br><span class="line">$ source $FREESURFER_HOME/SetUpFreeSurfer.sh</span><br></pre></td></tr></table></figure></p></li>
-<li><p>Success <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">-------- freesurfer-linux-ubuntu20_x86_64-7.4.0-20230510-e558e6e --------</span><br><span class="line">Setting up environment for FreeSurfer/FS-FAST (and FSL)</span><br><span class="line">FREESURFER_HOME   /home/cluster/freesurfer</span><br><span class="line">FSFAST_HOME       /home/cluster/freesurfer/fsfast</span><br><span class="line">FSF_OUTPUT_FORMAT nii.gz</span><br><span class="line">SUBJECTS_DIR      /home/cluster/freesurfer/subjects</span><br><span class="line">MNI_DIR           /home/cluster/freesurfer/mni</span><br></pre></td></tr></table></figure></p></li>
-<li><p>Check Version <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line">    FreeSurfer is a set of tools for the analysis and visualization</span><br><span class="line">of structural and functional brain imaging data. FreeSurfer</span><br><span class="line">also refers to the structural imaging stream within the</span><br><span class="line">FreeSurfer suite.</span><br><span class="line"></span><br><span class="line">Users should consult the online documentation available at:</span><br><span class="line"></span><br><span class="line">http://surfer.nmr.mgh.harvard.edu</span><br><span class="line"></span><br><span class="line">Alternatively, the &#x27;recon-all&#x27; command help-text provides</span><br><span class="line">adequate information to begin processing subject data, such</span><br><span class="line">as the sample subject &#x27;bert&#x27; found in the &#x27;freesurfer/subjects&#x27;</span><br><span class="line">directory.  Type &#x27;recon-all --help&#x27; to view this help-text.</span><br><span class="line"></span><br><span class="line">Direct comments and questions to:</span><br><span class="line"></span><br><span class="line">freesurfer@nmr.mgh.harvard.edu</span><br><span class="line"></span><br><span class="line">You are running this version of FreeSurfer:</span><br><span class="line"></span><br><span class="line">freesurfer-linux-ubuntu20_x86_64-7.4.0-20230510-e558e6e</span><br></pre></td></tr></table></figure></p></li>
-<li><p>Test</p>
-<p><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ which freeview</span><br></pre></td></tr></table></figure></p>
-<p><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ recon-all</span><br></pre></td></tr></table></figure></p>
-<p><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ recon-all --help</span><br></pre></td></tr></table></figure></p>
-<p><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br><span class="line">140</span><br><span class="line">141</span><br><span class="line">142</span><br><span class="line">143</span><br><span class="line">144</span><br><span class="line">145</span><br><span class="line">146</span><br><span class="line">147</span><br><span class="line">148</span><br><span class="line">149</span><br><span class="line">150</span><br><span class="line">151</span><br></pre></td><td class="code"><pre><span class="line">USAGE: recon-all</span><br><span class="line"></span><br><span class="line">Required Arguments:</span><br><span class="line">-subjid &lt;subjid&gt;</span><br><span class="line">-&lt;process directive&gt;</span><br><span class="line"></span><br><span class="line">Fully-Automated Directive:</span><br><span class="line">-all           : performs all stages of cortical reconstruction</span><br><span class="line">-autorecon-all : same as -all</span><br><span class="line"></span><br><span class="line">Manual-Intervention Workflow Directives:</span><br><span class="line">-autorecon1    : process stages 1-5 (see below)</span><br><span class="line">-autorecon2    : process stages 6-23</span><br><span class="line">                after autorecon2, check white surfaces:</span><br><span class="line">                    a. if wm edit was required, then run -autorecon2-wm</span><br><span class="line">                    b. if control points added, then run -autorecon2-cp</span><br><span class="line">                    c. proceed to run -autorecon3</span><br><span class="line">-autorecon2-cp : process stages 12-23 (uses -f w/ mri_normalize, -keep w/ mri_seg)</span><br><span class="line">-autorecon2-wm : process stages 15-23</span><br><span class="line">-autorecon2-inflate1 : 6-18</span><br><span class="line">-autorecon2-perhemi : tess, sm1, inf1, q, fix, sm2, inf2, finalsurf, ribbon</span><br><span class="line">-autorecon3    : process stages 24-34</span><br><span class="line">                    if edits made to correct pial, then run -autorecon-pial</span><br><span class="line">-hemi ?h       : just do lh or rh (default is to do both)</span><br><span class="line"></span><br><span class="line">Autorecon Processing Stages (see -autorecon# flags above):</span><br><span class="line">    1.  Motion Correction and Conform</span><br><span class="line">    2.  NU (Non-Uniform intensity normalization)</span><br><span class="line">    3.  Talairach transform computation</span><br><span class="line">    4.  Intensity Normalization 1</span><br><span class="line">    5.  Skull Strip</span><br><span class="line"></span><br><span class="line">    6.  EM Register (linear volumetric registration)</span><br><span class="line">    7.  CA Intensity Normalization</span><br><span class="line">    8.  CA Non-linear Volumetric Registration </span><br><span class="line">    9.  Remove neck</span><br><span class="line">    10. EM Register, with skull</span><br><span class="line">    11. CA Label (Aseg: Volumetric Labeling) and Statistics</span><br><span class="line"></span><br><span class="line">    12. Intensity Normalization 2 (start here for control points)</span><br><span class="line">    13. White matter segmentation</span><br><span class="line">    14. Edit WM With ASeg</span><br><span class="line">    15. Fill (start here for wm edits)</span><br><span class="line">    16. Tessellation (begins per-hemisphere operations)</span><br><span class="line">    17. Smooth1</span><br><span class="line">    18. Inflate1</span><br><span class="line">    19. QSphere</span><br><span class="line">    20. Automatic Topology Fixer</span><br><span class="line">    21. White Surfs (start here for brain edits for pial surf)</span><br><span class="line">    22. Smooth2</span><br><span class="line">    23. Inflate2</span><br><span class="line"></span><br><span class="line">    24. Spherical Mapping</span><br><span class="line">    25. Spherical Registration </span><br><span class="line">    26. Spherical Registration, Contralater hemisphere</span><br><span class="line">    27. Map average curvature to subject</span><br><span class="line">    28. Cortical Parcellation (Labeling)</span><br><span class="line">    29. Cortical Parcellation Statistics</span><br><span class="line">    30. Pial Surfs</span><br><span class="line">    31. WM/GM Contrast</span><br><span class="line">    32. Cortical Ribbon Mask</span><br><span class="line">    33. Cortical Parcellation mapped to ASeg</span><br><span class="line">    34  Brodmann and exvio EC labels</span><br><span class="line"></span><br><span class="line">Step-wise Directives</span><br><span class="line">See -help</span><br><span class="line"></span><br><span class="line">Expert Preferences</span><br><span class="line">-pons-crs C R S : col, row, slice of seed point for pons, used in fill</span><br><span class="line">-cc-crs C R S : col, row, slice of seed point for corpus callosum, used in fill</span><br><span class="line">-lh-crs C R S : col, row, slice of seed point for left hemisphere, used in fill</span><br><span class="line">-rh-crs C R S : col, row, slice of seed point for right hemisphere, used in fill</span><br><span class="line">-nofill        : do not use the automatic subcort seg to fill</span><br><span class="line">-watershed cmd : control skull stripping/watershed program</span><br><span class="line">-xmask file : custom external brain mask to replace automated skullstripping</span><br><span class="line">-wsless : decrease watershed threshold (leaves less skull, but can strip more brain)</span><br><span class="line">-wsmore : increase watershed threshold (leaves more skull, but can strip less brain)</span><br><span class="line">-wsatlas : use atlas when skull stripping</span><br><span class="line">-no-wsatlas : do not use atlas when skull stripping</span><br><span class="line">-no-wsgcaatlas : do not use GCA atlas when skull stripping</span><br><span class="line">-wsthresh pct : explicity set watershed threshold</span><br><span class="line">-wsseed C R S : identify an index (C, R, S) point in the skull</span><br><span class="line">-norm3diters niters : number of 3d iterations for mri_normalize</span><br><span class="line">-normmaxgrad maxgrad : max grad (-g) for mri_normalize. Default is 1.</span><br><span class="line">-norm1-b N : in the _first_ usage of mri_normalize, use control </span><br><span class="line">            point with intensity N below target (default=10.0) </span><br><span class="line">-norm2-b N : in the _second_ usage of mri_normalize, use control </span><br><span class="line">            point with intensity N below target (default=10.0) </span><br><span class="line">-norm1-n N : in the _first_ usage of mri_normalize, do N number </span><br><span class="line">            of iterations</span><br><span class="line">-norm2-n N : in the _second_ usage of mri_normalize, do N number </span><br><span class="line">            of iterations</span><br><span class="line">-cm           : conform volumes to the min voxel size </span><br><span class="line">-no-fix-with-ga : do not use genetic algorithm when fixing topology</span><br><span class="line">-fix-diag-only  : topology fixer runs until ?h.defect_labels files</span><br><span class="line">                    are created, then stops</span><br><span class="line">-seg-wlo wlo : set wlo value for mri_segment and mris_make_surfaces</span><br><span class="line">-seg-ghi ghi : set ghi value for mri_segment and mris_make_surfaces</span><br><span class="line">-nothicken   : pass &#x27;-thicken 0&#x27; to mri_segment</span><br><span class="line">-no-ca-align-after : turn off -align-after with mri_ca_register</span><br><span class="line">-no-ca-align : turn off -align with mri_ca_label</span><br><span class="line">-deface      : deface subject, written to orig_defaced.mgz</span><br><span class="line"></span><br><span class="line">-expert file     : read-in expert options file</span><br><span class="line">-xopts-use       : use pre-existing expert options file</span><br><span class="line">-xopts-clean     : delete pre-existing expert options file</span><br><span class="line">-xopts-overwrite : overwrite pre-existing expert options file</span><br><span class="line">-termscript script : run script before exiting (multiple -termscript flags possible)</span><br><span class="line">This can be good for running custom post-processing after recon-all</span><br><span class="line">The script must be in your path. The subjid is passed as the only argument</span><br><span class="line">The current directory is changed to SUBJECTS_DIR before the script is run</span><br><span class="line">The script should exit with 0 unless there is an error</span><br><span class="line"></span><br><span class="line">-mprage : assume scan parameters are MGH MP-RAGE protocol</span><br><span class="line">-washu_mprage : assume scan parameters are Wash.U. MP-RAGE protocol.</span><br><span class="line">                both mprage flags affect mri_normalize and mri_segment,</span><br><span class="line">                and assumes a darker gm.</span><br><span class="line">-schwartzya3t-atlas : for tal reg, use special young adult 3T atlas</span><br><span class="line"></span><br><span class="line">-threads num  : set number of threads to use</span><br><span class="line"></span><br><span class="line">Notification Files (Optional)</span><br><span class="line">-waitfor file : wait for file to appear before beginning</span><br><span class="line">-notify  file : create this file after finishing</span><br><span class="line"></span><br><span class="line">Status and Log files (Optional)</span><br><span class="line">-log     file : default is scripts/recon-all.log</span><br><span class="line">-status  file : default is scripts/recon-all-status.log</span><br><span class="line">-noappend     : start new log and status files instead of appending</span><br><span class="line">-no-isrunning : do not check whether this subject is currently being processed</span><br><span class="line"></span><br><span class="line">Segmentation of substructures of hippocampus and brainstem </span><br><span class="line">(These deprecated; please see segmentHA_T1.sh, segmentHA_T1.sh, segmentHA_T1_long.sh, segmentBS.sh)</span><br><span class="line">-hippocampal-subfields-T1 : segmentation of hippocampal subfields using input T1 scan</span><br><span class="line">-hippocampal-subfields-T2 file ID : segmentation using an additional scan (given by file);</span><br><span class="line">                                    ID is a user-defined identifier for the analysis</span><br><span class="line">-hippocampal-subfields-T1T2 file ID : segmentation using additional scan (given by file) and input T1</span><br><span class="line">                                        simultaneously; ID is a user-defined identifier for the analysis</span><br><span class="line">-brainstem-structures : segmentation of brainstem structures</span><br><span class="line"></span><br><span class="line">Other Arguments (Optional)</span><br><span class="line">-sd subjectsdir : specify subjects dir (default env SUBJECTS_DIR)</span><br><span class="line">-mail username  : mail user when done</span><br><span class="line">-umask umask    : set unix file permission mask (default 002)</span><br><span class="line">-grp groupid    : check that current group is alpha groupid </span><br><span class="line">-onlyversions   : print version of each binary and exit</span><br><span class="line">-debug          : print out lots of info</span><br><span class="line">-allowcoredump  : set coredump limit to unlimited</span><br><span class="line">-dontrun        : do everything but execute each command</span><br><span class="line">-version        : print version of this script and exit</span><br><span class="line">-help           : voluminous bits of wisdom</span><br></pre></td></tr></table></figure></p></li>
-</ol>
-<h1 id="freeview">freeview</h1>
-<h2 id="qt-installation">Qt Installation</h2>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo apt-get install qt5-default </span><br></pre></td></tr></table></figure>
-<h2 id="view-the-console">View the console</h2>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">freeview</span><br></pre></td></tr></table></figure>
-<h2 id="download-tutorial_data">Download tutorial_data</h2>
-<p>https://surfer.nmr.mgh.harvard.edu/pub/data/tutorial_data.tar.gz</p>
-<h2 id="introduction-to-freesurfer-output">Introduction to Freesurfer
-Output</h2>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">export TUTORIAL_DATA=/home/cluster/freesurfer/tutorial_data</span><br><span class="line">export SUBJECTS_DIR=$TUTORIAL_DATA/buckner_data/tutorial_subjs</span><br><span class="line">cd $SUBJECTS_DIR</span><br></pre></td></tr></table></figure>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">freeview -v \</span><br><span class="line">good_output/mri/T1.mgz \</span><br><span class="line">good_output/mri/wm.mgz \</span><br><span class="line">good_output/mri/brainmask.mgz \</span><br><span class="line">good_output/mri/aseg.mgz:colormap=lut:opacity=0.2 \</span><br><span class="line">-f good_output/surf/lh.white:edgecolor=blue \</span><br><span class="line">good_output/surf/lh.pial:edgecolor=red \</span><br><span class="line">good_output/surf/rh.white:edgecolor=blue \</span><br><span class="line">good_output/surf/rh.pial:edgecolor=red</span><br></pre></td></tr></table></figure>
-<h1 id="reference">Reference</h1>
+<h2 id="三ubuntu-安裝與設定步驟">三、Ubuntu 安裝與設定步驟</h2>
+<h3 id="安裝相依-shell-環境">1. 安裝相依 Shell 環境</h3>
+<p>為避免執行時發生
+<code>bad interpreter: No such file or directory</code> 錯誤，先啟用
+<code>universe</code> 軟體庫並安裝 <code>csh</code> 與
+<code>tcsh</code>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> add-apt-repository universe</span><br><span class="line"><span class="built_in">sudo</span> apt update</span><br><span class="line"><span class="built_in">sudo</span> apt install csh tcsh</span><br></pre></td></tr></table></figure>
+<h3 id="下載-freesurfer-安裝檔">2. 下載 FreeSurfer 安裝檔</h3>
+<p>前往官方下載頁面取得對應 Ubuntu 版本的壓縮檔（此處以
+<code>7.4.0</code> 為例）：</p>
+<ul>
+<li>官方下載頁：<a target="_blank" rel="noopener" href="https://surfer.nmr.mgh.harvard.edu/fswiki/rel7downloads">FreeSurfer
+Release 7 Downloads</a></li>
+<li>目標檔案：<code>freesurfer-linux-ubuntu20_amd64-7.4.0.tar.gz</code></li>
+</ul>
+<h3 id="解壓縮檔案">3. 解壓縮檔案</h3>
+<p>將下載的 <code>.tar.gz</code> 檔案解壓縮至預期安裝目錄（例如
+<code>/home/cluster/freesurfer</code>）。</p>
+<h3 id="申請並放置-license-檔案">4. 申請並放置 License 檔案</h3>
+<p>前往官方註冊頁面免費申請 License，取得 <code>license.txt</code>
+後，將其放入 FreeSurfer 安裝根目錄（即 <code>$FREESURFER_HOME</code>
+路徑下）：</p>
+<ul>
+<li>官方 License 註冊頁：<a target="_blank" rel="noopener" href="https://surfer.nmr.mgh.harvard.edu/registration.html">FreeSurfer
+Registration</a></li>
+</ul>
+<h3 id="設定環境變數">5. 設定環境變數</h3>
+<p>進入 FreeSurfer 目錄，匯出 <code>FREESURFER_HOME</code>
+並執行初始化腳本：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> ~/freesurfer</span><br><span class="line"><span class="built_in">export</span> FREESURFER_HOME=/home/cluster/freesurfer</span><br><span class="line"><span class="built_in">source</span> <span class="variable">$FREESURFER_HOME</span>/SetUpFreeSurfer.sh</span><br></pre></td></tr></table></figure>
+<h3 id="確認環境載入成功">6. 確認環境載入成功</h3>
+<p>若設定正確，終端機將輸出類似以下環境資訊：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">-------- freesurfer-linux-ubuntu20_x86_64-7.4.0-20230510-e558e6e --------</span><br><span class="line">Setting up environment for FreeSurfer/FS-FAST (and FSL)</span><br><span class="line">FREESURFER_HOME   /home/cluster/freesurfer</span><br><span class="line">FSFAST_HOME       /home/cluster/freesurfer/fsfast</span><br><span class="line">FSF_OUTPUT_FORMAT nii.gz</span><br><span class="line">SUBJECTS_DIR      /home/cluster/freesurfer/subjects</span><br><span class="line">MNI_DIR           /home/cluster/freesurfer/mni</span><br></pre></td></tr></table></figure>
+<h3 id="檢查版本資訊">7. 檢查版本資訊</h3>
+<p>確認目前執行的 FreeSurfer 版本與說明輸出：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line">FreeSurfer is a set of tools for the analysis and visualization</span><br><span class="line">of structural and functional brain imaging data. FreeSurfer</span><br><span class="line">also refers to the structural imaging stream within the</span><br><span class="line">FreeSurfer suite.</span><br><span class="line"></span><br><span class="line">Users should consult the online documentation available at:</span><br><span class="line"></span><br><span class="line">http://surfer.nmr.mgh.harvard.edu</span><br><span class="line"></span><br><span class="line">Alternatively, the &#x27;recon-all&#x27; command help-text provides</span><br><span class="line">adequate information to begin processing subject data, such</span><br><span class="line">as the sample subject &#x27;bert&#x27; found in the &#x27;freesurfer/subjects&#x27;</span><br><span class="line">directory.  Type &#x27;recon-all --help&#x27; to view this help-text.</span><br><span class="line"></span><br><span class="line">Direct comments and questions to:</span><br><span class="line"></span><br><span class="line">freesurfer@nmr.mgh.harvard.edu</span><br><span class="line"></span><br><span class="line">You are running this version of FreeSurfer:</span><br><span class="line"></span><br><span class="line">freesurfer-linux-ubuntu20_x86_64-7.4.0-20230510-e558e6e</span><br></pre></td></tr></table></figure>
+<h3 id="測試核心指令與-recon-all-說明">8. 測試核心指令與
+<code>recon-all</code> 說明</h3>
+<p>透過以下指令確認 <code>freeview</code> 與 <code>recon-all</code>
+均可正常呼叫：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">which</span> freeview</span><br><span class="line">recon-all</span><br><span class="line">recon-all --<span class="built_in">help</span></span><br></pre></td></tr></table></figure>
+<p>執行 <code>recon-all --help</code>
+可檢視完整的大腦皮質重建階段（Stages 1–34）與參數說明如下：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br><span class="line">140</span><br><span class="line">141</span><br><span class="line">142</span><br><span class="line">143</span><br><span class="line">144</span><br><span class="line">145</span><br><span class="line">146</span><br><span class="line">147</span><br><span class="line">148</span><br><span class="line">149</span><br><span class="line">150</span><br><span class="line">151</span><br></pre></td><td class="code"><pre><span class="line">USAGE: recon-all</span><br><span class="line"></span><br><span class="line">Required Arguments:</span><br><span class="line">-subjid &lt;subjid&gt;</span><br><span class="line">-&lt;process directive&gt;</span><br><span class="line"></span><br><span class="line">Fully-Automated Directive:</span><br><span class="line">-all           : performs all stages of cortical reconstruction</span><br><span class="line">-autorecon-all : same as -all</span><br><span class="line"></span><br><span class="line">Manual-Intervention Workflow Directives:</span><br><span class="line">-autorecon1    : process stages 1-5 (see below)</span><br><span class="line">-autorecon2    : process stages 6-23</span><br><span class="line">                after autorecon2, check white surfaces:</span><br><span class="line">                    a. if wm edit was required, then run -autorecon2-wm</span><br><span class="line">                    b. if control points added, then run -autorecon2-cp</span><br><span class="line">                    c. proceed to run -autorecon3</span><br><span class="line">-autorecon2-cp : process stages 12-23 (uses -f w/ mri_normalize, -keep w/ mri_seg)</span><br><span class="line">-autorecon2-wm : process stages 15-23</span><br><span class="line">-autorecon2-inflate1 : 6-18</span><br><span class="line">-autorecon2-perhemi : tess, sm1, inf1, q, fix, sm2, inf2, finalsurf, ribbon</span><br><span class="line">-autorecon3    : process stages 24-34</span><br><span class="line">                    if edits made to correct pial, then run -autorecon-pial</span><br><span class="line">-hemi ?h       : just do lh or rh (default is to do both)</span><br><span class="line"></span><br><span class="line">Autorecon Processing Stages (see -autorecon# flags above):</span><br><span class="line">    1.  Motion Correction and Conform</span><br><span class="line">    2.  NU (Non-Uniform intensity normalization)</span><br><span class="line">    3.  Talairach transform computation</span><br><span class="line">    4.  Intensity Normalization 1</span><br><span class="line">    5.  Skull Strip</span><br><span class="line"></span><br><span class="line">    6.  EM Register (linear volumetric registration)</span><br><span class="line">    7.  CA Intensity Normalization</span><br><span class="line">    8.  CA Non-linear Volumetric Registration</span><br><span class="line">    9.  Remove neck</span><br><span class="line">    10. EM Register, with skull</span><br><span class="line">    11. CA Label (Aseg: Volumetric Labeling) and Statistics</span><br><span class="line"></span><br><span class="line">    12. Intensity Normalization 2 (start here for control points)</span><br><span class="line">    13. White matter segmentation</span><br><span class="line">    14. Edit WM With ASeg</span><br><span class="line">    15. Fill (start here for wm edits)</span><br><span class="line">    16. Tessellation (begins per-hemisphere operations)</span><br><span class="line">    17. Smooth1</span><br><span class="line">    18. Inflate1</span><br><span class="line">    19. QSphere</span><br><span class="line">    20. Automatic Topology Fixer</span><br><span class="line">    21. White Surfs (start here for brain edits for pial surf)</span><br><span class="line">    22. Smooth2</span><br><span class="line">    23. Inflate2</span><br><span class="line"></span><br><span class="line">    24. Spherical Mapping</span><br><span class="line">    25. Spherical Registration</span><br><span class="line">    26. Spherical Registration, Contralater hemisphere</span><br><span class="line">    27. Map average curvature to subject</span><br><span class="line">    28. Cortical Parcellation (Labeling)</span><br><span class="line">    29. Cortical Parcellation Statistics</span><br><span class="line">    30. Pial Surfs</span><br><span class="line">    31. WM/GM Contrast</span><br><span class="line">    32. Cortical Ribbon Mask</span><br><span class="line">    33. Cortical Parcellation mapped to ASeg</span><br><span class="line">    34  Brodmann and exvio EC labels</span><br><span class="line"></span><br><span class="line">Step-wise Directives</span><br><span class="line">See -help</span><br><span class="line"></span><br><span class="line">Expert Preferences</span><br><span class="line">-pons-crs C R S : col, row, slice of seed point for pons, used in fill</span><br><span class="line">-cc-crs C R S : col, row, slice of seed point for corpus callosum, used in fill</span><br><span class="line">-lh-crs C R S : col, row, slice of seed point for left hemisphere, used in fill</span><br><span class="line">-rh-crs C R S : col, row, slice of seed point for right hemisphere, used in fill</span><br><span class="line">-nofill        : do not use the automatic subcort seg to fill</span><br><span class="line">-watershed cmd : control skull stripping/watershed program</span><br><span class="line">-xmask file : custom external brain mask to replace automated skullstripping</span><br><span class="line">-wsless : decrease watershed threshold (leaves less skull, but can strip more brain)</span><br><span class="line">-wsmore : increase watershed threshold (leaves more skull, but can strip less brain)</span><br><span class="line">-wsatlas : use atlas when skull stripping</span><br><span class="line">-no-wsatlas : do not use atlas when skull stripping</span><br><span class="line">-no-wsgcaatlas : do not use GCA atlas when skull stripping</span><br><span class="line">-wsthresh pct : explicity set watershed threshold</span><br><span class="line">-wsseed C R S : identify an index (C, R, S) point in the skull</span><br><span class="line">-norm3diters niters : number of 3d iterations for mri_normalize</span><br><span class="line">-normmaxgrad maxgrad : max grad (-g) for mri_normalize. Default is 1.</span><br><span class="line">-norm1-b N : in the _first_ usage of mri_normalize, use control</span><br><span class="line">            point with intensity N below target (default=10.0)</span><br><span class="line">-norm2-b N : in the _second_ usage of mri_normalize, use control</span><br><span class="line">            point with intensity N below target (default=10.0)</span><br><span class="line">-norm1-n N : in the _first_ usage of mri_normalize, do N number</span><br><span class="line">            of iterations</span><br><span class="line">-norm2-n N : in the _second_ usage of mri_normalize, do N number</span><br><span class="line">            of iterations</span><br><span class="line">-cm           : conform volumes to the min voxel size</span><br><span class="line">-no-fix-with-ga : do not use genetic algorithm when fixing topology</span><br><span class="line">-fix-diag-only  : topology fixer runs until ?h.defect_labels files</span><br><span class="line">                    are created, then stops</span><br><span class="line">-seg-wlo wlo : set wlo value for mri_segment and mris_make_surfaces</span><br><span class="line">-seg-ghi ghi : set ghi value for mri_segment and mris_make_surfaces</span><br><span class="line">-nothicken   : pass &#x27;-thicken 0&#x27; to mri_segment</span><br><span class="line">-no-ca-align-after : turn off -align-after with mri_ca_register</span><br><span class="line">-no-ca-align : turn off -align with mri_ca_label</span><br><span class="line">-deface      : deface subject, written to orig_defaced.mgz</span><br><span class="line"></span><br><span class="line">-expert file     : read-in expert options file</span><br><span class="line">-xopts-use       : use pre-existing expert options file</span><br><span class="line">-xopts-clean     : delete pre-existing expert options file</span><br><span class="line">-xopts-overwrite : overwrite pre-existing expert options file</span><br><span class="line">-termscript script : run script before exiting (multiple -termscript flags possible)</span><br><span class="line">This can be good for running custom post-processing after recon-all</span><br><span class="line">The script must be in your path. The subjid is passed as the only argument</span><br><span class="line">The current directory is changed to SUBJECTS_DIR before the script is run</span><br><span class="line">The script should exit with 0 unless there is an error</span><br><span class="line"></span><br><span class="line">-mprage : assume scan parameters are MGH MP-RAGE protocol</span><br><span class="line">-washu_mprage : assume scan parameters are Wash.U. MP-RAGE protocol.</span><br><span class="line">                both mprage flags affect mri_normalize and mri_segment,</span><br><span class="line">                and assumes a darker gm.</span><br><span class="line">-schwartzya3t-atlas : for tal reg, use special young adult 3T atlas</span><br><span class="line"></span><br><span class="line">-threads num  : set number of threads to use</span><br><span class="line"></span><br><span class="line">Notification Files (Optional)</span><br><span class="line">-waitfor file : wait for file to appear before beginning</span><br><span class="line">-notify  file : create this file after finishing</span><br><span class="line"></span><br><span class="line">Status and Log files (Optional)</span><br><span class="line">-log     file : default is scripts/recon-all.log</span><br><span class="line">-status  file : default is scripts/recon-all-status.log</span><br><span class="line">-noappend     : start new log and status files instead of appending</span><br><span class="line">-no-isrunning : do not check whether this subject is currently being processed</span><br><span class="line"></span><br><span class="line">Segmentation of substructures of hippocampus and brainstem</span><br><span class="line">(These deprecated; please see segmentHA_T1.sh, segmentHA_T1.sh, segmentHA_T1_long.sh, segmentBS.sh)</span><br><span class="line">-hippocampal-subfields-T1 : segmentation of hippocampal subfields using input T1 scan</span><br><span class="line">-hippocampal-subfields-T2 file ID : segmentation using an additional scan (given by file);</span><br><span class="line">                                    ID is a user-defined identifier for the analysis</span><br><span class="line">-hippocampal-subfields-T1T2 file ID : segmentation using additional scan (given by file) and input T1</span><br><span class="line">                                        simultaneously; ID is a user-defined identifier for the analysis</span><br><span class="line">-brainstem-structures : segmentation of brainstem structures</span><br><span class="line"></span><br><span class="line">Other Arguments (Optional)</span><br><span class="line">-sd subjectsdir : specify subjects dir (default env SUBJECTS_DIR)</span><br><span class="line">-mail username  : mail user when done</span><br><span class="line">-umask umask    : set unix file permission mask (default 002)</span><br><span class="line">-grp groupid    : check that current group is alpha groupid</span><br><span class="line">-onlyversions   : print version of each binary and exit</span><br><span class="line">-debug          : print out lots of info</span><br><span class="line">-allowcoredump  : set coredump limit to unlimited</span><br><span class="line">-dontrun        : do everything but execute each command</span><br><span class="line">-version        : print version of this script and exit</span><br><span class="line">-help           : voluminous bits of wisdom</span><br></pre></td></tr></table></figure>
+<h2 id="四設定-freeview-與載入教學資料集">四、設定 Freeview
+與載入教學資料集</h2>
+<h3 id="安裝-qt5-相依套件">1. 安裝 Qt5 相依套件</h3>
+<p>若啟動 Freeview 時遇到 Qt platform plugin 錯誤，請先安裝 Qt5：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> apt-get install qt5-default</span><br></pre></td></tr></table></figure>
+<h3 id="啟動-freeview-視覺化介面">2. 啟動 Freeview 視覺化介面</h3>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">freeview</span><br></pre></td></tr></table></figure>
+<h3 id="下載官方教學資料集tutorial_data">3.
+下載官方教學資料集（tutorial_data）</h3>
+<ul>
+<li>下載連結：<a target="_blank" rel="noopener" href="https://surfer.nmr.mgh.harvard.edu/pub/data/tutorial_data.tar.gz">tutorial_data.tar.gz</a></li>
+</ul>
+<h3 id="檢視-freesurfer-輸出結果">4. 檢視 FreeSurfer 輸出結果</h3>
+<p>設定 <code>TUTORIAL_DATA</code> 與 <code>SUBJECTS_DIR</code>
+路徑並切換至受試者目錄：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">export</span> TUTORIAL_DATA=/home/cluster/freesurfer/tutorial_data</span><br><span class="line"><span class="built_in">export</span> SUBJECTS_DIR=<span class="variable">$TUTORIAL_DATA</span>/buckner_data/tutorial_subjs</span><br><span class="line"><span class="built_in">cd</span> <span class="variable">$SUBJECTS_DIR</span></span><br></pre></td></tr></table></figure>
+<p>使用 <code>freeview</code> 同時載入
+T1、白質（wm）、腦罩（brainmask）、自動分割結果（aseg）以及左右腦白質與軟腦膜（pial）表面網格：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">freeview -v \</span><br><span class="line">  good_output/mri/T1.mgz \</span><br><span class="line">  good_output/mri/wm.mgz \</span><br><span class="line">  good_output/mri/brainmask.mgz \</span><br><span class="line">  good_output/mri/aseg.mgz:colormap=lut:opacity=0.2 \</span><br><span class="line">  -f good_output/surf/lh.white:edgecolor=blue \</span><br><span class="line">  good_output/surf/lh.pial:edgecolor=red \</span><br><span class="line">  good_output/surf/rh.white:edgecolor=blue \</span><br><span class="line">  good_output/surf/rh.pial:edgecolor=red</span><br></pre></td></tr></table></figure>
+<h2 id="五參考資料">五、參考資料</h2>
 <ol type="1">
-<li><p>FreeSurfer Version 7 Release
-https://surfer.nmr.mgh.harvard.edu/fswiki/rel7downloads</p></li>
-<li><p>freesurfer7.2.0安装在Ubuntu 21.04
-https://zhuanlan.zhihu.com/p/538412463</p></li>
-<li><p>Unable to locate package csh or tcsh [closed]
-https://stackoverflow.com/questions/66954590/unable-to-locate-package-csh-or-tcsh</p></li>
-<li><p>FreeSurfer Tutorial
-https://andysbrainbook.readthedocs.io/en/latest/FreeSurfer/FreeSurfer_Introduction.html</p></li>
-<li><p>stackoverflow - QT plarform error
-https://stackoverflow.com/questions/60042568/this-application-failed-to-start-because-no-qt-platform-plugin-could-be-initiali</p></li>
-<li><p>stackoverflow - Unable to locate package csh or tcsh
-https://stackoverflow.com/questions/66954590/unable-to-locate-package-csh-or-tcsh</p></li>
+<li><a target="_blank" rel="noopener" href="https://surfer.nmr.mgh.harvard.edu/fswiki/rel7downloads">FreeSurfer
+Version 7 Release Downloads</a></li>
+<li><a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/538412463">freesurfer7.2.0
+安裝在 Ubuntu 21.04（知乎）</a></li>
+<li><a target="_blank" rel="noopener" href="https://stackoverflow.com/questions/66954590/unable-to-locate-package-csh-or-tcsh">Stack
+Overflow - Unable to locate package csh or tcsh</a></li>
+<li><a target="_blank" rel="noopener" href="https://andysbrainbook.readthedocs.io/en/latest/FreeSurfer/FreeSurfer_Introduction.html">FreeSurfer
+Tutorial（Andy’s Brain Book）</a></li>
+<li><a target="_blank" rel="noopener" href="https://stackoverflow.com/questions/60042568/this-application-failed-to-start-because-no-qt-platform-plugin-could-be-initiali">Stack
+Overflow - Qt platform plugin error</a></li>
 </ol>
 
     </div>
@@ -383,18 +440,26 @@ https://stackoverflow.com/questions/66954590/unable-to-locate-package-csh-or-tcs
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Ubuntu/" rel="tag"># Ubuntu</a>
+              <a href="/tags/MRI/" rel="tag"># MRI</a>
+              <a href="/tags/Medical-Image-Processing/" rel="tag"># Medical Image Processing</a>
+              <a href="/tags/FreeSurfer/" rel="tag"># FreeSurfer</a>
+              <a href="/tags/Neuroimaging/" rel="tag"># Neuroimaging</a>
+              <a href="/tags/Freeview/" rel="tag"># Freeview</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2023/12/27/2023/December/Classification%20evaluation%20metrics/" rel="prev" title="Classification evaluation metrics">
-                  <i class="fa fa-angle-left"></i> Classification evaluation metrics
+                <a href="/2023/12/27/2023/December/Classification%20evaluation%20metrics/" rel="prev" title="分類模型評估指標（Classification Evaluation Metrics）詳解：混淆矩陣、偽陰性與 ROC-AUC">
+                  <i class="fa fa-angle-left"></i> 分類模型評估指標（Classification Evaluation Metrics）詳解：混淆矩陣、偽陰性與 ROC-AUC
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2024/01/23/2024/January/Explainable-Artificial-Intelligence/" rel="next" title="Explainable Artificial Intelligence">
-                  Explainable Artificial Intelligence <i class="fa fa-angle-right"></i>
+                <a href="/2024/01/23/2024/January/Explainable-Artificial-Intelligence/" rel="next" title="可解釋人工智慧核心概念與分類解析（Explainable AI, XAI）">
+                  可解釋人工智慧核心概念與分類解析（Explainable AI, XAI） <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -426,13 +491,13 @@ https://stackoverflow.com/questions/66954590/unable-to-locate-package-csh-or-tcs
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

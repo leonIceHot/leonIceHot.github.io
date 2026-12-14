@@ -21,18 +21,24 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="問題點 有一天伺服器重新開機完，啟動Docker給使用者使用時， 使用者連線進入docker container 環境中出現奇怪的現象， 問題狀況  nvidia-smi無法顯示 1Failed to initizlize NVML: Unknown Error torch.cuda.is_available() 回傳False Let’s use 0 GPUs.">
+    <meta name="description" content="在管理實驗室或團隊共用的深度學習伺服器時，某次將 NVIDIA DGX Station 重新開機並重新啟動 Docker 容器提供給使用者連線後，容器內突然完全偵測不到 GPU。不僅執行 nvidia-smi 報錯 Failed to initialize NVML: Unknown Error，PyTorch 的 torch.cuda.is_available() 也直接回傳 Fals">
 <meta property="og:type" content="article">
-<meta property="og:title" content="伺服器維護 - Docker 容器管理">
+<meta property="og:title" content="伺服器維護與 Docker 容器管理：解決重開機後 NVML 初始化失敗無法使用 GPU">
 <meta property="og:url" content="https://leonicehot.github.io/2022/08/20/2022/August/%E4%BC%BA%E6%9C%8D%E5%99%A8%E7%B6%AD%E8%AD%B7-Docker-%E7%AE%A1%E7%90%86/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="問題點 有一天伺服器重新開機完，啟動Docker給使用者使用時， 使用者連線進入docker container 環境中出現奇怪的現象， 問題狀況  nvidia-smi無法顯示 1Failed to initizlize NVML: Unknown Error torch.cuda.is_available() 回傳False Let’s use 0 GPUs.">
+<meta property="og:description" content="在管理實驗室或團隊共用的深度學習伺服器時，某次將 NVIDIA DGX Station 重新開機並重新啟動 Docker 容器提供給使用者連線後，容器內突然完全偵測不到 GPU。不僅執行 nvidia-smi 報錯 Failed to initialize NVML: Unknown Error，PyTorch 的 torch.cuda.is_available() 也直接回傳 Fals">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E4%BC%BA%E6%9C%8D%E5%99%A8%E7%B6%AD%E8%AD%B7-Docker%E7%AE%A1%E7%90%86%2Fconfig.png?alt=media&amp;token=b216826c-507b-49e3-9720-1af1835a0926">
 <meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E4%BC%BA%E6%9C%8D%E5%99%A8%E7%B6%AD%E8%AD%B7-Docker%E7%AE%A1%E7%90%86%2Fgrub.png?alt=media&amp;token=4af854b1-02cc-43dc-bbc3-4d0d53ac6a38">
 <meta property="article:published_time" content="2022-08-20T10:39:33.000Z">
-<meta property="article:modified_time" content="2024-12-11T10:57:34.941Z">
+<meta property="article:modified_time" content="2026-12-14T04:54:00.004Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="Docker">
+<meta property="article:tag" content="NVIDIA">
+<meta property="article:tag" content="GPU">
+<meta property="article:tag" content="Linux">
+<meta property="article:tag" content="伺服器維護">
+<meta property="article:tag" content="cgroups">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E4%BC%BA%E6%9C%8D%E5%99%A8%E7%B6%AD%E8%AD%B7-Docker%E7%AE%A1%E7%90%86%2Fconfig.png?alt=media&amp;token=b216826c-507b-49e3-9720-1af1835a0926">
 
@@ -40,10 +46,10 @@
 <link rel="canonical" href="https://leonicehot.github.io/2022/08/20/2022/August/%E4%BC%BA%E6%9C%8D%E5%99%A8%E7%B6%AD%E8%AD%B7-Docker-%E7%AE%A1%E7%90%86/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2022/08/20/2022/August/%E4%BC%BA%E6%9C%8D%E5%99%A8%E7%B6%AD%E8%AD%B7-Docker-%E7%AE%A1%E7%90%86/","path":"2022/08/20/2022/August/伺服器維護-Docker-管理/","title":"伺服器維護 - Docker 容器管理"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2022/08/20/2022/August/%E4%BC%BA%E6%9C%8D%E5%99%A8%E7%B6%AD%E8%AD%B7-Docker-%E7%AE%A1%E7%90%86/","path":"2022/08/20/2022/August/伺服器維護-Docker-管理/","title":"伺服器維護與 Docker 容器管理：解決重開機後 NVML 初始化失敗無法使用 GPU"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>伺服器維護 - Docker 容器管理 | 利醬の休憩房</title>
+<title>伺服器維護與 Docker 容器管理：解決重開機後 NVML 初始化失敗無法使用 GPU | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -149,7 +155,11 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%95%8F%E9%A1%8C%E9%BB%9E"><span class="nav-number">1.</span> <span class="nav-text">問題點</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%95%8F%E9%A1%8C%E7%8B%80%E6%B3%81"><span class="nav-number">1.1.</span> <span class="nav-text">問題狀況</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E8%A8%AD%E5%82%99"><span class="nav-number">2.</span> <span class="nav-text">設備</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E8%A7%A3%E6%B1%BA%E6%96%B9%E6%B3%95"><span class="nav-number">3.</span> <span class="nav-text">解決方法</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%8F%83%E8%80%83"><span class="nav-number">4.</span> <span class="nav-text">參考</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90docker-%E5%AE%B9%E5%99%A8%E5%85%A7-gpu-%E7%AA%81%E7%84%B6%E5%A4%B1%E6%95%88%E7%9A%84%E5%B8%B8%E8%A6%8B%E5%BE%B5%E5%85%86"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：Docker
+容器內 GPU 突然失效的常見徵兆</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E4%BC%BA%E6%9C%8D%E5%99%A8%E7%A1%AC%E9%AB%94%E8%88%87%E7%92%B0%E5%A2%83%E8%A6%8F%E6%A0%BC"><span class="nav-number">2.</span> <span class="nav-text">二、伺服器硬體與環境規格</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E8%A7%A3%E6%B1%BA%E6%AD%A5%E9%A9%9F"><span class="nav-number">3.</span> <span class="nav-text">三、解決步驟</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-1%E5%88%87%E6%8F%9B%E7%82%BA%E7%AE%A1%E7%90%86%E8%80%85%E6%AC%8A%E9%99%90"><span class="nav-number">3.1.</span> <span class="nav-text">步驟 1：切換為管理者權限</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-2%E4%BF%AE%E6%94%B9-grub-%E6%A0%B8%E5%BF%83%E5%95%9F%E5%8B%95%E5%8F%83%E6%95%B8%E8%88%87-nvidia-runtime-%E8%A8%AD%E5%AE%9A"><span class="nav-number">3.2.</span> <span class="nav-text">步驟 2：修改
+GRUB 核心啟動參數與 NVIDIA Runtime 設定</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-3%E9%87%8D%E6%96%B0%E7%94%A2%E7%94%9F-grub-%E9%96%8B%E6%A9%9F%E8%A8%AD%E5%AE%9A%E6%AA%94"><span class="nav-number">3.3.</span> <span class="nav-text">步驟 3：重新產生 GRUB
+開機設定檔</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-4%E9%87%8D%E6%96%B0%E5%95%9F%E5%8B%95%E4%BC%BA%E6%9C%8D%E5%99%A8"><span class="nav-number">3.4.</span> <span class="nav-text">步驟 4：重新啟動伺服器</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-5%E9%A9%97%E8%AD%89%E6%A0%B8%E5%BF%83%E5%95%9F%E5%8B%95%E5%8F%83%E6%95%B8%E6%98%AF%E5%90%A6%E7%94%9F%E6%95%88"><span class="nav-number">3.5.</span> <span class="nav-text">步驟
+5：驗證核心啟動參數是否生效</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E5%8F%83%E8%80%83%E8%B3%87%E6%96%99"><span class="nav-number">4.</span> <span class="nav-text">四、參考資料</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -162,7 +172,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -173,7 +183,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -230,12 +240,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="伺服器維護 - Docker 容器管理 | 利醬の休憩房">
+      <meta itemprop="name" content="伺服器維護與 Docker 容器管理：解決重開機後 NVML 初始化失敗無法使用 GPU | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          伺服器維護 - Docker 容器管理
+          伺服器維護與 Docker 容器管理：解決重開機後 NVML 初始化失敗無法使用 GPU
         </h1>
 
         <div class="post-meta-container">
@@ -253,7 +263,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2024-12-11 18:57:34" itemprop="dateModified" datetime="2024-12-11T18:57:34+08:00">2024-12-11</time>
+      <time title="修改時間：2026-12-14 12:54:00" itemprop="dateModified" datetime="2026-12-14T12:54:00+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -280,14 +290,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>414</span>
+      <span>1.1k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>1 分鐘</span>
+      <span>2 分鐘</span>
     </span>
 </div>
 
@@ -297,37 +307,104 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><h1 id="問題點">問題點</h1>
-<p>有一天伺服器重新開機完，啟動Docker給使用者使用時，
-使用者連線進入docker container 環境中出現奇怪的現象，</p>
-<h2 id="問題狀況">問題狀況</h2>
-<ol type="1">
-<li>nvidia-smi無法顯示 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Failed to initizlize NVML: Unknown Error</span><br></pre></td></tr></table></figure></li>
-<li>torch.cuda.is_available() 回傳False</li>
-<li>Let’s use 0 GPUs.</li>
-</ol>
+    <div class="post-body" itemprop="articleBody"><p>在管理實驗室或團隊共用的深度學習伺服器時，某次將 NVIDIA DGX Station
+重新開機並重新啟動 Docker 容器提供給使用者連線後，容器內突然完全偵測不到
+GPU。不僅執行 <code>nvidia-smi</code> 報錯
+<code>Failed to initialize NVML: Unknown Error</code>，PyTorch 的
+<code>torch.cuda.is_available()</code> 也直接回傳
+<code>False</code>。本文記錄這起事件的主機規格與完整排查修正步驟。</p>
 <span id="more"></span>
-<h1 id="設備">設備</h1>
-<p>Dgx Station OS: Ubuntu 18.03 CPU: Intel Xeon E5-2698 v4 2.2GHz (20
-core) GPUs: 4X Tesla V100 32GB System Memory: DDR4 256GB Network: Double
-10GBase-T(RJ-45) Monitor: 3X DisplayPort, 4k solutions</p>
-<h1 id="解決方法">解決方法</h1>
+<h2 id="一痛點分析docker-容器內-gpu-突然失效的常見徵兆">一、痛點分析：Docker
+容器內 GPU 突然失效的常見徵兆</h2>
 <ol type="1">
-<li>開啟管理者權限 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo su</span><br></pre></td></tr></table></figure></li>
-<li>修改參數 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">cd /etc/default</span><br><span class="line">gedit grub</span><br><span class="line">修改 GRUB_CMDLINE_LINUX_DEFAULT=&quot;... systemd.unified_cgroup_hierarchy=false&quot;   </span><br><span class="line"></span><br><span class="line">cd /etc/nvidia-container-runtime</span><br><span class="line">gedit config.toml</span><br><span class="line">修改 no-cgroups = false</span><br></pre></td></tr></table></figure> <img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E4%BC%BA%E6%9C%8D%E5%99%A8%E7%B6%AD%E8%AD%B7-Docker%E7%AE%A1%E7%90%86%2Fconfig.png?alt=media&amp;token=b216826c-507b-49e3-9720-1af1835a0926" alt="config"></li>
+<li><strong>NVML 初始化異常</strong>：在容器內執行
+<code>nvidia-smi</code> 無法列出顯示卡狀態，直接報錯
+<code>Failed to initialize NVML: Unknown Error</code>。</li>
+<li><strong>深度學習框架退回 CPU 模式</strong>：PyTorch 執行
+<code>torch.cuda.is_available()</code> 回傳
+<code>False</code>，訓練腳本顯示
+<code>Let's use 0 GPUs.</code>，導致所有訓練任務停擺。</li>
+<li><strong>cgroups 層級與 NVIDIA Container Runtime
+不相容</strong>：系統重啟或套件更新後，Linux 核心的
+<code>systemd.unified_cgroup_hierarchy</code> 與
+<code>/etc/nvidia-container-runtime/config.toml</code> 中的
+<code>no-cgroups</code> 設定不一致，使容器無法正確掛載宿主的 GPU
+裝置節點。</li>
 </ol>
+<h2 id="二伺服器硬體與環境規格">二、伺服器硬體與環境規格</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">項目</th>
+<th style="text-align: left;">規格</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>主機型號</strong></td>
+<td style="text-align: left;">NVIDIA DGX Station</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>作業系統</strong></td>
+<td style="text-align: left;">Ubuntu 18.03</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>CPU</strong></td>
+<td style="text-align: left;">Intel Xeon E5-2698 v4 2.2GHz（20
+Core）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>GPU</strong></td>
+<td style="text-align: left;">4 × NVIDIA Tesla V100 32GB</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>記憶體</strong></td>
+<td style="text-align: left;">DDR4 256GB</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>網路介面</strong></td>
+<td style="text-align: left;">Double 10GBase-T（RJ-45）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>顯示輸出</strong></td>
+<td style="text-align: left;">3 × DisplayPort（支援 4K 解析度）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="三解決步驟">三、解決步驟</h2>
+<h3 id="步驟-1切換為管理者權限">步驟 1：切換為管理者權限</h3>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> su</span><br></pre></td></tr></table></figure>
+<h3 id="步驟-2修改-grub-核心啟動參數與-nvidia-runtime-設定">步驟 2：修改
+GRUB 核心啟動參數與 NVIDIA Runtime 設定</h3>
+<p>分別編輯 <code>/etc/default/grub</code> 與
+<code>/etc/nvidia-container-runtime/config.toml</code>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 1. 編輯 GRUB 設定檔</span></span><br><span class="line"><span class="built_in">cd</span> /etc/default</span><br><span class="line">gedit grub</span><br><span class="line"><span class="comment"># 於 GRUB_CMDLINE_LINUX_DEFAULT 中加入參數：</span></span><br><span class="line"><span class="comment"># GRUB_CMDLINE_LINUX_DEFAULT=&quot;... systemd.unified_cgroup_hierarchy=false&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. 編輯 NVIDIA Container Runtime 設定檔</span></span><br><span class="line"><span class="built_in">cd</span> /etc/nvidia-container-runtime</span><br><span class="line">gedit config.toml</span><br><span class="line"><span class="comment"># 確認並修改以下設定：</span></span><br><span class="line"><span class="comment"># no-cgroups = false</span></span><br></pre></td></tr></table></figure>
+<p>設定檔修改示意：</p>
+<figure>
+<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E4%BC%BA%E6%9C%8D%E5%99%A8%E7%B6%AD%E8%AD%B7-Docker%E7%AE%A1%E7%90%86%2Fconfig.png?alt=media&amp;token=b216826c-507b-49e3-9720-1af1835a0926" alt="config">
+<figcaption aria-hidden="true">config</figcaption>
+</figure>
 <figure>
 <img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E4%BC%BA%E6%9C%8D%E5%99%A8%E7%B6%AD%E8%AD%B7-Docker%E7%AE%A1%E7%90%86%2Fgrub.png?alt=media&amp;token=4af854b1-02cc-43dc-bbc3-4d0d53ac6a38" alt="grub">
 <figcaption aria-hidden="true">grub</figcaption>
 </figure>
-<ol start="3" type="1">
-<li><p>引導配置文件 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">grub-mkconfig -o /boot/grub/grub.cfg</span><br></pre></td></tr></table></figure></p></li>
-<li><p>重新啟動電腦 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">reboot</span><br></pre></td></tr></table></figure></p></li>
-<li><p>確認參數是否添加 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">cat /proc/cmdline</span><br></pre></td></tr></table></figure></p></li>
-</ol>
-<h1 id="參考">參考</h1>
-<p>【踩坑】docker 中使用 Nvidia GPU
-https://blog.csdn.net/mightbxg/article/details/119733088</p>
+<h3 id="步驟-3重新產生-grub-開機設定檔">步驟 3：重新產生 GRUB
+開機設定檔</h3>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">grub-mkconfig -o /boot/grub/grub.cfg</span><br></pre></td></tr></table></figure>
+<h3 id="步驟-4重新啟動伺服器">步驟 4：重新啟動伺服器</h3>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">reboot</span><br></pre></td></tr></table></figure>
+<h3 id="步驟-5驗證核心啟動參數是否生效">步驟
+5：驗證核心啟動參數是否生效</h3>
+<p>重新開機完成後，執行以下指令確認
+<code>systemd.unified_cgroup_hierarchy=false</code>
+已成功載入，接著再進入 Docker 容器測試 <code>nvidia-smi</code> 與
+<code>torch.cuda.is_available()</code>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cat</span> /proc/cmdline</span><br></pre></td></tr></table></figure>
+<h2 id="四參考資料">四、參考資料</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://blog.csdn.net/mightbxg/article/details/119733088">【踩坑】docker
+中使用 Nvidia GPU（CSDN）</a></li>
+</ul>
 
     </div>
 
@@ -336,18 +413,26 @@ https://blog.csdn.net/mightbxg/article/details/119733088</p>
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Docker/" rel="tag"># Docker</a>
+              <a href="/tags/NVIDIA/" rel="tag"># NVIDIA</a>
+              <a href="/tags/GPU/" rel="tag"># GPU</a>
+              <a href="/tags/Linux/" rel="tag"># Linux</a>
+              <a href="/tags/%E4%BC%BA%E6%9C%8D%E5%99%A8%E7%B6%AD%E8%AD%B7/" rel="tag"># 伺服器維護</a>
+              <a href="/tags/cgroups/" rel="tag"># cgroups</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2022/06/01/2022/June/IP-Webcam/" rel="prev" title="IP Webcam">
-                  <i class="fa fa-angle-left"></i> IP Webcam
+                <a href="/2022/06/01/2022/June/IP-Webcam/" rel="prev" title="將手機變身 IP Webcam：Android &#x2F; iOS 串流設定與 Python OpenCV 整合實戰">
+                  <i class="fa fa-angle-left"></i> 將手機變身 IP Webcam：Android / iOS 串流設定與 Python OpenCV 整合實戰
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2022/09/27/2022/September/CSPNet-%E8%A7%A3%E6%9E%90/" rel="next" title="CSPNet 解析">
-                  CSPNet 解析 <i class="fa fa-angle-right"></i>
+                <a href="/2022/09/27/2022/September/CSPNet-%E8%A7%A3%E6%9E%90/" rel="next" title="CSPNet 架構解析：以 timm 實作的 CSPResNet50 為例">
+                  CSPNet 架構解析：以 timm 實作的 CSPResNet50 為例 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -379,13 +464,13 @@ https://blog.csdn.net/mightbxg/article/details/119733088</p>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

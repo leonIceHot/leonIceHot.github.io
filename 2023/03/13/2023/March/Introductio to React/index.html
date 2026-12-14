@@ -21,26 +21,31 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="簡介 React 基本功能備忘錄">
+    <meta name="description" content="在現代前端開發中，單頁應用程式（Single Page Application, SPA）需要頻繁回應使用者互動並動態更新畫面狀態。過去僅依賴原生 JavaScript 或 jQuery 手動操作 DOM，隨著頁面邏輯日益複雜，程式碼很快就會變得難以追蹤與維護。 React 是由 Meta（原 Facebook）開發與維護的開源 JavaScript 函式庫，專注於建立高互動性的使用者介">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Introductio to React">
+<meta property="og:title" content="React 入門指南：核心特性與 Create React App 常用指令（Introduction to React）">
 <meta property="og:url" content="https://leonicehot.github.io/2023/03/13/2023/March/Introductio%20to%20React/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="簡介 React 基本功能備忘錄">
+<meta property="og:description" content="在現代前端開發中，單頁應用程式（Single Page Application, SPA）需要頻繁回應使用者互動並動態更新畫面狀態。過去僅依賴原生 JavaScript 或 jQuery 手動操作 DOM，隨著頁面邏輯日益複雜，程式碼很快就會變得難以追蹤與維護。 React 是由 Meta（原 Facebook）開發與維護的開源 JavaScript 函式庫，專注於建立高互動性的使用者介">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2023-03-13T06:48:38.000Z">
-<meta property="article:modified_time" content="2024-12-11T10:57:37.083Z">
+<meta property="article:modified_time" content="2026-12-14T04:44:15.466Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="Web Development">
+<meta property="article:tag" content="JavaScript">
+<meta property="article:tag" content="React">
+<meta property="article:tag" content="Frontend">
+<meta property="article:tag" content="Create React App">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2023/03/13/2023/March/Introductio%20to%20React/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/03/13/2023/March/Introductio%20to%20React/","path":"2023/03/13/2023/March/Introductio to React/","title":"Introductio to React"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/03/13/2023/March/Introductio%20to%20React/","path":"2023/03/13/2023/March/Introductio to React/","title":"React 入門指南：核心特性與 Create React App 常用指令（Introduction to React）"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Introductio to React | 利醬の休憩房</title>
+<title>React 入門指南：核心特性與 Create React App 常用指令（Introduction to React） | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -146,7 +151,10 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%B0%A1%E4%BB%8B"><span class="nav-number">1.</span> <span class="nav-text">簡介</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%B0%A1%E4%BB%8B-1"><span class="nav-number">2.</span> <span class="nav-text">簡介</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%9F%BA%E6%9C%AC%E5%8A%9F%E8%83%BD"><span class="nav-number">3.</span> <span class="nav-text">基本功能</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E5%82%B3%E7%B5%B1%E5%89%8D%E7%AB%AF%E9%96%8B%E7%99%BC%E5%B8%B8%E8%A6%8B%E7%9A%84%E7%B6%AD%E8%AD%B7%E7%93%B6%E9%A0%B8"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：傳統前端開發常見的維護瓶頸</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8Creact-%E7%9A%84%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E8%88%87%E5%9B%9B%E5%A4%A7%E7%89%B9%E9%BB%9E"><span class="nav-number">2.</span> <span class="nav-text">二、React
+的核心概念與四大特點</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89create-react-app-%E5%B8%B8%E7%94%A8%E6%8C%87%E4%BB%A4%E5%82%99%E5%BF%98%E9%8C%84"><span class="nav-number">3.</span> <span class="nav-text">三、Create React App
+常用指令備忘錄</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%BB%BA%E7%AB%8B%E8%88%87%E5%95%9F%E5%8B%95%E9%96%8B%E7%99%BC%E5%B0%88%E6%A1%88"><span class="nav-number">3.1.</span> <span class="nav-text">1. 建立與啟動開發專案</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%89%93%E5%8C%85%E6%AD%A3%E5%BC%8F%E7%92%B0%E5%A2%83%E7%89%88%E6%9C%AC%E8%88%87%E6%9C%AC%E5%9C%B0%E9%9D%9C%E6%85%8B%E9%A0%90%E8%A6%BD"><span class="nav-number">3.2.</span> <span class="nav-text">2.
+打包正式環境版本與本地靜態預覽</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9F%B7%E8%A1%8C%E8%87%AA%E5%8B%95%E5%8C%96%E6%B8%AC%E8%A9%A6"><span class="nav-number">3.3.</span> <span class="nav-text">3. 執行自動化測試</span></a></li></ol></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -159,7 +167,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -170,7 +178,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -227,12 +235,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Introductio to React | 利醬の休憩房">
+      <meta itemprop="name" content="React 入門指南：核心特性與 Create React App 常用指令（Introduction to React） | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Introductio to React
+          React 入門指南：核心特性與 Create React App 常用指令（Introduction to React）
         </h1>
 
         <div class="post-meta-container">
@@ -250,7 +258,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2024-12-11 18:57:37" itemprop="dateModified" datetime="2024-12-11T18:57:37+08:00">2024-12-11</time>
+      <time title="修改時間：2026-12-14 12:44:15" itemprop="dateModified" datetime="2026-12-14T12:44:15+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -281,14 +289,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>640</span>
+      <span>1.2k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>1 分鐘</span>
+      <span>2 分鐘</span>
     </span>
 </div>
 
@@ -298,41 +306,97 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><h1 id="簡介">簡介</h1>
-<p>React 基本功能備忘錄 <span id="more"></span></p>
-<h1 id="簡介-1">簡介</h1>
-<p>React 是一個由 Facebook 開發的 JavaScript
-函式庫，用於建立使用者界面。它主要用於開發單頁應用程序（Single Page
-Application）和行動應用程式。 React
-通過使用元件（Component）來建立使用者界面，並且可以通過虛擬 DOM（Virtual
-DOM）技術來實現高效的 UI 更新和渲染。</p>
-<p>React 的主要特點包括： 1. 元件化：React 將 UI
-拆分為多個元件，每個組件都可以獨立設計和開發，使代碼更加模組化和可重用。
-虛擬 DOM：React 使用虛擬 DOM 技術來實現高效的 UI
-更新和渲染。當狀態（State）發生變化時，React 會計算出虛擬 DOM
-中需要更新的部分，然後只更新這些部分，從而提高性能。 2.
-單向資料流：React
-推崇單向資料流的設計思想，即數據只能從父級元件流向子級組件，而不能反向流動，從而簡化了代碼的設計和調試。
-3. JSX 語法：React 使用 JSX 語法來描述組件的 UI，這種語法類似於
-HTML，但可以在其中嵌入 JavaScript 代碼，從而實現更加靈活和強大的 UI
-設計。 4. React
-已成為當前最受歡迎的前端框架之一，擁有廣泛的開發者社區和生態系統，可以應用於各種
-Web 和移動端開發專案</p>
-<h1 id="基本功能">基本功能</h1>
-<ul>
-<li>Create React App</li>
-</ul>
+    <div class="post-body" itemprop="articleBody"><p>在現代前端開發中，單頁應用程式（Single Page Application,
+SPA）需要頻繁回應使用者互動並動態更新畫面狀態。過去僅依賴原生 JavaScript
+或 jQuery 手動操作
+DOM，隨著頁面邏輯日益複雜，程式碼很快就會變得難以追蹤與維護。</p>
+<p>React 是由 Meta（原 Facebook）開發與維護的開源 JavaScript
+函式庫，專注於建立高互動性的使用者介面（UI）。本文整理了 React
+的四大核心特性與 Create React App
+專案開發常用指令備忘錄，協助初學者快速上手。</p>
+<span id="more"></span>
+<h2 id="一痛點分析傳統前端開發常見的維護瓶頸">一、痛點分析：傳統前端開發常見的維護瓶頸</h2>
+<p>在導入現代前端框架之前，開發大型互動網頁常遭遇以下痛點：</p>
 <ol type="1">
-<li>安裝 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npm install -g create-react-app</span><br></pre></td></tr></table></figure></li>
-<li>建立專案 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">create-react-app tea</span><br></pre></td></tr></table></figure></li>
-<li>切換資料夾 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">cd tea</span><br></pre></td></tr></table></figure></li>
-<li>啟動專案 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npm start</span><br></pre></td></tr></table></figure></li>
+<li><strong>直接操作 DOM 效能開銷大</strong>：頻繁且零散地增刪改真實 DOM
+節點會不斷觸發瀏覽器重排（Reflow）與重繪（Repaint），容易造成畫面卡頓。</li>
+<li><strong>狀態與畫面同步困難</strong>：當多個 UI
+區塊共用同一份資料狀態時，手動維護資料變更與畫面更新極易遺漏，導致畫面顯示不一致的
+Bug。</li>
+<li><strong>UI 程式碼難以重複使用</strong>：HTML 結構、CSS 樣式與
+JavaScript
+互動邏輯分散在各處，跨頁面複用表單、卡片或導覽列十分不便。</li>
+<li><strong>專案建置與測試環境設定繁瑣</strong>：從零手動設定打包工具、轉譯器與測試框架門檻高，拖慢開發初期的啟動速度。</li>
 </ol>
-<ul>
-<li>npm run build Bundles the app into static files for production
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">npm run build</span><br><span class="line">serve -s build</span><br></pre></td></tr></table></figure></li>
-<li>npm test Starts the test runner <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npm test</span><br></pre></td></tr></table></figure> <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npm install -g serve</span><br></pre></td></tr></table></figure></li>
-</ul>
+<h2 id="二react-的核心概念與四大特點">二、React
+的核心概念與四大特點</h2>
+<p>React
+透過<strong>元件（Component）</strong>來組裝使用者介面，並借助<strong>虛擬
+DOM（Virtual DOM）</strong>實現高效率的 UI 渲染，廣泛應用於 Web
+與行動端（React Native）專案開發。其核心特性如下：</p>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">核心特點</th>
+<th style="text-align: left;">機制說明</th>
+<th style="text-align: left;">開發優勢</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>元件化（Component-Based）</strong></td>
+<td style="text-align: left;">將複雜 UI
+拆分為多個獨立且可封裝的元件。</td>
+<td style="text-align: left;">提高程式碼模組化程度與重複使用率，易於分工維護。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>虛擬 DOM（Virtual
+DOM）</strong></td>
+<td style="text-align: left;">狀態（State）改變時，先在記憶體中比對差異（Diffing），僅將最小必要變更同步至真實
+DOM。</td>
+<td style="text-align: left;">避免不必要的整頁重繪，顯著提升 UI
+更新效能。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>單向資料流（Unidirectional Data
+Flow）</strong></td>
+<td style="text-align: left;">資料由父元件透過 Props
+單向傳遞至子元件，不可反向隨意修改。</td>
+<td style="text-align: left;">資料流向清晰可預測，大幅簡化程式設計與除錯成本。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>JSX 語法</strong></td>
+<td style="text-align: left;">在 JavaScript 中撰寫類 HTML
+的宣告式語法來描述元件 UI。</td>
+<td style="text-align: left;">兼顧視覺結構直覺性與 JavaScript
+邏輯表達力。</td>
+</tr>
+</tbody>
+</table>
+<p>此外，React
+擁有極為龐大的開發者社群與成熟生態系，無論是路由管理、狀態管理或 UI
+元件庫皆有豐富的現成方案支援。</p>
+<h2 id="三create-react-app-常用指令備忘錄">三、Create React App
+常用指令備忘錄</h2>
+<p>以下整理使用 <code>create-react-app</code> 建立、開發、打包與測試
+React 專案的基本指令流程：</p>
+<h3 id="建立與啟動開發專案">1. 建立與啟動開發專案</h3>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 全域安裝 create-react-app 腳手架工具</span></span><br><span class="line">npm install -g create-react-app</span><br><span class="line"></span><br><span class="line"><span class="comment"># 建立名為 tea 的新 React 專案</span></span><br><span class="line">create-react-app tea</span><br><span class="line"></span><br><span class="line"><span class="comment"># 切換至專案資料夾</span></span><br><span class="line"><span class="built_in">cd</span> tea</span><br><span class="line"></span><br><span class="line"><span class="comment"># 啟動本地開發伺服器（預設於 localhost:3000 開啟）</span></span><br><span class="line">npm start</span><br></pre></td></tr></table></figure>
+<h3 id="打包正式環境版本與本地靜態預覽">2.
+打包正式環境版本與本地靜態預覽</h3>
+<p><code>npm run build</code>
+會將應用程式最佳化並打包為可用於正式環境（Production）的靜態檔案（輸出至
+<code>build/</code> 目錄）：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 打包正式環境靜態檔</span></span><br><span class="line">npm run build</span><br><span class="line"></span><br><span class="line"><span class="comment"># 若尚未安裝 serve，可先全域安裝輕量級靜態伺服器</span></span><br><span class="line">npm install -g serve</span><br><span class="line"></span><br><span class="line"><span class="comment"># 在本地啟動靜態伺服器預覽打包結果</span></span><br><span class="line">serve -s build</span><br></pre></td></tr></table></figure>
+<h3 id="執行自動化測試">3. 執行自動化測試</h3>
+<p><code>npm test</code> 會啟動內建的互動式測試執行器（Test
+Runner），協助驗證元件邏輯：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npm <span class="built_in">test</span></span><br></pre></td></tr></table></figure>
 
     </div>
 
@@ -341,18 +405,25 @@ Web 和移動端開發專案</p>
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Web-Development/" rel="tag"># Web Development</a>
+              <a href="/tags/JavaScript/" rel="tag"># JavaScript</a>
+              <a href="/tags/React/" rel="tag"># React</a>
+              <a href="/tags/Frontend/" rel="tag"># Frontend</a>
+              <a href="/tags/Create-React-App/" rel="tag"># Create React App</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2022/12/30/2022/December/FlutterFile-Authentication/" rel="prev" title="Flutter Social Authentication">
-                  <i class="fa fa-angle-left"></i> Flutter Social Authentication
+                <a href="/2022/12/30/2022/December/FlutterFile-Authentication/" rel="prev" title="Flutter Social Authentication：Firebase 社群驗證串接紀錄">
+                  <i class="fa fa-angle-left"></i> Flutter Social Authentication：Firebase 社群驗證串接紀錄
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2023/03/29/2023/March/SWIG%20Implementation%20in%20Python%20&%20C++/" rel="next" title="SWIG Implementation in Python &amp; C++">
-                  SWIG Implementation in Python & C++ <i class="fa fa-angle-right"></i>
+                <a href="/2023/03/29/2023/March/SWIG%20Implementation%20in%20Python%20&%20C++/" rel="next" title="使用 SWIG 實現 Python 與 C++ 跨語言介面整合（SWIG Implementation in Python &amp; C++）">
+                  使用 SWIG 實現 Python 與 C++ 跨語言介面整合（SWIG Implementation in Python & C++） <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -384,13 +455,13 @@ Web 和移動端開發專案</p>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

@@ -21,26 +21,32 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="簡介 增量學習（Incremental Learning）是一種機器學習的方法，其中模型能夠持續地從新數據中學習和更新，而無需重新訓練整個模型。它允許模型在接收到新數據時進行適應和增量更新，以保持對新樣本的準確性和預測能力。傳統的機器學習方法通常需要重新訓練整個模型，每次有新數據進入時，都需要使用先前的數據和新數據一起重新訓練模型。然而，在某些情況下，重新訓練整個模型可能是耗時且資源密集的。增">
+    <meta name="description" content="想像一個部署在智慧工廠的瑕疵檢測模型，或是一個持續接收新商品的電商推薦系統：每個月都會出現前所未見的新瑕疵類型或新商品類別。如果每次有新資料進來，團隊就必須把過去幾年累積的所有歷史資料重新撈出來、從頭訓練整個模型，不僅算力與時間成本驚人，有時甚至因為隱私規範或儲存限制，根本無法保留舊資料。 增量學習（Incremental Learning）正是為了解決這類動態環境下的模型演進需求而生。它讓機">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Incremental Learning">
+<meta property="og:title" content="增量學習（Incremental Learning）核心概念與三大技術路線解析">
 <meta property="og:url" content="https://leonicehot.github.io/2023/06/19/2023/June/Incremental-Learning/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="簡介 增量學習（Incremental Learning）是一種機器學習的方法，其中模型能夠持續地從新數據中學習和更新，而無需重新訓練整個模型。它允許模型在接收到新數據時進行適應和增量更新，以保持對新樣本的準確性和預測能力。傳統的機器學習方法通常需要重新訓練整個模型，每次有新數據進入時，都需要使用先前的數據和新數據一起重新訓練模型。然而，在某些情況下，重新訓練整個模型可能是耗時且資源密集的。增">
+<meta property="og:description" content="想像一個部署在智慧工廠的瑕疵檢測模型，或是一個持續接收新商品的電商推薦系統：每個月都會出現前所未見的新瑕疵類型或新商品類別。如果每次有新資料進來，團隊就必須把過去幾年累積的所有歷史資料重新撈出來、從頭訓練整個模型，不僅算力與時間成本驚人，有時甚至因為隱私規範或儲存限制，根本無法保留舊資料。 增量學習（Incremental Learning）正是為了解決這類動態環境下的模型演進需求而生。它讓機">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2023-06-19T02:55:01.000Z">
-<meta property="article:modified_time" content="2024-12-11T10:57:36.601Z">
+<meta property="article:modified_time" content="2026-12-14T04:47:50.302Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="Transfer Learning">
+<meta property="article:tag" content="Incremental Learning">
+<meta property="article:tag" content="Continual Learning">
+<meta property="article:tag" content="Lifelong Learning">
+<meta property="article:tag" content="Online Learning">
+<meta property="article:tag" content="Catastrophic Forgetting">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2023/06/19/2023/June/Incremental-Learning/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/06/19/2023/June/Incremental-Learning/","path":"2023/06/19/2023/June/Incremental-Learning/","title":"Incremental Learning"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/06/19/2023/June/Incremental-Learning/","path":"2023/06/19/2023/June/Incremental-Learning/","title":"增量學習（Incremental Learning）核心概念與三大技術路線解析"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Incremental Learning | 利醬の休憩房</title>
+<title>增量學習（Incremental Learning）核心概念與三大技術路線解析 | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -146,7 +152,11 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%B0%A1%E4%BB%8B"><span class="nav-number">1.</span> <span class="nav-text">簡介</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#incremental-learning"><span class="nav-number">2.</span> <span class="nav-text">Incremental Learning</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%89%B9%E9%BB%9E"><span class="nav-number">2.1.</span> <span class="nav-text">特點</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#lifelong-learning"><span class="nav-number">2.2.</span> <span class="nav-text">Lifelong Learning</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#online-learning"><span class="nav-number">2.3.</span> <span class="nav-text">Online Learning</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%96%B9%E6%B3%95"><span class="nav-number">3.</span> <span class="nav-text">方法</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#regularization-based-methods"><span class="nav-number">3.1.</span> <span class="nav-text">Regularization-based methods</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#rehearsal-based-methods"><span class="nav-number">3.2.</span> <span class="nav-text">Rehearsal-based methods</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#architecture-based-methods"><span class="nav-number">3.3.</span> <span class="nav-text">Architecture-based methods</span></a></li></ol></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E5%8B%95%E6%85%8B%E7%92%B0%E5%A2%83%E4%B8%8B%E6%A8%A1%E5%9E%8B%E6%8C%81%E7%BA%8C%E6%9B%B4%E6%96%B0%E9%9D%A2%E8%87%A8%E7%9A%84%E6%8C%91%E6%88%B0"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：動態環境下模型持續更新面臨的挑戰</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E5%A2%9E%E9%87%8F%E5%AD%B8%E7%BF%92%E7%9A%84%E6%A0%B8%E5%BF%83%E7%89%B9%E6%80%A7%E8%88%87%E7%9B%B8%E9%97%9C%E6%A6%82%E5%BF%B5%E6%AF%94%E8%BC%83"><span class="nav-number">2.</span> <span class="nav-text">二、增量學習的核心特性與相關概念比較</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A2%9E%E9%87%8F%E5%AD%B8%E7%BF%92%E7%9A%84%E5%9B%9B%E5%A4%A7%E7%89%B9%E9%BB%9E"><span class="nav-number">2.1.</span> <span class="nav-text">1. 增量學習的四大特點</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A2%9E%E9%87%8F%E5%AD%B8%E7%BF%92%E7%B5%82%E8%BA%AB%E5%AD%B8%E7%BF%92%E8%88%87%E7%B7%9A%E4%B8%8A%E5%AD%B8%E7%BF%92%E7%9A%84%E9%97%9C%E4%BF%82"><span class="nav-number">2.2.</span> <span class="nav-text">2.
+增量學習、終身學習與線上學習的關係</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E5%A2%9E%E9%87%8F%E5%AD%B8%E7%BF%92%E7%9A%84%E4%B8%89%E5%A4%A7%E4%B8%BB%E6%B5%81%E6%8A%80%E8%A1%93%E8%B7%AF%E7%B7%9A"><span class="nav-number">3.</span> <span class="nav-text">三、增量學習的三大主流技術路線</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9F%BA%E6%96%BC%E6%AD%A3%E5%89%87%E5%8C%96%E7%9A%84%E6%96%B9%E6%B3%95regularization-based-methods"><span class="nav-number">3.1.</span> <span class="nav-text">1.
+基於正則化的方法（Regularization-based Methods）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9F%BA%E6%96%BC%E5%9B%9E%E6%94%BE%E7%9A%84%E6%96%B9%E6%B3%95rehearsal-based-methods"><span class="nav-number">3.2.</span> <span class="nav-text">2.
+基於回放的方法（Rehearsal-based Methods）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9F%BA%E6%96%BC%E6%9E%B6%E6%A7%8B%E7%9A%84%E6%96%B9%E6%B3%95architecture-based-methods"><span class="nav-number">3.3.</span> <span class="nav-text">3.
+基於架構的方法（Architecture-based Methods）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E7%B8%BD%E7%B5%90"><span class="nav-number">4.</span> <span class="nav-text">四、總結</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -159,7 +169,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -170,7 +180,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -227,12 +237,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Incremental Learning | 利醬の休憩房">
+      <meta itemprop="name" content="增量學習（Incremental Learning）核心概念與三大技術路線解析 | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Incremental Learning
+          增量學習（Incremental Learning）核心概念與三大技術路線解析
         </h1>
 
         <div class="post-meta-container">
@@ -250,7 +260,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2024-12-11 18:57:36" itemprop="dateModified" datetime="2024-12-11T18:57:36+08:00">2024-12-11</time>
+      <time title="修改時間：2026-12-14 12:47:50" itemprop="dateModified" datetime="2026-12-14T12:47:50+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -281,14 +291,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>3.9k</span>
+      <span>2.6k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>7 分鐘</span>
+      <span>5 分鐘</span>
     </span>
 </div>
 
@@ -298,96 +308,120 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><h1 id="簡介">簡介</h1>
+    <div class="post-body" itemprop="articleBody"><p>想像一個部署在智慧工廠的瑕疵檢測模型，或是一個持續接收新商品的電商推薦系統：每個月都會出現前所未見的新瑕疵類型或新商品類別。如果每次有新資料進來，團隊就必須把過去幾年累積的所有歷史資料重新撈出來、從頭訓練整個模型，不僅算力與時間成本驚人，有時甚至因為隱私規範或儲存限制，根本無法保留舊資料。</p>
 <p>增量學習（Incremental
-Learning）是一種機器學習的方法，其中模型能夠持續地從新數據中學習和更新，而無需重新訓練整個模型。它允許模型在接收到新數據時進行適應和增量更新，以保持對新樣本的準確性和預測能力。傳統的機器學習方法通常需要重新訓練整個模型，每次有新數據進入時，都需要使用先前的數據和新數據一起重新訓練模型。然而，在某些情況下，重新訓練整個模型可能是耗時且資源密集的。增量學習的目標是在不重新訓練整個模型的情況下，利用新數據進行快速更新和改進。
-<span id="more"></span></p>
-<h1 id="incremental-learning">Incremental Learning</h1>
-<h2 id="特點">特點</h2>
-<p>以下是增量學習的一些特點：</p>
+Learning）正是為了解決這類動態環境下的模型演進需求而生。它讓機器學習模型能夠持續從新到來的資料中學習與更新參數，無需每次從頭重新訓練整個模型，就能在兼顧舊知識的同時，迅速適應新樣本與新任務。</p>
+<span id="more"></span>
+<h2 id="一痛點分析動態環境下模型持續更新面臨的挑戰">一、痛點分析：動態環境下模型持續更新面臨的挑戰</h2>
+<p>在真實應用中導入增量學習時，工程與研究團隊必須直面以下四項核心痛點：</p>
 <ol type="1">
-<li><p>增量訓練（Incremental
-Training）：在增量訓練中，模型通過連續地接收和訓練新數據來進行學習。每次有新數據到來時，模型會使用先前的知識和權重作為初始狀態，然後在新數據上進行進一步的訓練。這種方法可用於長期的連續學習場景，模型能夠不斷地適應和更新。</p></li>
-<li><p>增量式更新（Incremental
-Update）：在增量式更新中，模型只對新數據進行部分的更新，而不是對整個模型進行重新訓練。這種方法可以節省計算資源，尤其是當新數據量較小且與先前數據相似時。增量式更新通常使用增量學習算法來更新模型的參數或權重。</p></li>
-<li><p>遺忘舊知識（Forget Old
-Knowledge）：有時候，模型需要在學習新任務時忘記先前學到的知識，以避免舊知識對新任務的干擾。這種類型的增量學習稱為遺忘舊知識。在遺忘舊知識的過程中，模型可能需要通過特定的方法或機制，如正則化或記憶網絡，來適應新任務並且遺忘舊知識。</p></li>
-<li><p>增量式特徵學習（Incremental Feature
-Learning）：增量式特徵學習是指在學習新任務時，模型可以選擇性地學習和提取新特徵，以應對新任務的要求。這種方法可以節省計算資源並提高模型的效能，因為它只關注與新任務相關的特徵。</p></li>
+<li><strong>災難性遺忘（Catastrophic
+Forgetting）</strong>：當神經網路僅使用新任務資料進行微調時，新梯度往往會覆寫對舊任務至關重要的權重，導致模型在舊任務上的準確率急劇崩跌。</li>
+<li><strong>穩定性與可塑性權衡（Stability-Plasticity
+Dilemma）</strong>：若過度保護舊權重（高穩定性），模型將難以有效學習新知識；若過度允許權重更新（高可塑性），又會加劇舊知識流失，兩者極難平衡。</li>
+<li><strong>舊資料儲存成本與隱私法規限制</strong>：在醫療、金融或邊緣裝置場景中，往往無法長期保留完整歷史資料供重複訓練，模型必須在缺乏或僅有少量舊樣本的條件下完成更新。</li>
+<li><strong>資料分佈偏移（Distribution
+Shift）</strong>：隨著時間推移，新資料的特徵分佈與類別比例可能持續變化，容易造成模型在新舊類別之間產生預測偏差。</li>
 </ol>
-<h2 id="lifelong-learning">Lifelong Learning</h2>
-<p>終身學習（Lifelong
-Learning）是一個學習理念和學習模式，強調個人在整個生命中持續學習和不斷發展的過程。它不僅僅關注正式的學校教育，也包括個人在日常生活和職業中的持續學習和專業發展。</p>
-<p>終身學習的概念基於以下觀點：</p>
-<ol type="1">
-<li><p>持續學習：終身學習鼓勵人們在一生中不斷學習，以增加知識、技能和能力。它強調學習是一個持續的過程，而不僅僅是在學校教育階段完成。</p></li>
-<li><p>適應變化：終身學習鼓勵人們不斷適應社會、技術和經濟變化所帶來的新挑戰和需求。這包括學習新的技能、掌握新的知識領域，以及適應不斷變化的職業和工作環境。</p></li>
-<li><p>自主學習：終身學習強調個人的主動性和責任，每個人都應該對自己的學習進程負責。它鼓勵人們尋求學習機會，包括閱讀、參加培訓課程、參與線上學習和社群學習等。</p></li>
-<li><p>多元學習途徑：終身學習承認學習不僅僅局限於傳統的學校教育。它鼓勵人們利用各種學習途徑，包括在工作中學習、社交學習、自我學習和線上學習等。</p></li>
-</ol>
-<p>終身學習對個人和社會都具有重要意義。對個人而言，終身學習可以幫助提高個人的就業競爭力、個人發展和生活品質。對於社會而言，終身學習可以促進社會的創新、經濟發展和社會進步。</p>
-<p>現今社會中，技術和知識的快速發展使終身學習變得更加重要和必要。持續學習的態度和實踐可以幫助個人不斷成長和適應不斷變化的世界。</p>
-<h2 id="online-learning">Online Learning</h2>
-<p>在線學習（Online
-Learning）中，用於將在一個任務上學習到的知識和經驗轉移到另一個相關任務上。它利用先前學習到的模型或知識，幫助改進新任務的學習效果。</p>
-<p>轉移學習在線學習中的應用包括以下幾個方面：</p>
-<ol type="1">
-<li><p>初始模型：在線學習中，可以使用先前訓練好的模型作為初始模型。這些模型可能是在大型數據集上進行訓練的，並且具有良好的特徵提取能力。通過使用這些初始模型，可以加速新任務的訓練過程。</p></li>
-<li><p>特徵提取：轉移學習可以利用先前學習到的模型的特徵提取能力。對於新任務，可以使用先前模型的特徵提取部分，提取出對新任務有用的特徵。這樣可以節省特徵工程的時間和工作。</p></li>
-<li><p>微調模型：除了使用先前學習到的模型作為初始模型外，還可以通過微調模型來進一步改進性能。微調指的是在新任務上對先前模型進行進一步的訓練，以適應新任務的要求。這包括在新數據上進行訓練，更新模型的參數，以更好地適應新任務。</p></li>
-</ol>
-<p>轉移學習在線學習中的應用可以提供以下優勢：</p>
-<ol type="1">
-<li><p>加速訓練：利用先前學習到的模型和知識，可以節省訓練新任務所需的時間和資源。</p></li>
-<li><p>改善泛化能力：轉移學習可以幫助模型在新任務上具有更好的泛化能力，即使在新數據有限的情況下也能表現出良好的性能。</p></li>
-<li><p>提高效能：通過利用先前學習到的模型的特徵提取能力，可以提供更有效的特徵表示，從而改善模型的性能。</p></li>
-<li><p>適應新任務：轉移學習允許模型從先前的任務中學習到的知識和經驗，幫助模型更好地適應新任務的特點和要求。</p></li>
-</ol>
-<p>總結而言，轉移學習是一種在線學習中常用的技術，通過利用先前學習到的模型和知識，幫助改進新任務的學習效果。</p>
-<h1 id="方法">方法</h1>
-<h2 id="regularization-based-methods">Regularization-based methods</h2>
-<p>增量學習的正則化方法（Regularization-based
-methods）是一種應用於增量學習的技術，旨在控制模型在新數據上的學習，以避免過度擬合和忘記先前的知識。這些方法使用正則化技巧來平衡新數據和先前知識之間的權衡，以實現在新任務上的穩健和持續學習。</p>
-<p>以下是一些常見的增量學習正則化方法：</p>
-<ol type="1">
-<li><p>增量正則化（Incremental
-Regularization）：增量正則化方法在訓練過程中引入正則化項，以平衡新數據和先前知識之間的重要性。通過調整正則化參數，可以控制模型對新數據的適應程度，防止過度擬合並保留先前學習到的知識。</p></li>
-<li><p>強化遺忘（Elastic Weight
-Consolidation）：強化遺忘是一種通過正則化來控制遺忘先前任務的方法。它在訓練過程中對先前任務的權重進行保護，以防止新任務對其造成干擾。通過平衡正則化項和新任務的損失函數，可以實現保護先前知識的目標。</p></li>
-<li><p>稀疏性和稀疏編碼（Sparsity and Sparse
-Coding）：這些方法通過對模型參數施加稀疏性約束，鼓勵模型僅學習關鍵特徵和重要信息。稀疏編碼方法可以用於增量學習，以減少新數據對先前知識的影響，同時保持模型的泛化能力。</p></li>
-<li><p>聯合正則化（Joint
-Regularization）：聯合正則化方法通常使用多個正則化項，同時對新數據和先前知識進行約束。這些方法通過平衡先前任務和新任務之間的權衡，實現在新任務上的穩健和增量學習。</p></li>
-</ol>
-<p>這些正則化方法在增量學習中起著重要作用，可以幫助控制模型的學習過程，避免過度擬合和忘記先前的知識。具體使用哪種方法取決於應用需求和先前知識的特性。</p>
-<h2 id="rehearsal-based-methods">Rehearsal-based methods</h2>
-<p>基於回放的增量學習（Rehearsal-based
-methods）是一種應用於增量學習的技術，通過回放先前的數據樣本來幫助模型在學習新任務時保留和遷移先前的知識。這些方法將先前的數據樣本存儲在緩衝區中，並在訓練新任務時將它們與新數據一起使用。</p>
-<p>以下是一些常見的基於回放的增量學習方法：</p>
-<ol type="1">
-<li><p>緩衝區回放（Buffer
-Replay）：這種方法使用一個緩衝區來存儲先前的數據樣本，包括先前任務的樣本和對應的標籤。在訓練新任務時，緩衝區中的數據將與新數據一起使用，以平衡先前知識和新任務的學習。</p></li>
-<li><p>生成式模型（Generative
-Models）：這些方法使用生成模型來模擬和重建先前的數據分佈。生成模型可以生成類似於先前數據的樣本，並將其用於與新數據一起進行訓練。通過生成模型，模型可以保留先前的知識和特徵。</p></li>
-<li><p>混合策略（Hybrid
-Strategies）：這種方法結合了緩衝區回放和生成模型的思想。它既使用緩衝區中的先前數據樣本，又使用生成模型生成類似於先前數據的樣本。這樣可以更好地平衡先前知識和新任務的學習。</p></li>
-</ol>
-<p>基於回放的增量學習方法允許模型在學習新任務時參考先前的數據，以保留和遷移先前的知識。它們可以幫助減少遺忘問題並提高模型的穩健性。具體使用哪種方法取決於應用需求和先前知識的特性。</p>
-<h2 id="architecture-based-methods">Architecture-based methods</h2>
-<p>基於架構的增量學習（Architecture-based
-methods）是一種應用於增量學習的技術，旨在設計和調整模型架構以支持新任務的學習，同時保留先前任務的知識。</p>
-<p>以下是幾種常見的基於架構的增量學習方法：</p>
-<ol type="1">
-<li><p>網絡擴展（Network
-Expansion）：這種方法通過在現有模型的基礎上擴展網絡架構，以適應新任務的需求。例如，可以通過增加新的層或單元來擴展網絡。這樣可以保留先前任務的知識，同時允許模型學習新的特徵表示。</p></li>
-<li><p>動態網絡結構（Dynamic Network
-Structures）：這種方法允許模型根據不同的任務動態地改變網絡的結構。根據當前的任務需求，模型可以增加或減少網絡的層次或單元。這樣可以使模型更有效地適應新任務，同時保留先前任務的知識。</p></li>
-<li><p>增量式神經網絡（Incremental Neural
-Networks）：這種方法通常使用多個子網絡或模塊，每個子網絡負責處理特定的任務。當有新任務到來時，可以添加一個新的子網絡，專門處理該任務。這樣可以保留先前任務的子網絡，同時擴展模型以支持新任務。</p></li>
-<li><p>聯合訓練（Joint
-Training）：這種方法在訓練過程中同時考慮多個任務。通過將多個任務的損失函數結合起來，模型可以同時學習多個任務的特徵表示。這樣可以在不同任務之間共享特徵和知識，從而實現增量學習。</p></li>
-</ol>
-<p>基於架構的增量學習方法通過調整模型架構來支持新任務的學習，同時保留先前任務的知識。這些方法可以提高模型的靈活性和泛化能力，並在面對新任務時實現增量學習。具體使用哪種方法取決於應用需求和先前知識的特性。</p>
+<h2 id="二增量學習的核心特性與相關概念比較">二、增量學習的核心特性與相關概念比較</h2>
+<h3 id="增量學習的四大特點">1. 增量學習的四大特點</h3>
+<ul>
+<li><strong>增量訓練（Incremental
+Training）</strong>：模型以先前學得的權重作為初始狀態，隨時間連續接收新資料並進行接續訓練，適合長期運行的動態學習場景。</li>
+<li><strong>增量式更新（Incremental
+Update）</strong>：針對新樣本進行局部或漸進式參數調整，避免全量重訓所耗費的龐大算力與時間。</li>
+<li><strong>可控遺忘與知識保留</strong>：在保留核心舊知識的同時，透過正則化或記憶機制，適度調節舊知識對新任務的干擾，在穩定性與可塑性之間取得平衡。</li>
+<li><strong>增量式特徵學習（Incremental Feature
+Learning）</strong>：在面對新任務時選擇性地擴充與萃取新特徵表徵，以精簡計算資源並維持高效能。</li>
+</ul>
+<h3 id="增量學習終身學習與線上學習的關係">2.
+增量學習、終身學習與線上學習的關係</h3>
+<p>在實務與文獻中，增量學習常與<strong>終身學習（Lifelong Learning /
+Continual Learning）</strong>及<strong>線上學習（Online
+Learning）</strong>一同討論：</p>
+<table>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">概念</th>
+<th style="text-align: left;">核心焦點</th>
+<th style="text-align: left;">資料與任務特性</th>
+<th style="text-align: left;">遷移學習的結合方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>增量學習（Incremental
+Learning）</strong></td>
+<td style="text-align: left;">在不重訓全量模型下，逐步納入新資料或新類別</td>
+<td style="text-align: left;">資料分批次到達，強調新舊任務的知識保留</td>
+<td style="text-align: left;">利用既有權重接續更新，避免災難性遺忘</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>終身學習（Lifelong
+Learning）</strong></td>
+<td style="text-align: left;">讓 AI
+系統在整個生命週期中跨多個任務持續累積與複用知識</td>
+<td style="text-align: left;">面對長期、多樣化的連續任務序列，強調知識正向遷移</td>
+<td style="text-align: left;">將過去累積的跨任務表徵轉移至未來新任務</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>線上學習（Online
+Learning）</strong></td>
+<td style="text-align: left;">面對即時串流資料（逐筆或極小批次）快速更新模型</td>
+<td style="text-align: left;">強調低延遲、即時適應概念飄移（Concept
+Drift）</td>
+<td style="text-align: left;">常以預訓練模型作為初始權重與特徵提取器，並針對串流新資料進行即時微調（Fine-tuning）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="三增量學習的三大主流技術路線">三、增量學習的三大主流技術路線</h2>
+<p>為了緩解災難性遺忘並兼顧模型效能，增量學習演算法主要發展出三大經典方法：</p>
+<h3 id="基於正則化的方法regularization-based-methods">1.
+基於正則化的方法（Regularization-based Methods）</h3>
+<p>透過在損失函數中加入正則化懲罰項，限制對舊任務至關重要的模型權重發生劇烈變動，無需儲存舊資料即可保護先前知識：</p>
+<ul>
+<li><strong>彈性權重固化（Elastic Weight Consolidation,
+EWC）</strong>：量化每個參數對舊任務的重要性（如透過 Fisher Information
+Matrix），在學習新任務時對重要權重施加較強的變動懲罰，有效防止舊知識被覆寫。</li>
+<li><strong>增量正則化與聯合正則化（Incremental / Joint
+Regularization）</strong>：透過調整正則化係數或結合多個約束項，平衡新任務損失與舊知識保留之間的權重。</li>
+<li><strong>稀疏性與稀疏編碼（Sparsity &amp; Sparse
+Coding）</strong>：對參數施加稀疏性約束，促使模型以更精簡的關鍵神經元表徵任務，降低新舊任務間的參數干擾。</li>
+</ul>
+<h3 id="基於回放的方法rehearsal-based-methods">2.
+基於回放的方法（Rehearsal-based Methods）</h3>
+<p>透過在學習新任務時「重新複習」部分舊資料分佈，直接緩解遺忘問題：</p>
+<ul>
+<li><strong>緩衝區回放（Buffer
+Replay）</strong>：維護一個固定容量的記憶緩衝區（Memory
+Buffer），保存少量具代表性的舊任務樣本與標籤，並在訓練新任務時與新資料混合訓練。</li>
+<li><strong>生成式回放（Generative
+Replay）</strong>：當因隱私或空間限制無法保存真實舊樣本時，改由生成式模型學習舊資料分佈，在訓練新任務時動態生成「偽舊樣本」一同訓練。</li>
+<li><strong>混合策略（Hybrid
+Strategies）</strong>：結合少量真實樣本緩衝區與生成式模型，兼顧真實特徵保真度與多樣性。</li>
+</ul>
+<h3 id="基於架構的方法architecture-based-methods">3.
+基於架構的方法（Architecture-based Methods）</h3>
+<p>透過動態調整或擴充神經網路結構，為新任務配置專屬參數空間，從結構層面隔離新舊任務干擾：</p>
+<ul>
+<li><strong>網路擴展（Network
+Expansion）</strong>：在凍結或保留原有網路權重的基礎上，新增額外的網路層或神經元來學習新任務特徵。</li>
+<li><strong>動態網路結構（Dynamic Network
+Structures）</strong>：依據當前任務複雜度動態增減模組、分支或通道數量，提升參數使用彈性。</li>
+<li><strong>增量式子網路（Incremental Neural
+Networks）</strong>：為不同任務分配獨立的子網路或模組，新任務到來時新增對應子網路，同時保留舊任務路徑。</li>
+<li><strong>聯合訓練（Joint
+Training）</strong>：結合多任務損失函數與共享骨幹網路，在不同任務間共享通用特徵並同步優化。</li>
+</ul>
+<h2 id="四總結">四、總結</h2>
+<p>增量學習打破了傳統機器學習「一次訓練、靜態部署」的框架，讓模型具備在動態環境中持續演進的能力。在實際工程選型上，若受限於隱私與儲存空間，可優先評估<strong>正則化方法（如
+EWC）</strong>或<strong>生成式回放</strong>；若允許保留少量代表性樣本，<strong>緩衝區回放</strong>往往能帶來極為穩健的防遺忘效果；而在算力充足且任務差異大的場景中，<strong>動態架構擴展</strong>則是避免參數干擾的有力方案。</p>
 
     </div>
 
@@ -396,18 +430,26 @@ Training）：這種方法在訓練過程中同時考慮多個任務。通過將
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Transfer-Learning/" rel="tag"># Transfer Learning</a>
+              <a href="/tags/Incremental-Learning/" rel="tag"># Incremental Learning</a>
+              <a href="/tags/Continual-Learning/" rel="tag"># Continual Learning</a>
+              <a href="/tags/Lifelong-Learning/" rel="tag"># Lifelong Learning</a>
+              <a href="/tags/Online-Learning/" rel="tag"># Online Learning</a>
+              <a href="/tags/Catastrophic-Forgetting/" rel="tag"># Catastrophic Forgetting</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2023/06/19/2023/June/Transfer-Learning/" rel="prev" title="Transfer Learning">
-                  <i class="fa fa-angle-left"></i> Transfer Learning
+                <a href="/2023/06/19/2023/June/Transfer-Learning/" rel="prev" title="遷移學習（Transfer Learning）：善用預訓練模型加速新任務訓練的核心概念">
+                  <i class="fa fa-angle-left"></i> 遷移學習（Transfer Learning）：善用預訓練模型加速新任務訓練的核心概念
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2023/06/19/2023/May/Multi-modal-Learning/" rel="next" title="Multi-Modal Learning">
-                  Multi-Modal Learning <i class="fa fa-angle-right"></i>
+                <a href="/2023/06/19/2023/May/Multi-modal-Learning/" rel="next" title="多模態學習（Multi-Modal Learning）：跨感官資料融合的核心概念與應用">
+                  多模態學習（Multi-Modal Learning）：跨感官資料融合的核心概念與應用 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -439,13 +481,13 @@ Training）：這種方法在訓練過程中同時考慮多個任務。通過將
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

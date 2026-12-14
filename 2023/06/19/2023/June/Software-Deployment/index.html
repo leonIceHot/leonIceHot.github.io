@@ -21,26 +21,31 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="簡介 軟體部署（Software Deployment）是指將軟體應用程式從開發環境或測試環境轉移到生產環境中的過程。它涉及將應用程式的程式碼、資源、設定和相關元件安裝、配置和啟動到目標環境中，以便用戶可以使用和運行該軟體。">
+    <meta name="description" content="完成程式碼撰寫與本機測試，並不代表軟體專案已經大功告成。將應用程式安全、穩定地從開發環境交付到正式生產環境，讓終端使用者能夠不中斷地存取服務，才是軟體工程中至關重要的最後一哩路。 軟體部署（Software Deployment） 涵蓋環境配置、版本打包、安裝啟動、測試驗證到上線後監控的完整生命週期。本文將系統性整理軟體部署的標準步驟、五大常見部署策略，以及大型企業廣泛採用的服務導向部署架構。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Software Deployment">
+<meta property="og:title" content="軟體部署（Software Deployment）：標準流程、五大部署策略與服務導向架構解析">
 <meta property="og:url" content="https://leonicehot.github.io/2023/06/19/2023/June/Software-Deployment/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="簡介 軟體部署（Software Deployment）是指將軟體應用程式從開發環境或測試環境轉移到生產環境中的過程。它涉及將應用程式的程式碼、資源、設定和相關元件安裝、配置和啟動到目標環境中，以便用戶可以使用和運行該軟體。">
+<meta property="og:description" content="完成程式碼撰寫與本機測試，並不代表軟體專案已經大功告成。將應用程式安全、穩定地從開發環境交付到正式生產環境，讓終端使用者能夠不中斷地存取服務，才是軟體工程中至關重要的最後一哩路。 軟體部署（Software Deployment） 涵蓋環境配置、版本打包、安裝啟動、測試驗證到上線後監控的完整生命週期。本文將系統性整理軟體部署的標準步驟、五大常見部署策略，以及大型企業廣泛採用的服務導向部署架構。">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2023-06-19T02:04:53.000Z">
-<meta property="article:modified_time" content="2024-12-11T10:57:36.867Z">
+<meta property="article:modified_time" content="2026-12-14T04:48:13.205Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="DevOps">
+<meta property="article:tag" content="Software Deployment">
+<meta property="article:tag" content="CI&#x2F;CD">
+<meta property="article:tag" content="Containerization">
+<meta property="article:tag" content="SOA">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2023/06/19/2023/June/Software-Deployment/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/06/19/2023/June/Software-Deployment/","path":"2023/06/19/2023/June/Software-Deployment/","title":"Software Deployment"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/06/19/2023/June/Software-Deployment/","path":"2023/06/19/2023/June/Software-Deployment/","title":"軟體部署（Software Deployment）：標準流程、五大部署策略與服務導向架構解析"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Software Deployment | 利醬の休憩房</title>
+<title>軟體部署（Software Deployment）：標準流程、五大部署策略與服務導向架構解析 | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -146,7 +151,8 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%B0%A1%E4%BB%8B"><span class="nav-number">1.</span> <span class="nav-text">簡介</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F"><span class="nav-number">2.</span> <span class="nav-text">步驟</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E8%BB%9F%E9%AB%94%E9%83%A8%E7%BD%B2%E7%AD%96%E7%95%A5"><span class="nav-number">3.</span> <span class="nav-text">軟體部署策略</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%9C%8D%E5%8B%99%E5%B0%8E%E5%90%91%E9%83%A8%E7%BD%B2"><span class="nav-number">4.</span> <span class="nav-text">服務導向部署</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E8%BB%9F%E9%AB%94%E5%BE%9E%E9%96%8B%E7%99%BC%E8%B5%B0%E5%90%91%E6%AD%A3%E5%BC%8F%E4%B8%8A%E7%B7%9A%E7%9A%84%E5%9B%9B%E5%A4%A7%E6%8C%91%E6%88%B0"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：軟體從開發走向正式上線的四大挑戰</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E8%BB%9F%E9%AB%94%E9%83%A8%E7%BD%B2%E7%9A%84%E5%85%AD%E5%A4%A7%E6%A8%99%E6%BA%96%E6%AD%A5%E9%A9%9F"><span class="nav-number">2.</span> <span class="nav-text">二、軟體部署的六大標準步驟</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E4%BA%94%E5%A4%A7%E5%B8%B8%E8%A6%8B%E8%BB%9F%E9%AB%94%E9%83%A8%E7%BD%B2%E7%AD%96%E7%95%A5%E6%AF%94%E8%BC%83"><span class="nav-number">3.</span> <span class="nav-text">三、五大常見軟體部署策略比較</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E6%9C%8D%E5%8B%99%E5%B0%8E%E5%90%91%E9%83%A8%E7%BD%B2service-oriented-deployment"><span class="nav-number">4.</span> <span class="nav-text">四、服務導向部署（Service-Oriented
+Deployment）</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -159,7 +165,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -170,7 +176,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -227,12 +233,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Software Deployment | 利醬の休憩房">
+      <meta itemprop="name" content="軟體部署（Software Deployment）：標準流程、五大部署策略與服務導向架構解析 | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Software Deployment
+          軟體部署（Software Deployment）：標準流程、五大部署策略與服務導向架構解析
         </h1>
 
         <div class="post-meta-container">
@@ -250,7 +256,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2024-12-11 18:57:36" itemprop="dateModified" datetime="2024-12-11T18:57:36+08:00">2024-12-11</time>
+      <time title="修改時間：2026-12-14 12:48:13" itemprop="dateModified" datetime="2026-12-14T12:48:13+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -273,14 +279,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>1.7k</span>
+      <span>2k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>3 分鐘</span>
+      <span>4 分鐘</span>
     </span>
 </div>
 
@@ -290,49 +296,103 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><h1 id="簡介">簡介</h1>
-<p>軟體部署（Software
-Deployment）是指將軟體應用程式從開發環境或測試環境轉移到生產環境中的過程。它涉及將應用程式的程式碼、資源、設定和相關元件安裝、配置和啟動到目標環境中，以便用戶可以使用和運行該軟體。
-<span id="more"></span></p>
-<h1 id="步驟">步驟</h1>
-<p>軟體部署的過程可以包括以下步驟：</p>
+    <div class="post-body" itemprop="articleBody"><p>完成程式碼撰寫與本機測試，並不代表軟體專案已經大功告成。將應用程式安全、穩定地從開發環境交付到正式生產環境，讓終端使用者能夠不中斷地存取服務，才是軟體工程中至關重要的最後一哩路。</p>
+<p><strong>軟體部署（Software Deployment）</strong>
+涵蓋環境配置、版本打包、安裝啟動、測試驗證到上線後監控的完整生命週期。本文將系統性整理軟體部署的標準步驟、五大常見部署策略，以及大型企業廣泛採用的服務導向部署架構。</p>
+<span id="more"></span>
+<h2 id="一痛點分析軟體從開發走向正式上線的四大挑戰">一、痛點分析：軟體從開發走向正式上線的四大挑戰</h2>
+<p>在實際的軟體交付流程中，開發與維運團隊常會遭遇以下痛點：</p>
 <ol type="1">
-<li><p>環境準備：確保目標環境滿足應用程式的運行需求，包括硬體、作業系統、軟體依賴項等。必要時，進行安裝和配置。</p></li>
-<li><p>程式碼準備：確保應用程式的程式碼、資源和其他相關元件都處於正確的狀態，並進行必要的編譯、打包和版本控制。</p></li>
-<li><p>配置管理：根據目標環境的需求，配置應用程式的設定檔、數據庫連接、環境變數等。這些配置通常包括用於生產環境的數據和參數。</p></li>
-<li><p>安裝和部署：將應用程式的程式碼和資源複製到目標環境中，並確保它們按照預定的目錄結構和文件位置進行部署。這可能包括使用自動化工具、腳本或手動操作來完成。</p></li>
-<li><p>測試和驗證：在部署完成後，進行測試和驗證以確保應用程式在目標環境中正確運行。這包括功能測試、性能測試、安全性測試等。</p></li>
-<li><p>監控和維護：在應用程式部署後，確保有適當的監控機制來追蹤應用程式的運行狀態和性能，並根據需要進行維護、修復和升級。</p></li>
+<li><strong>環境不一致問題（「在我電腦上可以跑」）</strong>：開發、測試與生產環境在作業系統、函式庫版本或環境變數上的細微差異，往往導致程式上線後立即異常。</li>
+<li><strong>人工部署耗時且易出錯</strong>：仰賴手動複製檔案與修改設定檔，不僅效率低落，更可能因人為疏忽導致設定漏改、資料庫連線錯誤或服務中斷。</li>
+<li><strong>高流量下的擴展性與可用性瓶頸</strong>：單機部署難以承受突發流量，若缺乏負載平衡與故障轉移機制，單點故障將直接造成整體服務停擺。</li>
+<li><strong>單體系統耦合度過高</strong>：當所有功能綁定在同一套部署單元中，哪怕只修改一小段程式碼，也必須重新建置並重啟整個系統，大幅拉高發布風險。</li>
 </ol>
-<p>軟體部署是將軟體應用程式交付給最終用戶使用的關鍵過程。正確而有效的部署可以確保應用程式的穩定性、可用性和安全性。自動化工具和流程在軟體部署中扮演重要角色，可以提高效率、減少錯誤並加速上線時間。</p>
-<h1 id="軟體部署策略">軟體部署策略</h1>
-<p>軟體部署策略是指在將軟體應用程式部署到目標環境中時所採用的計畫和方法。它涉及到將軟體應用程式的代碼、資源和相關元件部署到運行環境，以便用戶能夠使用和運行該應用程式。</p>
-<p>以下是一些常見的軟體部署策略：</p>
+<h2 id="二軟體部署的六大標準步驟">二、軟體部署的六大標準步驟</h2>
+<p>為了確保每次版本發布都能穩定可靠，標準的軟體部署流程通常包含以下六個階段：</p>
 <ol type="1">
-<li><p>單機部署：將應用程式部署到單台伺服器或計算機上。這是最簡單的部署方式，適用於小型應用程式或測試目的。</p></li>
-<li><p>分散式部署：將應用程式部署到多台伺服器或計算機上，以實現高可用性和負載平衡。這種部署方式適用於需要處理大量使用者流量或需要高度可靠性的應用程式。</p></li>
-<li><p>雲端部署：將應用程式部署到雲端服務提供商（如Amazon Web
-Services、Microsoft Azure或Google Cloud
-Platform）提供的基礎架構中。這種部署方式提供了彈性和可擴展性，可以根據需要動態調整資源。</p></li>
-<li><p>容器化部署：使用容器技術（如Docker）將應用程式打包為獨立且可攜帶的單元，並在容器平台（如Kubernetes）上運行。這種部署方式提供了隔離性、可移植性和彈性，能夠快速部署和擴展應用程式。</p></li>
-<li><p>自動化部署：使用自動化工具和流程來簡化和加速部署過程。例如，使用持續整合/持續部署（CI/CD）流水線來自動化建置、測試和部署應用程式。</p></li>
+<li><strong>環境準備（Environment
+Provisioning）</strong>：確認目標伺服器符合硬體規格、作業系統與軟體依賴項需求，並完成必要套件的安裝與系統調校。</li>
+<li><strong>程式碼準備（Build &amp;
+Packaging）</strong>：確認程式碼、靜態資源與依賴套件皆處於正確版本，完成編譯、打包與版本標記（Tagging）。</li>
+<li><strong>配置管理（Configuration
+Management）</strong>：依據目標環境（如 Staging 或
+Production）套用對應的設定檔、資料庫連線字串、金鑰與環境變數。</li>
+<li><strong>安裝與部署（Installation &amp;
+Rollout）</strong>：透過自動化工具、腳本或容器編排平台，將建置產物正確部署至目標環境並啟動服務。</li>
+<li><strong>測試與驗證（Testing &amp;
+Verification）</strong>：上線後立即執行煙霧測試（Smoke
+Testing）、功能測試、效能壓測與安全性檢查，確認服務運作正常。</li>
+<li><strong>監控與維護（Monitoring &amp;
+Maintenance）</strong>：透過日誌收集與指標監控持續追蹤系統健康度與資源使用率，並規劃後續的修補、擴容與版本升級。</li>
 </ol>
-<p>選擇適合的軟體部署策略取決於多個因素，包括應用程式的規模、需求、預算和目標環境的特性。適當的部署策略可以確保應用程式的高效運行和滿足用戶的需求。</p>
-<h1 id="服務導向部署">服務導向部署</h1>
-<p>服務導向部署（Service-Oriented
-Deployment）是一種軟體部署策略，其核心概念是將應用程式組織並部署為一系列獨立、鬆散耦合的服務。在這種方法中，應用程式被拆解為較小、自包含的服務，這些服務可以獨立地進行開發、部署和擴展。</p>
-<p>服務導向架構（SOA）中的每個服務通常對應於特定的業務能力或功能。這些服務通過明確定義的介面進行通信，通常使用
-Web
-服務或其他通信協議。通過解耦服務，組織可以在軟體系統中實現更大的靈活性、可擴展性和可維護性。</p>
-<p>以下是服務導向部署的一些關鍵要素：</p>
+<h2 id="三五大常見軟體部署策略比較">三、五大常見軟體部署策略比較</h2>
+<p>依據應用程式的規模、預算與可用性需求，團隊可選擇不同的部署策略：</p>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th>部署策略</th>
+<th>核心特色</th>
+<th>適用場景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>單機部署</strong></td>
+<td>將應用程式部署於單一伺服器或主機</td>
+<td>小型專案、內部工具或初期測試驗證</td>
+</tr>
+<tr>
+<td><strong>分散式部署</strong></td>
+<td>跨多台伺服器部署，搭配負載平衡與備援</td>
+<td>高併發、對高可用性（HA）有嚴格要求的系統</td>
+</tr>
+<tr>
+<td><strong>雲端部署</strong></td>
+<td>部署於 AWS、Azure、GCP 等公有雲基礎架構</td>
+<td>需要彈性自動擴縮（Auto-Scaling）與全球佈局的服務</td>
+</tr>
+<tr>
+<td><strong>容器化部署</strong></td>
+<td>以 Docker 打包應用並由 Kubernetes 編排調度</td>
+<td>追求環境一致性、高可移植性與快速迭代的現代應用</td>
+</tr>
+<tr>
+<td><strong>自動化部署（CI/CD）</strong></td>
+<td>透過持續整合與持續部署管線自動建置、測試與發布</td>
+<td>頻繁迭代、重視交付速度與降低人為失誤的團隊</td>
+</tr>
+</tbody>
+</table>
+<p>實務上，現代團隊往往會將上述策略組合運用——例如「雲端基礎架構 +
+容器化封裝 + CI/CD
+自動化部署」——以兼顧交付效率、系統彈性與維運穩定性。</p>
+<h2 id="四服務導向部署service-oriented-deployment">四、服務導向部署（Service-Oriented
+Deployment）</h2>
+<p>當系統規模持續擴大，<strong>服務導向部署（Service-Oriented
+Deployment）</strong>
+成為提升組織敏捷度的重要策略。它基於服務導向架構（Service-Oriented
+Architecture,
+SOA），將龐大的單體應用程式拆解為一組獨立、鬆散耦合（Loosely
+Coupled）的服務，使各服務能各自獨立開發、部署與擴展。</p>
+<p>其四大核心要素包括：</p>
 <ol type="1">
-<li><p>服務獨立性：服務導向架構中的服務設計為自治和獨立的。它們可以獨立進行開發、部署和管理。</p></li>
-<li><p>服務通信：服務之間通常透過明確定義的介面進行通信。這些介面可以使用
-Web 服務或其他通信協議進行實現。</p></li>
-<li><p>服務組織：服務導向架構以業務能力或功能為基礎組織服務。每個服務專注於執行特定的任務或提供特定的功能。</p></li>
-<li><p>可擴展性和靈活性：由於服務之間的鬆散耦合，服務導向架構具有較高的可擴展性和靈活性。組織可以獨立地擴展、更新或替換服務，而不會影響整個應用程式。</p></li>
+<li><strong>服務獨立性（Service
+Autonomy）</strong>：每個服務皆為自包含的自治單元，可獨立進行版本更新、部署與故障隔離。</li>
+<li><strong>標準化服務通訊（Service
+Communication）</strong>：服務之間不直接依賴彼此內部實作，而是透過明確定義的介面（如
+Web 服務、REST API 或其他通訊協定）進行資料交換。</li>
+<li><strong>以業務能力為核心組織（Business-Aligned
+Organization）</strong>：每個服務對應單一且明確的業務領域或功能職責，界線清晰。</li>
+<li><strong>高可擴展性與靈活性（Scalability &amp;
+Flexibility）</strong>：由於服務間耦合度低，團隊可針對高負載的特定服務單獨水平擴展，或替換底層技術棧而不影響整體系統運作。</li>
 </ol>
-<p>服務導向部署策略能夠提供更靈活、可擴展和可維護的軟體系統。它在許多企業和組織中被廣泛應用，尤其是在大型和複雜的應用程式中。</p>
+<p>總結而言，良好的軟體部署不只是把程式「放上伺服器」，而是結合標準化流程、自動化管線與合適的架構策略，為軟體的穩定性、可用性與持續演進打下堅實基礎。</p>
 
     </div>
 
@@ -341,18 +401,25 @@ Web 服務或其他通信協議進行實現。</p></li>
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/DevOps/" rel="tag"># DevOps</a>
+              <a href="/tags/Software-Deployment/" rel="tag"># Software Deployment</a>
+              <a href="/tags/CI-CD/" rel="tag"># CI/CD</a>
+              <a href="/tags/Containerization/" rel="tag"># Containerization</a>
+              <a href="/tags/SOA/" rel="tag"># SOA</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2023/06/16/2023/June/Distributed-Machine-Learning/" rel="prev" title="Distributed Machine Learning">
-                  <i class="fa fa-angle-left"></i> Distributed Machine Learning
+                <a href="/2023/06/16/2023/June/Distributed-Machine-Learning/" rel="prev" title="分散式機器學習（Distributed Machine Learning）與 PyTorch 多卡訓練實戰">
+                  <i class="fa fa-angle-left"></i> 分散式機器學習（Distributed Machine Learning）與 PyTorch 多卡訓練實戰
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2023/06/19/2023/June/Knowledge-Amalgamation/" rel="next" title="Knowledge Amalgamation">
-                  Knowledge Amalgamation <i class="fa fa-angle-right"></i>
+                <a href="/2023/06/19/2023/June/Knowledge-Amalgamation/" rel="next" title="知識融合（Knowledge Amalgamation）：整合多源資料與跨領域知識的核心概念">
+                  知識融合（Knowledge Amalgamation）：整合多源資料與跨領域知識的核心概念 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -384,13 +451,13 @@ Web 服務或其他通信協議進行實現。</p></li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

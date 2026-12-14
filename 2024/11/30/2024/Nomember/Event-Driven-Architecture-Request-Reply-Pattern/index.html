@@ -21,26 +21,32 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="事件驅動架構（Event-Driven Architecture, EDA）：請求&#x2F;回應模式（Request&#x2F;Reply Pattern） 請求&#x2F;回應模式是分散式系統中常見的通訊模式，特別適合於事件驅動架構（EDA）。當一個元件（請求者）需要從另一個元件（回應者）獲取資料或觸發某個動作，並期望收到回應時，會使用此模式。">
+    <meta name="description" content="在採用事件驅動架構（Event-Driven Architecture, EDA）的分散式系統中，多數情境強調「射後不理（Fire-and-Forget）」的非同步事件傳遞。然而，實務開發中仍有許多操作無法只送出事件就結束——例如使用者提交購物車訂單後，前端需要立即得知交易是否成功；或是某個微服務需要向另一個服務查詢最新資料，才能繼續執行後續商業邏輯。 此時，請求／回應模式（Request&#x2F;R">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Event-Driven Architecture">
+<meta property="og:title" content="事件驅動架構（EDA）：請求／回應模式（Request&#x2F;Reply Pattern）解析">
 <meta property="og:url" content="https://leonicehot.github.io/2024/11/30/2024/Nomember/Event-Driven-Architecture-Request-Reply-Pattern/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="事件驅動架構（Event-Driven Architecture, EDA）：請求&#x2F;回應模式（Request&#x2F;Reply Pattern） 請求&#x2F;回應模式是分散式系統中常見的通訊模式，特別適合於事件驅動架構（EDA）。當一個元件（請求者）需要從另一個元件（回應者）獲取資料或觸發某個動作，並期望收到回應時，會使用此模式。">
+<meta property="og:description" content="在採用事件驅動架構（Event-Driven Architecture, EDA）的分散式系統中，多數情境強調「射後不理（Fire-and-Forget）」的非同步事件傳遞。然而，實務開發中仍有許多操作無法只送出事件就結束——例如使用者提交購物車訂單後，前端需要立即得知交易是否成功；或是某個微服務需要向另一個服務查詢最新資料，才能繼續執行後續商業邏輯。 此時，請求／回應模式（Request&#x2F;R">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2024-11-30T09:45:06.000Z">
-<meta property="article:modified_time" content="2025-01-26T12:32:24.631Z">
+<meta property="article:modified_time" content="2026-12-14T04:36:06.876Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="Event-Driven Architecture">
+<meta property="article:tag" content="EDA">
+<meta property="article:tag" content="Request-Reply Pattern">
+<meta property="article:tag" content="分散式系統">
+<meta property="article:tag" content="軟體架構">
+<meta property="article:tag" content="Message Queue">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2024/11/30/2024/Nomember/Event-Driven-Architecture-Request-Reply-Pattern/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2024/11/30/2024/Nomember/Event-Driven-Architecture-Request-Reply-Pattern/","path":"2024/11/30/2024/Nomember/Event-Driven-Architecture-Request-Reply-Pattern/","title":"Event-Driven Architecture"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2024/11/30/2024/Nomember/Event-Driven-Architecture-Request-Reply-Pattern/","path":"2024/11/30/2024/Nomember/Event-Driven-Architecture-Request-Reply-Pattern/","title":"事件驅動架構（EDA）：請求／回應模式（Request/Reply Pattern）解析"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Event-Driven Architecture | 利醬の休憩房</title>
+<title>事件驅動架構（EDA）：請求／回應模式（Request/Reply Pattern）解析 | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -146,7 +152,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E8%AB%8B%E6%B1%82%E5%9B%9E%E6%87%89%E6%A8%A1%E5%BC%8F%E7%9A%84%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%A8%8B"><span class="nav-number">1.</span> <span class="nav-text">請求&#x2F;回應模式的工作流程</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E8%AB%8B%E6%B1%82%E5%9B%9E%E6%87%89%E6%A8%A1%E5%BC%8F%E7%9A%84%E6%9E%B6%E6%A7%8B%E5%9C%96"><span class="nav-number">2.</span> <span class="nav-text">請求&#x2F;回應模式的架構圖</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%87%89%E7%94%A8%E5%A0%B4%E6%99%AF"><span class="nav-number">3.</span> <span class="nav-text">應用場景</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%84%AA%E9%BB%9E"><span class="nav-number">4.</span> <span class="nav-text">優點</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%BC%BA%E9%BB%9E"><span class="nav-number">5.</span> <span class="nav-text">缺點</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B0%8D%E6%AF%94%E5%85%B6%E4%BB%96%E6%A8%A1%E5%BC%8F"><span class="nav-number">5.1.</span> <span class="nav-text">對比其他模式</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%B5%90%E8%AB%96"><span class="nav-number">6.</span> <span class="nav-text">結論</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%AF%A6%E4%BD%9C"><span class="nav-number">7.</span> <span class="nav-text">實作</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E8%B3%87%E6%96%99"><span class="nav-number">8.</span> <span class="nav-text">參考資料</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E5%9C%A8%E4%BA%8B%E4%BB%B6%E9%A9%85%E5%8B%95%E6%9E%B6%E6%A7%8B%E4%B8%AD%E5%AF%A6%E7%8F%BE%E9%9B%99%E5%90%91%E9%80%9A%E8%A8%8A%E7%9A%84%E6%8C%91%E6%88%B0"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：在事件驅動架構中實現雙向通訊的挑戰</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E8%AB%8B%E6%B1%82%E5%9B%9E%E6%87%89%E6%A8%A1%E5%BC%8F%E7%9A%84%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%A8%8B%E8%88%87%E6%9E%B6%E6%A7%8B"><span class="nav-number">2.</span> <span class="nav-text">二、請求／回應模式的工作流程與架構</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E5%B8%B8%E8%A6%8B%E6%87%89%E7%94%A8%E5%A0%B4%E6%99%AF"><span class="nav-number">3.</span> <span class="nav-text">三、常見應用場景</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E5%84%AA%E7%BC%BA%E9%BB%9E%E5%88%86%E6%9E%90%E8%88%87%E6%A8%A1%E5%BC%8F%E6%AF%94%E8%BC%83"><span class="nav-number">4.</span> <span class="nav-text">四、優缺點分析與模式比較</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%84%AA%E9%BB%9E"><span class="nav-number">4.1.</span> <span class="nav-text">優點</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%BC%BA%E9%BB%9E"><span class="nav-number">4.2.</span> <span class="nav-text">缺點</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%88%87%E7%99%BC%E4%BD%88%E8%A8%82%E9%96%B1%E6%A8%A1%E5%BC%8Fpublishsubscribe%E5%B0%8D%E6%AF%94"><span class="nav-number">4.3.</span> <span class="nav-text">與發佈／訂閱模式（Publish&#x2F;Subscribe）對比</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E7%B5%90%E8%AB%96%E8%88%87%E5%AF%A6%E4%BD%9C%E5%8F%83%E8%80%83"><span class="nav-number">5.</span> <span class="nav-text">五、結論與實作參考</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AF%A6%E4%BD%9C%E7%A8%8B%E5%BC%8F%E7%A2%BC%E5%8F%83%E8%80%83"><span class="nav-number">5.1.</span> <span class="nav-text">實作程式碼參考</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E8%B3%87%E6%96%99"><span class="nav-number">6.</span> <span class="nav-text">參考資料</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -159,7 +165,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -170,7 +176,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -227,12 +233,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Event-Driven Architecture | 利醬の休憩房">
+      <meta itemprop="name" content="事件驅動架構（EDA）：請求／回應模式（Request&#x2F;Reply Pattern）解析 | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Event-Driven Architecture
+          事件驅動架構（EDA）：請求／回應模式（Request/Reply Pattern）解析
         </h1>
 
         <div class="post-meta-container">
@@ -250,7 +256,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2025-01-26 20:32:24" itemprop="dateModified" datetime="2025-01-26T20:32:24+08:00">2025-01-26</time>
+      <time title="修改時間：2026-12-14 12:36:06" itemprop="dateModified" datetime="2026-12-14T12:36:06+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -273,14 +279,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>1.3k</span>
+      <span>1.7k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>2 分鐘</span>
+      <span>3 分鐘</span>
     </span>
 </div>
 
@@ -290,105 +296,114 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>事件驅動架構（Event-Driven Architecture,
-EDA）：請求/回應模式（Request/Reply Pattern）
-請求/回應模式是分散式系統中常見的通訊模式，特別適合於<strong>事件驅動架構（EDA）</strong>。當一個元件（<strong>請求者</strong>）需要從另一個元件（<strong>回應者</strong>）獲取資料或觸發某個動作，並期望收到回應時，會使用此模式。
-<span id="more"></span></p>
-<h1 id="請求回應模式的工作流程">請求/回應模式的工作流程</h1>
+    <div class="post-body" itemprop="articleBody"><p>在採用<strong>事件驅動架構（Event-Driven Architecture,
+EDA）</strong>的分散式系統中，多數情境強調「射後不理（Fire-and-Forget）」的非同步事件傳遞。然而，實務開發中仍有許多操作無法只送出事件就結束——例如使用者提交購物車訂單後，前端需要立即得知交易是否成功；或是某個微服務需要向另一個服務查詢最新資料，才能繼續執行後續商業邏輯。</p>
+<p>此時，<strong>請求／回應模式（Request/Reply
+Pattern）</strong>便是分散式系統中最常見的雙向通訊模式：當一個元件（<strong>請求者</strong>）需要從另一個元件（<strong>回應者</strong>）取得資料或觸發特定動作，並明確期望收到回傳結果時，便會採用此模式。</p>
+<span id="more"></span>
+<h2 id="一痛點分析在事件驅動架構中實現雙向通訊的挑戰">一、痛點分析：在事件驅動架構中實現雙向通訊的挑戰</h2>
+<p>將請求／回應模式導入事件驅動架構時，架構師必須面對以下幾項核心痛點與權衡：</p>
 <ol type="1">
-<li><strong>請求者（Requestor/Client）</strong>
-發送一個<strong>請求事件（Request
-Event）</strong>給<strong>回應者（Responder/Server）</strong>。</li>
-<li><strong>回應者</strong> 接收到請求後，執行相應的處理邏輯。</li>
-<li><strong>回應者</strong> 將結果封裝為<strong>回應事件（Reply
-Event）</strong>，並將其發送回<strong>請求者</strong>。</li>
-<li><strong>請求者</strong> 接收到回應後，繼續後續的處理。</li>
+<li><strong>元件間耦合度提高</strong>：請求者與回應者之間存在明確的等待與依賴關係，若回應者介面變動或服務中斷，將直接影響請求者的正常運作，降低系統彈性。</li>
+<li><strong>回應延遲引發效能瓶頸</strong>：當回應者的處理時間過長，正在等待回應的請求者執行緒或資源可能被長時間佔用，進而產生連鎖的效能瓶頸。</li>
+<li><strong>高併發情境下的擴展性限制</strong>：相較於完全非同步的事件廣播，雙向等待機制在高併發流量下更容易觸發逾時（Timeout）或連線資源耗盡，擴展難度較高。</li>
+<li><strong>訊息關聯追蹤複雜</strong>：若底層透過訊息佇列（Message
+Queue）實作非同步的請求／回應，系統還必須額外管理 Correlation ID 與
+Reply Queue，才能確保每一筆回應都能正確對應回原本的請求者。</li>
 </ol>
-<h1 id="請求回應模式的架構圖">請求/回應模式的架構圖</h1>
-<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">請求者 (Requestor)  --[Request Event]--&gt;  回應者 (Responder)</span><br><span class="line">                     &lt;--[Reply Event]--</span><br></pre></td></tr></table></figure>
-<h1 id="應用場景">應用場景</h1>
+<h2 id="二請求回應模式的工作流程與架構">二、請求／回應模式的工作流程與架構</h2>
+<p>請求／回應模式的標準運作流程包含以下四個步驟：</p>
 <ol type="1">
-<li><p><strong>查詢數據：</strong><br>
-用戶端發送查詢請求給伺服器，伺服器返回查詢結果。<br>
-例如：用戶端查詢使用者資訊，伺服器返回對應的資料。</p></li>
-<li><p><strong>遠端程序調用（RPC）：</strong><br>
-用於調用遠端服務並獲取結果。<br>
-例如：微服務之間的通訊，客戶端請求一項服務並期望立即獲得結果。</p></li>
-<li><p><strong>事務處理：</strong><br>
-提交一項事務並期望回應是否成功。<br>
-例如：用戶提交購物車訂單並等待確認回應。</p></li>
+<li><strong>發送請求</strong>：<strong>請求者（Requestor /
+Client）</strong> 發送一個<strong>請求事件（Request
+Event）</strong>給<strong>回應者（Responder / Server）</strong>。</li>
+<li><strong>執行邏輯</strong>：<strong>回應者</strong>接收到請求事件後，執行對應的查詢或商業處理邏輯。</li>
+<li><strong>回傳結果</strong>：<strong>回應者</strong>將處理結果封裝為<strong>回應事件（Reply
+Event）</strong>，並將其傳回給<strong>請求者</strong>。</li>
+<li><strong>後續處理</strong>：<strong>請求者</strong>收到回應事件後，依據結果繼續執行後續流程。</li>
 </ol>
-<h1 id="優點">優點</h1>
+<p>其核心互動架構如下：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">請求者 (Requestor)  --[Request Event]--&gt;  回應者 (Responder)</span><br><span class="line">                    &lt;--[Reply Event]---</span><br></pre></td></tr></table></figure>
+<h2 id="三常見應用場景">三、常見應用場景</h2>
+<ol type="1">
+<li><strong>資料查詢</strong>：用戶端發送查詢請求給伺服器，伺服器回傳對應的查詢結果。例如：查詢特定使用者的個人資料或帳戶餘額。</li>
+<li><strong>遠端程序呼叫（RPC）</strong>：用於呼叫遠端微服務並立即取得執行結果。例如：訂單服務呼叫庫存服務確認商品是否有現貨。</li>
+<li><strong>交易處理</strong>：提交一項關鍵交易並等待明確的成功或失敗確認。例如：使用者提交購物車結帳請求並等待付款與建單確認。</li>
+</ol>
+<h2 id="四優缺點分析與模式比較">四、優缺點分析與模式比較</h2>
+<h3 id="優點">優點</h3>
 <ul>
-<li><strong>同步通訊：</strong>
-可以在需要即時回應的場景中使用，確保請求者能夠立即收到結果。<br>
-</li>
-<li><strong>簡化邏輯：</strong>
-請求者不需要持續監聽，等待回應即可。</li>
+<li><strong>支援即時雙向通訊</strong>：適合必須立即取得結果的互動場景，確保請求者能獲得明確回饋。</li>
+<li><strong>流程邏輯直覺簡潔</strong>：請求者只需發送請求並等待對應結果，無須自行維護複雜的跨事件狀態機或持續監聽全域事件。</li>
 </ul>
-<h1 id="缺點">缺點</h1>
+<h3 id="缺點">缺點</h3>
 <ul>
-<li><strong>高耦合性：</strong>
-請求者和回應者之間存在直接的依賴，可能導致系統靈活性降低。<br>
-</li>
-<li><strong>延遲問題：</strong>
-如果回應者的處理時間過長，可能導致請求者的性能瓶頸。<br>
-</li>
-<li><strong>可擴展性較低：</strong>
-對於高並發系統，請求/回應模式可能無法滿足需求。</li>
+<li><strong>高耦合性</strong>：請求者與回應者存在直接依賴，系統彈性相對受限。</li>
+<li><strong>延遲風險</strong>：一旦回應者處理緩慢，容易拖累整個請求鏈路的回應時間。</li>
+<li><strong>可擴展性較低</strong>：在極高併發的分散式架構中，單純依賴請求／回應模式往往難以應對突發流量。</li>
 </ul>
-<h2 id="對比其他模式">對比其他模式</h2>
+<h3 id="與發佈訂閱模式publishsubscribe對比">與發佈／訂閱模式（Publish/Subscribe）對比</h3>
 <table>
 <colgroup>
-<col style="width: 26%">
-<col style="width: 34%">
-<col style="width: 39%">
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
 </colgroup>
 <thead>
 <tr>
-<th>特性</th>
-<th>請求/回應模式</th>
-<th>發佈/訂閱模式</th>
+<th style="text-align: left;">特性</th>
+<th style="text-align: left;">請求／回應模式（Request/Reply）</th>
+<th style="text-align: left;">發佈／訂閱模式（Publish/Subscribe）</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>通訊方式</td>
-<td>同步/非同步</td>
-<td>完全非同步</td>
+<td style="text-align: left;">通訊方式</td>
+<td style="text-align: left;">同步／非同步</td>
+<td style="text-align: left;">完全非同步</td>
 </tr>
 <tr>
-<td>回應是否必要</td>
-<td>是</td>
-<td>否</td>
+<td style="text-align: left;">回應是否必要</td>
+<td style="text-align: left;">是</td>
+<td style="text-align: left;">否</td>
 </tr>
 <tr>
-<td>耦合性</td>
-<td>高</td>
-<td>低</td>
+<td style="text-align: left;">元件耦合性</td>
+<td style="text-align: left;">高</td>
+<td style="text-align: left;">低</td>
 </tr>
 <tr>
-<td>適用場景</td>
-<td>需要即時回應的場景</td>
-<td>事件通知、多接收者場景</td>
+<td style="text-align: left;">適用場景</td>
+<td style="text-align: left;">需要即時回應、資料查詢、交易確認</td>
+<td style="text-align: left;">事件通知、跨服務廣播、多接收者場景</td>
 </tr>
 </tbody>
 </table>
-<h1 id="結論">結論</h1>
-<p>在事件驅動架構中，請求/回應模式適合需要雙向通訊或即時回應的場景，例如
-API
-調用、資料查詢、交易處理等。然而，對於需要高可擴展性或解耦的系統，則可能需要結合其他模式（如<strong>發佈/訂閱模式</strong>）來實現更靈活的架構設計。</p>
-<h1 id="實作">實作</h1>
-<p>ActiveMQ
-https://github.com/wmr513/messaging/tree/master/01_10_Request_Reply_Code</p>
-<p>RabbitMQ
-https://github.com/wmr513/streaming/blob/master/kafka/TradeGenerator.java
-https://github.com/wmr513/streaming/blob/master/kafka/TradeValidator.java</p>
-<h1 id="參考資料">參考資料</h1>
-<p>Lesson 1 - Event-Driven Architecture: Request/Reply Processing (Jan
-22, 2018) - https://www.developertoarchitect.com/lessons/</p>
+<h2 id="五結論與實作參考">五、結論與實作參考</h2>
+<p>在事件驅動架構中，請求／回應模式非常適合 API
+呼叫、資料查詢與交易確認等需要雙向互動的場景。但若系統同時追求高可擴展性與服務解耦，實務上通常會將其與<strong>發佈／訂閱模式</strong>搭配使用，針對不同業務需求選擇最合適的通訊策略。</p>
+<h3 id="實作程式碼參考">實作程式碼參考</h3>
 <ul>
-<li>https://www.youtube.com/watch?v=3bxAm3XIFmk&amp;list=PLdsOZAx8I5umhnn5LLTNJbFgwA3xbycar&amp;index=200&amp;ab_channel=SoftwareArchitectureMonday</li>
+<li><strong>ActiveMQ</strong>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://github.com/wmr513/messaging/tree/master/01_10_Request_Reply_Code">01_10_Request_Reply_Code</a></li>
+</ul></li>
+<li><strong>RabbitMQ / Streaming</strong>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://github.com/wmr513/streaming/blob/master/kafka/TradeGenerator.java">TradeGenerator.java</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/wmr513/streaming/blob/master/kafka/TradeValidator.java">TradeValidator.java</a></li>
+</ul></li>
+</ul>
+<h2 id="參考資料">參考資料</h2>
+<ul>
+<li>Lesson 1 - Event-Driven Architecture: Request/Reply Processing (Jan
+22, 2018)
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.developertoarchitect.com/lessons/">Developer to
+Architect Lessons</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=3bxAm3XIFmk&amp;list=PLdsOZAx8I5umhnn5LLTNJbFgwA3xbycar&amp;index=200&amp;ab_channel=SoftwareArchitectureMonday">Software
+Architecture Monday - YouTube 影片</a></li>
+</ul></li>
 </ul>
 
     </div>
@@ -398,18 +413,26 @@ https://github.com/wmr513/streaming/blob/master/kafka/TradeValidator.java</p>
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Event-Driven-Architecture/" rel="tag"># Event-Driven Architecture</a>
+              <a href="/tags/EDA/" rel="tag"># EDA</a>
+              <a href="/tags/Request-Reply-Pattern/" rel="tag"># Request-Reply Pattern</a>
+              <a href="/tags/%E5%88%86%E6%95%A3%E5%BC%8F%E7%B3%BB%E7%B5%B1/" rel="tag"># 分散式系統</a>
+              <a href="/tags/%E8%BB%9F%E9%AB%94%E6%9E%B6%E6%A7%8B/" rel="tag"># 軟體架構</a>
+              <a href="/tags/Message-Queue/" rel="tag"># Message Queue</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2024/11/28/2024/Nomember/How%20does%20the%20Ubuntu%20operating%20system%20handle%20version%20control/" rel="prev" title="How does the Ubuntu operating system handle version control?">
-                  <i class="fa fa-angle-left"></i> How does the Ubuntu operating system handle version control?
+                <a href="/2024/11/28/2024/Nomember/How%20does%20the%20Ubuntu%20operating%20system%20handle%20version%20control/" rel="prev" title="Ubuntu 版本控制實戰：Git 與 GitHub SSH 連線完整設定指南">
+                  <i class="fa fa-angle-left"></i> Ubuntu 版本控制實戰：Git 與 GitHub SSH 連線完整設定指南
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2024/12/04/2024/December/Change%20.NET%20Core%20Version/" rel="next" title="Change .NET Core Version">
-                  Change .NET Core Version <i class="fa fa-angle-right"></i>
+                <a href="/2024/12/04/2024/December/Change%20.NET%20Core%20Version/" rel="next" title="切換 .NET Core &#x2F; .NET SDK 版本完整指南（global.json 與 Visual Studio）">
+                  切換 .NET Core / .NET SDK 版本完整指南（global.json 與 Visual Studio） <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -441,13 +464,13 @@ https://github.com/wmr513/streaming/blob/master/kafka/TradeValidator.java</p>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

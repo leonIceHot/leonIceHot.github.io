@@ -21,26 +21,31 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="簡介 主動學習（Active Learning）是機器學習的一種學習範式，旨在改進模型性能和減少標記數據的成本。在傳統的監督學習中，我們需要一個已經標記好的數據集來訓練機器學習模型。然而，標記數據通常需要大量時間和人力成本。 主動學習通過智能地選擇最具信息量的樣本，並請求專家（人類標記者）來標記這些樣本，從而優化模型的學習過程。這樣做的目的是使模型能夠更快速和準確地達到特定性能水平，並且減少">
+    <meta name="description" content="在建置醫療影像判讀或專業法務文件分類模型時，團隊手上往往握有數十萬筆原始未標註資料，但真正請專科醫師或律師逐筆標註的成本卻高得驚人。如果只是隨機挑選資料來標註，不僅花費龐大時間與預算，還可能重複標記許多模型早已輕鬆判斷的「簡單樣本」。 主動學習（Active Learning）正是為了打破這道標註瓶頸而生的學習範式。它讓模型主動從龐大的未標註資料池中挑選出「最有學習價值、最不確定」的樣本，再交">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Active Learning">
+<meta property="og:title" content="主動學習（Active Learning）：用最少的資料標註成本訓練高效能模型">
 <meta property="og:url" content="https://leonicehot.github.io/2023/07/17/2023/July/Active-Learning/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="簡介 主動學習（Active Learning）是機器學習的一種學習範式，旨在改進模型性能和減少標記數據的成本。在傳統的監督學習中，我們需要一個已經標記好的數據集來訓練機器學習模型。然而，標記數據通常需要大量時間和人力成本。 主動學習通過智能地選擇最具信息量的樣本，並請求專家（人類標記者）來標記這些樣本，從而優化模型的學習過程。這樣做的目的是使模型能夠更快速和準確地達到特定性能水平，並且減少">
+<meta property="og:description" content="在建置醫療影像判讀或專業法務文件分類模型時，團隊手上往往握有數十萬筆原始未標註資料，但真正請專科醫師或律師逐筆標註的成本卻高得驚人。如果只是隨機挑選資料來標註，不僅花費龐大時間與預算，還可能重複標記許多模型早已輕鬆判斷的「簡單樣本」。 主動學習（Active Learning）正是為了打破這道標註瓶頸而生的學習範式。它讓模型主動從龐大的未標註資料池中挑選出「最有學習價值、最不確定」的樣本，再交">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2023-07-17T03:12:40.000Z">
-<meta property="article:modified_time" content="2024-12-11T10:57:36.067Z">
+<meta property="article:modified_time" content="2026-12-14T04:43:08.413Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="Machine Learning">
+<meta property="article:tag" content="Active Learning">
+<meta property="article:tag" content="Data Labeling">
+<meta property="article:tag" content="Uncertainty Sampling">
+<meta property="article:tag" content="Human-in-the-Loop">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2023/07/17/2023/July/Active-Learning/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/07/17/2023/July/Active-Learning/","path":"2023/07/17/2023/July/Active-Learning/","title":"Active Learning"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/07/17/2023/July/Active-Learning/","path":"2023/07/17/2023/July/Active-Learning/","title":"主動學習（Active Learning）：用最少的資料標註成本訓練高效能模型"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Active Learning | 利醬の休憩房</title>
+<title>主動學習（Active Learning）：用最少的資料標註成本訓練高效能模型 | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -146,7 +151,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%B0%A1%E4%BB%8B"><span class="nav-number">1.</span> <span class="nav-text">簡介</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%9F%BA%E6%9C%AC%E6%B5%81%E7%A8%8B"><span class="nav-number">2.</span> <span class="nav-text">基本流程</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E5%82%B3%E7%B5%B1%E7%9B%A3%E7%9D%A3%E5%BC%8F%E5%AD%B8%E7%BF%92%E5%9C%A8%E8%B3%87%E6%96%99%E6%A8%99%E8%A8%BB%E4%B8%8A%E7%9A%84%E5%9B%9B%E5%A4%A7%E7%93%B6%E9%A0%B8"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：傳統監督式學習在資料標註上的四大瓶頸</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E4%B8%BB%E5%8B%95%E5%AD%B8%E7%BF%92%E7%9A%84%E6%A0%B8%E5%BF%83%E9%81%8B%E4%BD%9C%E6%B5%81%E7%A8%8B"><span class="nav-number">2.</span> <span class="nav-text">二、主動學習的核心運作流程</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E5%AF%A6%E5%8B%99%E6%87%89%E7%94%A8%E5%A0%B4%E6%99%AF%E8%88%87%E6%95%88%E7%9B%8A"><span class="nav-number">3.</span> <span class="nav-text">三、實務應用場景與效益</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E7%B8%BD%E7%B5%90"><span class="nav-number">4.</span> <span class="nav-text">四、總結</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -159,7 +164,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -170,7 +175,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -227,12 +232,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Active Learning | 利醬の休憩房">
+      <meta itemprop="name" content="主動學習（Active Learning）：用最少的資料標註成本訓練高效能模型 | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Active Learning
+          主動學習（Active Learning）：用最少的資料標註成本訓練高效能模型
         </h1>
 
         <div class="post-meta-container">
@@ -250,7 +255,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2024-12-11 18:57:36" itemprop="dateModified" datetime="2024-12-11T18:57:36+08:00">2024-12-11</time>
+      <time title="修改時間：2026-12-14 12:43:08" itemprop="dateModified" datetime="2026-12-14T12:43:08+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -277,14 +282,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>565</span>
+      <span>1.4k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>1 分鐘</span>
+      <span>2 分鐘</span>
     </span>
 </div>
 
@@ -294,23 +299,74 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><h1 id="簡介">簡介</h1>
-<p>主動學習（Active
-Learning）是機器學習的一種學習範式，旨在改進模型性能和減少標記數據的成本。在傳統的監督學習中，我們需要一個已經標記好的數據集來訓練機器學習模型。然而，標記數據通常需要大量時間和人力成本。</p>
-<p>主動學習通過智能地選擇最具信息量的樣本，並請求專家（人類標記者）來標記這些樣本，從而優化模型的學習過程。這樣做的目的是使模型能夠更快速和準確地達到特定性能水平，並且減少對標記數據的需求。
-<span id="more"></span></p>
-<h1 id="基本流程">基本流程</h1>
-<p>主動學習的基本流程如下：</p>
+    <div class="post-body" itemprop="articleBody"><p>在建置醫療影像判讀或專業法務文件分類模型時，團隊手上往往握有數十萬筆原始未標註資料，但真正請專科醫師或律師逐筆標註的成本卻高得驚人。如果只是隨機挑選資料來標註，不僅花費龐大時間與預算，還可能重複標記許多模型早已輕鬆判斷的「簡單樣本」。</p>
+<p><strong>主動學習（Active
+Learning）</strong>正是為了打破這道標註瓶頸而生的學習範式。它讓模型主動從龐大的未標註資料池中挑選出「最有學習價值、最不確定」的樣本，再交給人類專家進行標註，藉此以極少的標註數量快速拉升模型效能。</p>
+<span id="more"></span>
+<h2 id="一痛點分析傳統監督式學習在資料標註上的四大瓶頸">一、痛點分析：傳統監督式學習在資料標註上的四大瓶頸</h2>
+<p>在真實世界的機器學習專案中，收集原始資料通常相對容易，但「取得高品質標籤」卻面臨以下痛點：</p>
 <ol type="1">
-<li><p>初始訓練：從一個小的已標記數據集開始訓練機器學習模型。</p></li>
-<li><p>不確定性評估：使用模型來預測未標記數據，通常是計算每個樣本的預測不確定性。這可以使用模型的預測分佈、熵、置信度等指標來衡量。</p></li>
-<li><p>樣本選擇：選擇預測不確定性較高的樣本，這些樣本可能包含對模型來說相對較難的情況，或者在當前模型的知識範圍之外。</p></li>
-<li><p>標記請求：將選擇的樣本提交給專家進行標記。</p></li>
-<li><p>擴充數據集：將新標記的樣本添加到已標記數據集中。</p></li>
-<li><p>重新訓練：使用擴充後的已標記數據集重新訓練模型。</p></li>
+<li><strong>專家標註成本極為昂貴</strong>：醫療診斷、精密工業瑕疵檢測等領域需要高度專業人員參與，無法單靠外包或低成本群眾外包完成。</li>
+<li><strong>隨機抽樣標註效率低落</strong>：資料集中常包含大量高度相似或容易區分的樣本，隨機挑選標註會浪費大量預算在對決策邊界毫無幫助的資料上。</li>
+<li><strong>類別不平衡導致關鍵樣本被淹沒</strong>：罕見案例（如特殊病灶或異常交易）在隨機抽樣中極難被選中，導致模型在關鍵少數類別上表現不佳。</li>
+<li><strong>標註進度與模型需求脫節</strong>：一次性盲目標註整批資料，無法根據模型當前的弱點動態調整標註方向。</li>
 </ol>
-<p>重複：重複上述步驟，直到模型性能達到預期的水平或者標記成本達到預算限制。</p>
-<p>主動學習特別適用於當標記數據有限或成本昂貴時，並且在很多應用中取得了良好的效果，例如自然語言處理、計算機視覺和醫療診斷等領域。通過聰明地選擇樣本，主動學習可以在保持高準確性的同時節省時間和資源。</p>
+<hr>
+<h2 id="二主動學習的核心運作流程">二、主動學習的核心運作流程</h2>
+<p>主動學習透過「模型挑選 → 專家標註 →
+模型更新」的迭代迴圈（Human-in-the-Loop），持續將標註預算集中在最具資訊量的樣本上。其標準執行步驟如下：</p>
+<ol type="1">
+<li><strong>初始訓練（Initial
+Training）</strong>：先使用一小批已標註的種子資料集（Seed
+Dataset），訓練出第一版基礎模型。</li>
+<li><strong>不確定性評估（Uncertainty
+Evaluation）</strong>：將未標註資料池中的樣本輸入目前模型進行推論，並透過預測機率分佈、熵（Entropy）或信心度（Confidence）等指標，量化模型對每筆樣本的不確定程度。</li>
+<li><strong>查詢與樣本選擇（Query / Sample
+Selection）</strong>：依據查詢策略挑選出模型最不確定、位於決策邊界附近，或超出當前知識範圍的高價值樣本。</li>
+<li><strong>請求專家標註（Oracle
+Annotation）</strong>：將篩選出的少量樣本提交給領域專家（Oracle）進行精準標註。</li>
+<li><strong>擴充訓練資料集</strong>：將新取得標籤的樣本併入已標註資料集中。</li>
+<li><strong>重新訓練模型</strong>：以擴充後的資料集重新訓練或微調模型，強化模型對困難案例的辨識能力。</li>
+<li><strong>迭代收斂</strong>：重複步驟 2 至
+6，直到模型準確率達到預期門檻，或標註預算用罄為止。</li>
+</ol>
+<hr>
+<h2 id="三實務應用場景與效益">三、實務應用場景與效益</h2>
+<p>主動學習特別適合<strong>未標註資料豐富、但標註成本高昂</strong>的應用領域：</p>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">應用領域</th>
+<th style="text-align: left;">典型標註挑戰</th>
+<th style="text-align: left;">主動學習帶來的效益</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>醫療影像診斷</strong></td>
+<td style="text-align: left;">需由資深放射科或病理科醫師逐張勾選病灶，人力稀缺。</td>
+<td style="text-align: left;">優先挑出模稜兩可的影像請醫師判讀，大幅縮減標註張數。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>自然語言處理（NLP）</strong></td>
+<td style="text-align: left;">命名實體辨識（NER）、合約條款審查等細粒度標註耗時費力。</td>
+<td style="text-align: left;">快速鎖定模型易混淆的語句，加速特定領域語言模型微調。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>電腦視覺與自駕車</strong></td>
+<td style="text-align: left;">街景影片幀數龐大，多數畫面重複度高。</td>
+<td style="text-align: left;">篩選出罕見天氣、夜間或異常路況畫面進行標註，提升邊緣案例穩健性。</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="四總結">四、總結</h2>
+<p>主動學習改變了傳統「先盲目標註、再訓練模型」的單向流程，讓模型具備主動發問的能力。透過精準挑選最具資訊量的關鍵樣本，團隊不僅能在有限預算內顯著縮短開發週期，還能在維持高準確率的同時大幅降低人力與時間成本。</p>
 
     </div>
 
@@ -319,18 +375,25 @@ Learning）是機器學習的一種學習範式，旨在改進模型性能和減
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Machine-Learning/" rel="tag"># Machine Learning</a>
+              <a href="/tags/Active-Learning/" rel="tag"># Active Learning</a>
+              <a href="/tags/Data-Labeling/" rel="tag"># Data Labeling</a>
+              <a href="/tags/Uncertainty-Sampling/" rel="tag"># Uncertainty Sampling</a>
+              <a href="/tags/Human-in-the-Loop/" rel="tag"># Human-in-the-Loop</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2023/07/13/2023/July/Kubernetes/" rel="prev" title="Kubernetes">
-                  <i class="fa fa-angle-left"></i> Kubernetes
+                <a href="/2023/07/13/2023/July/Kubernetes/" rel="prev" title="Kubernetes（K8s）核心概念與 Ubuntu 22.04 安裝部署實戰指南">
+                  <i class="fa fa-angle-left"></i> Kubernetes（K8s）核心概念與 Ubuntu 22.04 安裝部署實戰指南
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2023/07/18/2023/July/Machine-Learning/" rel="next" title="Machine Learning">
-                  Machine Learning <i class="fa fa-angle-right"></i>
+                <a href="/2023/07/18/2023/July/Machine-Learning/" rel="next" title="機器學習（Machine Learning）核心範式、驅動思維與多維度學習技術總覽">
+                  機器學習（Machine Learning）核心範式、驅動思維與多維度學習技術總覽 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -362,13 +425,13 @@ Learning）是機器學習的一種學習範式，旨在改進模型性能和減
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

@@ -21,26 +21,32 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="簡介 JAX 是由 Google Brain 團隊開發的一個開源數值計算庫，專為高效能、可組合性和自動微分而設計。它建立在 Python 上，並提供了一個類似於 NumPy 的介面，使得使用者可以使用熟悉的語法進行數值計算和科學計算。">
+    <meta name="description" content="在科學計算與深度學習研究領域，工程師常常面臨兩難：使用純 NumPy 撰寫數學演算法雖然直覺好讀，卻無法直接跑在 GPU&#x2F;TPU 上，也不支援自動微分；若改用傳統深度學習框架，雖然具備硬體加速與反向傳播，卻常受限於物件導向的狀態管理與框架封裝，在實現高階微分、客製化物理模擬或大規模並行運算時顯得綁手綁腳。 JAX 正是 Google 團隊為了兼顧「NumPy 般的簡潔語法」與「極致硬體加速">
 <meta property="og:type" content="article">
-<meta property="og:title" content="JAX">
+<meta property="og:title" content="JAX 深度解析：結合自動微分與 XLA 加速的高效能數值計算框架">
 <meta property="og:url" content="https://leonicehot.github.io/2023/05/04/2023/June/JAX/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="簡介 JAX 是由 Google Brain 團隊開發的一個開源數值計算庫，專為高效能、可組合性和自動微分而設計。它建立在 Python 上，並提供了一個類似於 NumPy 的介面，使得使用者可以使用熟悉的語法進行數值計算和科學計算。">
+<meta property="og:description" content="在科學計算與深度學習研究領域，工程師常常面臨兩難：使用純 NumPy 撰寫數學演算法雖然直覺好讀，卻無法直接跑在 GPU&#x2F;TPU 上，也不支援自動微分；若改用傳統深度學習框架，雖然具備硬體加速與反向傳播，卻常受限於物件導向的狀態管理與框架封裝，在實現高階微分、客製化物理模擬或大規模並行運算時顯得綁手綁腳。 JAX 正是 Google 團隊為了兼顧「NumPy 般的簡潔語法」與「極致硬體加速">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2023-05-04T01:53:23.000Z">
-<meta property="article:modified_time" content="2024-12-11T10:57:36.630Z">
+<meta property="article:modified_time" content="2026-12-14T04:47:50.319Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="Deep Learning">
+<meta property="article:tag" content="Python">
+<meta property="article:tag" content="JAX">
+<meta property="article:tag" content="XLA">
+<meta property="article:tag" content="Autograd">
+<meta property="article:tag" content="Numerical Computing">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2023/05/04/2023/June/JAX/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/05/04/2023/June/JAX/","path":"2023/05/04/2023/June/JAX/","title":"JAX"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/05/04/2023/June/JAX/","path":"2023/05/04/2023/June/JAX/","title":"JAX 深度解析：結合自動微分與 XLA 加速的高效能數值計算框架"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>JAX | 利醬の休憩房</title>
+<title>JAX 深度解析：結合自動微分與 XLA 加速的高效能數值計算框架 | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -146,7 +152,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%B0%A1%E4%BB%8B"><span class="nav-number">1.</span> <span class="nav-text">簡介</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E8%83%8C%E6%99%AF"><span class="nav-number">2.</span> <span class="nav-text">背景</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E4%BB%8B%E7%B4%B9"><span class="nav-number">3.</span> <span class="nav-text">介紹</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E5%82%B3%E7%B5%B1%E6%95%B8%E5%80%BC%E8%A8%88%E7%AE%97%E8%88%87%E6%B7%B1%E5%BA%A6%E5%AD%B8%E7%BF%92%E9%96%8B%E7%99%BC%E9%9D%A2%E8%87%A8%E7%9A%84%E7%93%B6%E9%A0%B8"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：傳統數值計算與深度學習開發面臨的瓶頸</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8Cjax-%E7%9A%84%E8%AA%95%E7%94%9F%E8%83%8C%E6%99%AF%E8%88%87%E8%A8%AD%E8%A8%88%E5%93%B2%E5%AD%B8"><span class="nav-number">2.</span> <span class="nav-text">二、JAX 的誕生背景與設計哲學</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89jax-%E7%9A%84%E4%BA%94%E5%A4%A7%E6%A0%B8%E5%BF%83%E5%8A%9F%E8%83%BD%E7%89%B9%E8%89%B2"><span class="nav-number">3.</span> <span class="nav-text">三、JAX 的五大核心功能特色</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E7%B8%BD%E7%B5%90"><span class="nav-number">4.</span> <span class="nav-text">四、總結</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -159,7 +165,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -170,7 +176,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -227,12 +233,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="JAX | 利醬の休憩房">
+      <meta itemprop="name" content="JAX 深度解析：結合自動微分與 XLA 加速的高效能數值計算框架 | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          JAX
+          JAX 深度解析：結合自動微分與 XLA 加速的高效能數值計算框架
         </h1>
 
         <div class="post-meta-container">
@@ -250,7 +256,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2024-12-11 18:57:36" itemprop="dateModified" datetime="2024-12-11T18:57:36+08:00">2024-12-11</time>
+      <time title="修改時間：2026-12-14 12:47:50" itemprop="dateModified" datetime="2026-12-14T12:47:50+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -281,14 +287,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>1.1k</span>
+      <span>1.7k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>2 分鐘</span>
+      <span>3 分鐘</span>
     </span>
 </div>
 
@@ -298,50 +304,100 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><h1 id="簡介">簡介</h1>
-<p>JAX 是由 Google Brain
-團隊開發的一個開源數值計算庫，專為高效能、可組合性和自動微分而設計。它建立在
-Python 上，並提供了一個類似於 NumPy
-的介面，使得使用者可以使用熟悉的語法進行數值計算和科學計算。</p>
+    <div class="post-body" itemprop="articleBody"><p>在科學計算與深度學習研究領域，工程師常常面臨兩難：使用純 NumPy
+撰寫數學演算法雖然直覺好讀，卻無法直接跑在 GPU/TPU
+上，也不支援自動微分；若改用傳統深度學習框架，雖然具備硬體加速與反向傳播，卻常受限於物件導向的狀態管理與框架封裝，在實現高階微分、客製化物理模擬或大規模並行運算時顯得綁手綁腳。</p>
+<p><strong>JAX</strong> 正是 Google 團隊為了兼顧「NumPy
+般的簡潔語法」與「極致硬體加速效能」所打造的開源 Python
+數值計算函式庫。它將經典的自動微分（Autograd）與 XLA（Accelerated Linear
+Algebra）即時編譯技術合而為一，以高度可組合的函數轉換（Function
+Transformations）設計，成為當代 AI 研究與高效能科學計算的重要利器。</p>
 <span id="more"></span>
-<h1 id="背景">背景</h1>
-<p>JAX 的背景可以追溯到 TensorFlow 中的一個子項目，名為
-Autograd。Autograd 是一個自動微分庫，用於計算函數的梯度。Google Brain
-團隊發現 Autograd
-在實現深度學習模型的自動微分時非常強大和高效。因此，他們決定將 Autograd
-進一步發展成為一個獨立的庫，即 JAX。</p>
-<p>JAX
-的設計目標是提供一個高性能的數值計算框架，同時具備可組合性和易用性。它借鑒了
-NumPy
-的設計風格，提供了類似的陣列操作和函數，使得用戶可以輕鬆地遷移現有的
-NumPy 代碼到 JAX。同時，JAX
-還引入了自動微分的功能，使得用戶可以方便地計算函數的梯度。</p>
-<p>JAX 的另一個關鍵特點是它使用 XLA（Accelerated Linear
-Algebra）編譯器來優化計算。XLA
-是一個將數值運算符編譯為高效機器代碼的編譯器，可以在 CPU、GPU 和 TPU
-上實現快速的數值計算。JAX 利用 XLA
-的優勢，實現了高性能和可擴展的計算。</p>
-<p>JAX
-在機器學習和科學計算領域得到了廣泛的應用。它提供了強大的自動微分能力，使得用戶可以方便地計算梯度，從而支持梯度下降和反向傳播等算法。同時，JAX
-還具有高性能計算和可組合性的優勢，使得用戶可以更有效地開發和訓練深度學習模型。</p>
-<h1 id="介紹">介紹</h1>
-<p>JAX 提供了以下主要功能：</p>
+<h2 id="一痛點分析傳統數值計算與深度學習開發面臨的瓶頸">一、痛點分析：傳統數值計算與深度學習開發面臨的瓶頸</h2>
+<p>在 JAX
+普及之前，演算法研究人員與數值計算工程師常面臨以下三項核心痛點：</p>
 <ol type="1">
-<li><p>自動微分：JAX
-具有強大的自動微分能力，可以自動計算複雜函數的梯度。這對於機器學習中的反向傳播算法非常有用，可以方便地計算損失函數對模型參數的梯度。</p></li>
-<li><p>XLA 加速：JAX 使用 XLA（Accelerated Linear
-Algebra）編譯器，將計算運算符編譯為高效的機器代碼，從而實現了快速的數值計算。這使得
-JAX 在大型數據集和複雜模型上具有出色的效能。</p></li>
-<li><p>函數轉換：JAX 提供了一組函數轉換工具，可以將普通的 Python
-函數轉換為可在加速硬件上運行的優化版本。這使得用戶可以編寫簡潔、易於理解的
-Python 代碼，同時獲得高效能。</p></li>
-<li><p>可組合性：JAX
-的設計非常注重可組合性，可以將不同的函數組合在一起，並在需要時進行自動微分。這使得用戶可以輕鬆構建和組合複雜的計算圖，並利用自動微分進行梯度計算。</p></li>
-<li><p>支持 GPU 和 TPU：JAX 提供了對 GPU 和 TPU
-的支持，可以在這些加速硬件上執行計算，從而進一步提高計算效能。</p></li>
+<li><strong>科學計算生態與硬體加速脫節</strong>：NumPy 是 Python
+科學計算的通用標準，但僅限於 CPU
+執行且缺乏自動微分功能，難以直接承接現代大規模模型訓練需求。</li>
+<li><strong>動態執行開銷與記憶體頻寬瓶頸</strong>：逐行解譯執行的 Python
+陣列運算會產生大量細碎的核心呼叫（Kernel Launch
+Overhead）與中間張量讀寫，無法充分發揮 GPU 與 TPU 的算力潛能。</li>
+<li><strong>高階微分與複雜並行邏輯難以組合</strong>：在元學習（Meta-Learning）、強化學習或物理資訊神經網路（PINNs）等研究場景中，開發者經常需要將「自動微分」、「批次向量化」與「多裝置並行」自由巢狀組合，傳統框架往往需要撰寫繁瑣的底層樣板程式碼。</li>
 </ol>
-<p>總之，JAX
-是一個強大的數值計算庫，提供了自動微分、高效能計算和函數轉換等功能。它在機器學習和科學計算領域具有廣泛的應用，並為用戶提供了方便且高效的工具。</p>
+<h2 id="二jax-的誕生背景與設計哲學">二、JAX 的誕生背景與設計哲學</h2>
+<p>JAX 的核心基因源自兩項關鍵技術的結合：<strong>Autograd</strong> 與
+<strong>XLA</strong>。</p>
+<ul>
+<li><strong>源自 Autograd 的自動微分能力</strong>：Autograd 是廣受歡迎的
+Python/NumPy 自動微分函式庫，能直接對原生 Python 與 NumPy
+程式碼計算梯度。Google
+團隊將其核心設計理念進一步演進並擴展，打造出支援高階微分與硬體加速的
+JAX。</li>
+<li><strong>結合 XLA 編譯器實現極致加速</strong>：XLA（Accelerated
+Linear
+Algebra）是一個專為線性代數與張量運算設計的領域特定編譯器，能將一連串數值運算融合（Operator
+Fusion）並編譯為高度最佳化的機器碼，直接部署於 CPU、GPU 與 TPU
+上高效執行。</li>
+<li><strong>類 NumPy 的無痛遷移體驗</strong>：JAX 提供與 NumPy
+高度相容的
+API（<code>jax.numpy</code>），讓熟悉科學計算的開發者能以極低的學習門檻遷移既有程式碼，同時採用純函數式編程（Functional
+Programming）風格，確保轉換過程的可預測性與高效能。</li>
+</ul>
+<h2 id="三jax-的五大核心功能特色">三、JAX 的五大核心功能特色</h2>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">核心特色</th>
+<th style="text-align: left;">技術機制</th>
+<th style="text-align: left;">帶來的實務優勢</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>自動微分（Autograd）</strong></td>
+<td style="text-align: left;">支援前向與反向模式自動微分（如
+<code>grad</code>），並可任意巢狀求取高階導數</td>
+<td style="text-align: left;">輕鬆實現反向傳播、梯度下降、Hessian
+計算與複雜最佳化演算法</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>XLA 即時編譯加速</strong></td>
+<td style="text-align: left;">透過 <code>jit</code> 將 Python
+函數編譯為最佳化機器碼並進行算子融合</td>
+<td style="text-align: left;">大幅消除 Python
+執行開銷，在大型資料集與複雜模型上釋放極致算力</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>強大的函數轉換</strong></td>
+<td style="text-align: left;">提供
+<code>jit</code>（編譯）、<code>grad</code>（微分）、<code>vmap</code>（自動向量化）、<code>pmap</code>（多裝置並行）等轉換工具</td>
+<td style="text-align: left;">用簡潔易讀的 Python
+程式碼直接獲得高效能硬體加速與批次並行能力</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>高度可組合性（Composability）</strong></td>
+<td style="text-align: left;">各類函數轉換皆基於純函數設計，可自由串聯與巢狀組合（如
+<code>jit(vmap(grad(f)))</code>）</td>
+<td style="text-align: left;">讓研究人員能快速建構並實驗極為複雜的計算圖與客製化訓練邏輯</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>原生支援 GPU 與 TPU</strong></td>
+<td style="text-align: left;">透過統一的 XLA 後端無縫對接多卡 GPU 與
+Google TPU 叢集</td>
+<td style="text-align: left;">無需重寫演算法邏輯，即可將運算從本機輕鬆擴展至大規模加速器叢集</td>
+</tr>
+</tbody>
+</table>
+<h2 id="四總結">四、總結</h2>
+<p>JAX 透過「NumPy 介面 + 自動微分 + XLA 編譯 +
+可組合函數轉換」的優雅設計，成功彌合了靈活科學計算與高效能深度學習之間的鴻溝。無論是前沿機器學習演算法研究、大型神經網路訓練，或是需要高階微分與加速運算的數值模擬，JAX
+都提供了極具彈性且高效能的現代化解決方案。</p>
 
     </div>
 
@@ -350,18 +406,26 @@ Python 代碼，同時獲得高效能。</p></li>
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Deep-Learning/" rel="tag"># Deep Learning</a>
+              <a href="/tags/Python/" rel="tag"># Python</a>
+              <a href="/tags/JAX/" rel="tag"># JAX</a>
+              <a href="/tags/XLA/" rel="tag"># XLA</a>
+              <a href="/tags/Autograd/" rel="tag"># Autograd</a>
+              <a href="/tags/Numerical-Computing/" rel="tag"># Numerical Computing</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2023/05/04/2023/May/Network-Architecture-Search-NAS/" rel="prev" title="Network Architecture Search (NAS)">
-                  <i class="fa fa-angle-left"></i> Network Architecture Search (NAS)
+                <a href="/2023/05/04/2023/May/Network-Architecture-Search-NAS/" rel="prev" title="神經網路架構搜尋（Network Architecture Search, NAS）原理、分類與應用">
+                  <i class="fa fa-angle-left"></i> 神經網路架構搜尋（Network Architecture Search, NAS）原理、分類與應用
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2023/05/04/2023/May/Component-Oriented-Programming/" rel="next" title="Component-Oriented Programming">
-                  Component-Oriented Programming <i class="fa fa-angle-right"></i>
+                <a href="/2023/05/04/2023/May/Component-Oriented-Programming/" rel="next" title="元件導向程式設計（Component-Oriented Programming, COP）核心概念與應用">
+                  元件導向程式設計（Component-Oriented Programming, COP）核心概念與應用 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -393,13 +457,13 @@ Python 代碼，同時獲得高效能。</p></li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

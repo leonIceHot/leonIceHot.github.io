@@ -21,26 +21,31 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="簡介 We focus on automatic segmentation of multiple anatomical structures in (whole body) CT images. Many segmentation algorithms exist for this task. However, in most cases they suffer from 3 proble">
+    <meta name="description" content="在臨床放射診斷、術前規劃與放射治療劑量計算中，精確分割電腦斷層掃描（Computed Tomography, CT）影像中的器官、骨骼與血管是極為關鍵的前置步驟。然而，人工逐層標註全身 CT 影像不僅耗時費力，過去多數自動分割演算法也難以直接應用於真實的臨床流程。TotalSegmentator 針對全身 CT 影像的多重解剖結構自動分割需求，發布了涵蓋上百種解剖結構的高品質公開資料集">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Computed Tomography Imaging">
+<meta property="og:title" content="電腦斷層影像（CT Imaging）全身多器官自動分割：TotalSegmentator 簡介與資源整理">
 <meta property="og:url" content="https://leonicehot.github.io/2023/10/12/2023/October/Computed%20Tomography%20Imaging/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="簡介 We focus on automatic segmentation of multiple anatomical structures in (whole body) CT images. Many segmentation algorithms exist for this task. However, in most cases they suffer from 3 proble">
+<meta property="og:description" content="在臨床放射診斷、術前規劃與放射治療劑量計算中，精確分割電腦斷層掃描（Computed Tomography, CT）影像中的器官、骨骼與血管是極為關鍵的前置步驟。然而，人工逐層標註全身 CT 影像不僅耗時費力，過去多數自動分割演算法也難以直接應用於真實的臨床流程。TotalSegmentator 針對全身 CT 影像的多重解剖結構自動分割需求，發布了涵蓋上百種解剖結構的高品質公開資料集">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2023-10-12T02:16:35.000Z">
-<meta property="article:modified_time" content="2025-08-09T12:01:36.619Z">
+<meta property="article:modified_time" content="2026-12-14T04:43:39.301Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="Computer Vision">
+<meta property="article:tag" content="Medical Imaging">
+<meta property="article:tag" content="Image Segmentation">
+<meta property="article:tag" content="Computed Tomography">
+<meta property="article:tag" content="TotalSegmentator">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2023/10/12/2023/October/Computed%20Tomography%20Imaging/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/10/12/2023/October/Computed%20Tomography%20Imaging/","path":"2023/10/12/2023/October/Computed Tomography Imaging/","title":"Computed Tomography Imaging"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/10/12/2023/October/Computed%20Tomography%20Imaging/","path":"2023/10/12/2023/October/Computed Tomography Imaging/","title":"電腦斷層影像（CT Imaging）全身多器官自動分割：TotalSegmentator 簡介與資源整理"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Computed Tomography Imaging | 利醬の休憩房</title>
+<title>電腦斷層影像（CT Imaging）全身多器官自動分割：TotalSegmentator 簡介與資源整理 | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -146,7 +151,9 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%B0%A1%E4%BB%8B"><span class="nav-number">1.</span> <span class="nav-text">簡介</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#dataset"><span class="nav-number">2.</span> <span class="nav-text">Dataset</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#reference"><span class="nav-number">3.</span> <span class="nav-text">Reference:</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E5%82%B3%E7%B5%B1-ct-%E5%BD%B1%E5%83%8F%E8%87%AA%E5%8B%95%E5%88%86%E5%89%B2%E6%BC%94%E7%AE%97%E6%B3%95%E7%9A%84%E4%B8%89%E5%A4%A7%E7%93%B6%E9%A0%B8"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：傳統
+CT 影像自動分割演算法的三大瓶頸</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8Ctotalsegmentator-%E6%A0%B8%E5%BF%83%E7%89%B9%E8%89%B2%E8%88%87%E8%A7%A3%E5%89%96%E7%B5%90%E6%A7%8B%E6%B6%B5%E8%93%8B%E7%AF%84%E5%9C%8D"><span class="nav-number">2.</span> <span class="nav-text">二、TotalSegmentator
+核心特色與解剖結構涵蓋範圍</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E5%85%AC%E9%96%8B%E8%B3%87%E6%96%99%E9%9B%86%E8%B3%87%E6%BA%90"><span class="nav-number">3.</span> <span class="nav-text">三、公開資料集資源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E5%8F%83%E8%80%83%E8%B3%87%E6%96%99%E8%88%87%E9%96%8B%E6%BA%90%E5%B0%88%E6%A1%88"><span class="nav-number">4.</span> <span class="nav-text">四、參考資料與開源專案</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -159,7 +166,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -170,7 +177,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -227,12 +234,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Computed Tomography Imaging | 利醬の休憩房">
+      <meta itemprop="name" content="電腦斷層影像（CT Imaging）全身多器官自動分割：TotalSegmentator 簡介與資源整理 | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Computed Tomography Imaging
+          電腦斷層影像（CT Imaging）全身多器官自動分割：TotalSegmentator 簡介與資源整理
         </h1>
 
         <div class="post-meta-container">
@@ -250,7 +257,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2025-08-09 20:01:36" itemprop="dateModified" datetime="2025-08-09T20:01:36+08:00">2025-08-09</time>
+      <time title="修改時間：2026-12-14 12:43:39" itemprop="dateModified" datetime="2026-12-14T12:43:39+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -281,14 +288,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>1.3k</span>
+      <span>1.6k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>2 分鐘</span>
+      <span>3 分鐘</span>
     </span>
 </div>
 
@@ -298,35 +305,92 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><h1 id="簡介">簡介</h1>
-<p>We focus on automatic segmentation of multiple anatomical structures
-in (whole body) CT images. Many segmentation algorithms exist for this
-task. However, in most cases they suffer from 3 problems: 1. They are
-difficult to use (the code and data is not publicly available or
-difficult to use). 2. They do not generalize (often the training dataset
-was curated to only contain very clean images which do not reflect the
-image distribution found during clinical routine) 1. The algorithm can
-only segment one anatomical structure. For more structures several
-algorithms have to be used which increases the effort required to set up
-the system.</p>
-<p>In this work we publish a new dataset and segmentation toolkit which
-solves all three of these problems: In 1204 CT images we segmented 104
-anatomical structures (27 organs, 59 bones, 10 muscles, 8 vessels)</p>
+    <div class="post-body" itemprop="articleBody"><p>在臨床放射診斷、術前規劃與放射治療劑量計算中，精確分割電腦斷層掃描（Computed
+Tomography,
+CT）影像中的器官、骨骼與血管是極為關鍵的前置步驟。然而，人工逐層標註全身
+CT
+影像不僅耗時費力，過去多數自動分割演算法也難以直接應用於真實的臨床流程。<strong>TotalSegmentator</strong>
+針對全身 CT
+影像的多重解剖結構自動分割需求，發布了涵蓋上百種解剖結構的高品質公開資料集與開箱即用的開源工具套件，大幅降低了醫療影像分割的落地門檻。</p>
 <span id="more"></span>
-<h1 id="dataset">Dataset</h1>
-<p>Dataset with segmentations of 117 important anatomical structures in
-1228 CT images https://zenodo.org/record/8367088</p>
-<h1 id="reference">Reference:</h1>
+<h2 id="一痛點分析傳統-ct-影像自動分割演算法的三大瓶頸">一、痛點分析：傳統
+CT 影像自動分割演算法的三大瓶頸</h2>
+<p>雖然針對 CT
+影像的自動分割演算法層出不窮，但在實際導入臨床與研究流程時，過去的方法普遍面臨以下三大痛點：</p>
 <ol type="1">
-<li><p>TotalSegmentator: Robust Segmentation of 104 Anatomic Structures
-in CT Images
-http://aixpaper.com/view/totalsegmentator_robust_segmentation_of_104_anatomical_structures_in_ct_images</p></li>
-<li><p>TotalSegmentator
-https://github.com/wasserth/TotalSegmentator/tree/master</p></li>
-<li><p>SlicerTotalSegmentator
-https://github.com/lassoan/SlicerTotalSegmentator</p></li>
-<li><p>Edge Inference Optimization of CT Lung Lobe Segmentation for Edge
-Inference https://dl.acm.org/doi/10.1145/3594806.3594855</p></li>
+<li><strong>難以取得與使用（Difficult to
+Use）</strong>：許多研究的程式碼與訓練資料集並未公開，或相依環境與操作流程過於繁瑣，導致外部團隊難以重現與部署。</li>
+<li><strong>泛化能力不足（Poor
+Generalization）</strong>：傳統模型的訓練資料集往往經過過度篩選，僅包含極為乾淨、條件一致的影像，無法反映真實臨床常規檢查中多變的影像品質、掃描儀器與病變分佈。</li>
+<li><strong>單一結構的系統碎片化（Single-Structure
+Limitation）</strong>：多數既有演算法一次僅能分割單一解剖結構；若臨床任務需要同時分割多個器官與骨骼，就必須串接多套不同模型，大幅增加系統建置與維運的複雜度。</li>
+</ol>
+<h2 id="二totalsegmentator-核心特色與解剖結構涵蓋範圍">二、TotalSegmentator
+核心特色與解剖結構涵蓋範圍</h2>
+<p>為了同步解決上述三大難題，TotalSegmentator
+團隊建置了一套具高度穩健性（Robust）的公開資料集與多器官自動分割工具套件。</p>
+<p>在初始研究版本中，團隊於 <strong>1,204 張 CT 影像</strong>
+上完成了高達 <strong>104 種解剖結構</strong>
+的精細分割標註，涵蓋四大類別：</p>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">解剖結構類別</th>
+<th style="text-align: left;">標註數量</th>
+<th style="text-align: left;">應用價值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>器官（Organs）</strong></td>
+<td style="text-align: left;">27 個</td>
+<td style="text-align: left;">支援內臟體積量測、病灶定位與器官劑量評估</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>骨骼（Bones）</strong></td>
+<td style="text-align: left;">59 塊</td>
+<td style="text-align: left;">協助骨科術前規劃、脊椎定位與骨質分析</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>肌肉（Muscles）</strong></td>
+<td style="text-align: left;">10 塊</td>
+<td style="text-align: left;">支援肌少症評估與身體組成分析</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>血管（Vessels）</strong></td>
+<td style="text-align: left;">8 條</td>
+<td style="text-align: left;">協助血管路徑追蹤與手術風險評估</td>
+</tr>
+</tbody>
+</table>
+<p>透過單一整合式模型即可一次完成全身多結構分割，不僅大幅減少多模型串接的開發成本，也因訓練資料取自多元臨床常規掃描而具備優異的泛化表現。此外，針對資源受限的臨床終端設備，學界亦進一步探討如肺葉分割模型在邊緣運算（Edge
+Inference）環境下的推論最佳化策略。</p>
+<h2 id="三公開資料集資源">三、公開資料集資源</h2>
+<p>隨著專案持續迭代更新，官方已於 Zenodo
+釋出更完整的公開分割資料集版本：</p>
+<ul>
+<li><strong>資料集規模</strong>：包含 <strong>1,228 張 CT
+影像</strong>，涵蓋 <strong>117 種重要解剖結構</strong>
+的完整分割標註。</li>
+<li><strong>下載連結</strong>：<a target="_blank" rel="noopener" href="https://zenodo.org/record/8367088">https://zenodo.org/record/8367088</a></li>
+</ul>
+<h2 id="四參考資料與開源專案">四、參考資料與開源專案</h2>
+<ol type="1">
+<li><strong>論文導讀 — TotalSegmentator: Robust Segmentation of 104
+Anatomic Structures in CT Images</strong><br>
+<a target="_blank" rel="noopener" href="http://aixpaper.com/view/totalsegmentator_robust_segmentation_of_104_anatomical_structures_in_ct_images">http://aixpaper.com/view/totalsegmentator_robust_segmentation_of_104_anatomical_structures_in_ct_images</a></li>
+<li><strong>TotalSegmentator 官方開源專案</strong><br>
+<a target="_blank" rel="noopener" href="https://github.com/wasserth/TotalSegmentator/tree/master">https://github.com/wasserth/TotalSegmentator/tree/master</a></li>
+<li><strong>3D Slicer 外掛整合 — SlicerTotalSegmentator</strong><br>
+<a target="_blank" rel="noopener" href="https://github.com/lassoan/SlicerTotalSegmentator">https://github.com/lassoan/SlicerTotalSegmentator</a></li>
+<li><strong>邊緣推論最佳化 — Optimization of CT Lung Lobe Segmentation
+for Edge Inference</strong><br>
+<a target="_blank" rel="noopener" href="https://dl.acm.org/doi/10.1145/3594806.3594855">https://dl.acm.org/doi/10.1145/3594806.3594855</a></li>
 </ol>
 
     </div>
@@ -336,18 +400,25 @@ Inference https://dl.acm.org/doi/10.1145/3594806.3594855</p></li>
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Computer-Vision/" rel="tag"># Computer Vision</a>
+              <a href="/tags/Medical-Imaging/" rel="tag"># Medical Imaging</a>
+              <a href="/tags/Image-Segmentation/" rel="tag"># Image Segmentation</a>
+              <a href="/tags/Computed-Tomography/" rel="tag"># Computed Tomography</a>
+              <a href="/tags/TotalSegmentator/" rel="tag"># TotalSegmentator</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2023/08/31/2023/August/Sparsity-Learning/" rel="prev" title="Sparsity Learning">
-                  <i class="fa fa-angle-left"></i> Sparsity Learning
+                <a href="/2023/08/31/2023/August/Sparsity-Learning/" rel="prev" title="稀疏學習（Sparsity Learning）與關鍵二階矩陣工具：Fisher、Jacobian 與 Hessian">
+                  <i class="fa fa-angle-left"></i> 稀疏學習（Sparsity Learning）與關鍵二階矩陣工具：Fisher、Jacobian 與 Hessian
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2023/11/20/2023/November/Backdoor-Watermarking/" rel="next" title="Backdoor Watermarking">
-                  Backdoor Watermarking <i class="fa fa-angle-right"></i>
+                <a href="/2023/11/20/2023/November/Backdoor-Watermarking/" rel="next" title="後門數位浮水印（Backdoor Watermarking）：AI 資料集與模型版權保護機制解析">
+                  後門數位浮水印（Backdoor Watermarking）：AI 資料集與模型版權保護機制解析 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -379,13 +450,13 @@ Inference https://dl.acm.org/doi/10.1145/3594806.3594855</p></li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

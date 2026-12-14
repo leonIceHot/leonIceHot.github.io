@@ -21,26 +21,32 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="簡介 ERP代表企業資源規劃，是一個全面集成和管理企業所有業務流程和資源的軟件系統。 ERP系統通常由多個模塊組成，包括財務、購買、銷售、庫存、生產、人力資源和客戶關係管理等。 ERP系統可以幫助企業自動化許多業務流程，從而提高效率、降低成本並改善生產力。 ERP系統還可以讓企業更好地管理供應鏈、生產進度和銷售情況，從而更好地預測市場需求和優化企業運營。 不同的ERP系統有不同的特點和功">
+    <meta name="description" content="ERP（Enterprise Resource Planning，企業資源規劃）是一套整合企業財務、採購、銷售、庫存、生產、人資與客戶關係管理等核心流程的軟體系統。透過導入 ERP，企業能將繁瑣的日常作業自動化，進一步提升營運效率並即時掌握供應鏈與產銷狀況。本篇記錄以開源專案 Himool-ERP（僅供學術交流使用）為基礎，從零建置前前後端開發環境、使用 Docker 部署 MySQL 8">
 <meta property="og:type" content="article">
-<meta property="og:title" content="ERP 微型系統建置">
+<meta property="og:title" content="ERP 微型系統建置實戰（Django + Vue + MySQL + Docker）">
 <meta property="og:url" content="https://leonicehot.github.io/2023/04/19/2023/April/ERP-%E5%BE%AE%E5%9E%8B%E7%B3%BB%E7%B5%B1%E5%BB%BA%E7%BD%AE/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="簡介 ERP代表企業資源規劃，是一個全面集成和管理企業所有業務流程和資源的軟件系統。 ERP系統通常由多個模塊組成，包括財務、購買、銷售、庫存、生產、人力資源和客戶關係管理等。 ERP系統可以幫助企業自動化許多業務流程，從而提高效率、降低成本並改善生產力。 ERP系統還可以讓企業更好地管理供應鏈、生產進度和銷售情況，從而更好地預測市場需求和優化企業運營。 不同的ERP系統有不同的特點和功">
+<meta property="og:description" content="ERP（Enterprise Resource Planning，企業資源規劃）是一套整合企業財務、採購、銷售、庫存、生產、人資與客戶關係管理等核心流程的軟體系統。透過導入 ERP，企業能將繁瑣的日常作業自動化，進一步提升營運效率並即時掌握供應鏈與產銷狀況。本篇記錄以開源專案 Himool-ERP（僅供學術交流使用）為基礎，從零建置前前後端開發環境、使用 Docker 部署 MySQL 8">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2023-04-19T02:02:42.000Z">
-<meta property="article:modified_time" content="2024-12-11T15:04:39.998Z">
+<meta property="article:modified_time" content="2026-12-14T04:46:39.154Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="Docker">
+<meta property="article:tag" content="MySQL">
+<meta property="article:tag" content="ERP">
+<meta property="article:tag" content="Django">
+<meta property="article:tag" content="Django REST framework">
+<meta property="article:tag" content="Vue">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2023/04/19/2023/April/ERP-%E5%BE%AE%E5%9E%8B%E7%B3%BB%E7%B5%B1%E5%BB%BA%E7%BD%AE/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/04/19/2023/April/ERP-%E5%BE%AE%E5%9E%8B%E7%B3%BB%E7%B5%B1%E5%BB%BA%E7%BD%AE/","path":"2023/04/19/2023/April/ERP-微型系統建置/","title":"ERP 微型系統建置"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/04/19/2023/April/ERP-%E5%BE%AE%E5%9E%8B%E7%B3%BB%E7%B5%B1%E5%BB%BA%E7%BD%AE/","path":"2023/04/19/2023/April/ERP-微型系統建置/","title":"ERP 微型系統建置實戰（Django + Vue + MySQL + Docker）"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>ERP 微型系統建置 | 利醬の休憩房</title>
+<title>ERP 微型系統建置實戰（Django + Vue + MySQL + Docker） | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -146,7 +152,11 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%B0%A1%E4%BB%8B"><span class="nav-number">1.</span> <span class="nav-text">簡介</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#open-source-erp-system"><span class="nav-number">2.</span> <span class="nav-text">Open Source ERP System</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%88%9D%E6%AD%A5%E8%A6%8F%E5%8A%83"><span class="nav-number">3.</span> <span class="nav-text">初步規劃</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%92%B0%E5%A2%83%E8%A6%8F%E5%8A%83"><span class="nav-number">3.1.</span> <span class="nav-text">環境規劃</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%AE%89%E8%A3%9D%E7%92%B0%E5%A2%83"><span class="nav-number">4.</span> <span class="nav-text">安裝環境</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9F%BA%E6%9C%AC%E5%AE%89%E8%A3%9D"><span class="nav-number">4.1.</span> <span class="nav-text">基本安裝</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%89%8D%E7%AB%AF%E5%AE%89%E8%A3%9D"><span class="nav-number">4.2.</span> <span class="nav-text">前端安裝</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#yarn"><span class="nav-number">4.2.1.</span> <span class="nav-text">yarn</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#npm"><span class="nav-number">4.2.2.</span> <span class="nav-text">npm</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#mysql"><span class="nav-number">4.3.</span> <span class="nav-text">MySQL</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%B3%87%E6%96%99%E5%BA%AB%E5%AE%89%E8%A3%9D"><span class="nav-number">4.4.</span> <span class="nav-text">資料庫安裝</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%B3%87%E6%96%99%E5%BA%AB%E8%A8%AD%E5%AE%9A"><span class="nav-number">4.5.</span> <span class="nav-text">資料庫設定</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%9C%AC%E5%9C%B0%E7%AB%AF%E5%9F%B7%E8%A1%8C"><span class="nav-number">4.6.</span> <span class="nav-text">本地端執行</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#yarn-1"><span class="nav-number">4.6.1.</span> <span class="nav-text">yarn</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BC%BA%E6%9C%8D%E5%99%A8%E7%AB%AF%E5%9F%B7%E8%A1%8C"><span class="nav-number">4.7.</span> <span class="nav-text">伺服器端執行</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%8A%9F%E8%83%BD%E6%93%B4%E5%85%85"><span class="nav-number">5.</span> <span class="nav-text">功能擴充</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%89%8D%E7%AB%AF%E9%A0%81%E9%9D%A2%E6%96%B0%E5%A2%9E"><span class="nav-number">5.1.</span> <span class="nav-text">前端頁面新增</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BE%8C%E7%AB%AF%E5%BB%BA%E7%AB%8Bapi"><span class="nav-number">5.2.</span> <span class="nav-text">後端建立API</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%BE%8C%E7%BA%8C%E6%94%B9%E5%96%84"><span class="nav-number">6.</span> <span class="nav-text">後續改善</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%89%8D%E7%AB%AF"><span class="nav-number">6.1.</span> <span class="nav-text">前端</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BE%8C%E7%AB%AF"><span class="nav-number">6.2.</span> <span class="nav-text">後端</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%B3%87%E6%96%99%E5%BA%AB"><span class="nav-number">6.3.</span> <span class="nav-text">資料庫</span></a></li></ol></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E9%96%8B%E6%BA%90-erp-%E7%B3%BB%E7%B5%B1%E8%90%BD%E5%9C%B0%E8%88%87%E4%BA%8C%E6%AC%A1%E9%96%8B%E7%99%BC%E7%9A%84%E6%8C%91%E6%88%B0"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：開源
+ERP 系統落地與二次開發的挑戰</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E5%B0%88%E6%A1%88%E8%B3%87%E8%A8%8A%E8%88%87%E9%96%8B%E7%99%BC%E7%92%B0%E5%A2%83%E8%A6%8F%E5%8A%83"><span class="nav-number">2.</span> <span class="nav-text">二、專案資訊與開發環境規劃</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E7%92%B0%E5%A2%83%E5%BB%BA%E7%BD%AE%E8%88%87%E8%B3%87%E6%96%99%E5%BA%AB%E9%83%A8%E7%BD%B2"><span class="nav-number">3.</span> <span class="nav-text">三、環境建置與資料庫部署</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%BE%8C%E7%AB%AF%E8%88%87%E5%89%8D%E7%AB%AF%E7%9B%B8%E4%BE%9D%E5%A5%97%E4%BB%B6%E5%AE%89%E8%A3%9D"><span class="nav-number">3.1.</span> <span class="nav-text">1. 後端與前端相依套件安裝</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8-docker-%E5%AE%89%E8%A3%9D%E8%88%87%E8%A8%AD%E5%AE%9A-mysql-8.0"><span class="nav-number">3.2.</span> <span class="nav-text">2. 使用 Docker 安裝與設定
+MySQL 8.0</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#django-%E8%B3%87%E6%96%99%E5%BA%AB%E9%80%A3%E7%B7%9A%E7%B7%A8%E7%A2%BC%E8%88%87%E9%81%B7%E7%A7%BB%E8%A8%AD%E5%AE%9A"><span class="nav-number">3.3.</span> <span class="nav-text">3. Django
+資料庫連線、編碼與遷移設定</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E5%8A%9F%E8%83%BD%E6%93%B4%E5%85%85%E5%AF%A6%E4%BD%9C%E6%8C%87%E5%8D%97"><span class="nav-number">4.</span> <span class="nav-text">四、功能擴充實作指南</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%89%8D%E7%AB%AF%E9%A0%81%E9%9D%A2%E8%B7%AF%E7%94%B1%E8%88%87%E6%AC%8A%E9%99%90%E6%96%B0%E5%A2%9E%E6%B5%81%E7%A8%8B"><span class="nav-number">4.1.</span> <span class="nav-text">1. 前端頁面、路由與權限新增流程</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%BE%8C%E7%AB%AF%E5%BB%BA%E7%AB%8B-django-app-%E8%88%87-drf-api"><span class="nav-number">4.2.</span> <span class="nav-text">2. 後端建立 Django App 與 DRF
+API</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E5%BE%8C%E7%BA%8C%E5%8D%87%E7%B4%9A%E8%88%87%E6%94%B9%E5%96%84%E8%A6%8F%E5%8A%83"><span class="nav-number">5.</span> <span class="nav-text">五、後續升級與改善規劃</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -159,7 +169,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -170,7 +180,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -227,12 +237,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="ERP 微型系統建置 | 利醬の休憩房">
+      <meta itemprop="name" content="ERP 微型系統建置實戰（Django + Vue + MySQL + Docker） | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          ERP 微型系統建置
+          ERP 微型系統建置實戰（Django + Vue + MySQL + Docker）
         </h1>
 
         <div class="post-meta-container">
@@ -250,7 +260,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2024-12-11 23:04:39" itemprop="dateModified" datetime="2024-12-11T23:04:39+08:00">2024-12-11</time>
+      <time title="修改時間：2026-12-14 12:46:39" itemprop="dateModified" datetime="2026-12-14T12:46:39+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -281,14 +291,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>3.4k</span>
+      <span>3k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>6 分鐘</span>
+      <span>5 分鐘</span>
     </span>
 </div>
 
@@ -298,265 +308,277 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><h1 id="簡介">簡介</h1>
-<p>ERP代表企業資源規劃，是一個全面集成和管理企業所有業務流程和資源的軟件系統。
-ERP系統通常由多個模塊組成，包括財務、購買、銷售、庫存、生產、人力資源和客戶關係管理等。</p>
-<p>ERP系統可以幫助企業自動化許多業務流程，從而提高效率、降低成本並改善生產力。
-ERP系統還可以讓企業更好地管理供應鏈、生產進度和銷售情況，從而更好地預測市場需求和優化企業運營。</p>
-<p>不同的ERP系統有不同的特點和功能，企業可以根據自身的需求和預算選擇適合的ERP系統。
-然而，實施ERP系統是一個複雜的過程，需要企業精心計劃和管理，以確保系統能夠順利運作並產生預期的效益。
-<span id="more"></span></p>
-<h1 id="open-source-erp-system">Open Source ERP System</h1>
-<p>https://github.com/himool/Himool-ERP 本專案僅供學術交流使用</p>
-<h1 id="初步規劃">初步規劃</h1>
-<h2 id="環境規劃">環境規劃</h2>
-<ul>
-<li>IDE
-<ul>
-<li>PyCharm Professional</li>
-<li>Navicat Premium 16</li>
-<li>Docker</li>
-</ul></li>
-<li>前端
-<ul>
-<li>Vue 2.6</li>
-<li>元件: Ant Design Vue 1.x</li>
-</ul></li>
-<li>後端
-<ul>
-<li>Python 3.9</li>
-<li>Django 3.2</li>
-<li>Django REST framework 3.12.4</li>
-</ul></li>
-<li>資料庫
-<ul>
-<li>MySQL 8.0</li>
-</ul></li>
-</ul>
-<h1 id="安裝環境">安裝環境</h1>
-<h2 id="基本安裝">基本安裝</h2>
-<p>pip install -r requirements.txt</p>
-<h2 id="前端安裝">前端安裝</h2>
-<h3 id="yarn">yarn</h3>
-<p>cd frontend yarn config set ignore-engines true yarn add <span class="citation" data-cites="vue/cli-service">@vue/cli-service</span>
-package.json <figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">&quot;devDependencies&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">    <span class="attr">&quot;@vue/cli-plugin-babel&quot;</span><span class="punctuation">:</span> <span class="string">&quot;^5.0.8&quot;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;@vue/cli-plugin-eslint&quot;</span><span class="punctuation">:</span> <span class="string">&quot;~4.5.0&quot;</span></span><br><span class="line">  <span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure> yarn add <span class="citation" data-cites="vue/cli-plugin-babel">@vue/cli-plugin-babel</span> yarn
-install</p>
-<h3 id="npm">npm</h3>
-<p>cd frontend npm i <span class="citation" data-cites="vue/cli-service">@vue/cli-service</span> npm i <span class="citation" data-cites="vue/cli-plugin-babel">@vue/cli-plugin-babel</span></p>
-<h2 id="mysql">MySQL</h2>
-<h2 id="資料庫安裝">資料庫安裝</h2>
+    <div class="post-body" itemprop="articleBody"><p>ERP（Enterprise Resource
+Planning，企業資源規劃）是一套整合企業財務、採購、銷售、庫存、生產、人資與客戶關係管理等核心流程的軟體系統。透過導入
+ERP，企業能將繁瑣的日常作業自動化，進一步提升營運效率並即時掌握供應鏈與產銷狀況。本篇記錄以開源專案
+<strong>Himool-ERP</strong>（僅供學術交流使用）為基礎，從零建置前前後端開發環境、使用
+Docker 部署 MySQL 8.0，到擴充 Vue 前端頁面與 Django REST framework 後端
+API 的完整實作流程。</p>
+<span id="more"></span>
+<h2 id="一痛點分析開源-erp-系統落地與二次開發的挑戰">一、痛點分析：開源
+ERP 系統落地與二次開發的挑戰</h2>
+<p>在嘗試將開源 ERP 系統（如 <a target="_blank" rel="noopener" href="https://github.com/himool/Himool-ERP">Himool-ERP</a>）部署至本機並進行客製化功能擴充時，常會面臨以下實務痛點：</p>
 <ol type="1">
-<li><p>Docker 下載 MySQL image <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker pull mysql</span><br></pre></td></tr></table></figure>
-https://hub.docker.com/_/mysql</p></li>
-<li><p>Docker 啟動容器 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker run --name sql2 -p 3306:3306 -e MYSQL_ROOT_PASSWORD=Dev127336 -d mysql:8  </span><br></pre></td></tr></table></figure> run : docker 建立 container
-並且執行的指令 –name : 指定容器為 sql2 -p 3306:3306 : 將容器的 3306
-端口映射到主機的 3306 端口。 -e MYSQL_ROOT_PASSWORD=Dev127336 : 初始化
-root 用戶的密碼為 Dev127336。 -d mysql:8 : 背景執行 MySQL 映像</p></li>
-<li><p>登入mysql <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">mysql -u root -p</span><br></pre></td></tr></table></figure></p></li>
-<li><p>修改密碼 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ALTER USER &#x27;root&#x27;@&#x27;localhost&#x27; IDENTIFIED BY &#x27;Dev127336&#x27;;</span><br></pre></td></tr></table></figure></p></li>
-<li><p>添加遠端登入 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">CREATE USER &#x27;DevAuth&#x27;@&#x27;%&#x27; IDENTIFIED WITH mysql_native_password BY &#x27;Dev127336&#x27;;</span><br><span class="line">GRANT ALL PRIVILEGES ON *.* TO &#x27;DevAuth&#x27;@&#x27;%&#x27;;</span><br></pre></td></tr></table></figure></p></li>
+<li><strong>多技術棧環境與版本相容性問題</strong>：專案橫跨 Vue
+2.6（Node.js / Yarn）、Django 3.2（Python 3.9）與 MySQL 8.0，若未處理好
+<code>ignore-engines</code>
+或套件相依版本，前端編譯與後端遷移極易報錯。</li>
+<li><strong>MySQL 8.0 驗證協定與字元集設定</strong>：使用 Docker 啟動
+MySQL 8 時，常遇到 <code>OperationalError: 1045 Access denied</code>
+或遠端登入權限問題，且需明確設定 <code>utf8mb4</code>
+編碼以避免中文亂碼。</li>
+<li><strong>前後端權限與路由連動繁瑣</strong>：在 ERP
+系統中新增一個功能模組，不僅要建立 Vue
+頁面與元件，還需同步更新選單（<code>menus.js</code>）、路由（<code>router</code>）、前端權限表與後端權限初始化腳本。</li>
+<li><strong>Django REST framework 專案結構分層較深</strong>：相較於標準
+Django App，實務專案通常會額外拆分
+<code>filters.py</code>、<code>permissions.py</code>、<code>schemas.py</code>、<code>serializers.py</code>
+與 <code>urls.py</code>，初學者需花時間釐清各檔案職責。</li>
 </ol>
-<p>https://ithelp.ithome.com.tw/articles/10272193</p>
+<h2 id="二專案資訊與開發環境規劃">二、專案資訊與開發環境規劃</h2>
 <ul>
-<li>Error Python MySQL OperationalError: 1045, “Access denied for user
-root@‘localhost’
-https://stackoverflow.com/questions/17425523/python-mysql-operationalerror-1045-access-denied-for-user-rootlocalhost</li>
+<li><strong>參考開源專案</strong>：<a target="_blank" rel="noopener" href="https://github.com/himool/Himool-ERP">Himool-ERP
+(GitHub)</a>（本專案僅供學術交流使用）</li>
 </ul>
-<h2 id="資料庫設定">資料庫設定</h2>
+<table>
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">類別</th>
+<th style="text-align: left;">採用工具 / 版本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>開發工具（IDE /
+工具）</strong></td>
+<td style="text-align: left;">PyCharm Professional、Navicat Premium
+16、Docker</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>前端（Frontend）</strong></td>
+<td style="text-align: left;">Vue 2.6、Ant Design Vue 1.x</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>後端（Backend）</strong></td>
+<td style="text-align: left;">Python 3.9、Django 3.2、Django REST
+framework 3.12.4</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>資料庫（Database）</strong></td>
+<td style="text-align: left;">MySQL 8.0</td>
+</tr>
+</tbody>
+</table>
+<h2 id="三環境建置與資料庫部署">三、環境建置與資料庫部署</h2>
+<h3 id="後端與前端相依套件安裝">1. 後端與前端相依套件安裝</h3>
+<p>先安裝 Python 後端相依套件：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pip install -r requirements.txt</span><br></pre></td></tr></table></figure>
+<p>接著進入 <code>frontend</code> 目錄安裝前端套件（可擇一使用 Yarn 或
+npm）：</p>
+<ul>
+<li><strong>使用 Yarn</strong></li>
+</ul>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> frontend</span><br><span class="line">yarn config <span class="built_in">set</span> ignore-engines <span class="literal">true</span></span><br><span class="line">yarn add @vue/cli-service</span><br><span class="line">yarn add @vue/cli-plugin-babel</span><br><span class="line">yarn install</span><br></pre></td></tr></table></figure>
+<p>確認 <code>package.json</code> 中的 <code>devDependencies</code>
+設定：</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">&quot;devDependencies&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">    <span class="attr">&quot;@vue/cli-plugin-babel&quot;</span><span class="punctuation">:</span> <span class="string">&quot;^5.0.8&quot;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;@vue/cli-plugin-eslint&quot;</span><span class="punctuation">:</span> <span class="string">&quot;~4.5.0&quot;</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+<ul>
+<li><strong>使用 npm</strong></li>
+</ul>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> frontend</span><br><span class="line">npm i @vue/cli-service</span><br><span class="line">npm i @vue/cli-plugin-babel</span><br></pre></td></tr></table></figure>
+<h3 id="使用-docker-安裝與設定-mysql-8.0">2. 使用 Docker 安裝與設定
+MySQL 8.0</h3>
 <ol type="1">
-<li><p>資料庫連結 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">DATABASES = &#123;</span><br><span class="line">    <span class="comment"># 方法一</span></span><br><span class="line">    <span class="string">&#x27;default&#x27;</span>: &#123;</span><br><span class="line">        <span class="string">&#x27;ENGINE&#x27;</span>: <span class="string">&#x27;django.db.backends.mysql&#x27;</span>,   <span class="comment"># 資料庫引擎</span></span><br><span class="line">        <span class="string">&#x27;NAME&#x27;</span>: <span class="string">&#x27;erp_db&#x27;</span>,                       <span class="comment"># 資料庫名稱</span></span><br><span class="line">        <span class="string">&#x27;USER&#x27;</span>: <span class="string">&#x27;admin&#x27;</span>,                        <span class="comment"># 資料庫登錄用戶名</span></span><br><span class="line">        <span class="string">&#x27;PASSWORD&#x27;</span>: <span class="string">&#x27;admin&#x27;</span>,                    <span class="comment"># 密碼</span></span><br><span class="line">        <span class="string">&#x27;HOST&#x27;</span>: <span class="string">&#x27;127.0.0.1&#x27;</span>,                    <span class="comment"># 資料庫主機IP，如保持預設，則為127.0.0.1</span></span><br><span class="line">        <span class="string">&#x27;PORT&#x27;</span>: <span class="number">3306</span>,                           <span class="comment"># 資料庫埠號，如保持默認，則為3306</span></span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p></li>
-<li><p>資料庫字串設定為urf8mb4 tools/create_configs <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># Database</span></span><br><span class="line"><span class="comment"># https://docs.djangoproject.com/en/3.2/ref/settings/#databases</span></span><br><span class="line"></span><br><span class="line">BASE_DIR = Path(__file__).resolve().parent.parent</span><br><span class="line">DATABASES = &#123;&#123;</span><br><span class="line">    <span class="string">&#x27;default&#x27;</span>: &#123;&#123;</span><br><span class="line">        <span class="string">&#x27;ENGINE&#x27;</span>: <span class="string">&#x27;django.db.backends.mysql&#x27;</span>,</span><br><span class="line">        <span class="string">&#x27;HOST&#x27;</span>: <span class="string">&#x27;&#123;host&#125;&#x27;</span>,</span><br><span class="line">        <span class="string">&#x27;PORT&#x27;</span>: <span class="string">&#x27;3306&#x27;</span>,</span><br><span class="line">        <span class="string">&#x27;USER&#x27;</span>: <span class="string">&#x27;&#123;user&#125;&#x27;</span>,</span><br><span class="line">        <span class="string">&#x27;PASSWORD&#x27;</span>: <span class="string">&#x27;&#123;passowrd&#125;&#x27;</span>,</span><br><span class="line">        <span class="string">&#x27;NAME&#x27;</span>: <span class="string">&#x27;&#123;database_name&#125;&#x27;</span>,</span><br><span class="line">        <span class="string">&#x27;OPTIONS&#x27;</span>: &#123;&#123;<span class="string">&#x27;charset&#x27;</span>: <span class="string">&#x27;utf8mb4&#x27;</span>&#125;&#125;,</span><br><span class="line">    &#125;&#125;</span><br><span class="line">&#125;&#125;</span><br></pre></td></tr></table></figure>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">set global character_set_server=utf8mb4;</span><br><span class="line">set global character_set_database=utf8mb4;</span><br><span class="line">set global character_set_client=utf8mb4;</span><br><span class="line">set global character_set_connection=utf8mb4;</span><br></pre></td></tr></table></figure></p></li>
-<li><p>建立資料庫 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">CREATE DATABASE erp_db;</span><br></pre></td></tr></table></figure></p></li>
-<li><p>轉移資料庫</p></li>
+<li><strong>下載 MySQL 官方映像檔</strong>（<a target="_blank" rel="noopener" href="https://hub.docker.com/_/mysql">Docker Hub - MySQL</a>）：</li>
 </ol>
-<ul>
-<li>重新製作資料遷移
-<ul>
-<li>python manage.py makemigrations</li>
-</ul></li>
-<li>應用資料遷移
-<ul>
-<li>python manage.py migrate</li>
-</ul></li>
-</ul>
-<ol start="5" type="1">
-<li>建立使用者</li>
-</ol>
-<ul>
-<li>python manage.py runscript create_user</li>
-</ul>
-<h2 id="本地端執行">本地端執行</h2>
-<h3 id="yarn-1">yarn</h3>
-<p>yarn serve ### npm npm run serve</p>
-<h2 id="伺服器端執行">伺服器端執行</h2>
-<h1 id="功能擴充">功能擴充</h1>
-<h2 id="前端頁面新增">前端頁面新增</h2>
-<ol type="1">
-<li><p>menus.js <figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  key<span class="punctuation">:</span> &#x27;<span class="number">10</span>&#x27;<span class="punctuation">,</span> name<span class="punctuation">:</span> &#x27;工程管理&#x27;<span class="punctuation">,</span> icon<span class="punctuation">:</span> &#x27;team&#x27;<span class="punctuation">,</span> submenus<span class="punctuation">:</span> <span class="punctuation">[</span></span><br><span class="line">    <span class="punctuation">&#123;</span>key<span class="punctuation">:</span> &#x27;/engineering/engineer&#x27;<span class="punctuation">,</span> name<span class="punctuation">:</span> &#x27;工程師&#x27;<span class="punctuation">&#125;</span></span><br><span class="line">  <span class="punctuation">]</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure></p></li>
-<li><p>frontend/src/views</p></li>
-</ol>
-<ul>
-<li>views -&gt; engineering/engineer/index.vue <figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br></pre></td><td class="code"><pre><span class="line">&lt;template&gt;</span><br><span class="line">  <span class="language-xml"><span class="tag">&lt;<span class="name">div</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">    <span class="tag">&lt;<span class="name">a-card</span> <span class="attr">title</span>=<span class="string">&quot;生產計畫詳情&quot;</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">      <span class="tag">&lt;<span class="name">a-button</span> <span class="attr">slot</span>=<span class="string">&quot;extra&quot;</span> <span class="attr">type</span>=<span class="string">&quot;primary&quot;</span> <span class="attr">style</span>=<span class="string">&quot;margin-right: 8px;&quot;</span> <span class="attr">ghost</span> <span class="attr">v-print</span>=<span class="string">&quot;&#x27;#printContent&#x27;&quot;</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">        <span class="tag">&lt;<span class="name">a-icon</span> <span class="attr">type</span>=<span class="string">&quot;printer&quot;</span> /&gt;</span>列印&lt;/a-button</span></span><br><span class="line"><span class="language-xml">      &gt;</span></span><br><span class="line"><span class="language-xml">      <span class="tag">&lt;<span class="name">a-button</span></span></span></span><br><span class="line"><span class="tag"><span class="language-xml">        <span class="attr">slot</span>=<span class="string">&quot;extra&quot;</span></span></span></span><br><span class="line"><span class="tag"><span class="language-xml">        <span class="attr">type</span>=<span class="string">&quot;primary&quot;</span></span></span></span><br><span class="line"><span class="tag"><span class="language-xml">        <span class="attr">ghost</span></span></span></span><br><span class="line"><span class="tag"><span class="language-xml">        @<span class="attr">click</span>=<span class="string">&quot;</span></span></span></span><br><span class="line"><span class="string"><span class="tag"><span class="language-xml">          () =&gt; &#123;</span></span></span></span><br><span class="line"><span class="string"><span class="tag"><span class="language-xml">            this.$router.go(-1);</span></span></span></span><br><span class="line"><span class="string"><span class="tag"><span class="language-xml">          &#125;</span></span></span></span><br><span class="line"><span class="string"><span class="tag"><span class="language-xml">        &quot;</span></span></span></span><br><span class="line"><span class="tag"><span class="language-xml">      &gt;</span></span></span><br><span class="line"><span class="language-xml">        <span class="tag">&lt;<span class="name">a-icon</span> <span class="attr">type</span>=<span class="string">&quot;left&quot;</span> /&gt;</span>返回&lt;/a-button</span></span><br><span class="line"><span class="language-xml">      &gt;</span></span><br><span class="line"><span class="language-xml">      <span class="tag">&lt;<span class="name">section</span> <span class="attr">id</span>=<span class="string">&quot;printContent&quot;</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">        <span class="tag">&lt;<span class="name">a-spin</span> <span class="attr">:spinning</span>=<span class="string">&quot;loading&quot;</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">          <span class="tag">&lt;<span class="name">img</span> <span class="attr">id</span>=<span class="string">&quot;barcode&quot;</span> <span class="attr">style</span>=<span class="string">&quot;float: right&quot;</span> /&gt;</span></span></span><br><span class="line"><span class="language-xml">          <span class="tag">&lt;<span class="name">a-descriptions</span> <span class="attr">bordered</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">            <span class="tag">&lt;<span class="name">a-descriptions-item</span> <span class="attr">label</span>=<span class="string">&quot;生產計畫單號&quot;</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">              &#123;&#123; item.number &#125;&#125;</span></span><br><span class="line"><span class="language-xml">            <span class="tag">&lt;/<span class="name">a-descriptions-item</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">            <span class="tag">&lt;<span class="name">a-descriptions-item</span> <span class="attr">label</span>=<span class="string">&quot;銷售單號&quot;</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">              &#123;&#123; item.sales_order_number &#125;&#125;</span></span><br><span class="line"><span class="language-xml">            <span class="tag">&lt;/<span class="name">a-descriptions-item</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">            <span class="tag">&lt;<span class="name">a-descriptions-item</span> <span class="attr">label</span>=<span class="string">&quot;狀態&quot;</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">              &#123;&#123; item.status_display &#125;&#125;</span></span><br><span class="line"><span class="language-xml">            <span class="tag">&lt;/<span class="name">a-descriptions-item</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">          <span class="tag">&lt;/<span class="name">a-descriptions</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">        <span class="tag">&lt;/<span class="name">a-spin</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">      <span class="tag">&lt;/<span class="name">section</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">    <span class="tag">&lt;/<span class="name">a-card</span>&gt;</span></span></span><br><span class="line"><span class="language-xml">  <span class="tag">&lt;/<span class="name">div</span>&gt;</span></span></span><br><span class="line"><span class="language-xml"><span class="tag">&lt;/<span class="name">template</span>&gt;</span></span></span><br><span class="line"><span class="language-xml"></span></span><br><span class="line"><span class="language-xml"><span class="tag">&lt;<span class="name">script</span>&gt;</span><span class="language-javascript"></span></span></span><br><span class="line"><span class="language-javascript"><span class="language-xml"><span class="keyword">export</span> <span class="keyword">default</span> &#123;</span></span></span><br><span class="line"><span class="language-javascript"><span class="language-xml">  <span class="title function_">data</span>(<span class="params"></span>) &#123;</span></span></span><br><span class="line"><span class="language-javascript"><span class="language-xml">    <span class="keyword">return</span> &#123;</span></span></span><br><span class="line"><span class="language-javascript"><span class="language-xml">      <span class="attr">loading</span>: <span class="literal">false</span>,</span></span></span><br><span class="line"><span class="language-javascript"><span class="language-xml">      <span class="attr">item</span>: &#123;&#125;</span></span></span><br><span class="line"><span class="language-javascript"><span class="language-xml">    &#125;;</span></span></span><br><span class="line"><span class="language-javascript"><span class="language-xml">  &#125;</span></span></span><br><span class="line"><span class="language-javascript"><span class="language-xml">&#125;;</span></span></span><br><span class="line"><span class="language-javascript"><span class="language-xml"></span><span class="tag">&lt;/<span class="name">script</span>&gt;</span></span></span><br></pre></td></tr></table></figure></li>
-</ul>
-<ol start="3" type="1">
-<li>frontend/src/components</li>
-</ol>
-<ul>
-<li>components -&gt; frontend/components/Engineering/Engineer.vue</li>
-</ul>
-<ol start="4" type="1">
-<li>frontend/src/api</li>
-</ol>
-<ul>
-<li>api -&gt; frontend/api/engineering.js</li>
-</ul>
-<ol start="5" type="1">
-<li>frontend/src/router</li>
-</ol>
-<ul>
-<li><p>router -&gt; frontend/router/index.js<br>
-<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> engineering <span class="keyword">from</span> <span class="string">&#x27;./engineering&#x27;</span></span><br></pre></td></tr></table></figure> <figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> routes = [index, user, account, manage, system, report, basicData, goods, purchasing, sale, warehouse, finance, production,engineering];</span><br></pre></td></tr></table></figure></p></li>
-<li><p>router -&gt; frontend/router/engineering.js
-<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">export</span> <span class="keyword">default</span> &#123;</span><br><span class="line">  <span class="attr">path</span>: <span class="string">&#x27;/engineering&#x27;</span>,</span><br><span class="line">  <span class="attr">name</span>: <span class="string">&#x27;engineering&#x27;</span>,</span><br><span class="line">  <span class="attr">component</span>: <span class="function">() =&gt;</span> <span class="keyword">import</span>(<span class="string">&#x27;@/layouts/BaseLayout&#x27;</span>),</span><br><span class="line">  <span class="attr">redirect</span>: <span class="string">&#x27;/engineering/engineer&#x27;</span>,</span><br><span class="line">  <span class="attr">children</span>: [</span><br><span class="line">    &#123;</span><br><span class="line">      <span class="attr">path</span>: <span class="string">&#x27;engineer&#x27;</span>,</span><br><span class="line">      <span class="attr">meta</span>: &#123; <span class="attr">title</span>: <span class="string">&#x27;工程管理&#x27;</span>, <span class="attr">permission</span>: <span class="string">&#x27;engineering&#x27;</span> &#125;,</span><br><span class="line">      <span class="attr">component</span>: <span class="function">() =&gt;</span> <span class="keyword">import</span>(<span class="string">&#x27;@/views/engineering/engineer/index&#x27;</span>)</span><br><span class="line">    &#125;</span><br><span class="line">  ],</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p></li>
-</ul>
-<ol start="6" type="1">
-<li>frontend/src</li>
-</ol>
-<ul>
-<li>frontend/src/permissions.js <figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">export</span> <span class="keyword">let</span> permissions = &#123;</span><br><span class="line">  ...</span><br><span class="line">  <span class="string">&#x27;engineer&#x27;</span>:<span class="string">&#x27;工程管理&#x27;</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></li>
-</ul>
-<ol start="7" type="1">
-<li>scripts/init_permission <figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">    &#x27;name&#x27;<span class="punctuation">:</span> &#x27;工程管理&#x27;<span class="punctuation">,</span></span><br><span class="line">    &#x27;permissions&#x27;<span class="punctuation">:</span> <span class="punctuation">[</span></span><br><span class="line">        <span class="punctuation">&#123;</span>&#x27;name&#x27;<span class="punctuation">:</span> &#x27;工程師&#x27;<span class="punctuation">,</span> &#x27;code&#x27;<span class="punctuation">:</span> &#x27;engineer&#x27;<span class="punctuation">&#125;</span></span><br><span class="line">    <span class="punctuation">]</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure></li>
-</ol>
-<h2 id="後端建立api">後端建立API</h2>
-<ol type="1">
-<li>根目錄建立app <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">python manage.py startapp musics</span><br></pre></td></tr></table></figure> 將musics資料夾移動到apps資料夾</li>
-</ol>
-<ul>
-<li><p>後端建立的檔案 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">- musics</span><br><span class="line">  - migrations</span><br><span class="line">    - __init__.py</span><br><span class="line">  - __init__.py</span><br><span class="line">  - admin.py</span><br><span class="line">  - apps.py</span><br><span class="line">  - models.py</span><br><span class="line">  - tests.py</span><br><span class="line">  - views.py</span><br></pre></td></tr></table></figure></p></li>
-<li><p>專案的檔案 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">- message</span><br><span class="line">  - migrations</span><br><span class="line">    - __init__.py</span><br><span class="line">  - __init__.py</span><br><span class="line">  - admin.py</span><br><span class="line">  - apps.py</span><br><span class="line">  - filters.py</span><br><span class="line">  - models.py</span><br><span class="line">  - permissions.py</span><br><span class="line">  - schemas.py</span><br><span class="line">  - serializers.py    </span><br><span class="line">  - tests.py</span><br><span class="line">  - urls.py</span><br><span class="line">  - views.py</span><br></pre></td></tr></table></figure></p></li>
-</ul>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker pull mysql</span><br></pre></td></tr></table></figure>
 <ol start="2" type="1">
-<li>加入設定檔 project/setting.py</li>
+<li><strong>建立並啟動 MySQL 容器</strong>：</li>
 </ol>
-<p>添加 - apps.musics - rest_framework</p>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">INSTALLED_APPS = [</span><br><span class="line">    <span class="string">&#x27;django.contrib.admin&#x27;</span>,</span><br><span class="line">    <span class="string">&#x27;django.contrib.auth&#x27;</span>,</span><br><span class="line">    <span class="string">&#x27;django.contrib.contenttypes&#x27;</span>,</span><br><span class="line">    <span class="string">&#x27;django.contrib.sessions&#x27;</span>,</span><br><span class="line">    <span class="string">&#x27;django.contrib.messages&#x27;</span>,</span><br><span class="line">    <span class="string">&#x27;django.contrib.staticfiles&#x27;</span>,</span><br><span class="line"></span><br><span class="line">    <span class="string">&#x27;rest_framework&#x27;</span>,</span><br><span class="line">    <span class="string">&#x27;django_filters&#x27;</span>,</span><br><span class="line">    <span class="string">&#x27;drf_spectacular&#x27;</span>,</span><br><span class="line">    <span class="string">&#x27;django_extensions&#x27;</span>,</span><br><span class="line">    <span class="string">&#x27;debug_toolbar&#x27;</span>,</span><br><span class="line">    ...</span><br><span class="line">    <span class="string">&#x27;apps.option&#x27;</span>,</span><br><span class="line">    <span class="string">&#x27;apps.manage&#x27;</span>,</span><br><span class="line">    <span class="string">&#x27;apps.musics&#x27;</span></span><br><span class="line">]</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker run --name sql2 -p 3306:3306 -e MYSQL_ROOT_PASSWORD=Dev127336 -d mysql:8</span><br></pre></td></tr></table></figure>
+<p>參數說明： - <code>run</code>：建立並啟動容器 -
+<code>--name sql2</code>：指定容器名稱為 <code>sql2</code> -
+<code>-p 3306:3306</code>：將容器的 3306 埠號對應至本機主機的 3306 埠號
+- <code>-e MYSQL_ROOT_PASSWORD=Dev127336</code>：初始化
+<code>root</code> 帳號密碼 - <code>-d mysql:8</code>：於背景執行 MySQL 8
+映像檔</p>
 <ol start="3" type="1">
-<li>Model-Template-View</li>
+<li><strong>登入 MySQL、修改密碼與新增遠端登入帳號</strong>（參考：<a target="_blank" rel="noopener" href="https://ithelp.ithome.com.tw/articles/10272193">iT 邦幫忙 MySQL
+設定筆記</a>）：</li>
+</ol>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">mysql -u root -p</span><br></pre></td></tr></table></figure>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">-- 修改本機 root 密碼</span></span><br><span class="line"><span class="keyword">ALTER</span> <span class="keyword">USER</span> <span class="string">&#x27;root&#x27;</span>@<span class="string">&#x27;localhost&#x27;</span> IDENTIFIED <span class="keyword">BY</span> <span class="string">&#x27;Dev127336&#x27;</span>;</span><br><span class="line"></span><br><span class="line"><span class="comment">-- 新增允許遠端連線的使用者（採用 mysql_native_password 提升舊版驅動相容性）</span></span><br><span class="line"><span class="keyword">CREATE</span> <span class="keyword">USER</span> <span class="string">&#x27;DevAuth&#x27;</span>@<span class="string">&#x27;%&#x27;</span> IDENTIFIED <span class="keyword">WITH</span> mysql_native_password <span class="keyword">BY</span> <span class="string">&#x27;Dev127336&#x27;</span>;</span><br><span class="line"><span class="keyword">GRANT</span> <span class="keyword">ALL</span> PRIVILEGES <span class="keyword">ON</span> <span class="operator">*</span>.<span class="operator">*</span> <span class="keyword">TO</span> <span class="string">&#x27;DevAuth&#x27;</span>@<span class="string">&#x27;%&#x27;</span>;</span><br></pre></td></tr></table></figure>
+<blockquote>
+<p>若遇到
+<code>Python MySQL OperationalError: 1045, "Access denied for user root@'localhost'"</code>，可參考
+<a target="_blank" rel="noopener" href="https://stackoverflow.com/questions/17425523/python-mysql-operationalerror-1045-access-denied-for-user-rootlocalhost">Stack
+Overflow 排解討論</a>。</p>
+</blockquote>
+<h3 id="django-資料庫連線編碼與遷移設定">3. Django
+資料庫連線、編碼與遷移設定</h3>
+<ol type="1">
+<li><strong>設定 <code>DATABASES</code> 連線資訊</strong>：</li>
+</ol>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">DATABASES = &#123;</span><br><span class="line">    <span class="comment"># 方法一</span></span><br><span class="line">    <span class="string">&#x27;default&#x27;</span>: &#123;</span><br><span class="line">        <span class="string">&#x27;ENGINE&#x27;</span>: <span class="string">&#x27;django.db.backends.mysql&#x27;</span>,   <span class="comment"># 資料庫引擎</span></span><br><span class="line">        <span class="string">&#x27;NAME&#x27;</span>: <span class="string">&#x27;erp_db&#x27;</span>,                       <span class="comment"># 資料庫名稱</span></span><br><span class="line">        <span class="string">&#x27;USER&#x27;</span>: <span class="string">&#x27;admin&#x27;</span>,                        <span class="comment"># 資料庫登入帳號</span></span><br><span class="line">        <span class="string">&#x27;PASSWORD&#x27;</span>: <span class="string">&#x27;admin&#x27;</span>,                    <span class="comment"># 密碼</span></span><br><span class="line">        <span class="string">&#x27;HOST&#x27;</span>: <span class="string">&#x27;127.0.0.1&#x27;</span>,                    <span class="comment"># 資料庫主機 IP，預設為 127.0.0.1</span></span><br><span class="line">        <span class="string">&#x27;PORT&#x27;</span>: <span class="number">3306</span>,                           <span class="comment"># 資料庫埠號，預設為 3306</span></span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<ol start="2" type="1">
+<li><strong>設定資料庫字元集為 <code>utf8mb4</code></strong>（於
+<code>tools/create_configs</code> 與 MySQL 全域設定）：</li>
+</ol>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># Database</span></span><br><span class="line"><span class="comment"># https://docs.djangoproject.com/en/3.2/ref/settings/#databases</span></span><br><span class="line"></span><br><span class="line">BASE_DIR = Path(__file__).resolve().parent.parent</span><br><span class="line">DATABASES = &#123;&#123;</span><br><span class="line">    <span class="string">&#x27;default&#x27;</span>: &#123;&#123;</span><br><span class="line">        <span class="string">&#x27;ENGINE&#x27;</span>: <span class="string">&#x27;django.db.backends.mysql&#x27;</span>,</span><br><span class="line">        <span class="string">&#x27;HOST&#x27;</span>: <span class="string">&#x27;&#123;host&#125;&#x27;</span>,</span><br><span class="line">        <span class="string">&#x27;PORT&#x27;</span>: <span class="string">&#x27;3306&#x27;</span>,</span><br><span class="line">        <span class="string">&#x27;USER&#x27;</span>: <span class="string">&#x27;&#123;user&#125;&#x27;</span>,</span><br><span class="line">        <span class="string">&#x27;PASSWORD&#x27;</span>: <span class="string">&#x27;&#123;passowrd&#125;&#x27;</span>,</span><br><span class="line">        <span class="string">&#x27;NAME&#x27;</span>: <span class="string">&#x27;&#123;database_name&#125;&#x27;</span>,</span><br><span class="line">        <span class="string">&#x27;OPTIONS&#x27;</span>: &#123;&#123;<span class="string">&#x27;charset&#x27;</span>: <span class="string">&#x27;utf8mb4&#x27;</span>&#125;&#125;,</span><br><span class="line">    &#125;&#125;</span><br><span class="line">&#125;&#125;</span><br></pre></td></tr></table></figure>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">SET</span> <span class="keyword">GLOBAL</span> character_set_server <span class="operator">=</span> utf8mb4;</span><br><span class="line"><span class="keyword">SET</span> <span class="keyword">GLOBAL</span> character_set_database <span class="operator">=</span> utf8mb4;</span><br><span class="line"><span class="keyword">SET</span> <span class="keyword">GLOBAL</span> character_set_client <span class="operator">=</span> utf8mb4;</span><br><span class="line"><span class="keyword">SET</span> <span class="keyword">GLOBAL</span> character_set_connection <span class="operator">=</span> utf8mb4;</span><br></pre></td></tr></table></figure>
+<ol start="3" type="1">
+<li><strong>建立資料庫、執行資料遷移與初始化使用者</strong>：</li>
+</ol>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">CREATE</span> DATABASE erp_db;</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 產生資料遷移檔</span></span><br><span class="line">python manage.py makemigrations</span><br><span class="line"></span><br><span class="line"><span class="comment"># 套用資料遷移至資料庫</span></span><br><span class="line">python manage.py migrate</span><br><span class="line"></span><br><span class="line"><span class="comment"># 建立預設使用者</span></span><br><span class="line">python manage.py runscript create_user</span><br></pre></td></tr></table></figure>
+<ol start="4" type="1">
+<li><strong>啟動本機前端開發伺服器</strong>：</li>
+</ol>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 使用 yarn</span></span><br><span class="line">yarn serve</span><br><span class="line"></span><br><span class="line"><span class="comment"># 或使用 npm</span></span><br><span class="line">npm run serve</span><br></pre></td></tr></table></figure>
+<h2 id="四功能擴充實作指南">四、功能擴充實作指南</h2>
+<h3 id="前端頁面路由與權限新增流程">1. 前端頁面、路由與權限新增流程</h3>
+<p>以新增「工程管理 / 工程師」模組為例，需依序調整以下 7 個位置：</p>
+<ol type="1">
+<li><strong>選單設定（<code>menus.js</code>）</strong></li>
+</ol>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">&#123;</span><br><span class="line">  <span class="attr">key</span>: <span class="string">&#x27;10&#x27;</span>, <span class="attr">name</span>: <span class="string">&#x27;工程管理&#x27;</span>, <span class="attr">icon</span>: <span class="string">&#x27;team&#x27;</span>, <span class="attr">submenus</span>: [</span><br><span class="line">    &#123; <span class="attr">key</span>: <span class="string">&#x27;/engineering/engineer&#x27;</span>, <span class="attr">name</span>: <span class="string">&#x27;工程師&#x27;</span> &#125;</span><br><span class="line">  ]</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<ol start="2" type="1">
+<li><strong>新增視圖頁面（<code>frontend/src/views/engineering/engineer/index.vue</code>）</strong></li>
+</ol>
+<figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">template</span>&gt;</span></span><br><span class="line">  <span class="tag">&lt;<span class="name">div</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">a-card</span> <span class="attr">title</span>=<span class="string">&quot;生產計畫詳情&quot;</span>&gt;</span></span><br><span class="line">      <span class="tag">&lt;<span class="name">a-button</span> <span class="attr">slot</span>=<span class="string">&quot;extra&quot;</span> <span class="attr">type</span>=<span class="string">&quot;primary&quot;</span> <span class="attr">style</span>=<span class="string">&quot;margin-right: 8px;&quot;</span> <span class="attr">ghost</span> <span class="attr">v-print</span>=<span class="string">&quot;&#x27;#printContent&#x27;&quot;</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">a-icon</span> <span class="attr">type</span>=<span class="string">&quot;printer&quot;</span> /&gt;</span>列印</span><br><span class="line">      <span class="tag">&lt;/<span class="name">a-button</span>&gt;</span></span><br><span class="line">      <span class="tag">&lt;<span class="name">a-button</span></span></span><br><span class="line"><span class="tag">        <span class="attr">slot</span>=<span class="string">&quot;extra&quot;</span></span></span><br><span class="line"><span class="tag">        <span class="attr">type</span>=<span class="string">&quot;primary&quot;</span></span></span><br><span class="line"><span class="tag">        <span class="attr">ghost</span></span></span><br><span class="line"><span class="tag">        @<span class="attr">click</span>=<span class="string">&quot;</span></span></span><br><span class="line"><span class="string"><span class="tag">          () =&gt; &#123;</span></span></span><br><span class="line"><span class="string"><span class="tag">            this.$router.go(-1);</span></span></span><br><span class="line"><span class="string"><span class="tag">          &#125;</span></span></span><br><span class="line"><span class="string"><span class="tag">        &quot;</span></span></span><br><span class="line"><span class="tag">      &gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">a-icon</span> <span class="attr">type</span>=<span class="string">&quot;left&quot;</span> /&gt;</span>返回</span><br><span class="line">      <span class="tag">&lt;/<span class="name">a-button</span>&gt;</span></span><br><span class="line">      <span class="tag">&lt;<span class="name">section</span> <span class="attr">id</span>=<span class="string">&quot;printContent&quot;</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">a-spin</span> <span class="attr">:spinning</span>=<span class="string">&quot;loading&quot;</span>&gt;</span></span><br><span class="line">          <span class="tag">&lt;<span class="name">img</span> <span class="attr">id</span>=<span class="string">&quot;barcode&quot;</span> <span class="attr">style</span>=<span class="string">&quot;float: right&quot;</span> /&gt;</span></span><br><span class="line">          <span class="tag">&lt;<span class="name">a-descriptions</span> <span class="attr">bordered</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">a-descriptions-item</span> <span class="attr">label</span>=<span class="string">&quot;生產計畫單號&quot;</span>&gt;</span></span><br><span class="line">              &#123;&#123; item.number &#125;&#125;</span><br><span class="line">            <span class="tag">&lt;/<span class="name">a-descriptions-item</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">a-descriptions-item</span> <span class="attr">label</span>=<span class="string">&quot;銷售單號&quot;</span>&gt;</span></span><br><span class="line">              &#123;&#123; item.sales_order_number &#125;&#125;</span><br><span class="line">            <span class="tag">&lt;/<span class="name">a-descriptions-item</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">a-descriptions-item</span> <span class="attr">label</span>=<span class="string">&quot;狀態&quot;</span>&gt;</span></span><br><span class="line">              &#123;&#123; item.status_display &#125;&#125;</span><br><span class="line">            <span class="tag">&lt;/<span class="name">a-descriptions-item</span>&gt;</span></span><br><span class="line">          <span class="tag">&lt;/<span class="name">a-descriptions</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;/<span class="name">a-spin</span>&gt;</span></span><br><span class="line">      <span class="tag">&lt;/<span class="name">section</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;/<span class="name">a-card</span>&gt;</span></span><br><span class="line">  <span class="tag">&lt;/<span class="name">div</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">template</span>&gt;</span></span><br><span class="line"></span><br><span class="line"><span class="tag">&lt;<span class="name">script</span>&gt;</span><span class="language-javascript"></span></span><br><span class="line"><span class="language-javascript"><span class="keyword">export</span> <span class="keyword">default</span> &#123;</span></span><br><span class="line"><span class="language-javascript">  <span class="title function_">data</span>(<span class="params"></span>) &#123;</span></span><br><span class="line"><span class="language-javascript">    <span class="keyword">return</span> &#123;</span></span><br><span class="line"><span class="language-javascript">      <span class="attr">loading</span>: <span class="literal">false</span>,</span></span><br><span class="line"><span class="language-javascript">      <span class="attr">item</span>: &#123;&#125;</span></span><br><span class="line"><span class="language-javascript">    &#125;;</span></span><br><span class="line"><span class="language-javascript">  &#125;</span></span><br><span class="line"><span class="language-javascript">&#125;;</span></span><br><span class="line"><span class="language-javascript"></span><span class="tag">&lt;/<span class="name">script</span>&gt;</span></span><br></pre></td></tr></table></figure>
+<ol start="3" type="1">
+<li><strong>新增共用元件</strong>：<code>frontend/src/components/Engineering/Engineer.vue</code></li>
+<li><strong>新增 API
+呼叫模組</strong>：<code>frontend/src/api/engineering.js</code></li>
+<li><strong>設定路由（<code>frontend/src/router/index.js</code> 與
+<code>frontend/src/router/engineering.js</code>）</strong></li>
+</ol>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// frontend/src/router/index.js</span></span><br><span class="line"><span class="keyword">import</span> engineering <span class="keyword">from</span> <span class="string">&#x27;./engineering&#x27;</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">const</span> routes = [</span><br><span class="line">  index, user, account, manage, system, report, basicData,</span><br><span class="line">  goods, purchasing, sale, warehouse, finance, production, engineering</span><br><span class="line">];</span><br></pre></td></tr></table></figure>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// frontend/src/router/engineering.js</span></span><br><span class="line"><span class="keyword">export</span> <span class="keyword">default</span> &#123;</span><br><span class="line">  <span class="attr">path</span>: <span class="string">&#x27;/engineering&#x27;</span>,</span><br><span class="line">  <span class="attr">name</span>: <span class="string">&#x27;engineering&#x27;</span>,</span><br><span class="line">  <span class="attr">component</span>: <span class="function">() =&gt;</span> <span class="keyword">import</span>(<span class="string">&#x27;@/layouts/BaseLayout&#x27;</span>),</span><br><span class="line">  <span class="attr">redirect</span>: <span class="string">&#x27;/engineering/engineer&#x27;</span>,</span><br><span class="line">  <span class="attr">children</span>: [</span><br><span class="line">    &#123;</span><br><span class="line">      <span class="attr">path</span>: <span class="string">&#x27;engineer&#x27;</span>,</span><br><span class="line">      <span class="attr">meta</span>: &#123; <span class="attr">title</span>: <span class="string">&#x27;工程管理&#x27;</span>, <span class="attr">permission</span>: <span class="string">&#x27;engineering&#x27;</span> &#125;,</span><br><span class="line">      <span class="attr">component</span>: <span class="function">() =&gt;</span> <span class="keyword">import</span>(<span class="string">&#x27;@/views/engineering/engineer/index&#x27;</span>)</span><br><span class="line">    &#125;</span><br><span class="line">  ],</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<ol start="6" type="1">
+<li><strong>註冊前端權限名稱（<code>frontend/src/permissions.js</code>）</strong></li>
+</ol>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">export</span> <span class="keyword">let</span> permissions = &#123;</span><br><span class="line">  <span class="comment">// ...</span></span><br><span class="line">  <span class="string">&#x27;engineer&#x27;</span>: <span class="string">&#x27;工程管理&#x27;</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<ol start="7" type="1">
+<li><strong>同步後端權限初始化腳本（<code>scripts/init_permission</code>）</strong></li>
+</ol>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">&#123;</span><br><span class="line">    <span class="string">&#x27;name&#x27;</span>: <span class="string">&#x27;工程管理&#x27;</span>,</span><br><span class="line">    <span class="string">&#x27;permissions&#x27;</span>: [</span><br><span class="line">        &#123;<span class="string">&#x27;name&#x27;</span>: <span class="string">&#x27;工程師&#x27;</span>, <span class="string">&#x27;code&#x27;</span>: <span class="string">&#x27;engineer&#x27;</span>&#125;</span><br><span class="line">    ]</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h3 id="後端建立-django-app-與-drf-api">2. 後端建立 Django App 與 DRF
+API</h3>
+<ol type="1">
+<li><strong>建立新的 App 並移至 <code>apps/</code> 目錄</strong></li>
+</ol>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">python manage.py startapp musics</span><br></pre></td></tr></table></figure>
+<p>標準 <code>startapp</code>
+產生的結構與本專案擴充後的結構對照如下：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><span class="line"># 預設產生的 App 結構</span><br><span class="line">musics/</span><br><span class="line">├── migrations/</span><br><span class="line">│   └── __init__.py</span><br><span class="line">├── __init__.py</span><br><span class="line">├── admin.py</span><br><span class="line">├── apps.py</span><br><span class="line">├── models.py</span><br><span class="line">├── tests.py</span><br><span class="line">└── views.py</span><br><span class="line"></span><br><span class="line"># 專案完整分層結構（以 message 為例）</span><br><span class="line">message/</span><br><span class="line">├── migrations/</span><br><span class="line">│   └── __init__.py</span><br><span class="line">├── __init__.py</span><br><span class="line">├── admin.py</span><br><span class="line">├── apps.py</span><br><span class="line">├── filters.py       # 查詢條件過濾器</span><br><span class="line">├── models.py        # 資料模型定義</span><br><span class="line">├── permissions.py   # 權限控制</span><br><span class="line">├── schemas.py       # 請求/回應結構定義</span><br><span class="line">├── serializers.py   # DRF 序列化器</span><br><span class="line">├── tests.py</span><br><span class="line">├── urls.py          # 路由註冊</span><br><span class="line">└── views.py         # 視圖邏輯</span><br></pre></td></tr></table></figure>
+<ol start="2" type="1">
+<li><strong>註冊至 <code>project/settings.py</code></strong></li>
+</ol>
+<p>將 <code>apps.musics</code> 與 <code>rest_framework</code> 加入
+<code>INSTALLED_APPS</code>：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">INSTALLED_APPS = [</span><br><span class="line">    <span class="string">&#x27;django.contrib.admin&#x27;</span>,</span><br><span class="line">    <span class="string">&#x27;django.contrib.auth&#x27;</span>,</span><br><span class="line">    <span class="string">&#x27;django.contrib.contenttypes&#x27;</span>,</span><br><span class="line">    <span class="string">&#x27;django.contrib.sessions&#x27;</span>,</span><br><span class="line">    <span class="string">&#x27;django.contrib.messages&#x27;</span>,</span><br><span class="line">    <span class="string">&#x27;django.contrib.staticfiles&#x27;</span>,</span><br><span class="line"></span><br><span class="line">    <span class="string">&#x27;rest_framework&#x27;</span>,</span><br><span class="line">    <span class="string">&#x27;django_filters&#x27;</span>,</span><br><span class="line">    <span class="string">&#x27;drf_spectacular&#x27;</span>,</span><br><span class="line">    <span class="string">&#x27;django_extensions&#x27;</span>,</span><br><span class="line">    <span class="string">&#x27;debug_toolbar&#x27;</span>,</span><br><span class="line">    <span class="comment"># ...</span></span><br><span class="line">    <span class="string">&#x27;apps.option&#x27;</span>,</span><br><span class="line">    <span class="string">&#x27;apps.manage&#x27;</span>,</span><br><span class="line">    <span class="string">&#x27;apps.musics&#x27;</span></span><br><span class="line">]</span><br></pre></td></tr></table></figure>
+<ol start="3" type="1">
+<li><strong>MTV 架構與前後端分工</strong></li>
 </ol>
 <ul>
-<li>Model: 透過model引入資料庫，建立後台
+<li><strong>Model（<code>models.py</code>）</strong>：定義資料表結構並串接後台管理。</li>
+<li><strong>View（<code>views.py</code>）</strong>：處理業務邏輯與
+GET/POST 等 HTTP 請求：</li>
+</ul>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> extensions.common.schema <span class="keyword">import</span> *</span><br><span class="line"><span class="keyword">from</span> extensions.common.base <span class="keyword">import</span> *</span><br><span class="line"><span class="keyword">from</span> extensions.permissions <span class="keyword">import</span> *</span><br><span class="line"><span class="keyword">from</span> extensions.exceptions <span class="keyword">import</span> *</span><br><span class="line"><span class="keyword">from</span> extensions.viewsets <span class="keyword">import</span> *</span><br><span class="line"></span><br><span class="line"><span class="keyword">from</span> apps.flow.serializers <span class="keyword">import</span> *</span><br><span class="line"><span class="keyword">from</span> apps.flow.permissions <span class="keyword">import</span> *</span><br><span class="line"><span class="keyword">from</span> apps.flow.filters <span class="keyword">import</span> *</span><br><span class="line"><span class="keyword">from</span> apps.flow.schemas <span class="keyword">import</span> *</span><br><span class="line"><span class="keyword">from</span> apps.flow.models <span class="keyword">import</span> *</span><br></pre></td></tr></table></figure>
 <ul>
-<li>models.py<br>
-</li>
-</ul></li>
-<li>View: 透過view的定義，傳送頁面與get/post
+<li><strong>Template（前後端分離由 Vue 負責）</strong>：
 <ul>
-<li>views.py<br>
-<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> extensions.common.schema <span class="keyword">import</span> *</span><br><span class="line"><span class="keyword">from</span> extensions.common.base <span class="keyword">import</span> *</span><br><span class="line"><span class="keyword">from</span> extensions.permissions <span class="keyword">import</span> *</span><br><span class="line"><span class="keyword">from</span> extensions.exceptions <span class="keyword">import</span> *</span><br><span class="line"><span class="keyword">from</span> extensions.viewsets <span class="keyword">import</span> *</span><br><span class="line"></span><br><span class="line"><span class="keyword">from</span> apps.flow.serializers <span class="keyword">import</span> *</span><br><span class="line"><span class="keyword">from</span> apps.flow.permissions <span class="keyword">import</span> *</span><br><span class="line"><span class="keyword">from</span> apps.flow.filters <span class="keyword">import</span> *</span><br><span class="line"><span class="keyword">from</span> apps.flow.schemas <span class="keyword">import</span> *</span><br><span class="line"><span class="keyword">from</span> apps.flow.models <span class="keyword">import</span> *</span><br></pre></td></tr></table></figure></li>
-</ul></li>
-<li>Template: 頁面顯示資料
-<ul>
-<li>顯示頁面
-<ul>
-<li>frontend/src/views</li>
-<li>frontend/src/components</li>
-</ul></li>
-<li>路由控制
-<ul>
-<li>frontend/src/router</li>
-</ul></li>
-<li>Django REST Framework (DRF)
-<ul>
-<li>frontend/src/api</li>
-</ul></li>
+<li>顯示頁面：<code>frontend/src/views</code>、<code>frontend/src/components</code></li>
+<li>路由控制：<code>frontend/src/router</code></li>
+<li>API 串接（DRF）：<code>frontend/src/api</code></li>
 </ul></li>
 </ul>
 <ol start="4" type="1">
-<li>Model 介紹</li>
+<li><strong>Django Model <code>class Meta</code> 與
+<code>unique_together</code> 重點說明</strong></li>
 </ol>
+<p>在 Django 中，每個模型可包含內部類別
+<code>class Meta</code>，用以定義描述模型特性的中繼資料（Metadata）：</p>
 <ul>
-<li>class Meta 在 Django 中，每個模型（Model）都可以包含一個名為 Meta
-的內部類別（Inner Class），該類定義了一些元數據（Meta
-Data），這些元數據描述了模型本身的一些特性。</li>
+<li><code>db_table</code>：自訂資料表名稱。</li>
+<li><code>ordering</code>：定義查詢結果的預設排序欄位。</li>
+<li><code>unique_together</code> /
+<code>constraints</code>：指定複合唯一性限制或 <code>CHECK</code>
+約束。</li>
+<li><code>using</code>：於多資料庫環境中指定模型連線對象。</li>
+<li><code>verbose_name</code> /
+<code>verbose_name_plural</code>：設定單數與複數的人類可讀顯示名稱。</li>
 </ul>
-<p>Meta 內部類通常被用來定義以下內容：</p>
-<ul>
-<li><p>資料表的名稱：使用 db_table 屬性可以自定義資料表的名稱，否則
-Django 會根據模型名稱自動生成一個名稱。</p></li>
-<li><p>模型的排序方式：使用 ordering
-屬性可以定義模型實例的預設排序方式。該屬性可以是一個單一的欄位名稱，也可以是多個欄位名稱的列表，以逗號分隔。</p></li>
-<li><p>模型的限制條件：使用 unique_together
-屬性可以指定模型的多個欄位必須共同滿足唯一性限制。使用 constraints
-屬性可以指定模型的其他限制條件，例如 CHECK 約束。</p></li>
-<li><p>模型的資料庫連接：使用 using
-屬性可以指定模型使用的資料庫連接，如果有多個資料庫，可以為不同的模型指定不同的連接。</p></li>
-<li><p>模型的顯示名稱：使用 verbose_name
-屬性可以為模型定義一個人類可讀的名稱，例如 “文章” 或 “使用者”。</p></li>
-<li><p>模型的複數顯示名稱：使用 verbose_name_plural
-屬性可以為模型定義一個複數形式的顯示名稱，例如 “文章” 的複數形式為
-“文章”。</p></li>
-</ul>
-<p>總之，Meta
-內部類提供了一種簡單而方便的方式來定義模型的元數據，這些元數據能夠影響模型的行為和外觀。</p>
-<ul>
-<li>unique_together
-它允許您在定義模型時指定多個欄位的組合必須唯一，這樣就可以實現複合唯一性約束（Compound
-Unique Constraint）。</li>
-</ul>
-<p>例如，假設您有一個模型名為 Person，該模型有兩個欄位 first_name 和
-last_name，您希望這兩個欄位的組合必須唯一，這樣就可以使用
-unique_together 選項來實現： <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">Person</span>(models.Model):</span><br><span class="line">    first_name = models.CharField(max_length=<span class="number">30</span>)</span><br><span class="line">    last_name = models.CharField(max_length=<span class="number">30</span>)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">class</span> <span class="title class_">Meta</span>:</span><br><span class="line">        unique_together = (<span class="string">&#x27;first_name&#x27;</span>, <span class="string">&#x27;last_name&#x27;</span>)</span><br></pre></td></tr></table></figure> 當您使用 unique_together
-定義了一個唯一性約束後，Django 會自動創建一個複合索引（Compound
-Index）來加速查詢。這個索引可以確保該欄位組合的唯一性，如果嘗試插入一個重複的組合，則會引發一個
-IntegrityError 錯誤。</p>
-<p>需要注意的是，unique_together
-選項接受一個元組（Tuple）作為參數，其中每個元素是一個欄位名稱。您可以定義任意數量的欄位，但最少需要定義兩個欄位。此外，使用
-unique_together 定義的唯一性約束只對 Django
-級別有效，不會在資料庫中建立真正的唯一性約束。如果需要在資料庫層面實現唯一性約束，請考慮使用
-unique=True 屬性或 unique constraint。</p>
+<p>其中 <code>unique_together</code>
+可設定多欄位組合必須唯一（複合唯一性約束），Django
+會建立對應的複合索引，重複寫入時將拋出 <code>IntegrityError</code>：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">Person</span>(models.Model):</span><br><span class="line">    first_name = models.CharField(max_length=<span class="number">30</span>)</span><br><span class="line">    last_name = models.CharField(max_length=<span class="number">30</span>)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">class</span> <span class="title class_">Meta</span>:</span><br><span class="line">        unique_together = (<span class="string">&#x27;first_name&#x27;</span>, <span class="string">&#x27;last_name&#x27;</span>)</span><br></pre></td></tr></table></figure>
+<blockquote>
+<p>備註：<code>unique_together</code>
+接受包含至少兩個欄位名稱的元組（Tuple）；新版 Django 亦建議改用
+<code>constraints</code> 搭配 <code>UniqueConstraint</code>
+於資料庫層級建立更嚴謹的唯一約束。</p>
+</blockquote>
 <ol start="5" type="1">
-<li>多出的檔案</li>
+<li><strong>專案擴充模組範例（<code>filters.py</code>、<code>permissions.py</code>、<code>schemas.py</code>、<code>serializers.py</code>、<code>urls.py</code>）</strong></li>
 </ol>
 <ul>
-<li><p>filters.py <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> django_filters.rest_framework <span class="keyword">import</span> FilterSet</span><br><span class="line"><span class="keyword">from</span> django_filters.filters <span class="keyword">import</span> *</span><br><span class="line"><span class="keyword">from</span> apps.stock_transfer.models <span class="keyword">import</span> *</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">StockTransferOrderFilter</span>(<span class="title class_ inherited__">FilterSet</span>):</span><br><span class="line">    start_date = DateFilter(field_name=<span class="string">&#x27;create_time&#x27;</span>, lookup_expr=<span class="string">&#x27;gte&#x27;</span>, label=<span class="string">&#x27;開始日期&#x27;</span>)</span><br><span class="line">    end_date = DateFilter(field_name=<span class="string">&#x27;create_time&#x27;</span>, lookup_expr=<span class="string">&#x27;lt&#x27;</span>, label=<span class="string">&#x27;結束日期&#x27;</span>)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">class</span> <span class="title class_">Meta</span>:</span><br><span class="line">        model = StockTransferOrder</span><br><span class="line">        fields = [<span class="string">&#x27;number&#x27;</span>, <span class="string">&#x27;out_warehouse&#x27;</span>, <span class="string">&#x27;in_warehouse&#x27;</span>, <span class="string">&#x27;handler&#x27;</span>, <span class="string">&#x27;is_void&#x27;</span>, <span class="string">&#x27;creator&#x27;</span>,<span class="string">&#x27;start_date&#x27;</span>, <span class="string">&#x27;end_date&#x27;</span>]</span><br><span class="line">__all__ = [</span><br><span class="line">    <span class="string">&#x27;StockTransferOrderFilter&#x27;</span>,</span><br><span class="line">]</span><br></pre></td></tr></table></figure></p></li>
-<li><p>permissions.py <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> extensions.permissions <span class="keyword">import</span> ModelPermission</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">InventoryWarningPermission</span>(<span class="title class_ inherited__">ModelPermission</span>):</span><br><span class="line">    code = <span class="string">&#x27;inventory_warning&#x27;</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">ShelfLifeWarningPermission</span>(<span class="title class_ inherited__">ModelPermission</span>):</span><br><span class="line">    code = <span class="string">&#x27;shelf_life_warning&#x27;</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">StockInReminderPermission</span>(<span class="title class_ inherited__">ModelPermission</span>):</span><br><span class="line">    code = <span class="string">&#x27;stock_in_reminder&#x27;</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">StockOutReminderPermission</span>(<span class="title class_ inherited__">ModelPermission</span>):</span><br><span class="line">    code = <span class="string">&#x27;stock_out_reminder&#x27;</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line">__all__ = [</span><br><span class="line">    <span class="string">&#x27;InventoryWarningPermission&#x27;</span>, <span class="string">&#x27;ShelfLifeWarningPermission&#x27;</span>,</span><br><span class="line">    <span class="string">&#x27;StockInReminderPermission&#x27;</span>, <span class="string">&#x27;StockOutReminderPermission&#x27;</span>,</span><br><span class="line">]</span><br></pre></td></tr></table></figure></p></li>
-<li><p>schemas.py <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> extensions.serializers <span class="keyword">import</span> *</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">CSRFTokenResponse</span>(<span class="title class_ inherited__">Serializer</span>):</span><br><span class="line">    token = CharField(label=<span class="string">&#x27;權杖&#x27;</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">LoginRequest</span>(<span class="title class_ inherited__">Serializer</span>):</span><br><span class="line">    username = CharField(label=<span class="string">&#x27;用戶名&#x27;</span>)</span><br><span class="line">    password = CharField(label=<span class="string">&#x27;密碼&#x27;</span>)</span><br><span class="line"></span><br><span class="line">__all__ = [</span><br><span class="line">    <span class="string">&#x27;CSRFTokenResponse&#x27;</span>, <span class="string">&#x27;LoginRequest&#x27;</span>,    </span><br><span class="line">]</span><br></pre></td></tr></table></figure></p></li>
-<li><p>serializers.py <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> extensions.common.base <span class="keyword">import</span> *</span><br><span class="line"><span class="keyword">from</span> extensions.serializers <span class="keyword">import</span> *</span><br><span class="line"><span class="keyword">from</span> extensions.exceptions <span class="keyword">import</span> *</span><br><span class="line"><span class="keyword">from</span> apps.stock_in.models <span class="keyword">import</span> *</span><br><span class="line"><span class="keyword">from</span> apps.stock_out.models <span class="keyword">import</span> *</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">StockInOrderReminderSerializer</span>(<span class="title class_ inherited__">BaseSerializer</span>):</span><br><span class="line">    <span class="string">&quot;&quot;&quot;入庫任務提醒&quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line">    warehouse_number = CharField(source=<span class="string">&#x27;warehouse.number&#x27;</span>, read_only=<span class="literal">True</span>, label=<span class="string">&#x27;倉庫編號&#x27;</span>)</span><br><span class="line">    warehouse_name = CharField(source=<span class="string">&#x27;warehouse.name&#x27;</span>, read_only=<span class="literal">True</span>, label=<span class="string">&#x27;倉庫名稱&#x27;</span>)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">class</span> <span class="title class_">Meta</span>:</span><br><span class="line">        model = StockInOrder</span><br><span class="line">        fields = [<span class="string">&#x27;id&#x27;</span>, <span class="string">&#x27;number&#x27;</span>, <span class="string">&#x27;warehouse&#x27;</span>, <span class="string">&#x27;warehouse_number&#x27;</span>, <span class="string">&#x27;warehouse_name&#x27;</span>,</span><br><span class="line">                  <span class="string">&#x27;total_quantity&#x27;</span>, <span class="string">&#x27;remain_quantity&#x27;</span>]</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">StockOutOrderReminderSerializer</span>(<span class="title class_ inherited__">BaseSerializer</span>):</span><br><span class="line">    <span class="string">&quot;&quot;&quot;出庫任務提醒&quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line">    warehouse_number = CharField(source=<span class="string">&#x27;warehouse.number&#x27;</span>, read_only=<span class="literal">True</span>, label=<span class="string">&#x27;倉庫編號&#x27;</span>)</span><br><span class="line">    warehouse_name = CharField(source=<span class="string">&#x27;warehouse.name&#x27;</span>, read_only=<span class="literal">True</span>, label=<span class="string">&#x27;倉庫名稱&#x27;</span>)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">class</span> <span class="title class_">Meta</span>:</span><br><span class="line">        model = StockOutOrder</span><br><span class="line">        fields = [<span class="string">&#x27;id&#x27;</span>, <span class="string">&#x27;number&#x27;</span>, <span class="string">&#x27;warehouse&#x27;</span>, <span class="string">&#x27;warehouse_number&#x27;</span>, <span class="string">&#x27;warehouse_name&#x27;</span>,</span><br><span class="line">                  <span class="string">&#x27;total_quantity&#x27;</span>, <span class="string">&#x27;remain_quantity&#x27;</span>]</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">__all__ = [</span><br><span class="line">    <span class="string">&#x27;StockInOrderReminderSerializer&#x27;</span>, <span class="string">&#x27;StockOutOrderReminderSerializer&#x27;</span>,</span><br><span class="line">]</span><br></pre></td></tr></table></figure></p></li>
-<li><p>urls.py <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> extensions.routers <span class="keyword">import</span> *</span><br><span class="line"><span class="keyword">from</span> apps.message.views <span class="keyword">import</span> *</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">router = BaseRouter()</span><br><span class="line">router.register(<span class="string">&#x27;inventory_warnings&#x27;</span>, InventoryWarningViewSet, <span class="string">&#x27;inventory_warning&#x27;</span>)</span><br><span class="line">router.register(<span class="string">&#x27;stock_in_order_reminders&#x27;</span>, StockInOrderReminderViewSet, <span class="string">&#x27;stock_in_order_reminder&#x27;</span>)</span><br><span class="line">router.register(<span class="string">&#x27;stock_out_order_reminders&#x27;</span>, StockOutOrderReminderViewSet, <span class="string">&#x27;stock_out_order_reminder&#x27;</span>)</span><br><span class="line">urlpatterns = router.urls</span><br></pre></td></tr></table></figure></p></li>
+<li><strong><code>filters.py</code></strong></li>
 </ul>
-<h1 id="後續改善">後續改善</h1>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> django_filters.rest_framework <span class="keyword">import</span> FilterSet</span><br><span class="line"><span class="keyword">from</span> django_filters.filters <span class="keyword">import</span> *</span><br><span class="line"><span class="keyword">from</span> apps.stock_transfer.models <span class="keyword">import</span> *</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">StockTransferOrderFilter</span>(<span class="title class_ inherited__">FilterSet</span>):</span><br><span class="line">    start_date = DateFilter(field_name=<span class="string">&#x27;create_time&#x27;</span>, lookup_expr=<span class="string">&#x27;gte&#x27;</span>, label=<span class="string">&#x27;開始日期&#x27;</span>)</span><br><span class="line">    end_date = DateFilter(field_name=<span class="string">&#x27;create_time&#x27;</span>, lookup_expr=<span class="string">&#x27;lt&#x27;</span>, label=<span class="string">&#x27;結束日期&#x27;</span>)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">class</span> <span class="title class_">Meta</span>:</span><br><span class="line">        model = StockTransferOrder</span><br><span class="line">        fields = [</span><br><span class="line">            <span class="string">&#x27;number&#x27;</span>, <span class="string">&#x27;out_warehouse&#x27;</span>, <span class="string">&#x27;in_warehouse&#x27;</span>, <span class="string">&#x27;handler&#x27;</span>,</span><br><span class="line">            <span class="string">&#x27;is_void&#x27;</span>, <span class="string">&#x27;creator&#x27;</span>, <span class="string">&#x27;start_date&#x27;</span>, <span class="string">&#x27;end_date&#x27;</span></span><br><span class="line">        ]</span><br><span class="line"></span><br><span class="line">__all__ = [</span><br><span class="line">    <span class="string">&#x27;StockTransferOrderFilter&#x27;</span>,</span><br><span class="line">]</span><br></pre></td></tr></table></figure>
 <ul>
-<li>套件升級</li>
-<li>修改業務流程</li>
+<li><strong><code>permissions.py</code></strong></li>
 </ul>
-<h2 id="前端">前端</h2>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> extensions.permissions <span class="keyword">import</span> ModelPermission</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">InventoryWarningPermission</span>(<span class="title class_ inherited__">ModelPermission</span>):</span><br><span class="line">    code = <span class="string">&#x27;inventory_warning&#x27;</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">ShelfLifeWarningPermission</span>(<span class="title class_ inherited__">ModelPermission</span>):</span><br><span class="line">    code = <span class="string">&#x27;shelf_life_warning&#x27;</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">StockInReminderPermission</span>(<span class="title class_ inherited__">ModelPermission</span>):</span><br><span class="line">    code = <span class="string">&#x27;stock_in_reminder&#x27;</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">StockOutReminderPermission</span>(<span class="title class_ inherited__">ModelPermission</span>):</span><br><span class="line">    code = <span class="string">&#x27;stock_out_reminder&#x27;</span></span><br><span class="line"></span><br><span class="line">__all__ = [</span><br><span class="line">    <span class="string">&#x27;InventoryWarningPermission&#x27;</span>, <span class="string">&#x27;ShelfLifeWarningPermission&#x27;</span>,</span><br><span class="line">    <span class="string">&#x27;StockInReminderPermission&#x27;</span>, <span class="string">&#x27;StockOutReminderPermission&#x27;</span>,</span><br><span class="line">]</span><br></pre></td></tr></table></figure>
 <ul>
-<li>Vue 3.x
-<ul>
-<li>Component: Ant Design Vue 3.x</li>
-<li>https://antdv.com/components/overview</li>
-</ul></li>
-<li>React 18
-<ul>
-<li>Component: Ant Design React 5.4.4</li>
-<li>https://ant.design/docs/react/introduce</li>
-</ul></li>
+<li><strong><code>schemas.py</code></strong></li>
 </ul>
-<h2 id="後端">後端</h2>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> extensions.serializers <span class="keyword">import</span> *</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">CSRFTokenResponse</span>(<span class="title class_ inherited__">Serializer</span>):</span><br><span class="line">    token = CharField(label=<span class="string">&#x27;權杖&#x27;</span>)</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">LoginRequest</span>(<span class="title class_ inherited__">Serializer</span>):</span><br><span class="line">    username = CharField(label=<span class="string">&#x27;用戶名&#x27;</span>)</span><br><span class="line">    password = CharField(label=<span class="string">&#x27;密碼&#x27;</span>)</span><br><span class="line"></span><br><span class="line">__all__ = [</span><br><span class="line">    <span class="string">&#x27;CSRFTokenResponse&#x27;</span>, <span class="string">&#x27;LoginRequest&#x27;</span>,</span><br><span class="line">]</span><br></pre></td></tr></table></figure>
 <ul>
-<li>Django
-<ul>
-<li>Python 3.11</li>
-<li>Django 4.2.0</li>
-<li>Python Flask</li>
-</ul></li>
+<li><strong><code>serializers.py</code></strong></li>
 </ul>
-<h2 id="資料庫">資料庫</h2>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> extensions.common.base <span class="keyword">import</span> *</span><br><span class="line"><span class="keyword">from</span> extensions.serializers <span class="keyword">import</span> *</span><br><span class="line"><span class="keyword">from</span> extensions.exceptions <span class="keyword">import</span> *</span><br><span class="line"><span class="keyword">from</span> apps.stock_in.models <span class="keyword">import</span> *</span><br><span class="line"><span class="keyword">from</span> apps.stock_out.models <span class="keyword">import</span> *</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">StockInOrderReminderSerializer</span>(<span class="title class_ inherited__">BaseSerializer</span>):</span><br><span class="line">    <span class="string">&quot;&quot;&quot;入庫任務提醒&quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line">    warehouse_number = CharField(source=<span class="string">&#x27;warehouse.number&#x27;</span>, read_only=<span class="literal">True</span>, label=<span class="string">&#x27;倉庫編號&#x27;</span>)</span><br><span class="line">    warehouse_name = CharField(source=<span class="string">&#x27;warehouse.name&#x27;</span>, read_only=<span class="literal">True</span>, label=<span class="string">&#x27;倉庫名稱&#x27;</span>)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">class</span> <span class="title class_">Meta</span>:</span><br><span class="line">        model = StockInOrder</span><br><span class="line">        fields = [</span><br><span class="line">            <span class="string">&#x27;id&#x27;</span>, <span class="string">&#x27;number&#x27;</span>, <span class="string">&#x27;warehouse&#x27;</span>, <span class="string">&#x27;warehouse_number&#x27;</span>, <span class="string">&#x27;warehouse_name&#x27;</span>,</span><br><span class="line">            <span class="string">&#x27;total_quantity&#x27;</span>, <span class="string">&#x27;remain_quantity&#x27;</span></span><br><span class="line">        ]</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">StockOutOrderReminderSerializer</span>(<span class="title class_ inherited__">BaseSerializer</span>):</span><br><span class="line">    <span class="string">&quot;&quot;&quot;出庫任務提醒&quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line">    warehouse_number = CharField(source=<span class="string">&#x27;warehouse.number&#x27;</span>, read_only=<span class="literal">True</span>, label=<span class="string">&#x27;倉庫編號&#x27;</span>)</span><br><span class="line">    warehouse_name = CharField(source=<span class="string">&#x27;warehouse.name&#x27;</span>, read_only=<span class="literal">True</span>, label=<span class="string">&#x27;倉庫名稱&#x27;</span>)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">class</span> <span class="title class_">Meta</span>:</span><br><span class="line">        model = StockOutOrder</span><br><span class="line">        fields = [</span><br><span class="line">            <span class="string">&#x27;id&#x27;</span>, <span class="string">&#x27;number&#x27;</span>, <span class="string">&#x27;warehouse&#x27;</span>, <span class="string">&#x27;warehouse_number&#x27;</span>, <span class="string">&#x27;warehouse_name&#x27;</span>,</span><br><span class="line">            <span class="string">&#x27;total_quantity&#x27;</span>, <span class="string">&#x27;remain_quantity&#x27;</span></span><br><span class="line">        ]</span><br><span class="line"></span><br><span class="line">__all__ = [</span><br><span class="line">    <span class="string">&#x27;StockInOrderReminderSerializer&#x27;</span>, <span class="string">&#x27;StockOutOrderReminderSerializer&#x27;</span>,</span><br><span class="line">]</span><br></pre></td></tr></table></figure>
 <ul>
-<li>MySQL 8.0</li>
+<li><strong><code>urls.py</code></strong></li>
 </ul>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> extensions.routers <span class="keyword">import</span> *</span><br><span class="line"><span class="keyword">from</span> apps.message.views <span class="keyword">import</span> *</span><br><span class="line"></span><br><span class="line">router = BaseRouter()</span><br><span class="line">router.register(<span class="string">&#x27;inventory_warnings&#x27;</span>, InventoryWarningViewSet, <span class="string">&#x27;inventory_warning&#x27;</span>)</span><br><span class="line">router.register(<span class="string">&#x27;stock_in_order_reminders&#x27;</span>, StockInOrderReminderViewSet, <span class="string">&#x27;stock_in_order_reminder&#x27;</span>)</span><br><span class="line">router.register(<span class="string">&#x27;stock_out_order_reminders&#x27;</span>, StockOutOrderReminderViewSet, <span class="string">&#x27;stock_out_order_reminder&#x27;</span>)</span><br><span class="line">urlpatterns = router.urls</span><br></pre></td></tr></table></figure>
+<h2 id="五後續升級與改善規劃">五、後續升級與改善規劃</h2>
+<p>除了依實際企業需求調整業務流程外，後續技術升級方向規劃如下：</p>
+<table>
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">層級</th>
+<th style="text-align: left;">升級目標與參考資源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>前端</strong></td>
+<td style="text-align: left;">升級至 <strong>Vue 3.x</strong> 搭配 <a target="_blank" rel="noopener" href="https://antdv.com/components/overview">Ant Design Vue
+3.x</a>，或評估改採 <strong>React 18</strong> 搭配 <a target="_blank" rel="noopener" href="https://ant.design/docs/react/introduce">Ant Design React
+5.4.4</a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>後端</strong></td>
+<td style="text-align: left;">升級至 <strong>Python 3.11</strong> +
+<strong>Django 4.2.0</strong>（或輕量服務採用 Python Flask）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>資料庫</strong></td>
+<td style="text-align: left;">持續採用 <strong>MySQL 8.0</strong></td>
+</tr>
+</tbody>
+</table>
 
     </div>
 
@@ -565,18 +587,26 @@ unique=True 屬性或 unique constraint。</p>
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Docker/" rel="tag"># Docker</a>
+              <a href="/tags/MySQL/" rel="tag"># MySQL</a>
+              <a href="/tags/ERP/" rel="tag"># ERP</a>
+              <a href="/tags/Django/" rel="tag"># Django</a>
+              <a href="/tags/Django-REST-framework/" rel="tag"># Django REST framework</a>
+              <a href="/tags/Vue/" rel="tag"># Vue</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2023/04/19/2023/April/Web-%E9%96%8B%E7%99%BC%E5%B7%A5%E5%85%B7/" rel="prev" title="Web 開發工具">
-                  <i class="fa fa-angle-left"></i> Web 開發工具
+                <a href="/2023/04/19/2023/April/Web-%E9%96%8B%E7%99%BC%E5%B7%A5%E5%85%B7/" rel="prev" title="現代 Web 開發核心工具解析（NPM、Yarn、Babel、Webpack）">
+                  <i class="fa fa-angle-left"></i> 現代 Web 開發核心工具解析（NPM、Yarn、Babel、Webpack）
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2023/04/26/2023/April/Cookie%E3%80%81Session%E3%80%81Token%E4%B9%8B%E6%A9%9F%E5%88%B6/" rel="next" title="Cookie、Session、Token之機制">
-                  Cookie、Session、Token之機制 <i class="fa fa-angle-right"></i>
+                <a href="/2023/04/26/2023/April/Cookie%E3%80%81Session%E3%80%81Token%E4%B9%8B%E6%A9%9F%E5%88%B6/" rel="next" title="Cookie、Session 與 Token 之身分驗證機制解析">
+                  Cookie、Session 與 Token 之身分驗證機制解析 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -608,13 +638,13 @@ unique=True 屬性或 unique constraint。</p>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

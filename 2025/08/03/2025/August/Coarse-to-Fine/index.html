@@ -21,26 +21,31 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="「Coarse to Fine」（由粗到細）是一種常見的計算與處理策略，廣泛用於電腦視覺、影像處理與機器學習領域。其核心概念是從較為粗略或低解析度的資訊快速獲得初步結果，接著逐步提高解析度、增加細節或精度，以達成更準確的結果。">
+    <meta name="description" content="在處理高解析度影像（如 4K 攝影、3D 醫學影像）或大範圍目標搜尋任務時，工程師常面臨兩難：直接用最高解析度做全圖運算，計算量與記憶體消耗往往難以承受；但若為了速度而直接降低解析度，細小物件與邊界資訊又會嚴重失真。 Coarse-to-Fine（由粗到細） 正是電腦視覺、影像處理與機器學習中用來平衡「速度」與「精度」的核心策略——先用低解析度快速鎖定大致範圍，再逐步提高解析度精細修正。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Coarse to Fine">
+<meta property="og:title" content="Coarse-to-Fine（由粗到細）：兼顧速度與精度的多尺度計算策略">
 <meta property="og:url" content="https://leonicehot.github.io/2025/08/03/2025/August/Coarse-to-Fine/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="「Coarse to Fine」（由粗到細）是一種常見的計算與處理策略，廣泛用於電腦視覺、影像處理與機器學習領域。其核心概念是從較為粗略或低解析度的資訊快速獲得初步結果，接著逐步提高解析度、增加細節或精度，以達成更準確的結果。">
+<meta property="og:description" content="在處理高解析度影像（如 4K 攝影、3D 醫學影像）或大範圍目標搜尋任務時，工程師常面臨兩難：直接用最高解析度做全圖運算，計算量與記憶體消耗往往難以承受；但若為了速度而直接降低解析度，細小物件與邊界資訊又會嚴重失真。 Coarse-to-Fine（由粗到細） 正是電腦視覺、影像處理與機器學習中用來平衡「速度」與「精度」的核心策略——先用低解析度快速鎖定大致範圍，再逐步提高解析度精細修正。">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2025-08-03T08:00:01.000Z">
-<meta property="article:modified_time" content="2025-08-08T14:09:31.391Z">
+<meta property="article:modified_time" content="2026-12-14T04:24:28.276Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="Deep Learning">
+<meta property="article:tag" content="Computer Vision">
+<meta property="article:tag" content="Coarse-to-Fine">
+<meta property="article:tag" content="Multi-Scale">
+<meta property="article:tag" content="FPN">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2025/08/03/2025/August/Coarse-to-Fine/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2025/08/03/2025/August/Coarse-to-Fine/","path":"2025/08/03/2025/August/Coarse-to-Fine/","title":"Coarse to Fine"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2025/08/03/2025/August/Coarse-to-Fine/","path":"2025/08/03/2025/August/Coarse-to-Fine/","title":"Coarse-to-Fine（由粗到細）：兼顧速度與精度的多尺度計算策略"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Coarse to Fine | 利醬の休憩房</title>
+<title>Coarse-to-Fine（由粗到細）：兼顧速度與精度的多尺度計算策略 | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -146,8 +151,9 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%BD%B1%E5%83%8F%E8%99%95%E7%90%86%E8%88%87%E5%88%86%E6%9E%90"><span class="nav-number">1.</span> <span class="nav-text">1. 影像處理與分析</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%B7%B1%E5%BA%A6%E5%AD%B8%E7%BF%92%E8%88%87%E9%9B%BB%E8%85%A6%E8%A6%96%E8%A6%BA"><span class="nav-number">2.</span> <span class="nav-text">2. 深度學習與電腦視覺</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%85%89%E6%B5%81%E8%88%87%E7%AB%8B%E9%AB%94%E5%8C%B9%E9%85%8Doptical-flow-stereo-matching"><span class="nav-number">3.</span> <span class="nav-text">3.
-光流與立體匹配（Optical Flow &amp; Stereo Matching）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A7%BF%E6%85%8B%E4%BC%B0%E8%A8%88pose-estimation"><span class="nav-number">4.</span> <span class="nav-text">4. 姿態估計（Pose Estimation）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%84%AA%E5%8B%A2"><span class="nav-number"></span> <span class="nav-text">優勢</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E6%BC%94%E7%AE%97%E6%B3%95%E6%88%96%E6%8A%80%E8%A1%93"><span class="nav-number"></span> <span class="nav-text">常見演算法或技術</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E8%88%AC%E5%AF%A6%E8%B8%90%E6%AD%A5%E9%A9%9F"><span class="nav-number"></span> <span class="nav-text">一般實踐步驟</span></a></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E7%82%BA%E4%BB%80%E9%BA%BC%E4%B8%8D%E7%9B%B4%E6%8E%A5%E5%9C%A8%E5%8E%9F%E5%9C%96%E4%B8%8A%E4%B8%80%E6%AC%A1%E7%AE%97%E5%AE%8C"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：為什麼不直接在原圖上一次算完？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8Ccoarse-to-fine-%E7%9A%84%E4%B8%89%E9%9A%8E%E6%AE%B5%E5%AF%A6%E8%B8%90%E6%B5%81%E7%A8%8B"><span class="nav-number">2.</span> <span class="nav-text">二、Coarse-to-Fine
+的三階段實踐流程</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E5%85%B8%E5%9E%8B%E6%87%89%E7%94%A8%E9%A0%98%E5%9F%9F%E8%88%87%E4%BB%A3%E8%A1%A8%E6%8A%80%E8%A1%93"><span class="nav-number">3.</span> <span class="nav-text">三、典型應用領域與代表技術</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E6%A0%B8%E5%BF%83%E5%84%AA%E5%8B%A2%E8%88%87%E5%AF%A6%E4%BD%9C%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A0%85"><span class="nav-number">4.</span> <span class="nav-text">四、核心優勢與實作注意事項</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A0%B8%E5%BF%83%E5%84%AA%E5%8B%A2"><span class="nav-number">4.1.</span> <span class="nav-text">核心優勢</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AF%A6%E4%BD%9C%E6%8F%90%E9%86%92%E9%81%BF%E5%85%8D%E8%AA%A4%E5%B7%AE%E7%B4%AF%E7%A9%8Derror-propagation"><span class="nav-number">4.2.</span> <span class="nav-text">實作提醒：避免「誤差累積（Error
+Propagation）」</span></a></li></ol></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -160,7 +166,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -171,7 +177,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -228,12 +234,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Coarse to Fine | 利醬の休憩房">
+      <meta itemprop="name" content="Coarse-to-Fine（由粗到細）：兼顧速度與精度的多尺度計算策略 | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Coarse to Fine
+          Coarse-to-Fine（由粗到細）：兼顧速度與精度的多尺度計算策略
         </h1>
 
         <div class="post-meta-container">
@@ -251,7 +257,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2025-08-08 22:09:31" itemprop="dateModified" datetime="2025-08-08T22:09:31+08:00">2025-08-08</time>
+      <time title="修改時間：2026-12-14 12:24:28" itemprop="dateModified" datetime="2026-12-14T12:24:28+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -274,14 +280,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>739</span>
+      <span>1.3k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>1 分鐘</span>
+      <span>2 分鐘</span>
     </span>
 </div>
 
@@ -291,76 +297,95 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>「Coarse to
-Fine」（由粗到細）是一種常見的計算與處理策略，廣泛用於電腦視覺、影像處理與機器學習領域。其核心概念是從較為粗略或低解析度的資訊快速獲得初步結果，接著逐步提高解析度、增加細節或精度，以達成更準確的結果。
-<span id="more"></span> ## 應用領域與實例</p>
-<h3 id="影像處理與分析">1. 影像處理與分析</h3>
-<ul>
-<li>以低解析度影像快速定位物件區域。</li>
-<li>後續在高解析度影像上進行細緻的物件辨識或追蹤。</li>
-</ul>
-<h3 id="深度學習與電腦視覺">2. 深度學習與電腦視覺</h3>
-<ul>
-<li>多尺度物件偵測模型（如 FPN、YOLO、SSD）皆採用 Coarse-to-Fine
-方法。</li>
-<li>先粗略定位目標，再逐步精細化邊界與類別判斷。</li>
-</ul>
-<h3 id="光流與立體匹配optical-flow-stereo-matching">3.
-光流與立體匹配（Optical Flow &amp; Stereo Matching）</h3>
-<ul>
-<li>從粗略尺度估算初始移動或視差。</li>
-<li>逐步在較細緻尺度優化，達到精確的深度資訊。</li>
-</ul>
-<h3 id="姿態估計pose-estimation">4. 姿態估計（Pose Estimation）</h3>
-<ul>
-<li>粗略估計人體關鍵點位置。</li>
-<li>再透過逐步細化，精確定位關鍵點。</li>
-</ul>
-<hr>
-<h2 id="優勢">優勢</h2>
-<ul>
-<li><strong>提升計算效率</strong>
-<ul>
-<li>快速篩選初步候選結果，降低計算量。</li>
-</ul></li>
-<li><strong>提高最終精度</strong>
-<ul>
-<li>逐步細化避免模型卡在局部最佳解。</li>
-</ul></li>
-<li><strong>增強模型穩定性</strong>
-<ul>
-<li>逐步增加問題複雜度，促使模型穩定收斂。</li>
-</ul></li>
-</ul>
-<hr>
-<h2 id="常見演算法或技術">常見演算法或技術</h2>
-<ul>
-<li><strong>Feature Pyramid Networks（FPN）</strong></li>
-<li><strong>Gaussian Pyramid（高斯金字塔）</strong></li>
-<li><strong>Progressive GAN（逐步式生成對抗網路）</strong></li>
-<li><strong>Multi-Stage Networks（多階段網路架構）</strong></li>
-<li><strong>Hierarchical Matching
-Algorithms（層次化匹配演算法）</strong></li>
-</ul>
-<hr>
-<h2 id="一般實踐步驟">一般實踐步驟</h2>
+    <div class="post-body" itemprop="articleBody"><p>在處理高解析度影像（如 4K 攝影、3D
+醫學影像）或大範圍目標搜尋任務時，工程師常面臨兩難：直接用最高解析度做全圖運算，計算量與記憶體消耗往往難以承受；但若為了速度而直接降低解析度，細小物件與邊界資訊又會嚴重失真。</p>
+<p><strong>Coarse-to-Fine（由粗到細）</strong>
+正是電腦視覺、影像處理與機器學習中用來平衡「速度」與「精度」的核心策略——先用低解析度快速鎖定大致範圍，再逐步提高解析度精細修正。</p>
+<span id="more"></span>
+<h2 id="一痛點分析為什麼不直接在原圖上一次算完">一、痛點分析：為什麼不直接在原圖上一次算完？</h2>
+<p>在視覺與最佳化任務中，單一尺度（Single-Scale）直接運算常會碰到三個瓶頸：</p>
 <ol type="1">
-<li><strong>Coarse 階段</strong>
-<ul>
-<li>低解析度或簡化資料，快速獲取初步結果。</li>
-</ul></li>
-<li><strong>Intermediate 階段</strong>
-<ul>
-<li>提升解析度或複雜度，進一步修正與調整。</li>
-</ul></li>
-<li><strong>Fine 階段</strong>
-<ul>
-<li>以完整、高解析資訊，最終精細化結果。</li>
-</ul></li>
+<li><strong>計算與記憶體成本暴增</strong>：影像長寬只要放大 2 倍，2D
+像素量就變為 4 倍（3D 體積更達 8
+倍），直接在全解析度執行搜尋或密集匹配（如光流、立體匹配）會導致延遲過高或顯存不足（OOM）。</li>
+<li><strong>全域視野與局部細節難以兼得</strong>：高解析度雖然細節清楚，但局部視野太小，容易「見樹不見林」；低解析度雖能掌握整體結構，卻無法精準定位邊界。</li>
+<li><strong>最佳化容易卡在局部最佳解（Local
+Minima）</strong>：在位移較大或場景複雜時，直接於高頻細節上做梯度優化或特徵比對，很容易收斂到錯誤的局部區域。</li>
 </ol>
 <hr>
-<p>透過 Coarse-to-Fine
-方法，能夠同時兼顧高效率和高精度，是現代影像處理及深度學習中重要的實用策略。</p>
+<h2 id="二coarse-to-fine-的三階段實踐流程">二、Coarse-to-Fine
+的三階段實踐流程</h2>
+<p>多數 Coarse-to-Fine 系統都遵循以下漸進式流程：</p>
+<ol type="1">
+<li><strong>Coarse（粗略）階段</strong>：在低解析度或簡化後的特徵空間上快速計算，先排除大量無關背景，取得全域的初步定位或初始解。</li>
+<li><strong>Intermediate（過渡）階段</strong>：逐步提升解析度與特徵複雜度，以前一階段的輸出作為先驗（Prior）或候選區域（ROI），持續縮小誤差。</li>
+<li><strong>Fine（精細）階段</strong>：在完整高解析度資料上，針對鎖定區域進行邊界細化、像素級對齊或最終分類／回歸。</li>
+</ol>
+<hr>
+<h2 id="三典型應用領域與代表技術">三、典型應用領域與代表技術</h2>
+<table>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">應用領域</th>
+<th style="text-align: left;">Coarse 階段在做什麼</th>
+<th style="text-align: left;">Fine 階段在做什麼</th>
+<th style="text-align: left;">常見代表技術</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>影像處理與定位</strong></td>
+<td style="text-align: left;">低解析度下快速框出感興趣區域（ROI）</td>
+<td style="text-align: left;">高解析度原圖上做精細辨識或追蹤</td>
+<td style="text-align: left;">Gaussian Pyramid（高斯金字塔）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>物件偵測與分割</strong></td>
+<td style="text-align: left;">深層特徵圖掌握大範圍語意與粗略位置</td>
+<td style="text-align: left;">融合淺層高解析特徵，精修邊界框與遮罩</td>
+<td style="text-align: left;">FPN、YOLO、SSD、Multi-Stage Networks</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>光流與立體匹配</strong></td>
+<td style="text-align: left;">粗尺度估算大位移或初始視差</td>
+<td style="text-align: left;">逐層細化至像素／亞像素級深度資訊</td>
+<td style="text-align: left;">Hierarchical Matching（層次化匹配）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>姿態估計</strong></td>
+<td style="text-align: left;">粗略估計人體骨架與關鍵點熱圖</td>
+<td style="text-align: left;">逐步放大局部特徵，精準定位關節點</td>
+<td style="text-align: left;">多階段熱圖回歸架構</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>生成式模型</strong></td>
+<td style="text-align: left;">先學習生成低解析度整體結構</td>
+<td style="text-align: left;">逐步疊加高頻紋理與細節</td>
+<td style="text-align: left;">Progressive GAN（漸進式生成網路）</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="四核心優勢與實作注意事項">四、核心優勢與實作注意事項</h2>
+<h3 id="核心優勢">核心優勢</h3>
+<ul>
+<li><strong>提升計算效率</strong>：先在低解析度篩掉無關區域，把算力集中在關鍵目標上。</li>
+<li><strong>提高最終精度</strong>：由大到小逐步收斂，能有效避開局部最佳解。</li>
+<li><strong>增強訓練與收斂穩定性</strong>：問題難度循序漸進，模型較不易發散。</li>
+</ul>
+<h3 id="實作提醒避免誤差累積error-propagation">實作提醒：避免「誤差累積（Error
+Propagation）」</h3>
+<p>Coarse-to-Fine
+最大的風險在於<strong>如果第一階段（Coarse）就把目標漏掉或定位偏移太大，後續的
+Fine 階段往往救不回來</strong>。實務上建議在 Coarse
+階段適度放寬候選框範圍（Padding /
+Margin）或保留多個候選解（Top-K），確保召回率（Recall）後再進入精細階段。</p>
 
     </div>
 
@@ -369,18 +394,25 @@ Algorithms（層次化匹配演算法）</strong></li>
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Deep-Learning/" rel="tag"># Deep Learning</a>
+              <a href="/tags/Computer-Vision/" rel="tag"># Computer Vision</a>
+              <a href="/tags/Coarse-to-Fine/" rel="tag"># Coarse-to-Fine</a>
+              <a href="/tags/Multi-Scale/" rel="tag"># Multi-Scale</a>
+              <a href="/tags/FPN/" rel="tag"># FPN</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2025/05/24/2025/May/Mixture-of-Experts/" rel="prev" title="Mixture-of-Experts">
-                  <i class="fa fa-angle-left"></i> Mixture-of-Experts
+                <a href="/2025/05/24/2025/May/Mixture-of-Experts/" rel="prev" title="Mixture-of-Experts (MoE) 混合專家架構原理、路由機制與挑戰">
+                  <i class="fa fa-angle-left"></i> Mixture-of-Experts (MoE) 混合專家架構原理、路由機制與挑戰
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2025/08/03/2025/August/Block-Matrix/" rel="next" title="Partitioned Matrices">
-                  Partitioned Matrices <i class="fa fa-angle-right"></i>
+                <a href="/2025/08/03/2025/August/Block-Matrix/" rel="next" title="分塊矩陣（Partitioned &#x2F; Block Matrices）運算規則與完整計算範例">
+                  分塊矩陣（Partitioned / Block Matrices）運算規則與完整計算範例 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -412,13 +444,13 @@ Algorithms（層次化匹配演算法）</strong></li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

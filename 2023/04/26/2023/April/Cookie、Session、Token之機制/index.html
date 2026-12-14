@@ -21,26 +21,32 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="簡介 Cookie、Session、Token是Web開發中常用的三種機制，它們都可以實現身份驗證和授權，但具體的使用方式和作用不同。 簡單來說，Cookie和Session都是用於儲存用戶身份和狀態的機制，而Token則是用於授權和驗證的機制。Cookie通常儲存在瀏覽器端，Session儲存在服務器端，而Token通常以JSON格式在網路中進行傳輸。在實際開發中，可以根據需求和安全性要求選">
+    <meta name="description" content="在 Web 開發中，Cookie、Session 與 Token 是實現身分驗證（Authentication）與授權（Authorization）最常見的三種核心機制。簡言之，Cookie 與 Session 主要用於保存使用者身分與狀態（前者存於瀏覽器端、後者存於伺服器端），而 Token 則多以編碼或 JSON 格式於網路中傳輸，廣泛應用於現代 API 與分散式系統的驗證與授權。本">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Cookie、Session、Token之機制">
+<meta property="og:title" content="Cookie、Session 與 Token 之身分驗證機制解析">
 <meta property="og:url" content="https://leonicehot.github.io/2023/04/26/2023/April/Cookie%E3%80%81Session%E3%80%81Token%E4%B9%8B%E6%A9%9F%E5%88%B6/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="簡介 Cookie、Session、Token是Web開發中常用的三種機制，它們都可以實現身份驗證和授權，但具體的使用方式和作用不同。 簡單來說，Cookie和Session都是用於儲存用戶身份和狀態的機制，而Token則是用於授權和驗證的機制。Cookie通常儲存在瀏覽器端，Session儲存在服務器端，而Token通常以JSON格式在網路中進行傳輸。在實際開發中，可以根據需求和安全性要求選">
+<meta property="og:description" content="在 Web 開發中，Cookie、Session 與 Token 是實現身分驗證（Authentication）與授權（Authorization）最常見的三種核心機制。簡言之，Cookie 與 Session 主要用於保存使用者身分與狀態（前者存於瀏覽器端、後者存於伺服器端），而 Token 則多以編碼或 JSON 格式於網路中傳輸，廣泛應用於現代 API 與分散式系統的驗證與授權。本">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2023-04-25T23:07:50.000Z">
-<meta property="article:modified_time" content="2024-12-11T10:57:35.327Z">
+<meta property="article:modified_time" content="2026-12-14T04:46:39.140Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="Authentication">
+<meta property="article:tag" content="Cookie">
+<meta property="article:tag" content="Session">
+<meta property="article:tag" content="Token">
+<meta property="article:tag" content="JWT">
+<meta property="article:tag" content="Authorization">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2023/04/26/2023/April/Cookie%E3%80%81Session%E3%80%81Token%E4%B9%8B%E6%A9%9F%E5%88%B6/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/04/26/2023/April/Cookie%E3%80%81Session%E3%80%81Token%E4%B9%8B%E6%A9%9F%E5%88%B6/","path":"2023/04/26/2023/April/Cookie、Session、Token之機制/","title":"Cookie、Session、Token之機制"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/04/26/2023/April/Cookie%E3%80%81Session%E3%80%81Token%E4%B9%8B%E6%A9%9F%E5%88%B6/","path":"2023/04/26/2023/April/Cookie、Session、Token之機制/","title":"Cookie、Session 與 Token 之身分驗證機制解析"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Cookie、Session、Token之機制 | 利醬の休憩房</title>
+<title>Cookie、Session 與 Token 之身分驗證機制解析 | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -146,8 +152,10 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%B0%A1%E4%BB%8B"><span class="nav-number">1.</span> <span class="nav-text">簡介</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#authentication---authorization---credentials"><span class="nav-number">2.</span> <span class="nav-text">Authentication -
-Authorization - Credentials</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#authentication"><span class="nav-number">2.1.</span> <span class="nav-text">Authentication</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#authorization"><span class="nav-number">2.2.</span> <span class="nav-text">Authorization</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#credentials"><span class="nav-number">2.3.</span> <span class="nav-text">Credentials</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#cookie"><span class="nav-number">3.</span> <span class="nav-text">Cookie</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#session"><span class="nav-number">4.</span> <span class="nav-text">Session</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%B0%A1%E4%BB%8B-1"><span class="nav-number">4.1.</span> <span class="nav-text">簡介</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%A1%9E%E5%9E%8B"><span class="nav-number">4.2.</span> <span class="nav-text">類型</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#token"><span class="nav-number">5.</span> <span class="nav-text">Token</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%B0%A1%E4%BB%8B-2"><span class="nav-number">5.1.</span> <span class="nav-text">簡介</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%A1%9E%E5%9E%8B-1"><span class="nav-number">5.2.</span> <span class="nav-text">類型</span></a></li></ol></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E7%84%A1%E7%8B%80%E6%85%8B-http-%E4%B8%8B%E7%9A%84%E8%BA%AB%E5%88%86%E9%A9%97%E8%AD%89%E8%88%87%E7%8B%80%E6%85%8B%E7%AE%A1%E7%90%86%E9%9B%A3%E9%A1%8C"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：無狀態
+HTTP 下的身分驗證與狀態管理難題</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5authenticationauthorization-%E8%88%87-credentials"><span class="nav-number">2.</span> <span class="nav-text">二、核心概念：Authentication、Authorization
+與 Credentials</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AA%8D%E8%AD%89authentication"><span class="nav-number">2.1.</span> <span class="nav-text">1. 認證（Authentication）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8E%88%E6%AC%8Aauthorization"><span class="nav-number">2.2.</span> <span class="nav-text">2. 授權（Authorization）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%86%91%E8%AD%89credentials"><span class="nav-number">2.3.</span> <span class="nav-text">3. 憑證（Credentials）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89cookie-%E6%A9%9F%E5%88%B6"><span class="nav-number">3.</span> <span class="nav-text">三、Cookie 機制</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9Bsession-%E6%A9%9F%E5%88%B6"><span class="nav-number">4.</span> <span class="nav-text">四、Session 機制</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%81%8B%E4%BD%9C%E5%8E%9F%E7%90%86"><span class="nav-number">4.1.</span> <span class="nav-text">1. 運作原理</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E5%AF%A6%E4%BD%9C%E9%A1%9E%E5%9E%8B"><span class="nav-number">4.2.</span> <span class="nav-text">2. 常見實作類型</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94token-%E6%A9%9F%E5%88%B6"><span class="nav-number">5.</span> <span class="nav-text">五、Token 機制</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%81%8B%E4%BD%9C%E5%8E%9F%E7%90%86-1"><span class="nav-number">5.1.</span> <span class="nav-text">1. 運作原理</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B-token-%E9%A1%9E%E5%9E%8B"><span class="nav-number">5.2.</span> <span class="nav-text">2. 常見 Token 類型</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%ADcookiesession-%E8%88%87-token-%E7%B8%BD%E8%A6%BD%E6%AF%94%E8%BC%83"><span class="nav-number">6.</span> <span class="nav-text">六、Cookie、Session 與 Token
+總覽比較</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -160,7 +168,7 @@ Authorization - Credentials</span></a><ol class="nav-child"><li class="nav-item 
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -171,7 +179,7 @@ Authorization - Credentials</span></a><ol class="nav-child"><li class="nav-item 
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -228,12 +236,12 @@ Authorization - Credentials</span></a><ol class="nav-child"><li class="nav-item 
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Cookie、Session、Token之機制 | 利醬の休憩房">
+      <meta itemprop="name" content="Cookie、Session 與 Token 之身分驗證機制解析 | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Cookie、Session、Token之機制
+          Cookie、Session 與 Token 之身分驗證機制解析
         </h1>
 
         <div class="post-meta-container">
@@ -251,7 +259,7 @@ Authorization - Credentials</span></a><ol class="nav-child"><li class="nav-item 
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2024-12-11 18:57:35" itemprop="dateModified" datetime="2024-12-11T18:57:35+08:00">2024-12-11</time>
+      <time title="修改時間：2026-12-14 12:46:39" itemprop="dateModified" datetime="2026-12-14T12:46:39+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -278,14 +286,14 @@ Authorization - Credentials</span></a><ol class="nav-child"><li class="nav-item 
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>3.7k</span>
+      <span>3k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>7 分鐘</span>
+      <span>5 分鐘</span>
     </span>
 </div>
 
@@ -295,96 +303,193 @@ Authorization - Credentials</span></a><ol class="nav-child"><li class="nav-item 
     
     
     
-    <div class="post-body" itemprop="articleBody"><h1 id="簡介">簡介</h1>
-<p>Cookie、Session、Token是Web開發中常用的三種機制，它們都可以實現身份驗證和授權，但具體的使用方式和作用不同。
-簡單來說，Cookie和Session都是用於儲存用戶身份和狀態的機制，而Token則是用於授權和驗證的機制。Cookie通常儲存在瀏覽器端，Session儲存在服務器端，而Token通常以JSON格式在網路中進行傳輸。在實際開發中，可以根據需求和安全性要求選擇合適的機制。</p>
+    <div class="post-body" itemprop="articleBody"><p>在 Web 開發中，Cookie、Session 與 Token
+是實現身分驗證（Authentication）與授權（Authorization）最常見的三種核心機制。簡言之，Cookie
+與 Session
+主要用於保存使用者身分與狀態（前者存於瀏覽器端、後者存於伺服器端），而
+Token 則多以編碼或 JSON 格式於網路中傳輸，廣泛應用於現代 API
+與分散式系統的驗證與授權。本篇完整釐清認證、授權與三種機制的運作原理與適用場景。</p>
 <span id="more"></span>
-<h1 id="authentication---authorization---credentials">Authentication -
-Authorization - Credentials</h1>
-<h2 id="authentication">Authentication</h2>
-<p>認證（Authentication）是指在確認使用者的身份或資格之後，允許其訪問特定資源或進行某些操作的過程。
-在電腦和網路安全中，認證通常是透過使用者提供的一組帳號和密碼進行的，這些資訊被稱為認證憑證。其他形式的認證方式還包括生物識別技術，例如指紋、面部識別或虹膜掃描。</p>
-<p>認證是確保資訊安全的重要組成部分，因為它可以防止未經授權的使用者訪問敏感資源或執行潛在有害操作。此外，認證還可以幫助確保數據的完整性和可靠性，因為它可以證明資源的訪問者是可信的。</p>
-<h2 id="authorization">Authorization</h2>
-<p>授權（Authorization）是指在認證成功後，確定使用者可以訪問的資源或進行的操作的過程。
-授權通常是基於使用者的身份、角色或權限進行的。例如，一個管理員可能有權限訪問某些資源，而一般使用者可能沒有這些權限。</p>
-<p>授權可以在不同的層面進行。在應用程式級別，授權可以基於使用者的角色或權限進行，以限制他們對應用程式中的資源的訪問。在系統級別，授權可以控制使用者是否可以執行特定的系統命令或訪問特定的檔案或目錄。</p>
-<p>授權是確保資訊安全的重要組成部分，因為它可以確保只有授權的使用者才能訪問敏感資源或進行特定操作。</p>
-<h2 id="credentials">Credentials</h2>
-<p>憑證（Credentials）是用於進行認證的資訊，通常包括使用者名稱和密碼。
-在網路和電腦安全中，憑證是證明身份和授權的主要方式之一。</p>
-<p>常見的憑證類型包括：</p>
-<p>用戶名和密碼：這是最常見的認證方式，用戶必須提供正確的用戶名和密碼才能進行身份驗證。</p>
-<p>智慧卡：智慧卡是一種包含晶片的塑料卡，其中存儲了使用者的數位憑證，可以用於安全訪問電腦系統和網路資源。</p>
-<p>憑證：數位憑證是一種加密的電子文件，可用於證明使用者的身份和授權，通常由信任的第三方機構發行。</p>
-<p>生物識別：生物識別是指使用身體部位的特徵來識別使用者，例如指紋、虹膜或臉部識別。</p>
-<p>使用憑證進行身份驗證可以幫助確保資訊安全，因為只有擁有正確憑證的使用者才能訪問敏感資源或執行特定操作。</p>
-<h1 id="cookie">Cookie</h1>
-<p>Cookie是一種小型的文本檔案，當使用者訪問網站時，網站會將Cookie存儲在使用者的瀏覽器中。
-這些Cookie通常包含一些有關使用者訪問網站的資訊，例如使用者的設定、首選項目、購物車內容等等。</p>
-<p>當使用者再次訪問網站時，網站可以讀取之前存儲在Cookie中的資訊，以便個性化呈現內容、提供更好的使用體驗等等。例如，網站可能會使用Cookie來記住使用者的登錄狀態，這樣當使用者再次訪問網站時就不需要再次輸入帳號和密碼。</p>
-<p>Cookie可以是臨時的，也可以是永久的。臨時Cookie通常在使用者關閉瀏覽器時自動刪除，而永久Cookie則可以在一定時間內存活，甚至在使用者關閉瀏覽器後仍然存在。</p>
-<p>雖然Cookie可以提供許多有用的功能，但它們也可能對使用者的隱私構成風險。因此，許多瀏覽器都提供了對Cookie的控制功能，使用者可以選擇禁用Cookie或限制Cookie的使用。此外，許多網站也提供了相關的隱私政策，以明確說明它們如何使用Cookie。</p>
-<h1 id="session">Session</h1>
-<h2 id="簡介-1">簡介</h2>
-<p>Session（會話）是指在使用者與網站或應用程式之間建立的一個狀態，用於跟蹤使用者在網站或應用程式上的活動。每當使用者訪問網站或應用程式時，系統都會為其建立一個獨特的Session
-ID（會話識別碼），並將其儲存在伺服器上。</p>
-<p>在使用者與網站或應用程式交互的過程中，伺服器可以使用Session
-ID來跟蹤使用者的活動，例如使用者的登錄狀態、選擇的產品、購物車內容等等。通常，Session
-ID是通過Cookie在使用者瀏覽器中儲存的，這樣可以確保在使用者訪問網站的不同頁面時，伺服器可以識別使用者的身份。</p>
-<p>Session通常用於在網站或應用程式上保持使用者的狀態，以提供更好的使用體驗。例如，在電子商務網站上，使用者可以將商品添加到購物車中，並在繼續購物或結算時保持購物車內容。如果沒有Session，使用者每次瀏覽新的頁面或點擊不同的按鈕時，購物車內容都會丟失。</p>
-<p>雖然Session對於提供更好的使用體驗非常有用，但也需要注意一些安全問題，例如Session劫持（Session
-Hijacking）和Session固定攻擊（Session Fixation
-Attack）。因此，在實現Session時需要採取相應的安全措施，例如使用加密的Session
-ID、使用HTTPS等。</p>
-<h2 id="類型">類型</h2>
+<h2 id="一痛點分析無狀態-http-下的身分驗證與狀態管理難題">一、痛點分析：無狀態
+HTTP 下的身分驗證與狀態管理難題</h2>
+<p>HTTP
+協定本質上是「無狀態（Stateless）」的，每一次請求彼此獨立，這在實務開發中衍生出以下痛點：</p>
 <ol type="1">
-<li><p>基於 Cookie 的 Session：這種 Session 的實現方式是將 Session ID
-存儲在 Cookie
-中，並在後續的每次請求中自動發送到服務器端，以便服務器可以識別用戶。這種方式的好處是實現簡單，但缺點是
-Session ID 可能會被竊取，從而導致安全問題。</p></li>
-<li><p>基於 URL 的 Session：這種 Session 的實現方式是將 Session ID
-直接附加在 URL 中，在後續的每次請求中都需要手動將 Session ID
-帶上。這種方式的好處是實現簡單，但缺點是 URL 中的 Session ID
-可能會被竊取或泄露，從而導致安全問題。</p></li>
-<li><p>基於 Server-side 的 Session：這種 Session 的實現方式是將 Session
-ID 和用戶狀態信息存儲在服務器端，用戶每次請求時需要手動攜帶 Session
-ID，服務器端通過 Session ID
-查找相應的用戶狀態信息。這種方式的好處是安全性高，但缺點是佔用服務器資源，且需要手動攜帶
-Session ID。</p></li>
-<li><p>基於 Database 的 Session：這種 Session 的實現方式是將 Session ID
-和用戶狀態信息存儲在數據庫中，用戶每次請求時需要手動攜帶 Session
-ID，服務器端通過 Session ID
-查找相應的用戶狀態信息。這種方式的好處是安全性高，且可以實現分佈式存儲，但缺點是佔用數據庫資源，且訪問速度可能較慢。</p></li>
+<li><strong>跨頁面狀態難以維持</strong>：若缺乏狀態保存機制，使用者在電商網站切換頁面或結帳時，登入狀態與購物車內容就會立即遺失。</li>
+<li><strong>概念混淆導致設計失當</strong>：許多開發者容易混淆「認證（Authentication）」與「授權（Authorization）」，或在分散式微服務架構中誤用單機
+Session，造成系統難以水平擴展。</li>
+<li><strong>安全性威脅層出不窮</strong>：無論是瀏覽器端的 Cookie
+隱私風險，或是 Session 劫持（Session Hijacking）、Session
+固定攻擊（Session Fixation Attack），若未妥善加密與搭配
+HTTPS，都可能導致帳號遭盜用。</li>
+<li><strong>伺服器資源與效能權衡</strong>：將大量使用者狀態儲存在伺服器記憶體或資料庫雖能提升掌控度，但在高併發流量下會帶來顯著的記憶體與資料庫查詢負擔。</li>
 </ol>
-<h1 id="token">Token</h1>
-<h2 id="簡介-2">簡介</h2>
-<p>Token（令牌）是一種用於驗證和授權的安全識別符號，通常包含有關使用者身份和權限的信息。當使用者登錄或向應用程式或服務發出請求時，系統會根據使用者的身份和權限生成一個Token，用於驗證使用者的身份和授權其執行相應的操作。</p>
-<p>Token通常是一個加密的字符串，可以被放置在HTTP請求的標頭中，或者作為URL參數或Cookie傳送。當系統接收到Token時，它會進行解析和驗證，以確定使用者的身份和權限。如果Token是有效的，系統就會授予使用者執行相應操作的權限。</p>
-<p>Token可以分為幾種不同的類型，包括JWT（JSON Web Token）、OAuth
-Token、Access
-Token等。這些Token通常是由應用程式或服務提供商生成和管理的，並通過各種驗證機制進行保護，例如數字簽名、加密等。</p>
-<p>Token在現代應用程式和服務中被廣泛使用，例如Web
-API、單點登錄（SSO）系統、移動應用程式等等。使用Token可以提高系統的安全性和可擴展性，並簡化驗證和授權的過程。</p>
-<h2 id="類型-1">類型</h2>
-<p>Token可以分為多種類型，其中最常見的類型包括以下幾種：</p>
+<h2 id="二核心概念authenticationauthorization-與-credentials">二、核心概念：Authentication、Authorization
+與 Credentials</h2>
+<p>在深入比較三種機制前，先釐清資訊安全中的三個基礎名詞：</p>
+<h3 id="認證authentication">1. 認證（Authentication）</h3>
+<p>認證是指<strong>確認使用者身分或資格</strong>的過程。在電腦與網路安全中，最常見的方式是驗證使用者提供的帳號與密碼，其他形式還包括生物辨識技術（如指紋、臉部辨識或虹膜掃描）。認證能防止未經授權的使用者存取敏感資源，並確保操作來源可信。</p>
+<h3 id="授權authorization">2. 授權（Authorization）</h3>
+<p>授權是指在認證成功後，<strong>決定該使用者可以存取哪些資源或執行哪些操作</strong>的過程。授權通常依據使用者的身分、角色（Role）或權限（Permission）進行控管，例如管理員可存取後台設定，而一般使用者則無此權限。授權可落實於應用程式層級（控制功能與資料存取）或系統層級（控制系統指令與檔案目錄存取）。</p>
+<h3 id="憑證credentials">3. 憑證（Credentials）</h3>
+<p>憑證是用於進行身分認證的資訊，常見類型包含：</p>
+<ul>
+<li><strong>帳號與密碼</strong>：最普遍的認證方式，需輸入正確的帳密組合才能通過驗證。</li>
+<li><strong>智慧卡（Smart
+Card）</strong>：內嵌晶片的實體卡片，儲存使用者的數位憑證，用於安全存取系統與網路資源。</li>
+<li><strong>數位憑證（Digital
+Certificate）</strong>：由受信任第三方機構核發的加密電子檔案，用以證明身分與授權。</li>
+<li><strong>生物辨識（Biometrics）</strong>：利用指紋、虹膜或臉部特徵等生理資訊進行身分識別。</li>
+</ul>
+<h2 id="三cookie-機制">三、Cookie 機制</h2>
+<p>Cookie
+是網站儲存在使用者瀏覽器中的小型文字檔案，通常包含使用者偏好設定、個人化選項、購物車內容或登入狀態等資訊。當使用者再次造訪同一網站時，瀏覽器會自動帶上對應的
+Cookie，讓網站無須要求使用者重複登入即可提供連貫體驗。</p>
+<p>Cookie 依生命週期可分為兩種：</p>
+<ul>
+<li><strong>臨時 Cookie（Session
+Cookie）</strong>：僅存於瀏覽器記憶體中，關閉瀏覽器後即自動刪除。</li>
+<li><strong>永久 Cookie（Persistent
+Cookie）</strong>：設定了明確的有效期限，即使關閉瀏覽器仍會保留在裝置上直到過期。</li>
+</ul>
+<p>雖然 Cookie
+相當便利，但也伴隨隱私追蹤與資料外洩風險，因此現代瀏覽器皆提供停用或限制
+Cookie 的控制選項，網站也通常需明確揭露隱私權政策。</p>
+<h2 id="四session-機制">四、Session 機制</h2>
+<h3 id="運作原理">1. 運作原理</h3>
+<p>Session（工作階段 /
+會話）是在使用者與網站或應用程式之間建立的狀態紀錄。每當使用者造訪系統時，伺服器會為其產生一組唯一的
+<strong>Session ID</strong> 並將狀態資料儲存在伺服器端；隨後通常透過
+Cookie 將 Session ID
+交由瀏覽器保存。在後續互動中，伺服器即可依據請求夾帶的 Session ID
+辨識使用者身分，維持登入狀態或購物車內容。</p>
+<p>實作 Session 時需特別防範 <strong>Session 劫持（Session
+Hijacking）</strong> 與 <strong>Session 固定攻擊（Session Fixation
+Attack）</strong>，建議採取加密 Session ID、全程使用 HTTPS
+等防護措施。</p>
+<h3 id="常見實作類型">2. 常見實作類型</h3>
+<table>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">類型</th>
+<th style="text-align: left;">運作方式</th>
+<th style="text-align: left;">優點</th>
+<th style="text-align: left;">缺點</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>基於 Cookie 的
+Session</strong></td>
+<td style="text-align: left;">將 Session ID 存於
+Cookie，後續請求由瀏覽器自動帶至伺服器</td>
+<td style="text-align: left;">實作簡單、開發成本低</td>
+<td style="text-align: left;">Session ID
+若未妥善防護，可能遭竊取引發安全風險</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>基於 URL 的 Session</strong></td>
+<td style="text-align: left;">將 Session ID
+直接附加於網址參數中，每次請求手動傳遞</td>
+<td style="text-align: left;">實作簡單、不依賴瀏覽器 Cookie</td>
+<td style="text-align: left;">URL 容易留存於歷史紀錄或日誌，Session ID
+極易外洩</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>基於 Server-side 的
+Session</strong></td>
+<td style="text-align: left;">將 Session ID
+與使用者狀態存於伺服器端記憶體，請求時依 ID 查找</td>
+<td style="text-align: left;">狀態資料不暴露於前端，安全性高</td>
+<td style="text-align: left;">佔用伺服器記憶體資源，水平擴展較不易</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>基於 Database 的
+Session</strong></td>
+<td style="text-align: left;">將 Session ID
+與使用者狀態存於資料庫，請求時依 ID 查詢</td>
+<td style="text-align: left;">安全性高，且易於支援分散式多節點共享</td>
+<td style="text-align: left;">佔用資料庫資源，頻繁讀寫可能影響回應速度</td>
+</tr>
+</tbody>
+</table>
+<h2 id="五token-機制">五、Token 機制</h2>
+<h3 id="運作原理-1">1. 運作原理</h3>
+<p>Token（權杖 /
+令牌）是一種用於身分驗證與授權的安全識別字串，通常包含使用者身分與權限資訊。使用者登入後，伺服器會簽發一個加密或具數位簽章的
+Token；後續用戶端在呼叫 API 時，可將 Token 置於 HTTP
+請求標頭（Header）、URL 參數或 Cookie
+中傳送。伺服器解析並驗證簽章有效後，即授予對應操作權限。</p>
+<p>Token 廣泛應用於 Web
+API、單一登入（SSO）與行動應用程式，能有效提升系統的可擴展性與安全性。</p>
+<h3 id="常見-token-類型">2. 常見 Token 類型</h3>
 <ol type="1">
-<li><p>JWT（JSON Web
-Token）：JWT是一種基於JSON格式的輕量級安全認證標準，通常用於Web應用程式和API的驗證和授權。JWT由三部分組成：Header、Payload和Signature，其中Header和Payload部分是基於Base64編碼的JSON對象，用於存儲Token的元數據和使用者信息；Signature部分則是使用密鑰對Header和Payload進行簽名，以確保Token的完整性和真實性。</p></li>
-<li><p>OAuth
-Token：OAuth是一種開放標準，用於授權第三方應用程式訪問用戶的資源。OAuth
-Token是由OAuth授權服務器發放的一種Token，用於識別和授權第三方應用程式訪問用戶的資源。OAuth
-Token通常具有有效期限制，並可以使用Refresh Token進行更新。</p></li>
-<li><p>Access Token：Access
-Token是一種用於驗證和授權的安全令牌，通常用於Web
-API和移動應用程式的驗證和授權。Access
-Token通常是一個隨機生成的字符串，包含有關使用者身份和權限的信息，例如用戶ID、權限範圍、有效期限等。</p></li>
-<li><p>Refresh Token：Refresh Token是一種用於更新Access
-Token的安全令牌，通常用於Web API和移動應用程式的自動驗證和授權。Refresh
-Token通常具有較長的有效期限，用於在Access Token過期後自動更新Access
-Token。</p></li>
+<li><strong>JWT（JSON Web Token）</strong>：基於 JSON
+格式的輕量級開放標準，由
+<strong>Header</strong>、<strong>Payload</strong> 與
+<strong>Signature</strong> 三部分組成。Header 與 Payload 採 Base64
+編碼，分別儲存中繼資料與使用者資訊；Signature
+則以密鑰對前兩者進行簽章，確保 Token 的完整性與真實性。</li>
+<li><strong>OAuth Token</strong>：由 OAuth
+授權伺服器核發的權杖，用於授權第三方應用程式存取使用者資源。通常設有明確有效期限，並可搭配
+Refresh Token 進行更新。</li>
+<li><strong>Access Token</strong>：用於實際存取受保護 API
+或資源的安全權杖，內含使用者
+ID、權限範圍（Scope）與有效期限等資訊。</li>
+<li><strong>Refresh
+Token</strong>：有效期限通常較長的特殊權杖，專門用於在 Access Token
+過期後，自動向伺服器換發新的 Access Token，以兼顧安全性與使用體驗。</li>
 </ol>
-<p>這些Token類型通常用於不同的場景和應用程式中，可以根據實際需求選擇合適的Token類型。</p>
+<h2 id="六cookiesession-與-token-總覽比較">六、Cookie、Session 與 Token
+總覽比較</h2>
+<table>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">比較項目</th>
+<th style="text-align: left;">Cookie</th>
+<th style="text-align: left;">Session</th>
+<th style="text-align: left;">Token（以 JWT 為例）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>儲存位置</strong></td>
+<td style="text-align: left;">瀏覽器（用戶端）</td>
+<td style="text-align: left;">伺服器端（記憶體或資料庫）</td>
+<td style="text-align: left;">用戶端自行保存（通常於 Header 傳送）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>主要用途</strong></td>
+<td style="text-align: left;">保存用戶端偏好設定與小型狀態</td>
+<td style="text-align: left;">維護伺服器端使用者狀態</td>
+<td style="text-align: left;">API 身分驗證、無狀態授權與跨服務整合</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>伺服器負擔</strong></td>
+<td style="text-align: left;">極低</td>
+<td style="text-align: left;">較高（隨線上人數增加）</td>
+<td style="text-align: left;">低（無狀態驗證，無須儲存完整會話）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>適用場景</strong></td>
+<td style="text-align: left;">記住偏好、搭配 Session ID 使用</td>
+<td style="text-align: left;">傳統伺服器端渲染網站、電商購物車</td>
+<td style="text-align: left;">前後端分離、Web API、SSO、行動應用</td>
+</tr>
+</tbody>
+</table>
 
     </div>
 
@@ -393,18 +498,26 @@ Token。</p></li>
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Authentication/" rel="tag"># Authentication</a>
+              <a href="/tags/Cookie/" rel="tag"># Cookie</a>
+              <a href="/tags/Session/" rel="tag"># Session</a>
+              <a href="/tags/Token/" rel="tag"># Token</a>
+              <a href="/tags/JWT/" rel="tag"># JWT</a>
+              <a href="/tags/Authorization/" rel="tag"># Authorization</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2023/04/19/2023/April/ERP-%E5%BE%AE%E5%9E%8B%E7%B3%BB%E7%B5%B1%E5%BB%BA%E7%BD%AE/" rel="prev" title="ERP 微型系統建置">
-                  <i class="fa fa-angle-left"></i> ERP 微型系統建置
+                <a href="/2023/04/19/2023/April/ERP-%E5%BE%AE%E5%9E%8B%E7%B3%BB%E7%B5%B1%E5%BB%BA%E7%BD%AE/" rel="prev" title="ERP 微型系統建置實戰（Django + Vue + MySQL + Docker）">
+                  <i class="fa fa-angle-left"></i> ERP 微型系統建置實戰（Django + Vue + MySQL + Docker）
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2023/04/26/2023/April/OAuth%E4%B9%8B%E6%A9%9F%E5%88%B6/" rel="next" title="OAuth之機制">
-                  OAuth之機制 <i class="fa fa-angle-right"></i>
+                <a href="/2023/04/26/2023/April/OAuth%E4%B9%8B%E6%A9%9F%E5%88%B6/" rel="next" title="OAuth 與 OAuth 2.0 授權機制完整解析">
+                  OAuth 與 OAuth 2.0 授權機制完整解析 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -436,13 +549,13 @@ Token。</p></li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

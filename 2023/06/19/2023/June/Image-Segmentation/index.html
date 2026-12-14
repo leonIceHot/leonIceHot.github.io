@@ -21,26 +21,32 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="簡介 影像分割是一種計算機視覺技術，涉及將圖像分成多個區塊或區域。影像分割的目標是為圖像中的每個像素分配一個標籤或類別，將相似的像素分組在一起。 影像分割是各種計算機視覺任務的基礎步驟，包括物體識別、物體追蹤、圖像編輯和場景理解。通過識別和分離不同的對象或感興趣區域，它在從圖像中提取有意義的信息方面起著關鍵作用。">
+    <meta name="description" content="在自動駕駛系統判斷前方車道線與行人的精確輪廓、放射科 AI 輔助系統勾勒腫瘤體積邊界，或視訊會議軟體即時將人物背景虛化時，僅靠傳統的「物件偵測（Bounding Box）」框出大致範圍往往遠遠不夠——系統需要精確到每一個像素，才能真正理解場景中各物體的形狀與邊界。 影像分割（Image Segmentation）正是這樣一項基礎且關鍵的電腦視覺技術。它透過為影像中的每一個像素分配對應的標籤">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Image Segmentation">
+<meta property="og:title" content="影像分割（Image Segmentation）核心技術分類與深度學習架構解析">
 <meta property="og:url" content="https://leonicehot.github.io/2023/06/19/2023/June/Image-Segmentation/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="簡介 影像分割是一種計算機視覺技術，涉及將圖像分成多個區塊或區域。影像分割的目標是為圖像中的每個像素分配一個標籤或類別，將相似的像素分組在一起。 影像分割是各種計算機視覺任務的基礎步驟，包括物體識別、物體追蹤、圖像編輯和場景理解。通過識別和分離不同的對象或感興趣區域，它在從圖像中提取有意義的信息方面起著關鍵作用。">
+<meta property="og:description" content="在自動駕駛系統判斷前方車道線與行人的精確輪廓、放射科 AI 輔助系統勾勒腫瘤體積邊界，或視訊會議軟體即時將人物背景虛化時，僅靠傳統的「物件偵測（Bounding Box）」框出大致範圍往往遠遠不夠——系統需要精確到每一個像素，才能真正理解場景中各物體的形狀與邊界。 影像分割（Image Segmentation）正是這樣一項基礎且關鍵的電腦視覺技術。它透過為影像中的每一個像素分配對應的標籤">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2023-06-19T03:41:16.000Z">
-<meta property="article:modified_time" content="2025-08-08T13:56:39.224Z">
+<meta property="article:modified_time" content="2026-12-14T04:46:57.747Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="Deep Learning">
+<meta property="article:tag" content="Computer Vision">
+<meta property="article:tag" content="Image Segmentation">
+<meta property="article:tag" content="Semantic Segmentation">
+<meta property="article:tag" content="Instance Segmentation">
+<meta property="article:tag" content="Panoptic Segmentation">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2023/06/19/2023/June/Image-Segmentation/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/06/19/2023/June/Image-Segmentation/","path":"2023/06/19/2023/June/Image-Segmentation/","title":"Image Segmentation"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/06/19/2023/June/Image-Segmentation/","path":"2023/06/19/2023/June/Image-Segmentation/","title":"影像分割（Image Segmentation）核心技術分類與深度學習架構解析"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Image Segmentation | 利醬の休憩房</title>
+<title>影像分割（Image Segmentation）核心技術分類與深度學習架構解析 | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -146,7 +152,10 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%B0%A1%E4%BB%8B"><span class="nav-number">1.</span> <span class="nav-text">簡介</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%96%B9%E6%B3%95"><span class="nav-number">2.</span> <span class="nav-text">方法</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E5%BD%B1%E5%83%8F%E5%88%86%E5%89%B2%E5%9C%A8%E7%9C%9F%E5%AF%A6%E5%A0%B4%E6%99%AF%E4%B8%AD%E7%9A%84%E6%A0%B8%E5%BF%83%E6%8C%91%E6%88%B0"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：影像分割在真實場景中的核心挑戰</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E5%82%B3%E7%B5%B1%E5%BD%B1%E5%83%8F%E8%99%95%E7%90%86%E5%88%86%E5%89%B2%E6%96%B9%E6%B3%95"><span class="nav-number">2.</span> <span class="nav-text">二、傳統影像處理分割方法</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E6%B7%B1%E5%BA%A6%E5%AD%B8%E7%BF%92%E6%99%82%E4%BB%A3%E7%9A%84%E4%B8%89%E5%A4%A7%E5%88%86%E5%89%B2%E4%BB%BB%E5%8B%99%E8%88%87%E4%BB%A3%E8%A1%A8%E6%9E%B6%E6%A7%8B"><span class="nav-number">3.</span> <span class="nav-text">三、深度學習時代的三大分割任務與代表架構</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AA%9E%E6%84%8F%E5%88%86%E5%89%B2semantic-segmentation"><span class="nav-number">3.1.</span> <span class="nav-text">1. 語意分割（Semantic
+Segmentation）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AF%A6%E4%BE%8B%E5%88%86%E5%89%B2instance-segmentation"><span class="nav-number">3.2.</span> <span class="nav-text">2. 實例分割（Instance
+Segmentation）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%85%A8%E6%99%AF%E5%88%86%E5%89%B2panoptic-segmentation"><span class="nav-number">3.3.</span> <span class="nav-text">3. 全景分割（Panoptic
+Segmentation）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E7%B8%BD%E7%B5%90"><span class="nav-number">4.</span> <span class="nav-text">四、總結</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -159,7 +168,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -170,7 +179,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -227,12 +236,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Image Segmentation | 利醬の休憩房">
+      <meta itemprop="name" content="影像分割（Image Segmentation）核心技術分類與深度學習架構解析 | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Image Segmentation
+          影像分割（Image Segmentation）核心技術分類與深度學習架構解析
         </h1>
 
         <div class="post-meta-container">
@@ -250,7 +259,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2025-08-08 21:56:39" itemprop="dateModified" datetime="2025-08-08T21:56:39+08:00">2025-08-08</time>
+      <time title="修改時間：2026-12-14 12:46:57" itemprop="dateModified" datetime="2026-12-14T12:46:57+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -281,14 +290,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>853</span>
+      <span>2.1k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>2 分鐘</span>
+      <span>4 分鐘</span>
     </span>
 </div>
 
@@ -298,25 +307,105 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><h1 id="簡介">簡介</h1>
-<p>影像分割是一種計算機視覺技術，涉及將圖像分成多個區塊或區域。影像分割的目標是為圖像中的每個像素分配一個標籤或類別，將相似的像素分組在一起。</p>
-<p>影像分割是各種計算機視覺任務的基礎步驟，包括物體識別、物體追蹤、圖像編輯和場景理解。通過識別和分離不同的對象或感興趣區域，它在從圖像中提取有意義的信息方面起著關鍵作用。
-<span id="more"></span></p>
-<h1 id="方法">方法</h1>
-<p>對於影像分割有不同的方法，具體的方法選擇取決於特定應用和圖像的特徵。以下是一些常用的技術：</p>
+    <div class="post-body" itemprop="articleBody"><p>在自動駕駛系統判斷前方車道線與行人的精確輪廓、放射科 AI
+輔助系統勾勒腫瘤體積邊界，或視訊會議軟體即時將人物背景虛化時，僅靠傳統的「物件偵測（Bounding
+Box）」框出大致範圍往往遠遠不夠——系統需要精確到每一個像素，才能真正理解場景中各物體的形狀與邊界。</p>
+<p>影像分割（Image
+Segmentation）正是這樣一項基礎且關鍵的電腦視覺技術。它透過為影像中的每一個像素分配對應的標籤或類別，將相似或屬於同一物件的像素劃分為獨立區塊，成為物體辨識、目標追蹤、影像編輯與複雜場景理解的核心基石。</p>
+<span id="more"></span>
+<h2 id="一痛點分析影像分割在真實場景中的核心挑戰">一、痛點分析：影像分割在真實場景中的核心挑戰</h2>
+<p>儘管影像分割應用極為廣泛，但在從實驗室走向真實應用環境時，演算法通常面臨以下四項主要痛點：</p>
 <ol type="1">
-<li><p>閾值分割：該方法涉及選擇一個閾值，根據像素的強度值將每個像素分類為前景或背景。這是一種簡單快速的技術，但在處理光線條件變化較大的複雜圖像時可能不太有效。</p></li>
-<li><p>基於區域的分割：這種方法通過將具有相似特徵（如顏色、紋理或強度）的像素分組在一起形成區域。可使用區域生長、區域分裂合併和分水嶺轉換等技術進行這一目的。</p></li>
-<li><p>基於邊緣的分割：該方法著重於檢測圖像中不同對象之間的邊緣或邊界。可以使用Canny邊緣檢測器或Sobel算子等技術來識別這些邊緣。</p></li>
-<li><p>基於聚類的分割：可以使用k-means、均值漂移或高斯混合模型等聚類算法將具有相似特徵的像素分組在一起。</p></li>
-<li><p>語義分割：這種技術旨在為每個像素分配語義標籤，區分不同的對象類別。深度學習方法，特別是卷積神經網絡（CNN），在語義分割任務中取得了很大成功。</p></li>
-<li><p>實例分割：實例分割不僅在語義分割中為不同對象分配標籤，還區分同一對象的個別實例。這種技術在物體計數和追蹤等應用中很有用。</p></li>
-<li><p>全景分割（Panoptic
-Segmentation）是一種結合語義分割和實例分割的影像分割方法。它旨在對圖像中的每個像素進行分類，同時標識出不同的對象類別和個別的實例。</p></li>
+<li><strong>複雜場景與物體遮擋</strong>：真實世界中的物體常彼此重疊或被部分遮擋，模型必須具備強大的上下文推理能力，才能正確切分出被遮擋的物件輪廓。</li>
+<li><strong>光照變化與外觀差異</strong>：陰影、反光、低光源或拍攝角度改變會大幅改變像素強度與紋理特徵，使依賴固定規則的傳統演算法效能急劇下降。</li>
+<li><strong>細微邊界與多尺度物件並存</strong>：同一張畫面中可能同時包含極大的背景區域（如天空、道路）與極小的目標物件（如遠方號誌、微小病灶），如何同時兼顧全域語意與高解析度邊界細節是一大難題。</li>
+<li><strong>像素級標註成本極高</strong>：相較於影像分類或邊界框標註，為深度學習分割模型建立高品質的像素級
+Ground Truth 遮罩需要耗費大量人力與專業時間。</li>
 </ol>
-<p>影像分割可能是一項具有挑戰性的任務，尤其是在處理複雜場景、遮擋或光線和外觀變化時。近年來，深度學習的最新進展，特別是U-Net、Mask
-R-CNN和DeepLab等架構的引入，顯著提高了影像分割算法的準確性和性能。</p>
-<p>這些技術在醫學影像分析、自動駕駛、監視系統、增強現實等眾多實際應用中都具有重要意義，其中準確和詳細的理解圖像內容至關重要。</p>
+<h2 id="二傳統影像處理分割方法">二、傳統影像處理分割方法</h2>
+<p>在深度學習普及之前，電腦視覺領域發展出多種基於像素強度、空間鄰近性與梯度特徵的經典分割技術，至今仍在算力受限或背景單純的工業檢測場景中被廣泛採用：</p>
+<ol type="1">
+<li><strong>閾值分割（Thresholding）</strong>
+設定一個或多個灰階強度閾值，將像素直接劃分為前景或背景。優點是演算法簡單且運算極快，但面對光照不均或紋理複雜的影像時效果有限。</li>
+<li><strong>基於區域的分割（Region-based Segmentation）</strong>
+依據顏色、紋理或強度等相似性準則，將相鄰且特徵一致的像素合併成連通區域。代表方法包含<strong>區域生長（Region
+Growing）</strong>、<strong>區域分裂合併（Split and
+Merge）</strong>與<strong>分水嶺演算法（Watershed
+Transformation）</strong>。</li>
+<li><strong>基於邊緣的分割（Edge-based Segmentation）</strong>
+透過偵測像素灰階值劇烈變化的梯度位置來定位物件輪廓與邊界。經典算子包含
+<strong>Canny 邊緣偵測器</strong>與 <strong>Sobel 算子</strong>。</li>
+<li><strong>基於分群的分割（Clustering-based Segmentation）</strong>
+將影像像素映射至特徵空間（如 RGB/Lab
+色彩與座標空間），再運用無監督分群演算法將相似像素歸為同一群組。常見方法包含
+<strong>K-means</strong>、<strong>均值漂移（Mean
+Shift）</strong>與<strong>高斯混合模型（GMM）</strong>。</li>
+</ol>
+<h2 id="三深度學習時代的三大分割任務與代表架構">三、深度學習時代的三大分割任務與代表架構</h2>
+<p>隨著卷積神經網路（CNN）與深度學習的突破，現代影像分割不僅能切分像素，更能賦予每個像素高層次的語意理解。依據輸出粒度的不同，主要劃分為三大任務：</p>
+<table>
+<colgroup>
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 19%">
+<col style="width: 19%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">分割任務類型</th>
+<th style="text-align: left;">英文名稱</th>
+<th style="text-align: left;">核心目標</th>
+<th style="text-align: center;">區分同類別不同個體？</th>
+<th style="text-align: center;">處理背景（Stuff）區域？</th>
+<th style="text-align: left;">典型應用場景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>語意分割</strong></td>
+<td style="text-align: left;">Semantic Segmentation</td>
+<td style="text-align: left;">為每個像素分配語意類別標籤</td>
+<td style="text-align: center;">否</td>
+<td style="text-align: center;">是</td>
+<td style="text-align: left;">道路可行駛區域偵測、醫學器官／病灶分割</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>實例分割</strong></td>
+<td style="text-align: left;">Instance Segmentation</td>
+<td style="text-align: left;">偵測前景物件並切分各別個體遮罩</td>
+<td style="text-align: center;">是</td>
+<td style="text-align: center;">否</td>
+<td style="text-align: left;">群眾／細胞計數、多目標追蹤、機器人抓取</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>全景分割</strong></td>
+<td style="text-align: left;">Panoptic Segmentation</td>
+<td style="text-align: left;">結合語意與實例分割，同時標記背景與各別前景個體</td>
+<td style="text-align: center;">是</td>
+<td style="text-align: center;">是</td>
+<td style="text-align: left;">自動駕駛全場景理解、擴增實境（AR）空間互動</td>
+</tr>
+</tbody>
+</table>
+<h3 id="語意分割semantic-segmentation">1. 語意分割（Semantic
+Segmentation）</h3>
+<p>旨在為影像中的每一個像素指派明確的語意類別（如「汽車」、「行人」、「道路」、「天空」），但不區分同一類別下的不同個體。代表性深度學習架構包含以編碼器—解碼器與跳躍連接聞名的
+<strong>U-Net</strong>（廣泛用於醫學影像），以及運用空洞卷積（Atrous
+Convolution）捕捉多尺度上下文的 <strong>DeepLab</strong> 系列。</p>
+<h3 id="實例分割instance-segmentation">2. 實例分割（Instance
+Segmentation）</h3>
+<p>不僅要識別物件所屬的類別，還要將同一類別中的每一個獨立個體區分開來（例如「行人
+1」、「行人 2」）。經典架構如 <strong>Mask
+R-CNN</strong>，透過結合物件偵測分支與像素級遮罩預測分支，在物體計數、多目標追蹤與精細影像編輯中發揮關鍵作用。</p>
+<h3 id="全景分割panoptic-segmentation">3. 全景分割（Panoptic
+Segmentation）</h3>
+<p>統一了語意分割與實例分割兩大任務，要求模型對整張影像的每一個像素都進行分類：對於不可數的背景區域（Stuff，如天空、草地）給予語意標籤，對於可數的前景物件（Things，如車輛、行人）則同時標示類別與獨立實例編號，提供最完整的場景解析能力。</p>
+<h2 id="四總結">四、總結</h2>
+<p>從早期的閾值、分水嶺與 K-means 等傳統方法，到當代以 U-Net、Mask R-CNN
+與 DeepLab
+為代表的深度學習架構，影像分割技術的演進大幅提升了機器對視覺世界的精細理解能力。如今，無論是在醫學影像輔助診斷、自動駕駛環境感知、智慧監控，或是擴增實境（AR）應用中，影像分割都已成為不可或缺的核心引擎。</p>
 
     </div>
 
@@ -325,18 +414,26 @@ R-CNN和DeepLab等架構的引入，顯著提高了影像分割算法的準確�
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Deep-Learning/" rel="tag"># Deep Learning</a>
+              <a href="/tags/Computer-Vision/" rel="tag"># Computer Vision</a>
+              <a href="/tags/Image-Segmentation/" rel="tag"># Image Segmentation</a>
+              <a href="/tags/Semantic-Segmentation/" rel="tag"># Semantic Segmentation</a>
+              <a href="/tags/Instance-Segmentation/" rel="tag"># Instance Segmentation</a>
+              <a href="/tags/Panoptic-Segmentation/" rel="tag"># Panoptic Segmentation</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2023/06/19/2023/June/Neuronavigation/" rel="prev" title="Neuronavigation">
-                  <i class="fa fa-angle-left"></i> Neuronavigation
+                <a href="/2023/06/19/2023/June/Neuronavigation/" rel="prev" title="神經導航（Neuronavigation）：結合醫學影像與即時追蹤的精準腦部手術技術">
+                  <i class="fa fa-angle-left"></i> 神經導航（Neuronavigation）：結合醫學影像與即時追蹤的精準腦部手術技術
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2023/06/19/2023/June/Image-Registration/" rel="next" title="Image Registration">
-                  Image Registration <i class="fa fa-angle-right"></i>
+                <a href="/2023/06/19/2023/June/Image-Registration/" rel="next" title="影像對準與配準（Image Registration）核心原理與應用解析">
+                  影像對準與配準（Image Registration）核心原理與應用解析 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -368,13 +465,13 @@ R-CNN和DeepLab等架構的引入，顯著提高了影像分割算法的準確�
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

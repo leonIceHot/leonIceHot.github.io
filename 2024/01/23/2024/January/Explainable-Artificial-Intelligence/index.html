@@ -21,26 +21,31 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="Explainable Artificial Intelligence (XAI) refers to the set of techniques and methodologies aimed at making the outputs and decisions of AI systems understandable to humans. The goal of XAI is to in">
+    <meta name="description" content="隨著深度學習模型在醫療診斷、金融授信、自動駕駛與司法評估等高風險領域快速普及，單純追求高準確率已經遠遠不夠。當一個 AI 系統拒絕了某位客戶的貸款申請，或判定某張醫療影像存在病灶時，醫師、監管機構與終端使用者都會追問：「模型究竟是根據什麼理由做出這個判斷？」 可解釋人工智慧（Explainable Artificial Intelligence, XAI）正是為了打開 AI 黑盒而發展的">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Explainable Artificial Intelligence">
+<meta property="og:title" content="可解釋人工智慧核心概念與分類解析（Explainable AI, XAI）">
 <meta property="og:url" content="https://leonicehot.github.io/2024/01/23/2024/January/Explainable-Artificial-Intelligence/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="Explainable Artificial Intelligence (XAI) refers to the set of techniques and methodologies aimed at making the outputs and decisions of AI systems understandable to humans. The goal of XAI is to in">
+<meta property="og:description" content="隨著深度學習模型在醫療診斷、金融授信、自動駕駛與司法評估等高風險領域快速普及，單純追求高準確率已經遠遠不夠。當一個 AI 系統拒絕了某位客戶的貸款申請，或判定某張醫療影像存在病灶時，醫師、監管機構與終端使用者都會追問：「模型究竟是根據什麼理由做出這個判斷？」 可解釋人工智慧（Explainable Artificial Intelligence, XAI）正是為了打開 AI 黑盒而發展的">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2024-01-23T08:48:59.000Z">
-<meta property="article:modified_time" content="2024-12-11T10:57:37.701Z">
+<meta property="article:modified_time" content="2026-12-14T04:36:50.822Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="Trustworthy AI">
+<meta property="article:tag" content="Explainable AI">
+<meta property="article:tag" content="Machine Learning">
+<meta property="article:tag" content="XAI">
+<meta property="article:tag" content="Interpretability">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2024/01/23/2024/January/Explainable-Artificial-Intelligence/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2024/01/23/2024/January/Explainable-Artificial-Intelligence/","path":"2024/01/23/2024/January/Explainable-Artificial-Intelligence/","title":"Explainable Artificial Intelligence"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2024/01/23/2024/January/Explainable-Artificial-Intelligence/","path":"2024/01/23/2024/January/Explainable-Artificial-Intelligence/","title":"可解釋人工智慧核心概念與分類解析（Explainable AI, XAI）"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Explainable Artificial Intelligence | 利醬の休憩房</title>
+<title>可解釋人工智慧核心概念與分類解析（Explainable AI, XAI） | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -146,7 +151,11 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#overfiew"><span class="nav-number">1.</span> <span class="nav-text">Overfiew</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E9%BB%91%E7%9B%92%E6%A8%A1%E5%9E%8B%E5%9C%A8%E5%AF%A6%E5%8B%99%E8%90%BD%E5%9C%B0%E6%99%82%E7%9A%84%E4%B8%89%E5%A4%A7%E6%8C%91%E6%88%B0"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：黑盒模型在實務落地時的三大挑戰</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E5%8F%AF%E8%A7%A3%E9%87%8B%E4%BA%BA%E5%B7%A5%E6%99%BA%E6%85%A7xai%E7%9A%84%E6%A0%B8%E5%BF%83%E7%B6%AD%E5%BA%A6%E8%88%87%E6%96%B9%E6%B3%95%E5%88%86%E9%A1%9E"><span class="nav-number">2.</span> <span class="nav-text">二、可解釋人工智慧（XAI）的核心維度與方法分類</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8F%AF%E8%A9%AE%E9%87%8B%E6%80%A7%E8%88%87%E5%8F%AF%E8%A7%A3%E9%87%8B%E6%80%A7interpretability-vs.-explainability"><span class="nav-number">2.1.</span> <span class="nav-text">1.
+可詮釋性與可解釋性（Interpretability vs. Explainability）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A8%A1%E5%9E%8B%E7%84%A1%E9%97%9C%E8%88%87%E6%A8%A1%E5%9E%8B%E7%89%B9%E5%AE%9A%E6%96%B9%E6%B3%95model-agnostic-vs.-model-specific"><span class="nav-number">2.2.</span> <span class="nav-text">2.
+模型無關與模型特定方法（Model-Agnostic vs. Model-Specific）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B1%80%E9%83%A8%E8%A7%A3%E9%87%8B%E8%88%87%E5%85%A8%E5%9F%9F%E8%A7%A3%E9%87%8Blocal-vs.-global-explanations"><span class="nav-number">2.3.</span> <span class="nav-text">3.
+局部解釋與全域解釋（Local vs. Global Explanations）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E7%9A%84%E8%A7%A3%E9%87%8B%E5%91%88%E7%8F%BE%E5%BD%A2%E5%BC%8Ftypes-of-explanations"><span class="nav-number">2.4.</span> <span class="nav-text">4.
+常見的解釋呈現形式（Types of Explanations）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%97%9C%E9%8D%B5%E6%87%89%E7%94%A8%E9%A0%98%E5%9F%9Fapplications"><span class="nav-number">2.5.</span> <span class="nav-text">5. 關鍵應用領域（Applications）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89xai-%E6%A0%B8%E5%BF%83%E5%88%86%E9%A1%9E%E5%B0%8D%E7%85%A7%E8%A1%A8"><span class="nav-number">3.</span> <span class="nav-text">三、XAI 核心分類對照表</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E7%B8%BD%E7%B5%90"><span class="nav-number">4.</span> <span class="nav-text">四、總結</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -159,7 +168,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -170,7 +179,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -227,12 +236,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Explainable Artificial Intelligence | 利醬の休憩房">
+      <meta itemprop="name" content="可解釋人工智慧核心概念與分類解析（Explainable AI, XAI） | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Explainable Artificial Intelligence
+          可解釋人工智慧核心概念與分類解析（Explainable AI, XAI）
         </h1>
 
         <div class="post-meta-container">
@@ -250,7 +259,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2024-12-11 18:57:37" itemprop="dateModified" datetime="2024-12-11T18:57:37+08:00">2024-12-11</time>
+      <time title="修改時間：2026-12-14 12:36:50" itemprop="dateModified" datetime="2026-12-14T12:36:50+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -281,7 +290,7 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>2.3k</span>
+      <span>2k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
@@ -298,51 +307,106 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>Explainable Artificial Intelligence (XAI) refers to the set of
-techniques and methodologies aimed at making the outputs and decisions
-of AI systems understandable to humans. The goal of XAI is to increase
-transparency, trust, and accountability in AI systems by providing
-insights into how they arrive at their conclusions. <span id="more"></span></p>
-<h1 id="overfiew">Overfiew</h1>
-<p>Here’s an introduction to the key concepts and approaches within
-Explainable AI:</p>
+    <div class="post-body" itemprop="articleBody"><p>隨著深度學習模型在醫療診斷、金融授信、自動駕駛與司法評估等高風險領域快速普及，單純追求高準確率已經遠遠不夠。當一個
+AI
+系統拒絕了某位客戶的貸款申請，或判定某張醫療影像存在病灶時，醫師、監管機構與終端使用者都會追問：「模型究竟是根據什麼理由做出這個判斷？」</p>
+<p>可解釋人工智慧（Explainable Artificial Intelligence,
+XAI）正是為了打開 AI
+黑盒而發展的技術與方法論集合，旨在提升系統的<strong>透明度（Transparency）、可信度（Trust）與問責性（Accountability）</strong>。本文將整理黑盒模型面臨的實務痛點，並系統化介紹
+XAI 的核心概念與分類維度。</p>
+<span id="more"></span>
+<h2 id="一痛點分析黑盒模型在實務落地時的三大挑戰">一、痛點分析：黑盒模型在實務落地時的三大挑戰</h2>
+<p>現代複雜模型（如深層神經網路）雖然預測表現優異，但在實際部署時常遭遇以下痛點：</p>
 <ol type="1">
-<li><p>Interpretability vs. Explainability: Interpretability and
-explainability are closely related concepts but have slight differences.
-Interpretability refers to the ability to understand the internal
-mechanics and workings of an AI model, while explainability focuses on
-providing explanations for the model’s outputs or decisions in a
-human-understandable manner.</p></li>
-<li><p>Model-Agnostic vs. Model-Specific Approaches: XAI techniques can
-be classified into model-agnostic and model-specific approaches.
-Model-agnostic methods, such as feature importance analysis and
-surrogate models, aim to explain the predictions of any AI model without
-requiring knowledge of its internal structure. Model-specific
-approaches, on the other hand, are tailored to specific types of models,
-such as decision trees, neural networks, or rule-based systems.</p></li>
-<li><p>Local vs. Global Explanations: XAI techniques can provide
-explanations at different levels of granularity. Local explanations
-focus on explaining individual predictions or decisions made by the AI
-model, while global explanations aim to provide an overview of the
-model’s behavior across the entire dataset or input space.</p></li>
-<li><p>Types of Explanations: Explanations generated by XAI techniques
-can take various forms, including feature importance scores, decision
-rules, attention maps, counterfactual explanations, and natural language
-justifications. The choice of explanation type depends on the
-application domain, the target audience, and the specific requirements
-of the task.</p></li>
-<li><p>Applications: XAI has applications across a wide range of
-domains, including healthcare, finance, autonomous vehicles, criminal
-justice, and cybersecurity. For example, in healthcare, explainable AI
-can help clinicians understand the reasoning behind AI-driven diagnoses
-and treatment recommendations, leading to more informed decision-making
-and better patient outcomes.</p></li>
+<li><strong>決策不透明引發信任危機</strong>：當模型無法說明推論依據時，領域專家（如臨床醫師或風控人員）難以放心採納
+AI 建議，導致系統難以真正融入實務工作流程。</li>
+<li><strong>高風險場域的合規與問責壓力</strong>：在醫療、金融、自駕車與司法等關乎人身安全或權益的場景中，一旦
+AI
+發生誤判，組織必須能夠追溯原因並承擔相應責任，純黑盒系統往往無法滿足法規與倫理審查要求。</li>
+<li><strong>模型除錯與偏見偵測困難</strong>：若缺乏解釋機制，工程師很難發現模型是否學到了錯誤的捷徑特徵（Shortcut
+Learning）或潛在的社會偏見，進而影響系統的公平性與安全性。</li>
 </ol>
-<p>Overall, Explainable AI plays a crucial role in bridging the gap
-between AI systems and human users, enabling transparency, trust, and
-accountability in AI-powered applications. As AI continues to permeate
-various aspects of society, the importance of XAI in ensuring fairness,
-safety, and ethical use of AI technologies cannot be overstated.</p>
+<h2 id="二可解釋人工智慧xai的核心維度與方法分類">二、可解釋人工智慧（XAI）的核心維度與方法分類</h2>
+<p>理解 XAI 領域的技術版圖，可以從以下五個關鍵概念切入：</p>
+<h3 id="可詮釋性與可解釋性interpretability-vs.-explainability">1.
+可詮釋性與可解釋性（Interpretability vs. Explainability）</h3>
+<p>這兩個詞彙高度相關，但在語意上略有區別： -
+<strong>可詮釋性（Interpretability）</strong>：著重於人類能否直接理解 AI
+模型的內部運作機制與數學邏輯（例如線性回歸或淺層決策樹天生具備較高的可詮釋性）。
+-
+<strong>可解釋性（Explainability）</strong>：著重於以人類易於理解的方式，為模型的輸出或決策提供事後說明與依據（即使模型內部極為複雜）。</p>
+<h3 id="模型無關與模型特定方法model-agnostic-vs.-model-specific">2.
+模型無關與模型特定方法（Model-Agnostic vs. Model-Specific）</h3>
+<ul>
+<li><strong>模型無關方法（Model-Agnostic）</strong>：不依賴特定模型的內部結構，可套用於任何黑盒模型（例如特徵重要性分析
+Feature Importance、代理模型 Surrogate Models 等），通用性高。</li>
+<li><strong>模型特定方法（Model-Specific）</strong>：針對特定模型架構量身打造（例如針對決策樹、神經網路梯度或規則系統設計的解釋演算法），通常能更深入挖掘模型內部資訊。</li>
+</ul>
+<h3 id="局部解釋與全域解釋local-vs.-global-explanations">3.
+局部解釋與全域解釋（Local vs. Global Explanations）</h3>
+<p>依據解釋粒度的不同，XAI 可分為兩個層次： - <strong>局部解釋（Local
+Explanations）</strong>：專注於解釋模型針對<strong>單一筆樣本</strong>做出特定預測的原因（例如為何這位病患被判為高風險）。
+- <strong>全域解釋（Global
+Explanations）</strong>：旨在從宏觀角度呈現模型在<strong>整個資料集或輸入空間</strong>中的整體決策行為與規律。</p>
+<h3 id="常見的解釋呈現形式types-of-explanations">4.
+常見的解釋呈現形式（Types of Explanations）</h3>
+<p>XAI
+產出的解釋並非只有單一格式，會依應用領域、目標受眾與任務需求而定，常見形式包括：
+- <strong>特徵重要性分數（Feature Importance Scores）</strong> -
+<strong>決策規則（Decision Rules）</strong> -
+<strong>注意力權重圖（Attention Maps）</strong> -
+<strong>反事實解釋（Counterfactual
+Explanations）</strong>（例如：「若某項指標改變 X，預測結果就會翻轉」）
+- <strong>自然語言說明（Natural Language Justifications）</strong></p>
+<h3 id="關鍵應用領域applications">5. 關鍵應用領域（Applications）</h3>
+<p>XAI
+廣泛應用於<strong>醫療保健、金融服務、自動駕駛、刑事司法與網路安全</strong>等領域。以醫療為例，可解釋
+AI
+能協助臨床醫師理解模型提出診斷與治療建議的背後依據，進而做出更周全的醫療決策並改善病患預後。</p>
+<h2 id="三xai-核心分類對照表">三、XAI 核心分類對照表</h2>
+<table>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">分類維度</th>
+<th style="text-align: left;">類型 A</th>
+<th style="text-align: left;">類型 B</th>
+<th style="text-align: left;">核心差異</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>概念焦點</strong></td>
+<td style="text-align: left;">可詮釋性（Interpretability）</td>
+<td style="text-align: left;">可解釋性（Explainability）</td>
+<td style="text-align: left;">理解模型內部運作機制
+vs. 以人類易懂方式說明輸出理由</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>模型相依性</strong></td>
+<td style="text-align: left;">模型無關（Model-Agnostic）</td>
+<td style="text-align: left;">模型特定（Model-Specific）</td>
+<td style="text-align: left;">通用於任意黑盒模型 vs. 專為特定架構（如
+NN、樹模型）設計</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>解釋粒度</strong></td>
+<td style="text-align: left;">局部解釋（Local）</td>
+<td style="text-align: left;">全域解釋（Global）</td>
+<td style="text-align: left;">解釋單筆預測決策
+vs. 歸納整體資料集的模型行為</td>
+</tr>
+</tbody>
+</table>
+<h2 id="四總結">四、總結</h2>
+<p>可解釋人工智慧在 AI 系統與人類使用者之間搭起了關鍵橋樑。隨著 AI
+技術不斷深入社會各個層面，導入 XAI
+不僅是為了提升透明度與使用者信任，更是確保人工智慧系統落實<strong>公平性、安全性與倫理問責</strong>不可或缺的基石。</p>
 
     </div>
 
@@ -351,18 +415,25 @@ safety, and ethical use of AI technologies cannot be overstated.</p>
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Trustworthy-AI/" rel="tag"># Trustworthy AI</a>
+              <a href="/tags/Explainable-AI/" rel="tag"># Explainable AI</a>
+              <a href="/tags/Machine-Learning/" rel="tag"># Machine Learning</a>
+              <a href="/tags/XAI/" rel="tag"># XAI</a>
+              <a href="/tags/Interpretability/" rel="tag"># Interpretability</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2024/01/02/2024/January/FreeSurfer-Installation/" rel="prev" title="FreeSurfer Installation">
-                  <i class="fa fa-angle-left"></i> FreeSurfer Installation
+                <a href="/2024/01/02/2024/January/FreeSurfer-Installation/" rel="prev" title="Ubuntu 環境安裝與設定 FreeSurfer 完整指南（FreeSurfer Installation）">
+                  <i class="fa fa-angle-left"></i> Ubuntu 環境安裝與設定 FreeSurfer 完整指南（FreeSurfer Installation）
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2024/02/23/2024/February/Contrastive-Learning/" rel="next" title="Contrastive Learning">
-                  Contrastive Learning <i class="fa fa-angle-right"></i>
+                <a href="/2024/02/23/2024/February/Contrastive-Learning/" rel="next" title="對比學習核心原理與訓練流程解析（Contrastive Learning）">
+                  對比學習核心原理與訓練流程解析（Contrastive Learning） <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -394,13 +465,13 @@ safety, and ethical use of AI technologies cannot be overstated.</p>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

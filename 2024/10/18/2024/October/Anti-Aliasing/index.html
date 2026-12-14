@@ -21,29 +21,34 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="鋸齒現象（aliasing）是指在數位影像或視覺顯示中，當邊緣或斜線被顯示為一系列不平滑的階梯狀像素時所產生的視覺效果，這些不平滑的邊緣看起來像鋸齒或台階，尤其在低解析度下更明顯。">
+    <meta name="description" content="在進行深度學習影像前處理、設計 UI 圖示或開發 3D 遊戲畫面時，你是否曾遇過圖片一經縮小，原本流暢的斜線或文字邊緣瞬間變成一格格粗糙的「階梯狀」？這種被稱為鋸齒現象（Aliasing）的視覺失真，不僅會拉低畫質觀感，在電腦視覺任務中更可能引入高頻雜訊、影響模型特徵提取。本文將帶你釐清鋸齒現象的成因，並深入解析 PyTorch torchvision.transforms.Resize 中">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Anti-Aliasing">
+<meta property="og:title" content="影像抗鋸齒（Anti-Aliasing）原理與 PyTorch Resize 實戰解析">
 <meta property="og:url" content="https://leonicehot.github.io/2024/10/18/2024/October/Anti-Aliasing/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="鋸齒現象（aliasing）是指在數位影像或視覺顯示中，當邊緣或斜線被顯示為一系列不平滑的階梯狀像素時所產生的視覺效果，這些不平滑的邊緣看起來像鋸齒或台階，尤其在低解析度下更明顯。">
+<meta property="og:description" content="在進行深度學習影像前處理、設計 UI 圖示或開發 3D 遊戲畫面時，你是否曾遇過圖片一經縮小，原本流暢的斜線或文字邊緣瞬間變成一格格粗糙的「階梯狀」？這種被稱為鋸齒現象（Aliasing）的視覺失真，不僅會拉低畫質觀感，在電腦視覺任務中更可能引入高頻雜訊、影響模型特徵提取。本文將帶你釐清鋸齒現象的成因，並深入解析 PyTorch torchvision.transforms.Resize 中">
 <meta property="og:locale" content="zh_TW">
-<meta property="og:image" content="https://leonicehot.github.io/2024/10/18/2024/images/2024/%E9%8B%B8%E9%BD%92%E7%8F%BE%E8%B1%A1/1.webp">
-<meta property="og:image" content="https://leonicehot.github.io/2024/10/18/2024/images/2024/%E9%8B%B8%E9%BD%92%E7%8F%BE%E8%B1%A1/2.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2024/%E9%8B%B8%E9%BD%92%E7%8F%BE%E8%B1%A1/1.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2024/%E9%8B%B8%E9%BD%92%E7%8F%BE%E8%B1%A1/2.webp">
 <meta property="article:published_time" content="2024-10-18T03:33:04.000Z">
-<meta property="article:modified_time" content="2025-08-08T13:57:48.654Z">
+<meta property="article:modified_time" content="2026-12-14T04:35:53.668Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="PyTorch">
+<meta property="article:tag" content="Computer Vision">
+<meta property="article:tag" content="Image Processing">
+<meta property="article:tag" content="Anti-Aliasing">
+<meta property="article:tag" content="torchvision">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://leonicehot.github.io/2024/10/18/2024/images/2024/%E9%8B%B8%E9%BD%92%E7%8F%BE%E8%B1%A1/1.webp">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2024/%E9%8B%B8%E9%BD%92%E7%8F%BE%E8%B1%A1/1.webp">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2024/10/18/2024/October/Anti-Aliasing/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2024/10/18/2024/October/Anti-Aliasing/","path":"2024/10/18/2024/October/Anti-Aliasing/","title":"Anti-Aliasing"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2024/10/18/2024/October/Anti-Aliasing/","path":"2024/10/18/2024/October/Anti-Aliasing/","title":"影像抗鋸齒（Anti-Aliasing）原理與 PyTorch Resize 實戰解析"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Anti-Aliasing | 利醬の休憩房</title>
+<title>影像抗鋸齒（Anti-Aliasing）原理與 PyTorch Resize 實戰解析 | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -149,8 +154,9 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#pytorch-resize-antialias%E7%9A%84%E5%BD%B1%E9%9F%BF"><span class="nav-number">1.</span> <span class="nav-text">Pytorch Resize
-antialias的影響</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%9C%96%E7%89%87%E8%AA%AA%E6%98%8E-1"><span class="nav-number">2.</span> <span class="nav-text">圖片說明 1</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%9C%96%E7%89%87%E8%AA%AA%E6%98%8E-2"><span class="nav-number">3.</span> <span class="nav-text">圖片說明 2</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E7%82%BA%E4%BB%80%E9%BA%BC%E5%BD%B1%E5%83%8F%E7%B8%AE%E6%94%BE%E7%B8%BD%E6%98%AF%E5%87%BA%E7%8F%BE%E9%8B%B8%E9%BD%92"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：為什麼影像縮放總是出現鋸齒？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E9%8B%B8%E9%BD%92%E7%8F%BE%E8%B1%A1aliasing%E7%9A%84%E5%BD%A2%E6%88%90%E5%8E%9F%E5%9B%A0%E8%88%87%E5%B8%B8%E8%A6%8B%E5%A0%B4%E6%99%AF"><span class="nav-number">2.</span> <span class="nav-text">二、鋸齒現象（Aliasing）的形成原因與常見場景</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E6%94%B9%E5%96%84%E9%8B%B8%E9%BD%92%E7%8F%BE%E8%B1%A1%E7%9A%84%E6%A0%B8%E5%BF%83%E8%A7%A3%E6%B3%95"><span class="nav-number">3.</span> <span class="nav-text">三、改善鋸齒現象的核心解法</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9Bpytorch-resize-%E4%B8%AD-antialiastrue-%E7%9A%84%E5%BD%B1%E9%9F%BF"><span class="nav-number">4.</span> <span class="nav-text">四、PyTorch
+Resize 中 antialias&#x3D;True 的影響</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A0%B8%E5%BF%83%E4%BD%9C%E7%94%A8%E8%88%87%E4%BD%BF%E7%94%A8%E6%99%82%E6%A9%9F"><span class="nav-number">4.1.</span> <span class="nav-text">核心作用與使用時機</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E6%8A%97%E9%8B%B8%E9%BD%92%E5%89%8D%E5%BE%8C%E8%A6%96%E8%A6%BA%E5%B0%8D%E6%AF%94"><span class="nav-number">5.</span> <span class="nav-text">五、抗鋸齒前後視覺對比</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#pytorch-resize-%E7%B8%AE%E6%94%BE%E6%95%88%E6%9E%9C%E5%B0%8D%E6%AF%94"><span class="nav-number">5.1.</span> <span class="nav-text">1. PyTorch Resize
+縮放效果對比</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B0%8D%E8%A7%92%E7%B7%9A%E9%8B%B8%E9%BD%92%E7%8F%BE%E8%B1%A1%E5%B0%8D%E6%AF%94"><span class="nav-number">5.2.</span> <span class="nav-text">2. 對角線鋸齒現象對比</span></a></li></ol></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -163,7 +169,7 @@ antialias的影響</span></a></li><li class="nav-item nav-level-1"><a class="nav
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -174,7 +180,7 @@ antialias的影響</span></a></li><li class="nav-item nav-level-1"><a class="nav
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -231,12 +237,12 @@ antialias的影響</span></a></li><li class="nav-item nav-level-1"><a class="nav
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Anti-Aliasing | 利醬の休憩房">
+      <meta itemprop="name" content="影像抗鋸齒（Anti-Aliasing）原理與 PyTorch Resize 實戰解析 | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Anti-Aliasing
+          影像抗鋸齒（Anti-Aliasing）原理與 PyTorch Resize 實戰解析
         </h1>
 
         <div class="post-meta-container">
@@ -254,7 +260,7 @@ antialias的影響</span></a></li><li class="nav-item nav-level-1"><a class="nav
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2025-08-08 21:57:48" itemprop="dateModified" datetime="2025-08-08T21:57:48+08:00">2025-08-08</time>
+      <time title="修改時間：2026-12-14 12:35:53" itemprop="dateModified" datetime="2026-12-14T12:35:53+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -285,14 +291,14 @@ antialias的影響</span></a></li><li class="nav-item nav-level-1"><a class="nav
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>1.4k</span>
+      <span>1.8k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>2 分鐘</span>
+      <span>3 分鐘</span>
     </span>
 </div>
 
@@ -302,55 +308,106 @@ antialias的影響</span></a></li><li class="nav-item nav-level-1"><a class="nav
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>鋸齒現象（aliasing）是指在數位影像或視覺顯示中，當邊緣或斜線被顯示為一系列不平滑的階梯狀像素時所產生的視覺效果，這些不平滑的邊緣看起來像鋸齒或台階，尤其在低解析度下更明顯。
-<span id="more"></span> # 形成原因：
-鋸齒現象通常在影像縮放、線條渲染、或3D圖形處理時發生，特別是在解析度不足或影像縮小時出現。這是因為影像或圖形在數位化時，是以像素為單位來表示連續的線條或邊緣。當斜線或曲線無法與像素網格完全對齊時，就會出現鋸齒效應。</p>
+    <div class="post-body" itemprop="articleBody"><p>在進行深度學習影像前處理、設計 UI 圖示或開發 3D
+遊戲畫面時，你是否曾遇過圖片一經縮小，原本流暢的斜線或文字邊緣瞬間變成一格格粗糙的「階梯狀」？這種被稱為<strong>鋸齒現象（Aliasing）</strong>的視覺失真，不僅會拉低畫質觀感，在電腦視覺任務中更可能引入高頻雜訊、影響模型特徵提取。本文將帶你釐清鋸齒現象的成因，並深入解析
+PyTorch <code>torchvision.transforms.Resize</code> 中
+<code>antialias=True</code> 的實際影響與視覺對比。</p>
+<span id="more"></span>
+<h2 id="一痛點分析為什麼影像縮放總是出現鋸齒">一、痛點分析：為什麼影像縮放總是出現鋸齒？</h2>
+<p>在數位影像處理與深度學習實務中，處理影像縮放與渲染時常面臨以下痛點：</p>
+<ol type="1">
+<li><strong>離散像素網格無法完美貼合連續幾何</strong>：數位影像以方形像素為最小單位，當斜線、曲線或細小文字無法與像素網格完全對齊時，邊緣就會呈現明顯的階梯狀落差。</li>
+<li><strong>影像縮小（Downsampling）引發高頻資訊混疊</strong>：在將高解析度圖片縮放至模型輸入尺寸（例如
+224×224）時，若未經過低通濾波直接取樣，高頻細節會產生混疊失真，導致邊緣粗糙破碎。</li>
+<li><strong>跨框架預設行為不一致導致推論精度落差</strong>：在 PyTorch
+早期版本中，<code>torchvision.transforms.Resize</code> 對 Tensor 與 PIL
+Image 的抗鋸齒行為並不一致，若未明確設定
+<code>antialias=True</code>，容易造成訓練與部署前處理的細微差異。</li>
+<li><strong>畫質與運算成本的權衡</strong>：單純靠提高解析度雖能緩解鋸齒，卻會大幅增加記憶體與運算量，必須仰賴適當的抗鋸齒濾波技術在有限解析度下維持邊緣平滑。</li>
+</ol>
+<h2 id="二鋸齒現象aliasing的形成原因與常見場景">二、鋸齒現象（Aliasing）的形成原因與常見場景</h2>
+<p><strong>鋸齒現象（Aliasing）</strong>是指在數位影像或視覺顯示中，當物體邊緣或斜線被呈現為一系列不平滑的階梯狀像素時所產生的視覺效應，尤其在低解析度或影像縮小時特別明顯。</p>
 <ul>
-<li><p>例子：
-文字或圖形邊緣：當你看到數位圖片或文字的邊緣出現一種「不平滑」的階梯狀邊緣。
-遊戲畫面：在電腦或遊戲中，特別是在低解析度下，物體的邊緣會看起來不平滑，像是一系列小台階。</p></li>
-<li><p>解決方法：</p>
-<ul>
-<li><p>抗鋸齒技術（Anti-aliasing）：
-抗鋸齒技術是用來減少或消除鋸齒現象的濾波技術。它通過對邊緣進行平滑處理，使斜線或曲線看起來更加自然和平滑，減少階梯狀邊緣的感覺。</p></li>
-<li><p>提高解析度：
-更高的解析度可以減少鋸齒現象，因為每個像素表示的區域會更小，影像邊緣能夠更接近於連續的線條。</p></li>
-<li><p>視覺比較：
-想像一條在低解析度下顯示的對角線，它可能看起來像一系列方格相連，而不是一條平滑的線。這種「方格感」就是鋸齒現象。</p></li>
-</ul></li>
-<li><p>影像中的鋸齒現象：</p>
-<ul>
-<li>無抗鋸齒處理：物體邊緣會顯得不平滑，邊界部分出現台階狀的鋸齒。</li>
-<li>有抗鋸齒處理：邊緣會顯得較為平滑，鋸齒感減少或消失。
-抗鋸齒技術在數字影像處理、電腦圖形學和遊戲開發中廣泛應用，以提升視覺效果的品質。</li>
-</ul></li>
+<li><strong>文字與向量圖形邊緣</strong>：數位圖片或網頁字體在低解析度螢幕上，斜筆劃容易出現「方格感」與不平滑的階梯邊緣。</li>
+<li><strong>電腦圖形與遊戲畫面</strong>：在 3D
+渲染場景中，物體輪廓線若未經過抗鋸齒處理，移動時甚至會出現邊緣閃爍的現象。</li>
+<li><strong>深度學習資料前處理</strong>：訓練影像分類或物件偵測模型時，將大尺寸原始圖片直接縮小，若缺乏濾波平滑，細節容易產生失真。</li>
 </ul>
-<h1 id="pytorch-resize-antialias的影響">Pytorch Resize
-antialias的影響</h1>
-<p>在 torchvision.transforms.Resize 中，antialias=True
-是用來在影像縮放時進行抗鋸齒處理的選項。</p>
-<ul>
-<li><p>解釋： torchvision.transforms.Resize： 這是 torchvision
-中用來調整影像大小的轉換工具。
-你可以將圖片的尺寸改變到指定的大小，無論是放大還是縮小。</p></li>
-<li><p>antialias=True： 當 antialias=True
-時，在圖片縮小（downsampling）時會使用抗鋸齒（anti-aliasing）技術來處理影像，減少因縮小而產生的邊緣鋸齒現象。
-抗鋸齒是一種濾波技術，能平滑縮小後的影像邊緣，使得影像不會顯得過於粗糙或失真，特別是在圖片包含細節時。</p></li>
-<li><p>什麼時候使用 antialias=True？
-縮小圖片時：當你從大圖縮小到小圖時，使用抗鋸齒有助於保留影像的細節，避免邊緣產生明顯的鋸齒狀。
-放大圖片時：如果你只是放大圖片，抗鋸齒的影響會比較小。</p></li>
-<li><p>總結： antialias=True
-主要是為了在影像縮小時進行抗鋸齒處理，確保輸出的影像質量更高，邊緣更平滑。</p></li>
-</ul>
-<h1 id="圖片說明-1">圖片說明 1</h1>
-<p><img src="../../images/2024/鋸齒現象/1.webp" alt="1">
-這張圖片展示了在使用 torchvision.transforms.Resize
-進行影像縮放時，antialias=True
-如何減少鋸齒現象。左側的影像在縮放後出現了明顯的鋸齒效應，邊緣呈現出像素化的階梯狀。右側的影像則經過抗鋸齒處理，邊緣變得平滑，顯示了
-antialias=True 如何在縮小影像時提升質量並消除鋸齒效果。</p>
-<h1 id="圖片說明-2">圖片說明 2</h1>
-<p><img src="../../images/2024/鋸齒現象/2.webp" alt="2">
-這張圖片展示了兩條對角線的對比，說明了鋸齒現象。左側的線條顯示了鋸齒現象，即邊緣呈現階梯狀的鋸齒邊，這是由於影像解析度不足或像素化導致的。而右側的線條經過抗鋸齒處理，邊緣變得平滑且自然，清楚地表現了抗鋸齒技術如何改善視覺效果。</p>
+<h2 id="三改善鋸齒現象的核心解法">三、改善鋸齒現象的核心解法</h2>
+<p>要減少或消除數位影像中的鋸齒現象，常見的處理方向如下：</p>
+<table>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">處理方式</th>
+<th style="text-align: left;">核心原理</th>
+<th style="text-align: left;">優點</th>
+<th style="text-align: left;">適用情境</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>抗鋸齒技術（Anti-Aliasing）</strong></td>
+<td style="text-align: left;">透過濾波對邊緣像素進行顏色混合與平滑處理</td>
+<td style="text-align: left;">在相同解析度下顯著柔化斜線與曲線邊緣</td>
+<td style="text-align: left;">數位影像處理、電腦圖形學、遊戲渲染、DL
+前處理</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>提高解析度（High
+Resolution）</strong></td>
+<td style="text-align: left;">縮小單一像素所代表的實際區域</td>
+<td style="text-align: left;">從根本讓像素網格更接近連續線條</td>
+<td style="text-align: left;">硬體顯示器升級、高解析度素材輸出</td>
+</tr>
+</tbody>
+</table>
+<p>從視覺效果來看： -
+<strong>無抗鋸齒處理</strong>：物體邊緣生硬，邊界呈現明顯的台階狀鋸齒。
+-
+<strong>有抗鋸齒處理</strong>：邊緣過渡自然平滑，階梯感大幅減少甚至消失。</p>
+<h2 id="四pytorch-resize-中-antialiastrue-的影響">四、PyTorch
+<code>Resize</code> 中 <code>antialias=True</code> 的影響</h2>
+<p>在 PyTorch 的 <code>torchvision.transforms.Resize</code>
+中，<code>antialias</code>
+參數專門用來控制影像縮放時是否啟用抗鋸齒濾波：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> torchvision <span class="keyword">import</span> transforms</span><br><span class="line"></span><br><span class="line">resize_transform = transforms.Resize((<span class="number">224</span>, <span class="number">224</span>), antialias=<span class="literal">True</span>)</span><br></pre></td></tr></table></figure>
+<h3 id="核心作用與使用時機">核心作用與使用時機</h3>
+<ol type="1">
+<li><strong>縮小圖片（Downsampling）時強烈建議開啟</strong>：當大圖縮小至小圖時，<code>antialias=True</code>
+會先進行低通濾波再取樣，能有效保留影像細節，避免邊緣產生鋸齒與摩爾紋失真。</li>
+<li><strong>放大圖片（Upsampling）時影響較小</strong>：若僅是將小圖放大，抗鋸齒濾波對最終畫質的差異相對不明顯。</li>
+</ol>
+<p>總結來說，設定 <code>antialias=True</code>
+能確保影像在縮小過程中維持更高的輸出品質與平滑邊緣，也能讓 Tensor
+處理結果更貼近 PIL 影像的標準縮放效果。</p>
+<h2 id="五抗鋸齒前後視覺對比">五、抗鋸齒前後視覺對比</h2>
+<h3 id="pytorch-resize-縮放效果對比">1. PyTorch <code>Resize</code>
+縮放效果對比</h3>
+<figure>
+<img src="/images/2024/鋸齒現象/1.webp" alt="PyTorch Resize 抗鋸齒前後對比">
+<figcaption aria-hidden="true">PyTorch Resize
+抗鋸齒前後對比</figcaption>
+</figure>
+<p>上圖展示了使用 <code>torchvision.transforms.Resize</code>
+進行影像縮放時，<code>antialias=True</code> 如何改善鋸齒現象： -
+<strong>左側影像（未啟用抗鋸齒）</strong>：縮放後出現明顯的鋸齒效應，邊緣呈現像素化的階梯狀。
+- <strong>右側影像（啟用
+<code>antialias=True</code>）</strong>：經過抗鋸齒濾波處理後，邊緣變得平滑自然，大幅提升縮小後的影像品質。</p>
+<h3 id="對角線鋸齒現象對比">2. 對角線鋸齒現象對比</h3>
+<figure>
+<img src="/images/2024/鋸齒現象/2.webp" alt="對角線鋸齒與抗鋸齒對比">
+<figcaption aria-hidden="true">對角線鋸齒與抗鋸齒對比</figcaption>
+</figure>
+<p>上圖以兩條對角線直觀呈現鋸齒效應的差異： -
+<strong>左側線條</strong>：因解析度不足與像素化對齊問題，邊緣呈現明顯的階梯狀鋸齒。
+-
+<strong>右側線條</strong>：套用抗鋸齒技術後，邊緣透過灰階過渡變得平滑流暢，清楚展現抗鋸齒對視覺品質的改善效果。</p>
 
     </div>
 
@@ -359,18 +416,25 @@ antialias=True 如何在縮小影像時提升質量並消除鋸齒效果。</p>
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/PyTorch/" rel="tag"># PyTorch</a>
+              <a href="/tags/Computer-Vision/" rel="tag"># Computer Vision</a>
+              <a href="/tags/Image-Processing/" rel="tag"># Image Processing</a>
+              <a href="/tags/Anti-Aliasing/" rel="tag"># Anti-Aliasing</a>
+              <a href="/tags/torchvision/" rel="tag"># torchvision</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2024/10/13/2024/October/STEM/" rel="prev" title="STEM">
-                  <i class="fa fa-angle-left"></i> STEM
+                <a href="/2024/10/13/2024/October/STEM/" rel="prev" title="STEM 教育與領域全解析：科學（Science）與工程（Engineering）的差異與協作">
+                  <i class="fa fa-angle-left"></i> STEM 教育與領域全解析：科學（Science）與工程（Engineering）的差異與協作
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2024/10/18/2024/October/The%20Difference%20Between%20Computer%20Science%20and%20Software%20Engineering/" rel="next" title="The Difference Between Computer Science and Software Engineering">
-                  The Difference Between Computer Science and Software Engineering <i class="fa fa-angle-right"></i>
+                <a href="/2024/10/18/2024/October/The%20Difference%20Between%20Computer%20Science%20and%20Software%20Engineering/" rel="next" title="電腦科學（Computer Science）與軟體工程（Software Engineering）的核心差異與關聯">
+                  電腦科學（Computer Science）與軟體工程（Software Engineering）的核心差異與關聯 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -402,13 +466,13 @@ antialias=True 如何在縮小影像時提升質量並消除鋸齒效果。</p>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

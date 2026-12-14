@@ -21,26 +21,31 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="簡介 有一天心血來潮看到Firebase有支援Flutter的生態系， 其名為FlutterFire，便寫下這篇安裝紀錄。">
+    <meta name="description" content="當我們想快速為 Flutter 跨平台應用程式加上會員驗證、即時資料庫或雲端託管功能時，自行從頭架設後端伺服器往往耗時費力。Firebase 官方針對 Flutter 生態系推出的 FlutterFire 提供了完整的串接工具與外掛套件，本文記錄從安裝 CLI 工具、初始化設定到調整 Android Gradle 建置檔的完整實作流程。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="FlutterFire 初體驗">
+<meta property="og:title" content="FlutterFire 初體驗：Flutter 串接 Firebase 完整安裝與環境設定">
 <meta property="og:url" content="https://leonicehot.github.io/2022/12/30/2022/December/FlutterFire-%E5%88%9D%E9%AB%94%E9%A9%97/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="簡介 有一天心血來潮看到Firebase有支援Flutter的生態系， 其名為FlutterFire，便寫下這篇安裝紀錄。">
+<meta property="og:description" content="當我們想快速為 Flutter 跨平台應用程式加上會員驗證、即時資料庫或雲端託管功能時，自行從頭架設後端伺服器往往耗時費力。Firebase 官方針對 Flutter 生態系推出的 FlutterFire 提供了完整的串接工具與外掛套件，本文記錄從安裝 CLI 工具、初始化設定到調整 Android Gradle 建置檔的完整實作流程。">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2022-12-30T01:20:37.000Z">
-<meta property="article:modified_time" content="2024-12-11T10:57:34.466Z">
+<meta property="article:modified_time" content="2026-12-14T04:51:40.717Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="Android">
+<meta property="article:tag" content="Firebase">
+<meta property="article:tag" content="Flutter">
+<meta property="article:tag" content="FlutterFire">
+<meta property="article:tag" content="行動開發">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2022/12/30/2022/December/FlutterFire-%E5%88%9D%E9%AB%94%E9%A9%97/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2022/12/30/2022/December/FlutterFire-%E5%88%9D%E9%AB%94%E9%A9%97/","path":"2022/12/30/2022/December/FlutterFire-初體驗/","title":"FlutterFire 初體驗"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2022/12/30/2022/December/FlutterFire-%E5%88%9D%E9%AB%94%E9%A9%97/","path":"2022/12/30/2022/December/FlutterFire-初體驗/","title":"FlutterFire 初體驗：Flutter 串接 Firebase 完整安裝與環境設定"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>FlutterFire 初體驗 | 利醬の休憩房</title>
+<title>FlutterFire 初體驗：Flutter 串接 Firebase 完整安裝與環境設定 | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -146,10 +151,16 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%B0%A1%E4%BB%8B"><span class="nav-number">1.</span> <span class="nav-text">簡介</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%B7%A5%E5%85%B7%E4%BB%8B%E7%B4%B9"><span class="nav-number">2.</span> <span class="nav-text">工具介紹</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#firebase"><span class="nav-number">2.1.</span> <span class="nav-text">Firebase</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#flutterfire"><span class="nav-number">2.2.</span> <span class="nav-text">FlutterFire</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#authentication"><span class="nav-number">2.3.</span> <span class="nav-text">Authentication</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#cloud-firestore"><span class="nav-number">2.4.</span> <span class="nav-text">Cloud Firestore</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#flutterfire-1"><span class="nav-number">3.</span> <span class="nav-text">FlutterFire</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#installation"><span class="nav-number">4.</span> <span class="nav-text">Installation</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#dart-%E6%8C%87%E4%BB%A4"><span class="nav-number">4.1.</span> <span class="nav-text">dart 指令</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#flutter-%E6%8C%87%E4%BB%A4"><span class="nav-number">4.2.</span> <span class="nav-text">flutter 指令</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%9B%B4%E6%96%B0%E6%8C%87%E4%BB%A4"><span class="nav-number">4.3.</span> <span class="nav-text">更新指令</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#step-1-install-the-required-command-line-tools"><span class="nav-number">5.</span> <span class="nav-text">Step 1: Install
-the required command line tools</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#firebase-cli"><span class="nav-number">5.1.</span> <span class="nav-text">Firebase CLI</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#step-2-configure-your-apps-to-use-firebase"><span class="nav-number">6.</span> <span class="nav-text">Step 2: Configure
-your apps to use Firebase</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#flutterfire-cli"><span class="nav-number">6.1.</span> <span class="nav-text">FlutterFire CLI</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#flutterfire-installation"><span class="nav-number">6.2.</span> <span class="nav-text">FlutterFire Installation</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#initializing-flutterfire"><span class="nav-number">6.3.</span> <span class="nav-text">Initializing FlutterFire</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#path-error-problems"><span class="nav-number">6.3.1.</span> <span class="nav-text">Path Error Problems</span></a></li></ol></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#step-3-initialize-firebase-in-your-app"><span class="nav-number">7.</span> <span class="nav-text">Step 3: Initialize
-Firebase in your app</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90flutter-%E6%95%B4%E5%90%88-firebase-%E5%B8%B8%E8%A6%8B%E7%9A%84%E7%92%B0%E5%A2%83%E8%A8%AD%E5%AE%9A%E9%9A%9C%E7%A4%99"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：Flutter
+整合 Firebase 常見的環境設定障礙</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E6%A0%B8%E5%BF%83%E5%B7%A5%E5%85%B7%E8%88%87%E6%9C%8D%E5%8B%99%E7%B0%A1%E4%BB%8B"><span class="nav-number">2.</span> <span class="nav-text">二、核心工具與服務簡介</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E5%B8%B8%E7%94%A8-dart-%E8%88%87-flutter-%E5%A5%97%E4%BB%B6%E7%AE%A1%E7%90%86%E6%8C%87%E4%BB%A4"><span class="nav-number">3.</span> <span class="nav-text">三、常用 Dart 與 Flutter
+套件管理指令</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#dart-cli-%E6%8C%87%E4%BB%A4%E4%B8%80%E8%A6%BD"><span class="nav-number">3.1.</span> <span class="nav-text">1. Dart CLI 指令一覽</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#flutter-%E5%A5%97%E4%BB%B6%E6%96%B0%E5%A2%9E%E8%88%87%E5%8D%87%E7%B4%9A"><span class="nav-number">3.2.</span> <span class="nav-text">2. Flutter 套件新增與升級</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9Bflutterfire-%E5%AE%8C%E6%95%B4%E5%AE%89%E8%A3%9D%E8%88%87%E8%A8%AD%E5%AE%9A%E6%AD%A5%E9%A9%9F"><span class="nav-number">4.</span> <span class="nav-text">四、FlutterFire
+完整安裝與設定步驟</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#step-1%E5%AE%89%E8%A3%9D%E8%88%87%E7%99%BB%E5%85%A5-firebase-cli"><span class="nav-number">4.1.</span> <span class="nav-text">Step 1：安裝與登入 Firebase
+CLI</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#step-2%E9%80%8F%E9%81%8E-flutterfire-cli-%E8%A8%AD%E5%AE%9A%E5%B0%88%E6%A1%88"><span class="nav-number">4.2.</span> <span class="nav-text">Step 2：透過 FlutterFire
+CLI 設定專案</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#step-3%E6%96%BC%E6%87%89%E7%94%A8%E7%A8%8B%E5%BC%8F%E4%B8%AD%E5%88%9D%E5%A7%8B%E5%8C%96-firebase"><span class="nav-number">4.3.</span> <span class="nav-text">Step 3：於應用程式中初始化
+Firebase</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#step-4%E8%A8%AD%E5%AE%9A-android-gradle-%E5%BB%BA%E7%BD%AE%E6%AA%94"><span class="nav-number">4.4.</span> <span class="nav-text">Step 4：設定 Android Gradle
+建置檔</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E4%BF%AE%E6%94%B9-androidappbuild.gradle"><span class="nav-number">4.4.1.</span> <span class="nav-text">1. 修改
+android&#x2F;app&#x2F;build.gradle</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E4%BF%AE%E6%94%B9-androidbuild.gradle"><span class="nav-number">4.4.2.</span> <span class="nav-text">2. 修改
+android&#x2F;build.gradle</span></a></li></ol></li></ol></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -162,7 +173,7 @@ Firebase in your app</span></a></li></ol></div>
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -173,7 +184,7 @@ Firebase in your app</span></a></li></ol></div>
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -230,12 +241,12 @@ Firebase in your app</span></a></li></ol></div>
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="FlutterFire 初體驗 | 利醬の休憩房">
+      <meta itemprop="name" content="FlutterFire 初體驗：Flutter 串接 Firebase 完整安裝與環境設定 | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          FlutterFire 初體驗
+          FlutterFire 初體驗：Flutter 串接 Firebase 完整安裝與環境設定
         </h1>
 
         <div class="post-meta-container">
@@ -253,7 +264,7 @@ Firebase in your app</span></a></li></ol></div>
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2024-12-11 18:57:34" itemprop="dateModified" datetime="2024-12-11T18:57:34+08:00">2024-12-11</time>
+      <time title="修改時間：2026-12-14 12:51:40" itemprop="dateModified" datetime="2026-12-14T12:51:40+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -280,14 +291,14 @@ Firebase in your app</span></a></li></ol></div>
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>1k</span>
+      <span>1.6k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>2 分鐘</span>
+      <span>3 分鐘</span>
     </span>
 </div>
 
@@ -297,72 +308,126 @@ Firebase in your app</span></a></li></ol></div>
     
     
     
-    <div class="post-body" itemprop="articleBody"><h1 id="簡介">簡介</h1>
-<p>有一天心血來潮看到Firebase有支援Flutter的生態系，
-其名為FlutterFire，便寫下這篇安裝紀錄。</p>
+    <div class="post-body" itemprop="articleBody"><p>當我們想快速為 Flutter
+跨平台應用程式加上會員驗證、即時資料庫或雲端託管功能時，自行從頭架設後端伺服器往往耗時費力。Firebase
+官方針對 Flutter 生態系推出的 <strong>FlutterFire</strong>
+提供了完整的串接工具與外掛套件，本文記錄從安裝 CLI
+工具、初始化設定到調整 Android Gradle 建置檔的完整實作流程。</p>
 <span id="more"></span>
-<h1 id="工具介紹">工具介紹</h1>
-<h2 id="firebase">Firebase</h2>
-<p>為過去幾年新起的，提供跨平台後端服務的雲端平台，
-平台包括Android、IOS、Web提供多樣化的功能，
-包含驗證、社群、資料庫、與託管等服務。 https://firebase.google.com/</p>
-<h2 id="flutterfire">FlutterFire</h2>
-<p>Firebase提供Flutter的後端串接API服務，其平台稱為FlutterFire。</p>
-<h2 id="authentication">Authentication</h2>
-<p>https://firebase.flutter.dev/
-提供多樣化社群認證的服務，包括Google、Facebook、Microsoft、Twitter。</p>
-<h2 id="cloud-firestore">Cloud Firestore</h2>
-<p>Firestore Database為No-SQL的資料庫。
-https://firebase.google.com/docs/firestore/data-model</p>
-<h1 id="flutterfire-1">FlutterFire</h1>
-<ul>
-<li>GitHub
-<ul>
-<li>https://github.com/firebase/flutterfire</li>
-</ul></li>
-<li>The official Firebase plugins for Flutter
-<ul>
-<li>https://firebase.flutter.dev/</li>
-</ul></li>
-</ul>
-<h1 id="installation">Installation</h1>
-<h2 id="dart-指令">dart 指令</h2>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line">Usage: dart &lt;command|dart-file&gt; [arguments]</span><br><span class="line"></span><br><span class="line">Global options:</span><br><span class="line">-h, --help                 Print this usage information.</span><br><span class="line">-v, --verbose              Show additional command output.</span><br><span class="line">    --version              Print the Dart SDK version.</span><br><span class="line">    --enable-analytics     Enable analytics.</span><br><span class="line">    --disable-analytics    Disable analytics.</span><br><span class="line"></span><br><span class="line">Available commands:</span><br><span class="line">analyze    Analyze Dart code in a directory.</span><br><span class="line">compile    Compile Dart to various formats.</span><br><span class="line">create     Create a new Dart project.</span><br><span class="line">devtools   Open DevTools (optionally connecting to an existing application).</span><br><span class="line">doc        Generate API documentation for Dart projects.</span><br><span class="line">fix        Apply automated fixes to Dart source code.</span><br><span class="line">format     Idiomatically format Dart source code.</span><br><span class="line">migrate    Perform null safety migration on a project.</span><br><span class="line">pub        Work with packages.</span><br><span class="line">run        Run a Dart program.</span><br><span class="line">test       Run tests for a project.</span><br></pre></td></tr></table></figure>
-<h2 id="flutter-指令">flutter 指令</h2>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">flutter pub add 套件名稱</span><br></pre></td></tr></table></figure>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">flutter pub add flutterfire_ui</span><br></pre></td></tr></table></figure>
-<h2 id="更新指令">更新指令</h2>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">flutter pub upgrade 套件名稱</span><br></pre></td></tr></table></figure>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">flutter pub upgrade flutterfire_ui</span><br></pre></td></tr></table></figure>
-<h1 id="step-1-install-the-required-command-line-tools">Step 1: Install
-the required command line tools</h1>
-<h2 id="firebase-cli">Firebase CLI</h2>
-<p>https://firebase.google.com/docs/cli</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npm install -g firebase-tools</span><br></pre></td></tr></table></figure>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">```</span><br><span class="line">    firebase login:ci</span><br></pre></td></tr></table></figure>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">firebase init</span><br></pre></td></tr></table></figure>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">firebase projects:list</span><br></pre></td></tr></table></figure>
-<h1 id="step-2-configure-your-apps-to-use-firebase">Step 2: Configure
-your apps to use Firebase</h1>
-<h2 id="flutterfire-cli">FlutterFire CLI</h2>
-<ul>
-<li>https://firebase.flutter.dev/docs/cli/</li>
-<li>https://firebase.google.com/docs/flutter/setup?platform=android</li>
-</ul>
-<h2 id="flutterfire-installation">FlutterFire Installation</h2>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">flutter pub add firebase_core</span><br></pre></td></tr></table></figure>
-<h2 id="initializing-flutterfire">Initializing FlutterFire</h2>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">dart pub global activate flutterfire_cli</span><br></pre></td></tr></table></figure>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">firebase login</span><br></pre></td></tr></table></figure>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">flutterfire configure</span><br></pre></td></tr></table></figure>
-<h3 id="path-error-problems">Path Error Problems</h3>
-<p>添加環境變數 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">C:\Users\Lena\AppData\Local\Pub\Cache\bin</span><br></pre></td></tr></table></figure></p>
-<h1 id="step-3-initialize-firebase-in-your-app">Step 3: Initialize
-Firebase in your app</h1>
-<p>lib/main.dart <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">// Import the generated file</span><br><span class="line">import &#x27;package:firebase_core/firebase_core.dart&#x27;;</span><br><span class="line">import &#x27;firebase_options.dart&#x27;;</span><br></pre></td></tr></table></figure> <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">await Firebase.initializeApp(</span><br><span class="line">options: DefaultFirebaseOptions.currentPlatform,</span><br><span class="line">);</span><br></pre></td></tr></table></figure> Rebuild your Flutter
-application <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">flutter run</span><br></pre></td></tr></table></figure> # Step 4: Configure android/app/build.gradle
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">apply plugin: &#x27;com.android.application&#x27;</span><br><span class="line">apply plugin: &#x27;com.google.gms.google-services&#x27;</span><br><span class="line">apply plugin: &#x27;kotlin-android&#x27;</span><br><span class="line">apply from: &quot;$flutterRoot/packages/flutter_tools/gradle/flutter.gradle&quot;</span><br></pre></td></tr></table></figure> <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">defaultConfig &#123;</span><br><span class="line">    // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).</span><br><span class="line">    applicationId &quot;com.example.fluttercrud&quot;</span><br><span class="line">    // You can update the following values to match your application needs.</span><br><span class="line">    // For more information, see: https://docs.flutter.dev/deployment/android#reviewing-the-build-configuration.</span><br><span class="line">    minSdkVersion 19</span><br><span class="line">    targetSdkVersion flutter.targetSdkVersion</span><br><span class="line">    versionCode flutterVersionCode.toInteger()</span><br><span class="line">    versionName flutterVersionName</span><br><span class="line">    multiDexEnabled true</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure> <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">dependencies &#123;</span><br><span class="line">    implementation &quot;org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version&quot;</span><br><span class="line">    implementation platform(&#x27;com.google.firebase:firebase-bom:31.1.1&#x27;)</span><br><span class="line">    implementation &#x27;com.google.firebase:firebase-analytics-ktx&#x27;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
-<p>android/build.gradle <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line">buildscript &#123;</span><br><span class="line">    ext.kotlin_version = &#x27;1.6.10&#x27;</span><br><span class="line">    repositories &#123;</span><br><span class="line">        google()</span><br><span class="line">        mavenCentral()</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    dependencies &#123;</span><br><span class="line">        classpath &#x27;com.android.tools.build:gradle:7.1.2&#x27;</span><br><span class="line">        classpath &quot;org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version&quot;</span><br><span class="line">        classpath &#x27;com.google.gms:google-services:4.3.13&#x27;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">allprojects &#123;</span><br><span class="line">    repositories &#123;</span><br><span class="line">        google()</span><br><span class="line">        mavenCentral()</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+<h2 id="一痛點分析flutter-整合-firebase-常見的環境設定障礙">一、痛點分析：Flutter
+整合 Firebase 常見的環境設定障礙</h2>
+<ol type="1">
+<li><strong>多層 CLI 工具依賴繁雜</strong>：初始化流程同時需要 Node.js
+的 <code>firebase-tools</code> 與 Dart 的
+<code>flutterfire_cli</code>，若缺少其中一環便無法自動產生跨平台設定檔。</li>
+<li><strong>Windows 環境變數路徑遺漏</strong>：全域啟用
+<code>flutterfire_cli</code> 後，若系統 <code>PATH</code> 未加入 Dart
+Pub 的 <code>bin</code> 目錄，終端機將無法辨識 <code>flutterfire</code>
+指令。</li>
+<li><strong>Android Gradle 設定與版本相容性問題</strong>：除了安裝 Dart
+套件外，還必須手動在 <code>android/build.gradle</code> 與
+<code>android/app/build.gradle</code> 補齊 <code>google-services</code>
+外掛、調整 <code>minSdkVersion</code> 並開啟
+<code>multiDexEnabled</code>，否則極易在編譯階段報錯。</li>
+</ol>
+<h2 id="二核心工具與服務簡介">二、核心工具與服務簡介</h2>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">工具／服務</th>
+<th style="text-align: left;">說明</th>
+<th style="text-align: left;">官方連結</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Firebase</strong></td>
+<td style="text-align: left;">跨平台雲端後端服務平台（支援
+Android、iOS、Web），提供驗證、資料庫、託管與分析等功能。</td>
+<td style="text-align: left;"><a target="_blank" rel="noopener" href="https://firebase.google.com/">Firebase 官網</a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FlutterFire</strong></td>
+<td style="text-align: left;">Firebase 官方專為 Flutter
+提供的後端串接外掛套件與 CLI 工具組。</td>
+<td style="text-align: left;"><a target="_blank" rel="noopener" href="https://firebase.flutter.dev/">FlutterFire 官網</a> / <a target="_blank" rel="noopener" href="https://github.com/firebase/flutterfire">GitHub</a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Authentication</strong></td>
+<td style="text-align: left;">支援多樣化社群與帳號認證服務，包含
+Google、Facebook、Microsoft、Twitter 等。</td>
+<td style="text-align: left;"><a target="_blank" rel="noopener" href="https://firebase.flutter.dev/">FlutterFire Auth</a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Cloud Firestore</strong></td>
+<td style="text-align: left;">具彈性的 NoSQL
+雲端文件型資料庫，支援即時資料同步與離線快取。</td>
+<td style="text-align: left;"><a target="_blank" rel="noopener" href="https://firebase.google.com/docs/firestore/data-model">Firestore
+Data Model</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="三常用-dart-與-flutter-套件管理指令">三、常用 Dart 與 Flutter
+套件管理指令</h2>
+<p>在開始串接前，先熟悉開發過程中常用的 CLI 指令。</p>
+<h3 id="dart-cli-指令一覽">1. Dart CLI 指令一覽</h3>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line">Usage: dart &lt;command|dart-file&gt; [arguments]</span><br><span class="line"></span><br><span class="line">Global options:</span><br><span class="line">-h, --help                 Print this usage information.</span><br><span class="line">-v, --verbose              Show additional command output.</span><br><span class="line">    --version              Print the Dart SDK version.</span><br><span class="line">    --enable-analytics     Enable analytics.</span><br><span class="line">    --disable-analytics    Disable analytics.</span><br><span class="line"></span><br><span class="line">Available commands:</span><br><span class="line">analyze    Analyze Dart code in a directory.</span><br><span class="line">compile    Compile Dart to various formats.</span><br><span class="line">create     Create a new Dart project.</span><br><span class="line">devtools   Open DevTools (optionally connecting to an existing application).</span><br><span class="line">doc        Generate API documentation for Dart projects.</span><br><span class="line">fix        Apply automated fixes to Dart source code.</span><br><span class="line">format     Idiomatically format Dart source code.</span><br><span class="line">migrate    Perform null safety migration on a project.</span><br><span class="line">pub        Work with packages.</span><br><span class="line">run        Run a Dart program.</span><br><span class="line">test       Run tests for a project.</span><br></pre></td></tr></table></figure>
+<h3 id="flutter-套件新增與升級">2. Flutter 套件新增與升級</h3>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 新增套件</span></span><br><span class="line">flutter pub add &lt;套件名稱&gt;</span><br><span class="line">flutter pub add flutterfire_ui</span><br><span class="line"></span><br><span class="line"><span class="comment"># 升級套件</span></span><br><span class="line">flutter pub upgrade &lt;套件名稱&gt;</span><br><span class="line">flutter pub upgrade flutterfire_ui</span><br></pre></td></tr></table></figure>
+<h2 id="四flutterfire-完整安裝與設定步驟">四、FlutterFire
+完整安裝與設定步驟</h2>
+<h3 id="step-1安裝與登入-firebase-cli">Step 1：安裝與登入 Firebase
+CLI</h3>
+<p>參考官方文件 <a target="_blank" rel="noopener" href="https://firebase.google.com/docs/cli">Firebase
+CLI 文件</a>，透過 npm 全域安裝 <code>firebase-tools</code>
+並完成登入與初始化：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">npm install -g firebase-tools</span><br><span class="line">firebase login:ci</span><br><span class="line">firebase init</span><br><span class="line">firebase projects:list</span><br></pre></td></tr></table></figure>
+<h3 id="step-2透過-flutterfire-cli-設定專案">Step 2：透過 FlutterFire
+CLI 設定專案</h3>
+<p>參考文件： - <a target="_blank" rel="noopener" href="https://firebase.flutter.dev/docs/cli/">FlutterFire CLI
+官方文件</a> - <a target="_blank" rel="noopener" href="https://firebase.google.com/docs/flutter/setup?platform=android">Add
+Firebase to your Flutter app（Android）</a></p>
+<p>依序安裝核心套件、全域啟用 <code>flutterfire_cli</code>
+並執行自動設定：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 1. 安裝 firebase_core</span></span><br><span class="line">flutter pub add firebase_core</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. 全域啟用 FlutterFire CLI</span></span><br><span class="line">dart pub global activate flutterfire_cli</span><br><span class="line"></span><br><span class="line"><span class="comment"># 3. 登入 Firebase 並自動配置專案（產生 firebase_options.dart）</span></span><br><span class="line">firebase login</span><br><span class="line">flutterfire configure</span><br></pre></td></tr></table></figure>
+<blockquote>
+<p><strong>Windows 路徑錯誤（Path Error）排解</strong>：若執行
+<code>flutterfire</code> 時系統提示找不到指令，請將以下 Pub Cache
+路徑加入 Windows 系統環境變數
+<code>PATH</code>（請將使用者名稱替換為本機帳號）： <figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">C:\Users\Lena\AppData\Local\Pub\Cache\bin</span><br></pre></td></tr></table></figure></p>
+</blockquote>
+<h3 id="step-3於應用程式中初始化-firebase">Step 3：於應用程式中初始化
+Firebase</h3>
+<p>開啟 <code>lib/main.dart</code>，匯入核心套件與自動產生的
+<code>firebase_options.dart</code>：</p>
+<figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// Import the generated file</span></span><br><span class="line"><span class="keyword">import</span> <span class="string">&#x27;package:firebase_core/firebase_core.dart&#x27;</span>;</span><br><span class="line"><span class="keyword">import</span> <span class="string">&#x27;firebase_options.dart&#x27;</span>;</span><br></pre></td></tr></table></figure>
+<p>在應用程式啟動流程中呼叫 <code>Firebase.initializeApp()</code>：</p>
+<figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">await</span> Firebase.initializeApp(</span><br><span class="line">  options: DefaultFirebaseOptions.currentPlatform,</span><br><span class="line">);</span><br></pre></td></tr></table></figure>
+<p>完成後重新建置並執行 Flutter 應用程式：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">flutter run</span><br></pre></td></tr></table></figure>
+<h3 id="step-4設定-android-gradle-建置檔">Step 4：設定 Android Gradle
+建置檔</h3>
+<h4 id="修改-androidappbuild.gradle">1. 修改
+<code>android/app/build.gradle</code></h4>
+<p>引入 <code>com.google.gms.google-services</code> 外掛：</p>
+<figure class="highlight groovy"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">apply <span class="attr">plugin:</span> <span class="string">&#x27;com.android.application&#x27;</span></span><br><span class="line">apply <span class="attr">plugin:</span> <span class="string">&#x27;com.google.gms.google-services&#x27;</span></span><br><span class="line">apply <span class="attr">plugin:</span> <span class="string">&#x27;kotlin-android&#x27;</span></span><br><span class="line">apply <span class="attr">from:</span> <span class="string">&quot;$flutterRoot/packages/flutter_tools/gradle/flutter.gradle&quot;</span></span><br></pre></td></tr></table></figure>
+<p>在 <code>defaultConfig</code> 區塊中設定
+<code>minSdkVersion 19</code> 並啟用
+<code>multiDexEnabled true</code>：</p>
+<figure class="highlight groovy"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">defaultConfig &#123;</span><br><span class="line">    <span class="comment">// <span class="doctag">TODO:</span> Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).</span></span><br><span class="line">    applicationId <span class="string">&quot;com.example.fluttercrud&quot;</span></span><br><span class="line">    <span class="comment">// You can update the following values to match your application needs.</span></span><br><span class="line">    <span class="comment">// For more information, see: https://docs.flutter.dev/deployment/android#reviewing-the-build-configuration.</span></span><br><span class="line">    minSdkVersion <span class="number">19</span></span><br><span class="line">    targetSdkVersion flutter.targetSdkVersion</span><br><span class="line">    versionCode flutterVersionCode.toInteger()</span><br><span class="line">    versionName flutterVersionName</span><br><span class="line">    multiDexEnabled <span class="literal">true</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>在 <code>dependencies</code> 區塊中加入 Firebase BoM 與 Analytics
+相依套件：</p>
+<figure class="highlight groovy"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">dependencies &#123;</span><br><span class="line">    implementation <span class="string">&quot;org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version&quot;</span></span><br><span class="line">    implementation platform(<span class="string">&#x27;com.google.firebase:firebase-bom:31.1.1&#x27;</span>)</span><br><span class="line">    implementation <span class="string">&#x27;com.google.firebase:firebase-analytics-ktx&#x27;</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h4 id="修改-androidbuild.gradle">2. 修改
+<code>android/build.gradle</code></h4>
+<p>確認 <code>buildscript</code> 中的 Kotlin 版本、Gradle 外掛與
+<code>google-services</code> 類別路徑設定：</p>
+<figure class="highlight groovy"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line">buildscript &#123;</span><br><span class="line">    ext.kotlin_version = <span class="string">&#x27;1.6.10&#x27;</span></span><br><span class="line">    repositories &#123;</span><br><span class="line">        google()</span><br><span class="line">        mavenCentral()</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    dependencies &#123;</span><br><span class="line">        classpath <span class="string">&#x27;com.android.tools.build:gradle:7.1.2&#x27;</span></span><br><span class="line">        classpath <span class="string">&quot;org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version&quot;</span></span><br><span class="line">        classpath <span class="string">&#x27;com.google.gms:google-services:4.3.13&#x27;</span></span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">allprojects &#123;</span><br><span class="line">    repositories &#123;</span><br><span class="line">        google()</span><br><span class="line">        mavenCentral()</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
     </div>
 
@@ -371,18 +436,25 @@ application <figure class="highlight plaintext"><table><tr><td class="gutter"><p
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Android/" rel="tag"># Android</a>
+              <a href="/tags/Firebase/" rel="tag"># Firebase</a>
+              <a href="/tags/Flutter/" rel="tag"># Flutter</a>
+              <a href="/tags/FlutterFire/" rel="tag"># FlutterFire</a>
+              <a href="/tags/%E8%A1%8C%E5%8B%95%E9%96%8B%E7%99%BC/" rel="tag"># 行動開發</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2022/12/22/2022/December/%E8%B3%87%E8%A8%8A%E7%B3%BB%E7%B5%B1%E9%83%A8%E7%BD%B2/" rel="prev" title="資訊系統部署">
-                  <i class="fa fa-angle-left"></i> 資訊系統部署
+                <a href="/2022/12/22/2022/December/%E8%B3%87%E8%A8%8A%E7%B3%BB%E7%B5%B1%E9%83%A8%E7%BD%B2/" rel="prev" title="資訊系統部署：Debian Linux 8 舊系統資料庫（MySQL、Oracle、Sybase）建置實戰">
+                  <i class="fa fa-angle-left"></i> 資訊系統部署：Debian Linux 8 舊系統資料庫（MySQL、Oracle、Sybase）建置實戰
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2022/12/30/2022/December/FlutterFile-Authentication/" rel="next" title="Flutter Social Authentication">
-                  Flutter Social Authentication <i class="fa fa-angle-right"></i>
+                <a href="/2022/12/30/2022/December/FlutterFile-Authentication/" rel="next" title="Flutter Social Authentication：Firebase 社群驗證串接紀錄">
+                  Flutter Social Authentication：Firebase 社群驗證串接紀錄 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -414,13 +486,13 @@ application <figure class="highlight plaintext"><table><tr><td class="gutter"><p
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

@@ -21,26 +21,31 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="簡介 React 可以通過多種方式進行視覺化">
+    <meta name="description" content="在儀表板、數據報表與監控系統等前端開發場景中，將龐大且抽象的數據轉化為直覺圖表，是提升資訊判讀效率的關鍵。在 React 生態系中，有多種成熟的資料視覺化函式庫可供選擇。本篇整理 D3.js、Recharts 與 Apache ECharts 三大主流工具的特性與適用情境，協助開發者依專案需求做出合適選型。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="React 與 視覺化呈現">
+<meta property="og:title" content="React 資料視覺化工具比較（D3.js、Recharts、Apache ECharts）">
 <meta property="og:url" content="https://leonicehot.github.io/2023/04/17/2023/April/React-%E8%88%87-%E8%A6%96%E8%A6%BA%E5%8C%96%E5%91%88%E7%8F%BE/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="簡介 React 可以通過多種方式進行視覺化">
+<meta property="og:description" content="在儀表板、數據報表與監控系統等前端開發場景中，將龐大且抽象的數據轉化為直覺圖表，是提升資訊判讀效率的關鍵。在 React 生態系中，有多種成熟的資料視覺化函式庫可供選擇。本篇整理 D3.js、Recharts 與 Apache ECharts 三大主流工具的特性與適用情境，協助開發者依專案需求做出合適選型。">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2023-04-17T08:07:26.000Z">
-<meta property="article:modified_time" content="2024-12-11T10:57:35.480Z">
+<meta property="article:modified_time" content="2026-12-14T04:47:30.515Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="React">
+<meta property="article:tag" content="Data Visualization">
+<meta property="article:tag" content="D3.js">
+<meta property="article:tag" content="Recharts">
+<meta property="article:tag" content="Apache ECharts">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2023/04/17/2023/April/React-%E8%88%87-%E8%A6%96%E8%A6%BA%E5%8C%96%E5%91%88%E7%8F%BE/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/04/17/2023/April/React-%E8%88%87-%E8%A6%96%E8%A6%BA%E5%8C%96%E5%91%88%E7%8F%BE/","path":"2023/04/17/2023/April/React-與-視覺化呈現/","title":"React 與 視覺化呈現"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/04/17/2023/April/React-%E8%88%87-%E8%A6%96%E8%A6%BA%E5%8C%96%E5%91%88%E7%8F%BE/","path":"2023/04/17/2023/April/React-與-視覺化呈現/","title":"React 資料視覺化工具比較（D3.js、Recharts、Apache ECharts）"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>React 與 視覺化呈現 | 利醬の休憩房</title>
+<title>React 資料視覺化工具比較（D3.js、Recharts、Apache ECharts） | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -146,7 +151,9 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%B0%A1%E4%BB%8B"><span class="nav-number">1.</span> <span class="nav-text">簡介</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#d3.js"><span class="nav-number">1.1.</span> <span class="nav-text">D3.js</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#recharts"><span class="nav-number">1.2.</span> <span class="nav-text">recharts</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#apachechartse"><span class="nav-number">1.3.</span> <span class="nav-text">ApachEChartse</span></a></li></ol></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E5%9C%A8-react-%E4%B8%AD%E5%AF%A6%E4%BD%9C%E8%B3%87%E6%96%99%E8%A6%96%E8%A6%BA%E5%8C%96%E7%9A%84%E5%B8%B8%E8%A6%8B%E6%8C%91%E6%88%B0"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：在
+React 中實作資料視覺化的常見挑戰</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E4%B8%89%E5%A4%A7-react-%E8%B3%87%E6%96%99%E8%A6%96%E8%A6%BA%E5%8C%96%E5%87%BD%E5%BC%8F%E5%BA%AB%E4%BB%8B%E7%B4%B9"><span class="nav-number">2.</span> <span class="nav-text">二、三大 React
+資料視覺化函式庫介紹</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#d3.js"><span class="nav-number">2.1.</span> <span class="nav-text">1. D3.js</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#recharts"><span class="nav-number">2.2.</span> <span class="nav-text">2. Recharts</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#apache-echarts"><span class="nav-number">2.3.</span> <span class="nav-text">3. Apache ECharts</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E5%B7%A5%E5%85%B7%E9%81%B8%E5%9E%8B%E6%AF%94%E8%BC%83%E7%B8%BD%E8%A6%BD"><span class="nav-number">3.</span> <span class="nav-text">三、工具選型比較總覽</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -159,7 +166,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -170,7 +177,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -227,12 +234,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="React 與 視覺化呈現 | 利醬の休憩房">
+      <meta itemprop="name" content="React 資料視覺化工具比較（D3.js、Recharts、Apache ECharts） | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          React 與 視覺化呈現
+          React 資料視覺化工具比較（D3.js、Recharts、Apache ECharts）
         </h1>
 
         <div class="post-meta-container">
@@ -250,7 +257,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2024-12-11 18:57:35" itemprop="dateModified" datetime="2024-12-11T18:57:35+08:00">2024-12-11</time>
+      <time title="修改時間：2026-12-14 12:47:30" itemprop="dateModified" datetime="2026-12-14T12:47:30+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -281,7 +288,7 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>1.3k</span>
+      <span>1.4k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
@@ -298,53 +305,100 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><h1 id="簡介">簡介</h1>
-<p>React 可以通過多種方式進行視覺化 <span id="more"></span></p>
-<h2 id="d3.js">D3.js</h2>
-<p>D3.js：這是一個流行的數據可視化庫，可以與 React
-應用程序集成，幫助開發人員創建各種複雜的數據可視化圖表。D3.js
-提供了豐富的可視化功能，包括繪製 SVG
-圖形、處理數據、動畫等等，但是需要較高的技術水平和複雜的配置。</p>
-<h2 id="recharts">recharts</h2>
-<p>https://recharts.org/en-US/</p>
-<p>Recharts 是一個基於 React
-的開源數據可視化庫，它提供了多種常用的圖表類型，包括折線圖、柱狀圖、散點圖、餅圖等等，同時也支持自定義圖表和樣式。Recharts
-的主要特點如下：</p>
-<p>適用於 React：Recharts 是基於 React 開發的，使用者可以直接將其引入
-React 的應用中使用，也可以在 React Native 中使用。</p>
-<p>易於使用：Recharts 提供了豐富的 API
-和文檔，使用者可以輕鬆地創建和定制各種圖表。</p>
-<p>可定制性強：Recharts
-提供了多種配置選項和樣式設置，使用者可以自由地定制圖表的外觀和行為。</p>
-<p>數據可視化效果好：Recharts
-支持多種動畫效果，可以讓圖表更加生動和有趣，同時也可以幫助使用者更好地理解數據。</p>
-<p>兼容性好：Recharts 支持多種瀏覽器和平台，包括
-PC、移動端、桌面應用程序等等。</p>
-<p>高性能：Recharts 采用了 Canvas 和 SVG
-技術，可以提供快速和流暢的圖表渲染效果，同時也支持大數據的可視化。</p>
-<p>除此之外，Recharts 還提供了多種可視化元素，包括
-Tooltip、Legend、Label
-等等，可以進一步擴展庫的功能。由於其易用性和豐富性，Recharts 成為 React
-生態系統中最受歡迎的數據可視化庫之一。</p>
-<h2 id="apachechartse">ApachEChartse</h2>
-<p>https://echarts.apache.org/zh/index.html</p>
-<p>Apache ECharts（前身為百度 ECharts）是一個基於 JavaScript
-的開源數據可視化庫，由百度開發和維護。它提供了多種圖表類型，包括折線圖、柱狀圖、散點圖、雷達圖、熱力圖、地圖等等，可以用於各種場景，包括商業報告、數據分析、數據可視化等等。</p>
-<p>Apache ECharts 具有以下特點：</p>
-<p>完全開源：Apache ECharts
-是完全開源的，使用者可以自由地查看、修改和擴展庫的代碼。</p>
-<p>易於使用：Apache ECharts 提供了豐富的 API
-和文檔，使用者可以輕鬆地創建和定制各種圖表。</p>
-<p>可定制性強：Apache ECharts
-支持多種主題，使用者可以自由地定制圖表的顏色、字體、樣式等等，以滿足不同的需求。</p>
-<p>數據可視化效果好：Apache ECharts
-提供了多種動畫效果，可以讓圖表更加生動和有趣，同時也可以幫助使用者更好地理解數據。</p>
-<p>兼容性好：Apache ECharts 支持多種瀏覽器和平台，包括
-PC、移動端、桌面應用程序等等。</p>
-<p>高性能：Apache ECharts 采用了 Canvas 和 SVG
-技術，可以提供快速和流暢的圖表渲染效果，同時也支持大數據的可視化。</p>
-<p>除此之外，Apache ECharts
-還提供了多種擴展和插件，包括地圖插件、主題插件、渐变色插件等等，可以進一步擴展庫的功能。</p>
+    <div class="post-body" itemprop="articleBody"><p>在儀表板、數據報表與監控系統等前端開發場景中，將龐大且抽象的數據轉化為直覺圖表，是提升資訊判讀效率的關鍵。在
+React 生態系中，有多種成熟的資料視覺化函式庫可供選擇。本篇整理
+<strong>D3.js</strong>、<strong>Recharts</strong> 與 <strong>Apache
+ECharts</strong>
+三大主流工具的特性與適用情境，協助開發者依專案需求做出合適選型。</p>
+<span id="more"></span>
+<h2 id="一痛點分析在-react-中實作資料視覺化的常見挑戰">一、痛點分析：在
+React 中實作資料視覺化的常見挑戰</h2>
+<p>在前端專案導入圖表與視覺化呈現時，團隊常會面臨以下痛點：</p>
+<ol type="1">
+<li><strong>客製化彈性與開發成本難以兼顧</strong>：底層繪圖工具（如
+D3.js）雖然幾乎能畫出任何圖形，但學習曲線陡峭且設定繁瑣；反之，開箱即用的圖表庫有時又受限於既定樣式。</li>
+<li><strong>React 虛擬 DOM 與繪圖庫的整合摩擦</strong>：部分原生操作 DOM
+的視覺化工具與 React
+的生命週期和狀態管理容易產生衝突，增加元件維護難度。</li>
+<li><strong>大量資料與跨裝置效能瓶頸</strong>：面對巨量數據點或行動裝置螢幕時，若渲染引擎（SVG
+vs. Canvas）選擇不當，容易造成頁面卡頓或版面跑版。</li>
+</ol>
+<h2 id="二三大-react-資料視覺化函式庫介紹">二、三大 React
+資料視覺化函式庫介紹</h2>
+<h3 id="d3.js">1. D3.js</h3>
+<p><strong>D3.js</strong> 是一款極具影響力的資料視覺化函式庫，可與 React
+應用程式整合，協助開發人員建構高度客製化的複雜視覺化圖表。它提供強大的
+SVG
+繪圖、資料綁定與動畫控制能力，但相對需要較高的技術門檻與較複雜的配置，適合對圖表外觀與互動有高度獨特需求的專案。</p>
+<h3 id="recharts">2. Recharts</h3>
+<ul>
+<li><strong>官方網站</strong>：<a target="_blank" rel="noopener" href="https://recharts.org/en-US/">Recharts</a></li>
+</ul>
+<p><strong>Recharts</strong> 是專為 React
+打造的開源資料視覺化函式庫，提供折線圖、長條圖、散點圖、圓餅圖等常見圖表類型，同時支援高度自訂樣式與元件組合。</p>
+<p>核心特點： - <strong>原生契合 React</strong>：以 React
+元件化思維設計，可直接於 React
+專案中聲明式撰寫，並具備良好的跨環境整合能力。 -
+<strong>易於上手與客製化</strong>：API 設計直覺、文件完整，並內建
+<code>Tooltip</code>、<code>Legend</code>、<code>Label</code>
+等豐富元件，可彈性調整外觀與行為。 -
+<strong>流暢的視覺與效能表現</strong>：支援多種過渡動畫與跨平台相容性（桌機與行動裝置），能呈現清晰的資料洞察，是
+React 生態系中最受歡迎的圖表庫之一。</p>
+<h3 id="apache-echarts">3. Apache ECharts</h3>
+<ul>
+<li><strong>官方網站</strong>：<a target="_blank" rel="noopener" href="https://echarts.apache.org/zh/index.html">Apache ECharts</a></li>
+</ul>
+<p><strong>Apache ECharts</strong>（前身為百度 ECharts）是基於
+JavaScript
+的開源企業級資料視覺化函式庫。除了基礎的折線圖、長條圖、散點圖外，還內建雷達圖、熱力圖、地理資訊地圖等進階圖表，廣泛應用於商業報表與大數據分析平台。</p>
+<p>核心特點： -
+<strong>完全開源且生態豐富</strong>：原始碼完全開放，並提供地圖、主題與漸層色等多樣化外掛與擴充機制。
+-
+<strong>多元主題與高度客製化</strong>：內建多套主題配置，可自由調整配色、字體、樣式與動畫效果。
+- <strong>高效能渲染引擎</strong>：同時支援 <strong>Canvas</strong> 與
+<strong>SVG</strong>
+渲染技術，不僅跨瀏覽器與行動裝置相容性佳，也能流暢處理大量數據點渲染。</p>
+<h2 id="三工具選型比較總覽">三、工具選型比較總覽</h2>
+<table>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">工具名稱</th>
+<th style="text-align: left;">技術特色與優勢</th>
+<th style="text-align: left;">學習門檻</th>
+<th style="text-align: left;">推薦適用場景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>D3.js</strong></td>
+<td style="text-align: left;">底層 SVG
+操作能力極強、客製化自由度最高</td>
+<td style="text-align: left;">較高</td>
+<td style="text-align: left;">高度客製化圖表、互動式資訊圖表、特殊視覺化設計</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Recharts</strong></td>
+<td style="text-align: left;">專為 React
+設計、元件化語法直覺、易於維護</td>
+<td style="text-align: left;">低</td>
+<td style="text-align: left;">一般 React
+專案儀表板、標準統計圖表快速開發</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Apache ECharts</strong></td>
+<td style="text-align: left;">圖表種類最齊全（含地圖/熱力圖）、支援
+Canvas/SVG 高效能渲染</td>
+<td style="text-align: left;">中</td>
+<td style="text-align: left;">企業級商業報表、大數據監控看板、進階地理與多維視覺化</td>
+</tr>
+</tbody>
+</table>
 
     </div>
 
@@ -353,18 +407,25 @@ PC、移動端、桌面應用程序等等。</p>
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/React/" rel="tag"># React</a>
+              <a href="/tags/Data-Visualization/" rel="tag"># Data Visualization</a>
+              <a href="/tags/D3-js/" rel="tag"># D3.js</a>
+              <a href="/tags/Recharts/" rel="tag"># Recharts</a>
+              <a href="/tags/Apache-ECharts/" rel="tag"># Apache ECharts</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2023/04/16/2023/April/ChatGPT%E7%9A%84%E7%99%BC%E5%B1%95%E8%88%87%E6%87%89%E7%94%A8/" rel="prev" title="ChatGPT的發展與應用">
-                  <i class="fa fa-angle-left"></i> ChatGPT的發展與應用
+                <a href="/2023/04/16/2023/April/ChatGPT%E7%9A%84%E7%99%BC%E5%B1%95%E8%88%87%E6%87%89%E7%94%A8/" rel="prev" title="ChatGPT 的發展歷程與實務應用分析">
+                  <i class="fa fa-angle-left"></i> ChatGPT 的發展歷程與實務應用分析
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2023/04/17/2023/April/React-%E8%88%87-icon-%E5%9C%96%E6%A8%99%E5%B7%A5%E5%85%B7/" rel="next" title="React 與 icon 圖標工具">
-                  React 與 icon 圖標工具 <i class="fa fa-angle-right"></i>
+                <a href="/2023/04/17/2023/April/React-%E8%88%87-icon-%E5%9C%96%E6%A8%99%E5%B7%A5%E5%85%B7/" rel="next" title="React 與免費開源 Icon 圖示工具整理">
+                  React 與免費開源 Icon 圖示工具整理 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -396,13 +457,13 @@ PC、移動端、桌面應用程序等等。</p>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

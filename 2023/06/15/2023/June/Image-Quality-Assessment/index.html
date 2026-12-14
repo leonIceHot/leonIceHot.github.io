@@ -21,26 +21,31 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="簡介 影像品質評估（Image Quality Assessment, IQA）是評估影像感知品質的過程。它在各種影像處理應用中扮演著關鍵角色，例如影像壓縮、影像修復和影像增強。影像品質評估技術可以分為三種類型：全參考(Full-Reference, FR)、減參考(Reduced-Reference, RR)和無參考(No-Reference, NR)。">
+    <meta name="description" content="當影音串流平台對影片進行壓縮傳輸、手機相機演算法完成夜景降噪，或超解析度模型生成出一張高畫質圖片時，我們該如何客觀衡量「這張影像的品質到底好不好」？如果每次調整演算法都要找一群人來人工打分，不僅耗時費力，也無法整合到自動化訓練與即時串流監控管線中。 影像品質評估（Image Quality Assessment，簡稱 IQA）正是用來量化影像感知品質的關鍵技術，廣泛應用於影像壓縮、影像修復、超">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Image Quality Assessment">
+<meta property="og:title" content="影像品質評估（Image Quality Assessment, IQA）分類與指標總覽">
 <meta property="og:url" content="https://leonicehot.github.io/2023/06/15/2023/June/Image-Quality-Assessment/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="簡介 影像品質評估（Image Quality Assessment, IQA）是評估影像感知品質的過程。它在各種影像處理應用中扮演著關鍵角色，例如影像壓縮、影像修復和影像增強。影像品質評估技術可以分為三種類型：全參考(Full-Reference, FR)、減參考(Reduced-Reference, RR)和無參考(No-Reference, NR)。">
+<meta property="og:description" content="當影音串流平台對影片進行壓縮傳輸、手機相機演算法完成夜景降噪，或超解析度模型生成出一張高畫質圖片時，我們該如何客觀衡量「這張影像的品質到底好不好」？如果每次調整演算法都要找一群人來人工打分，不僅耗時費力，也無法整合到自動化訓練與即時串流監控管線中。 影像品質評估（Image Quality Assessment，簡稱 IQA）正是用來量化影像感知品質的關鍵技術，廣泛應用於影像壓縮、影像修復、超">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2023-06-15T03:15:30.000Z">
-<meta property="article:modified_time" content="2025-08-08T13:56:24.369Z">
+<meta property="article:modified_time" content="2026-12-14T04:46:57.716Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="Computer Vision">
+<meta property="article:tag" content="Image Processing">
+<meta property="article:tag" content="Image Quality Assessment">
+<meta property="article:tag" content="IQA">
+<meta property="article:tag" content="SSIM">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2023/06/15/2023/June/Image-Quality-Assessment/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/06/15/2023/June/Image-Quality-Assessment/","path":"2023/06/15/2023/June/Image-Quality-Assessment/","title":"Image Quality Assessment"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/06/15/2023/June/Image-Quality-Assessment/","path":"2023/06/15/2023/June/Image-Quality-Assessment/","title":"影像品質評估（Image Quality Assessment, IQA）分類與指標總覽"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Image Quality Assessment | 利醬の休憩房</title>
+<title>影像品質評估（Image Quality Assessment, IQA）分類與指標總覽 | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -146,7 +151,9 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%B0%A1%E4%BB%8B"><span class="nav-number">1.</span> <span class="nav-text">簡介</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%88%86%E9%A1%9E"><span class="nav-number">2.</span> <span class="nav-text">分類</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E9%87%8F%E5%8C%96%E5%BD%B1%E5%83%8F%E6%84%9F%E7%9F%A5%E5%93%81%E8%B3%AA%E7%9A%84%E6%A0%B8%E5%BF%83%E6%8C%91%E6%88%B0"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：量化影像感知品質的核心挑戰</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E5%AE%A2%E8%A7%80%E5%BD%B1%E5%83%8F%E5%93%81%E8%B3%AA%E8%A9%95%E4%BC%B0objective-iqa%E4%B8%89%E5%A4%A7%E5%88%86%E9%A1%9E"><span class="nav-number">2.</span> <span class="nav-text">二、客觀影像品質評估（Objective
+IQA）三大分類</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%85%A8%E5%8F%83%E8%80%83%E5%BD%B1%E5%83%8F%E5%93%81%E8%B3%AA%E8%A9%95%E4%BC%B0fr-iqa"><span class="nav-number">2.1.</span> <span class="nav-text">1. 全參考影像品質評估（FR-IQA）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%83%A8%E5%88%86%E5%8F%83%E8%80%83%E5%BD%B1%E5%83%8F%E5%93%81%E8%B3%AA%E8%A9%95%E4%BC%B0rr-iqa"><span class="nav-number">2.2.</span> <span class="nav-text">2.
+部分參考影像品質評估（RR-IQA）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%84%A1%E5%8F%83%E8%80%83%E5%BD%B1%E5%83%8F%E5%93%81%E8%B3%AA%E8%A9%95%E4%BC%B0nr-iqa"><span class="nav-number">2.3.</span> <span class="nav-text">3. 無參考影像品質評估（NR-IQA）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E7%B8%BD%E7%B5%90"><span class="nav-number">3.</span> <span class="nav-text">三、總結</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -159,7 +166,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -170,7 +177,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -227,12 +234,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Image Quality Assessment | 利醬の休憩房">
+      <meta itemprop="name" content="影像品質評估（Image Quality Assessment, IQA）分類與指標總覽 | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Image Quality Assessment
+          影像品質評估（Image Quality Assessment, IQA）分類與指標總覽
         </h1>
 
         <div class="post-meta-container">
@@ -250,7 +257,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2025-08-08 21:56:24" itemprop="dateModified" datetime="2025-08-08T21:56:24+08:00">2025-08-08</time>
+      <time title="修改時間：2026-12-14 12:46:57" itemprop="dateModified" datetime="2026-12-14T12:46:57+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -281,14 +288,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>847</span>
+      <span>1.9k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>2 分鐘</span>
+      <span>3 分鐘</span>
     </span>
 </div>
 
@@ -298,27 +305,95 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><h1 id="簡介">簡介</h1>
-<p>影像品質評估（Image Quality Assessment,
-IQA）是評估影像感知品質的過程。它在各種影像處理應用中扮演著關鍵角色，例如影像壓縮、影像修復和影像增強。影像品質評估技術可以分為三種類型：全參考(Full-Reference,
-FR)、減參考(Reduced-Reference, RR)和無參考(No-Reference, NR)。
-<span id="more"></span></p>
-<h1 id="分類">分類</h1>
-<p>Image Quality Assessment -
-客觀評估：這種方法使用一系列的客觀指標和演算法評估影像品質，減少主觀因素的影響。
-1. 全參考影像質量評估（FR-IQA）(Full Reference – Image Quality
-Assessment)
-指擁有理想質量的參考影像（例如無失真影像）的情況下，和測試影像進行比較，分析測試影像的失真程度，從而獲得測試影像的質量評估結果。常用的評估方法主要基於像素統計、信號、結構。例如：比較原始影像和經由JPEG壓縮後影像的失真程度。
-- Double-Stimulus Continuous-Quality Scale (DSCQS) - Difference Mean
-Opinion Score (DMOS) - Perceptual Difference Model (PDM) - Structural
-Similarity (SSIM) - Mean Structural Similarity (MSSSIM)</p>
-<ol start="2" type="1">
-<li><p>部分參考影像質量評估（RR-IQA）
-是指擁有理想質量參考影像的部分特徵信息，和測試影像比較分析，從而獲得測試影像的質量評估結果。由於部分參考質量評估依賴影像的部分特徵，與影像整體相比，資料量下降許多，故目前主要應用於影像傳輸系統中。</p></li>
-<li><p>無參考影像質量評估（NR-IQA）(No Reference – Image Quality
-Assessment)
-是指無參考影像的情況下，直接評估測試影像的質量。由於一般理想質量的參考影像很難獲取，故這種完全不依賴參考影像的質量評估方法應用較廣泛，但也屬於IQA中最具挑戰的問題。常用的評估方法主要基於像素統計特性。</p></li>
+    <div class="post-body" itemprop="articleBody"><p>當影音串流平台對影片進行壓縮傳輸、手機相機演算法完成夜景降噪，或超解析度模型生成出一張高畫質圖片時，我們該如何客觀衡量「這張影像的品質到底好不好」？如果每次調整演算法都要找一群人來人工打分，不僅耗時費力，也無法整合到自動化訓練與即時串流監控管線中。</p>
+<p>影像品質評估（Image Quality Assessment，簡稱
+IQA）正是用來量化影像感知品質的關鍵技術，廣泛應用於影像壓縮、影像修復、超解析度重建與影像增強等任務。依據評估過程中是否具備「無失真的理想參考影像」，客觀
+IQA
+技術主要分為<strong>全參考（FR-IQA）</strong>、<strong>部分參考（RR-IQA）</strong>與<strong>無參考（NR-IQA）</strong>三大類別。</p>
+<span id="more"></span>
+<h2 id="一痛點分析量化影像感知品質的核心挑戰">一、痛點分析：量化影像感知品質的核心挑戰</h2>
+<p>在實務上建置影像品質評估系統時，工程師與研究人員通常面臨以下三項核心痛點：</p>
+<ol type="1">
+<li><strong>主觀人工評測成本過高且難以即時化</strong>：雖然人眼是影像品質的最終評判者，但主觀評分（如
+MOS）需要大量受測者與嚴格控制的觀測環境，無法用於大規模自動化演算法調校或即時串流品質監控。</li>
+<li><strong>傳統像素誤差與人眼視覺感知脫節</strong>：單純計算像素間的均方誤差（MSE）或峰值訊噪比（PSNR），往往無法反映人類視覺系統（HVS）對結構、紋理與對比度失真的敏感度，導致數值高但觀感差的現象。</li>
+<li><strong>真實場景中往往缺乏無失真參考影像</strong>：在自然拍攝、網路串流或醫療臨床影像等真實應用裡，我們通常根本沒有「完美原圖」可供比對，這讓無參考品質評估成為極具挑戰性的研究難題。</li>
 </ol>
+<h2 id="二客觀影像品質評估objective-iqa三大分類">二、客觀影像品質評估（Objective
+IQA）三大分類</h2>
+<p>客觀評估透過數學模型與演算法自動計算影像品質分數，有效減少人為主觀因素干擾。依據參考影像的可取得程度，三大技術路線的差異如下：</p>
+<table>
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">評估類型</th>
+<th style="text-align: left;">英文全稱</th>
+<th style="text-align: left;">對參考影像的依賴</th>
+<th style="text-align: left;">核心原理與代表指標</th>
+<th style="text-align: left;">典型應用場景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>全參考（FR-IQA）</strong></td>
+<td style="text-align: left;">Full-Reference IQA</td>
+<td style="text-align: left;">需要完整的無失真原始影像</td>
+<td style="text-align: left;">基於像素統計、訊號或結構相似度進行逐點比對（如
+SSIM、MS-SSIM、PDM）</td>
+<td style="text-align: left;">影像壓縮編碼（JPEG/HEVC）評估、超解析度與修復模型基準測試</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>部分參考（RR-IQA）</strong></td>
+<td style="text-align: left;">Reduced-Reference IQA</td>
+<td style="text-align: left;">僅需原始影像的部分萃取特徵</td>
+<td style="text-align: left;">比對原始影像與失真影像之關鍵特徵資訊，大幅降低輔助資料傳輸量</td>
+<td style="text-align: left;">即時影音串流傳輸監控、頻寬受限的通訊網路</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>無參考（NR-IQA）</strong></td>
+<td style="text-align: left;">No-Reference IQA</td>
+<td style="text-align: left;">完全不需要參考影像（盲評估）</td>
+<td style="text-align: left;">直接依據失真影像的像素統計特性或深度學習特徵推估品質</td>
+<td style="text-align: left;">手機拍照品質篩選、使用者上傳內容（UGC）畫質評分、即時攝影機異常偵測</td>
+</tr>
+</tbody>
+</table>
+<h3 id="全參考影像品質評估fr-iqa">1. 全參考影像品質評估（FR-IQA）</h3>
+<p>全參考評估是在擁有理想無失真參考影像的前提下，將測試影像與原始影像直接比對，分析其失真程度。例如比較原始無壓縮影像與經過
+JPEG
+壓縮後的影像失真狀況。常見方法主要基於像素統計、訊號特徵或結構資訊，相關基準指標與評估方法包括：</p>
+<ul>
+<li><strong>DSCQS</strong>（Double-Stimulus Continuous-Quality
+Scale）</li>
+<li><strong>DMOS</strong>（Difference Mean Opinion
+Score，常用於主客觀一致性對齊基準）</li>
+<li><strong>PDM</strong>（Perceptual Difference Model）</li>
+<li><strong>SSIM</strong>（Structural Similarity，結構相似性指標）</li>
+<li><strong>MS-SSIM</strong>（Mean / Multi-Scale Structural
+Similarity）</li>
+</ul>
+<h3 id="部分參考影像品質評估rr-iqa">2.
+部分參考影像品質評估（RR-IQA）</h3>
+<p>部分參考評估不需要完整的原始影像，而是僅取得原始影像的部分關鍵特徵資訊（如頻域統計特徵或邊緣資訊），再與測試影像對應的特徵進行比對。由於傳輸的特徵資料量遠小於整張原始影像，RR-IQA
+非常適合部署於需要即時監控畫質、同時受限於網路頻寬的<strong>影像與影音傳輸系統</strong>中。</p>
+<h3 id="無參考影像品質評估nr-iqa">3. 無參考影像品質評估（NR-IQA）</h3>
+<p>無參考評估（又稱盲影像品質評估，Blind
+IQA）是指在完全沒有參考影像的情況下，直接對測試影像進行品質打分。由於在大多數真實應用場景中，理想無失真的原圖根本不存在或難以取得，NR-IQA
+的應用範圍最為廣泛，但同時也是整個 IQA
+領域中最具挑戰性的問題。傳統作法多著重於自然場景統計（NSS）與像素統計特性，近年來則廣泛結合卷積神經網路（CNN）與
+Vision Transformer 學習更貼近人類視覺感知的品質表徵。</p>
+<h2 id="三總結">三、總結</h2>
+<p>影像品質評估（IQA）為影像壓縮、增強與生成式視覺模型提供了客觀且可量化的優化羅盤。實務選型時，若處於演算法離線研發與基準測試階段，可優先採用
+<strong>FR-IQA</strong>（如 SSIM /
+MS-SSIM）精準衡量重建保真度；若面臨即時串流傳輸監控，<strong>RR-IQA</strong>
+能在頻寬與準確度間取得平衡；而在缺乏原圖的真實開放環境中，則須仰賴
+<strong>NR-IQA</strong> 實現全自動化的畫質把關。</p>
 
     </div>
 
@@ -327,18 +402,25 @@ Assessment)
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Computer-Vision/" rel="tag"># Computer Vision</a>
+              <a href="/tags/Image-Processing/" rel="tag"># Image Processing</a>
+              <a href="/tags/Image-Quality-Assessment/" rel="tag"># Image Quality Assessment</a>
+              <a href="/tags/IQA/" rel="tag"># IQA</a>
+              <a href="/tags/SSIM/" rel="tag"># SSIM</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2023/06/14/2023/June/Brain%20Tumor%20Segmentation%20Techniques/" rel="prev" title="Brain Tumor Segmentation Techniques">
-                  <i class="fa fa-angle-left"></i> Brain Tumor Segmentation Techniques
+                <a href="/2023/06/14/2023/June/Brain%20Tumor%20Segmentation%20Techniques/" rel="prev" title="腦部腫瘤 MRI 分割技術（Brain Tumor Segmentation Techniques）完整指南">
+                  <i class="fa fa-angle-left"></i> 腦部腫瘤 MRI 分割技術（Brain Tumor Segmentation Techniques）完整指南
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2023/06/16/2023/June/Distributed-Machine-Learning/" rel="next" title="Distributed Machine Learning">
-                  Distributed Machine Learning <i class="fa fa-angle-right"></i>
+                <a href="/2023/06/16/2023/June/Distributed-Machine-Learning/" rel="next" title="分散式機器學習（Distributed Machine Learning）與 PyTorch 多卡訓練實戰">
+                  分散式機器學習（Distributed Machine Learning）與 PyTorch 多卡訓練實戰 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -370,13 +452,13 @@ Assessment)
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

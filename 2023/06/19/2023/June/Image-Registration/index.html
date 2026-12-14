@@ -21,26 +21,31 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="簡介 影像配對是一種數字影像處理的技術，用於將兩張或多張同一場景的影像對齊。這些影像可能來自不同的時間、不同的視角或由不同的感應器拍攝。影像配對的目的是找到一個轉換函數或變換參數，可以將不同影像之間的特徵點或結構對齊，使它們在空間上對應到相同的位置。">
+    <meta name="description" content="在醫療臨床追蹤中，醫師需要比對患者三個月前與今天拍攝的兩組腦部 MRI 影像，觀察腫瘤是否縮小；在衛星遙測分析中，研究人員需要將不同季節、不同感測器拍下的地表空拍圖疊合，以監測森林覆蓋率的變化。然而，由於拍攝時間、相機視角、患者躺姿或感測器成像機制的差異，兩張影像中的同一結構往往會出現平移、旋轉、縮放甚至非線性形變，無法直接逐像素相減比對。 影像對準／影像配準（Image Registrat">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Image Registration">
+<meta property="og:title" content="影像對準與配準（Image Registration）核心原理與應用解析">
 <meta property="og:url" content="https://leonicehot.github.io/2023/06/19/2023/June/Image-Registration/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="簡介 影像配對是一種數字影像處理的技術，用於將兩張或多張同一場景的影像對齊。這些影像可能來自不同的時間、不同的視角或由不同的感應器拍攝。影像配對的目的是找到一個轉換函數或變換參數，可以將不同影像之間的特徵點或結構對齊，使它們在空間上對應到相同的位置。">
+<meta property="og:description" content="在醫療臨床追蹤中，醫師需要比對患者三個月前與今天拍攝的兩組腦部 MRI 影像，觀察腫瘤是否縮小；在衛星遙測分析中，研究人員需要將不同季節、不同感測器拍下的地表空拍圖疊合，以監測森林覆蓋率的變化。然而，由於拍攝時間、相機視角、患者躺姿或感測器成像機制的差異，兩張影像中的同一結構往往會出現平移、旋轉、縮放甚至非線性形變，無法直接逐像素相減比對。 影像對準／影像配準（Image Registrat">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2023-06-19T03:41:49.000Z">
-<meta property="article:modified_time" content="2025-08-08T13:56:30.655Z">
+<meta property="article:modified_time" content="2026-12-14T04:46:57.733Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="Computer Vision">
+<meta property="article:tag" content="Image Processing">
+<meta property="article:tag" content="Medical Imaging">
+<meta property="article:tag" content="Image Registration">
+<meta property="article:tag" content="Feature Matching">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2023/06/19/2023/June/Image-Registration/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/06/19/2023/June/Image-Registration/","path":"2023/06/19/2023/June/Image-Registration/","title":"Image Registration"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/06/19/2023/June/Image-Registration/","path":"2023/06/19/2023/June/Image-Registration/","title":"影像對準與配準（Image Registration）核心原理與應用解析"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Image Registration | 利醬の休憩房</title>
+<title>影像對準與配準（Image Registration）核心原理與應用解析 | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -146,7 +151,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%B0%A1%E4%BB%8B"><span class="nav-number">1.</span> <span class="nav-text">簡介</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E5%A4%9A%E5%BC%B5%E5%BD%B1%E5%83%8F%E7%A9%BA%E9%96%93%E5%B0%8D%E9%BD%8A%E9%9D%A2%E8%87%A8%E7%9A%84%E6%8C%91%E6%88%B0"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：多張影像空間對齊面臨的挑戰</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E5%BD%B1%E5%83%8F%E5%B0%8D%E6%BA%96%E7%9A%84%E6%A8%99%E6%BA%96%E8%99%95%E7%90%86%E6%B5%81%E7%A8%8B"><span class="nav-number">2.</span> <span class="nav-text">二、影像對準的標準處理流程</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E6%A0%B8%E5%BF%83%E6%87%89%E7%94%A8%E9%A0%98%E5%9F%9F%E8%88%87%E4%B8%8B%E6%B8%B8%E4%BB%BB%E5%8B%99"><span class="nav-number">3.</span> <span class="nav-text">三、核心應用領域與下游任務</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E7%B8%BD%E7%B5%90"><span class="nav-number">4.</span> <span class="nav-text">四、總結</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -159,7 +164,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -170,7 +175,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -227,12 +232,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Image Registration | 利醬の休憩房">
+      <meta itemprop="name" content="影像對準與配準（Image Registration）核心原理與應用解析 | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Image Registration
+          影像對準與配準（Image Registration）核心原理與應用解析
         </h1>
 
         <div class="post-meta-container">
@@ -250,7 +255,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2025-08-08 21:56:30" itemprop="dateModified" datetime="2025-08-08T21:56:30+08:00">2025-08-08</time>
+      <time title="修改時間：2026-12-14 12:46:57" itemprop="dateModified" datetime="2026-12-14T12:46:57+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -281,14 +286,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>499</span>
+      <span>1.5k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>1 分鐘</span>
+      <span>3 分鐘</span>
     </span>
 </div>
 
@@ -298,12 +303,73 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><h1 id="簡介">簡介</h1>
-<p>影像配對是一種數字影像處理的技術，用於將兩張或多張同一場景的影像對齊。這些影像可能來自不同的時間、不同的視角或由不同的感應器拍攝。影像配對的目的是找到一個轉換函數或變換參數，可以將不同影像之間的特徵點或結構對齊，使它們在空間上對應到相同的位置。
+    <div class="post-body" itemprop="articleBody"><p>在醫療臨床追蹤中，醫師需要比對患者三個月前與今天拍攝的兩組腦部 MRI
+影像，觀察腫瘤是否縮小；在衛星遙測分析中，研究人員需要將不同季節、不同感測器拍下的地表空拍圖疊合，以監測森林覆蓋率的變化。然而，由於拍攝時間、相機視角、患者躺姿或感測器成像機制的差異，兩張影像中的同一結構往往會出現平移、旋轉、縮放甚至非線性形變，無法直接逐像素相減比對。</p>
+<p>影像對準／影像配準（Image
+Registration，亦稱影像配對）正是解決這類多張影像空間對齊問題的核心數位影像處理技術。它的目標是找出最佳的幾何轉換函數或變換參數，將來自不同時間、不同視角或不同感測器的同一場景影像，精確對齊至一致的空間座標系中。</p>
 <span id="more"></span>
-影像配對在許多領域都有廣泛的應用。在醫學影像中，它可以用於將不同時間或不同模態的影像對齊，從而進行病灶的比較和分析。在計算機視覺和機器視覺中，影像配對可以用於目標追蹤、物體識別和三維重建等應用。在遙感影像中，它可以用於衛星影像對齊、地圖製作和環境變化監測等。</p>
-<p>影像配對的方法通常包括特徵提取、特徵匹配和變換估計等步驟。特徵提取是從影像中提取出具有代表性的特徵點或描述子，例如角點、邊緣或局部紋理等。特徵匹配是將兩個影像中的特徵點進行配對，找到它們之間的對應關係。變換估計則是根據特徵點的對應關係，估計出影像之間的幾何變換參數，例如平移、旋轉、縮放或仿射變換等。</p>
-<p>影像配對的結果可以用於許多後續的應用，例如影像融合、影像重建、影像拼接和目標追蹤等。它在許多領域都扮演著重要角色，幫助我們從不同的影像中獲取更多有用的信息，從而提升我們對場景的理解和分析能力。</p>
+<h2 id="一痛點分析多張影像空間對齊面臨的挑戰">一、痛點分析：多張影像空間對齊面臨的挑戰</h2>
+<p>在實際執行跨時間、跨視角或跨模態的影像對準時，工程師常需克服以下三項核心痛點：</p>
+<ol type="1">
+<li><strong>拍攝視角與幾何形變差異</strong>：相機位置移動、鏡頭畸變，或人體軟組織在呼吸與姿勢變化下的非剛體形變（Non-rigid
+Deformation），會使單純的平移旋轉無法完成精確對齊。</li>
+<li><strong>跨模態與光照條件不一致</strong>：當待對齊的影像來自不同感測器（例如醫學上的
+CT 與
+MRI、遙測上的光學與雷達影像），或不同時段與天候條件時，同一物體的像素強度與外觀特徵可能截然不同，導致傳統灰階比對失效。</li>
+<li><strong>特徵點遮擋與誤匹配干擾</strong>：場景中若出現新增物件、動態遮擋或重複紋理，特徵匹配階段極易產生大量異常值（Outliers），進而拉偏最終估計的幾何變換矩陣。</li>
+</ol>
+<h2 id="二影像對準的標準處理流程">二、影像對準的標準處理流程</h2>
+<p>一般基於特徵的影像對準方法，通常由以下三個核心步驟串聯組成：</p>
+<ol type="1">
+<li><strong>特徵提取（Feature Extraction）</strong>
+從參考影像（Reference Image）與待對齊影像（Moving
+Image）中，萃取具代表性且對光照、旋轉具不變性的幾何特徵點或局部描述子，例如角點（Corners）、邊緣（Edges）、輪廓或局部紋理特徵。</li>
+<li><strong>特徵匹配（Feature Matching）</strong>
+比較兩張影像所提取的特徵描述子，建立特徵點之間的一對一對應關係（Correspondence），並常搭配幾何一致性檢驗（如
+RANSAC）濾除錯誤匹配點對。</li>
+<li><strong>變換估計與影像重採樣（Transformation Estimation &amp;
+Resampling）</strong>
+根據可靠的特徵點對應關係，估計出兩張影像之間的幾何變換模型參數——常見模型包括<strong>平移（Translation）</strong>、<strong>旋轉（Rotation）</strong>、<strong>縮放（Scaling）</strong>、<strong>仿射變換（Affine
+Transformation）</strong>，乃至更複雜的投影變換或非剛體變形場，最後將待對齊影像進行重採樣與空間映射。</li>
+</ol>
+<h2 id="三核心應用領域與下游任務">三、核心應用領域與下游任務</h2>
+<p>完成精確的影像對準後，其結果可直接賦能多項關鍵領域與下游視覺任務：</p>
+<table>
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">應用領域</th>
+<th style="text-align: left;">具體實務場景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>醫學影像分析</strong></td>
+<td style="text-align: left;">對齊不同時間點的追蹤掃描以量化病灶變化；對齊多模態影像（如
+CT 與 MRI、PET 與 CT）以進行精準手術導航與放射治療規劃</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>電腦視覺與機器視覺</strong></td>
+<td style="text-align: left;">支援多視角三維重建（3D
+Reconstruction）、全景影像拼接（Image
+Stitching）、目標追蹤與物體辨識</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>衛星與遙測影像</strong></td>
+<td style="text-align: left;">執行跨時期衛星影像對齊、高精度地圖繪製、災後受損評估與長期環境變遷監測</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>多源影像融合</strong></td>
+<td style="text-align: left;">將對齊後的多感測器影像（如可見光與紅外線熱成像）進行像素級融合，提升整體場景判讀資訊量</td>
+</tr>
+</tbody>
+</table>
+<h2 id="四總結">四、總結</h2>
+<p>影像對準（Image
+Registration）是串聯多時間點、多視角與多模態視覺資訊的關鍵橋樑。透過特徵提取、特徵匹配與幾何變換估計的嚴謹流程，它為醫學診斷、遙測監測、影像融合與三維重建奠定了精確的空間基準，使系統能從多組異質影像中萃取出更具價值的分析洞見。</p>
 
     </div>
 
@@ -312,18 +378,25 @@
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Computer-Vision/" rel="tag"># Computer Vision</a>
+              <a href="/tags/Image-Processing/" rel="tag"># Image Processing</a>
+              <a href="/tags/Medical-Imaging/" rel="tag"># Medical Imaging</a>
+              <a href="/tags/Image-Registration/" rel="tag"># Image Registration</a>
+              <a href="/tags/Feature-Matching/" rel="tag"># Feature Matching</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2023/06/19/2023/June/Image-Segmentation/" rel="prev" title="Image Segmentation">
-                  <i class="fa fa-angle-left"></i> Image Segmentation
+                <a href="/2023/06/19/2023/June/Image-Segmentation/" rel="prev" title="影像分割（Image Segmentation）核心技術分類與深度學習架構解析">
+                  <i class="fa fa-angle-left"></i> 影像分割（Image Segmentation）核心技術分類與深度學習架構解析
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2023/06/21/2023/June/Types%20of%20Computer%20System/" rel="next" title="Types of Computer System">
-                  Types of Computer System <i class="fa fa-angle-right"></i>
+                <a href="/2023/06/21/2023/June/Types%20of%20Computer%20System/" rel="next" title="電腦系統運算類型總覽：從批次、即時、平行&#x2F;並行到雲端、邊緣與霧運算">
+                  電腦系統運算類型總覽：從批次、即時、平行/並行到雲端、邊緣與霧運算 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -355,13 +428,13 @@
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

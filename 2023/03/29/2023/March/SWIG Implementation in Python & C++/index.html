@@ -21,29 +21,34 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="Introduction Simplified Wrapper and Interface Generator SWIG is most commonly used to create high-level interpreted or compiled programming environments, user interfaces">
+    <meta name="description" content="在軟體開發與演算法落地過程中，我們常會面臨「開發效率」與「執行效能」的兩難：Python 語法簡潔、生態系豐富，非常適合快速開發與資料處理；但面對大量數值運算、影像處理或既有底層函式庫時，C++ 的原生執行效能往往無可取代。 SWIG（Simplified Wrapper and Interface Generator）是一款強大的自動化介面封裝工具，能協助開發者將既有的 C&#x2F;C++ 程">
 <meta property="og:type" content="article">
-<meta property="og:title" content="SWIG Implementation in Python &amp; C++">
+<meta property="og:title" content="使用 SWIG 實現 Python 與 C++ 跨語言介面整合（SWIG Implementation in Python &amp; C++）">
 <meta property="og:url" content="https://leonicehot.github.io/2023/03/29/2023/March/SWIG%20Implementation%20in%20Python%20&%20C++/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="Introduction Simplified Wrapper and Interface Generator SWIG is most commonly used to create high-level interpreted or compiled programming environments, user interfaces">
+<meta property="og:description" content="在軟體開發與演算法落地過程中，我們常會面臨「開發效率」與「執行效能」的兩難：Python 語法簡潔、生態系豐富，非常適合快速開發與資料處理；但面對大量數值運算、影像處理或既有底層函式庫時，C++ 的原生執行效能往往無可取代。 SWIG（Simplified Wrapper and Interface Generator）是一款強大的自動化介面封裝工具，能協助開發者將既有的 C&#x2F;C++ 程">
 <meta property="og:locale" content="zh_TW">
-<meta property="og:image" content="https://leonicehot.github.io/2023/03/29/2023/March/images/SWIG-%E5%AF%A6%E4%BD%9C-Python-%E8%88%87-C-%E4%BB%8B%E9%9D%A2/var-setting.png">
-<meta property="og:image" content="https://leonicehot.github.io/2023/03/29/2023/March/images/SWIG-%E5%AF%A6%E4%BD%9C-Python-%E8%88%87-C-%E4%BB%8B%E9%9D%A2/SWIG.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/SWIG-%E5%AF%A6%E4%BD%9C-Python-%E8%88%87-C-%E4%BB%8B%E9%9D%A2/var-setting.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/SWIG-%E5%AF%A6%E4%BD%9C-Python-%E8%88%87-C-%E4%BB%8B%E9%9D%A2/SWIG.png">
 <meta property="article:published_time" content="2023-03-29T01:35:15.000Z">
-<meta property="article:modified_time" content="2024-12-11T10:57:37.144Z">
+<meta property="article:modified_time" content="2026-12-14T04:44:15.524Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="Python">
+<meta property="article:tag" content="SWIG">
+<meta property="article:tag" content="C++">
+<meta property="article:tag" content="Cross-Language Integration">
+<meta property="article:tag" content="Wrapper Generator">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://leonicehot.github.io/2023/03/29/2023/March/images/SWIG-%E5%AF%A6%E4%BD%9C-Python-%E8%88%87-C-%E4%BB%8B%E9%9D%A2/var-setting.png">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2022/SWIG-%E5%AF%A6%E4%BD%9C-Python-%E8%88%87-C-%E4%BB%8B%E9%9D%A2/var-setting.png">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2023/03/29/2023/March/SWIG%20Implementation%20in%20Python%20&%20C++/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/03/29/2023/March/SWIG%20Implementation%20in%20Python%20&%20C++/","path":"2023/03/29/2023/March/SWIG Implementation in Python & C++/","title":"SWIG Implementation in Python & C++"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/03/29/2023/March/SWIG%20Implementation%20in%20Python%20&%20C++/","path":"2023/03/29/2023/March/SWIG Implementation in Python & C++/","title":"使用 SWIG 實現 Python 與 C++ 跨語言介面整合（SWIG Implementation in Python & C++）"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>SWIG Implementation in Python & C++ | 利醬の休憩房</title>
+<title>使用 SWIG 實現 Python 與 C++ 跨語言介面整合（SWIG Implementation in Python & C++） | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -149,7 +154,14 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#introduction"><span class="nav-number">1.</span> <span class="nav-text">Introduction</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#swig"><span class="nav-number">2.</span> <span class="nav-text">SWIG</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#c"><span class="nav-number">3.</span> <span class="nav-text">C++</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#interface-file"><span class="nav-number">4.</span> <span class="nav-text">Interface file</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#generate-swig"><span class="nav-number">5.</span> <span class="nav-text">Generate SWIG</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#distutils"><span class="nav-number">6.</span> <span class="nav-text">Distutils</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#test-demo"><span class="nav-number">7.</span> <span class="nav-text">Test Demo</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#references"><span class="nav-number">8.</span> <span class="nav-text">References</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90python-%E5%91%BC%E5%8F%AB-c-%E5%87%BD%E5%BC%8F%E5%BA%AB%E7%9A%84%E5%B8%B8%E8%A6%8B%E9%9B%A3%E9%A1%8C"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：Python
+呼叫 C++ 函式庫的常見難題</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E7%92%B0%E5%A2%83%E5%BB%BA%E7%BD%AE%E8%88%87-swig-%E8%A8%AD%E5%AE%9A"><span class="nav-number">2.</span> <span class="nav-text">二、環境建置與 SWIG 設定</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E5%AE%8C%E6%95%B4%E5%AF%A6%E4%BD%9C%E6%AD%A5%E9%A9%9F%E5%BE%9E-c-%E5%88%B0-python-%E6%A8%A1%E7%B5%84"><span class="nav-number">3.</span> <span class="nav-text">三、完整實作步驟：從 C++ 到
+Python 模組</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%92%B0%E5%AF%AB-c-%E6%A0%B8%E5%BF%83%E7%A8%8B%E5%BC%8Fexample.cpp"><span class="nav-number">3.1.</span> <span class="nav-text">1. 撰寫 C++
+核心程式（example.cpp）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%92%B0%E5%AF%AB-swig-%E4%BB%8B%E9%9D%A2%E5%AE%9A%E7%BE%A9%E6%AA%94example.i"><span class="nav-number">3.2.</span> <span class="nav-text">2. 撰寫 SWIG
+介面定義檔（example.i）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%80%8F%E9%81%8E-swig-%E7%94%9F%E6%88%90%E6%A9%8B%E6%8E%A5%E5%8C%85%E8%A3%9D%E7%A8%8B%E5%BC%8F%E7%A2%BC"><span class="nav-number">3.3.</span> <span class="nav-text">3. 透過 SWIG
+生成橋接包裝程式碼</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8-distutils-%E7%B7%A8%E8%AD%AF%E7%82%BA-python-%E6%93%B4%E5%85%85%E6%A8%A1%E7%B5%84setup.py"><span class="nav-number">3.4.</span> <span class="nav-text">4. 使用 Distutils
+編譯為 Python 擴充模組（setup.py）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%92%B0%E5%AF%AB-python-%E6%B8%AC%E8%A9%A6%E7%A8%8B%E5%BC%8F%E9%A9%97%E8%AD%89tea.py"><span class="nav-number">3.5.</span> <span class="nav-text">5. 撰寫 Python
+測試程式驗證（tea.py）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E5%8F%83%E8%80%83%E8%B3%87%E6%96%99references"><span class="nav-number">4.</span> <span class="nav-text">四、參考資料（References）</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -162,7 +174,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -173,7 +185,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -230,12 +242,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="SWIG Implementation in Python &amp; C++ | 利醬の休憩房">
+      <meta itemprop="name" content="使用 SWIG 實現 Python 與 C++ 跨語言介面整合（SWIG Implementation in Python &amp; C++） | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          SWIG Implementation in Python & C++
+          使用 SWIG 實現 Python 與 C++ 跨語言介面整合（SWIG Implementation in Python & C++）
         </h1>
 
         <div class="post-meta-container">
@@ -253,7 +265,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2024-12-11 18:57:37" itemprop="dateModified" datetime="2024-12-11T18:57:37+08:00">2024-12-11</time>
+      <time title="修改時間：2026-12-14 12:44:15" itemprop="dateModified" datetime="2026-12-14T12:44:15+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -280,14 +292,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>457</span>
+      <span>1.4k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>1 分鐘</span>
+      <span>2 分鐘</span>
     </span>
 </div>
 
@@ -297,33 +309,91 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><h1 id="introduction">Introduction</h1>
-<p>Simplified Wrapper and Interface Generator SWIG is most commonly used
-to create high-level interpreted or compiled programming environments,
-user interfaces <span id="more"></span></p>
-<h1 id="swig">SWIG</h1>
+    <div class="post-body" itemprop="articleBody"><p>在軟體開發與演算法落地過程中，我們常會面臨「開發效率」與「執行效能」的兩難：Python
+語法簡潔、生態系豐富，非常適合快速開發與資料處理；但面對大量數值運算、影像處理或既有底層函式庫時，C++
+的原生執行效能往往無可取代。</p>
+<p>SWIG（Simplified Wrapper and Interface
+Generator）是一款強大的自動化介面封裝工具，能協助開發者將既有的 C/C++
+程式碼快速包裝成 Python
+等高階腳本語言可直接呼叫的模組，無需手動撰寫繁瑣的底層 C API
+綁定程式碼。</p>
+<span id="more"></span>
+<h2 id="一痛點分析python-呼叫-c-函式庫的常見難題">一、痛點分析：Python
+呼叫 C++ 函式庫的常見難題</h2>
+<p>若直接手寫擴充模組來串接 Python 與
+C++，開發者通常會面臨以下四個痛點：</p>
 <ol type="1">
-<li><p>下載 SWIG https://www.swig.org/</p></li>
-<li><p>環境變數設定 設定SWIG檔案資料夾 <img src="../images/SWIG-實作-Python-與-C-介面/var-setting.png" alt="SWIG"></p></li>
-<li><p>實作檔 <img src="../images/SWIG-實作-Python-與-C-介面/SWIG.png" alt="SWIG"></p></li>
+<li><strong>Python C API 學習曲線陡峭</strong>：直接撰寫 CPython
+擴充需要手動處理 <code>PyObject</code> 型別轉換、引用計數（Reference
+Counting）與例外傳遞，開發門檻極高。</li>
+<li><strong>記憶體管理極易出錯</strong>：一旦引用計數加減失誤或指標生命週期處理不當，極容易導致記憶體洩漏（Memory
+Leak）或直接觸發程式崩潰（Segmentation Fault）。</li>
+<li><strong>介面變動維護成本高</strong>：每當底層 C++
+函式簽章或資料結構調整時，手寫的橋接層都必須逐行同步修改，耗時費力。</li>
+<li><strong>跨語言擴充性差</strong>：若未來還需要將同一套 C++ 核心提供給
+Java、C# 或其他腳本語言呼叫，手寫綁定幾乎得全部重來。</li>
 </ol>
-<h1 id="c">C++</h1>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line">// File : example.cpp</span><br><span class="line">#include &lt;time.h&gt;</span><br><span class="line">double My_variable = 3.0;</span><br><span class="line"></span><br><span class="line">int fact(int n) &#123;</span><br><span class="line">    if (n &lt;= 1) return 1;</span><br><span class="line">    else return n*fact(n-1);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">int my_mod(int x, int y) &#123;</span><br><span class="line">    return (x%y);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">char *get_time()</span><br><span class="line">&#123;</span><br><span class="line">    time_t ltime;</span><br><span class="line">    time(&amp;ltime);</span><br><span class="line">    return ctime(&amp;ltime);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-<h1 id="interface-file">Interface file</h1>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">/* example.i */</span><br><span class="line">    %module example</span><br><span class="line">    %&#123;</span><br><span class="line">    /* Put header files here or function declarations like below */</span><br><span class="line">    extern double My_variable;</span><br><span class="line">    extern int fact(int n);</span><br><span class="line">    extern int my_mod(int x, int y);</span><br><span class="line">    extern char *get_time();</span><br><span class="line">    %&#125;</span><br><span class="line">    </span><br><span class="line">    extern double My_variable;</span><br><span class="line">    extern int fact(int n);</span><br><span class="line">    extern int my_mod(int x, int y);</span><br><span class="line">    extern char *get_time();</span><br></pre></td></tr></table></figure>
-<h1 id="generate-swig">Generate SWIG</h1>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">swig -c++ -python example.i</span><br></pre></td></tr></table></figure>
-<p>產生兩個程式檔 1. example_wrap.cxx 2. example.cpp</p>
-<h1 id="distutils">Distutils</h1>
-<p>新建setup.py <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">from distutils.core import setup, Extension</span><br><span class="line"></span><br><span class="line">example_module = Extension(&#x27;_example&#x27;,</span><br><span class="line">                        sources=[&#x27;example_wrap.cxx&#x27;, &#x27;example.cpp&#x27;],</span><br><span class="line">                        )</span><br><span class="line"></span><br><span class="line">setup(name=&#x27;example&#x27;,</span><br><span class="line">    version=&#x27;1.0&#x27;,</span><br><span class="line">    author=&quot;chwang&quot;,</span><br><span class="line">    description=&quot;&quot;&quot;Simple swig example from docs&quot;&quot;&quot;,</span><br><span class="line">    ext_modules=[example_module],</span><br><span class="line">    py_modules=[&quot;example&quot;],</span><br><span class="line">    )</span><br></pre></td></tr></table></figure> <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">python setup.py build_ext --inplace</span><br></pre></td></tr></table></figure></p>
-<h1 id="test-demo">Test Demo</h1>
-<p>tea.py <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">import example</span><br><span class="line">print(example.fact(4))</span><br><span class="line">print(example.my_mod(7,3))</span><br></pre></td></tr></table></figure></p>
-<h1 id="references">References</h1>
+<h2 id="二環境建置與-swig-設定">二、環境建置與 SWIG 設定</h2>
 <ol type="1">
-<li>SWIG 实现 Python 调用 C/C++
-https://www.jianshu.com/p/ccd239bd11d9</li>
-<li>Python and C++ SWIG Example
-https://gist.github.com/redfish-lee/5bc979d13e55cc51ba2fc7772a34e65e</li>
+<li><strong>下載 SWIG</strong>：前往官方網站 <a target="_blank" rel="noopener" href="https://www.swig.org/">https://www.swig.org/</a>
+下載對應作業系統的 SWIG 壓縮檔並解壓縮。</li>
+<li><strong>設定系統環境變數</strong>：將 SWIG
+解壓縮後的資料夾路徑加入系統環境變數
+<code>PATH</code>，以便在終端機直接呼叫 <code>swig</code> 指令。</li>
+</ol>
+<figure>
+<img src="/images/2022/SWIG-實作-Python-與-C-介面/var-setting.png" alt="SWIG">
+<figcaption aria-hidden="true">SWIG</figcaption>
+</figure>
+<ol start="3" type="1">
+<li><strong>專案檔案結構預覽</strong>：準備好 C++
+原始碼、介面檔與建置腳本（完成後目錄結構如下圖所示）。</li>
+</ol>
+<figure>
+<img src="/images/2022/SWIG-實作-Python-與-C-介面/SWIG.png" alt="SWIG">
+<figcaption aria-hidden="true">SWIG</figcaption>
+</figure>
+<h2 id="三完整實作步驟從-c-到-python-模組">三、完整實作步驟：從 C++ 到
+Python 模組</h2>
+<h3 id="撰寫-c-核心程式example.cpp">1. 撰寫 C++
+核心程式（<code>example.cpp</code>）</h3>
+<p>建立
+<code>example.cpp</code>，實作階乘計算、取餘數與取得目前時間三個函式，以及一個全域變數：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// File : example.cpp</span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;time.h&gt;</span></span></span><br><span class="line"><span class="type">double</span> My_variable = <span class="number">3.0</span>;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">fact</span><span class="params">(<span class="type">int</span> n)</span> </span>&#123;</span><br><span class="line">    <span class="keyword">if</span> (n &lt;= <span class="number">1</span>) <span class="keyword">return</span> <span class="number">1</span>;</span><br><span class="line">    <span class="keyword">else</span> <span class="keyword">return</span> n * <span class="built_in">fact</span>(n - <span class="number">1</span>);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">my_mod</span><span class="params">(<span class="type">int</span> x, <span class="type">int</span> y)</span> </span>&#123;</span><br><span class="line">    <span class="keyword">return</span> (x % y);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">char</span> *<span class="title">get_time</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>&#123;</span><br><span class="line">    <span class="type">time_t</span> ltime;</span><br><span class="line">    <span class="built_in">time</span>(&amp;ltime);</span><br><span class="line">    <span class="keyword">return</span> <span class="built_in">ctime</span>(&amp;ltime);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h3 id="撰寫-swig-介面定義檔example.i">2. 撰寫 SWIG
+介面定義檔（<code>example.i</code>）</h3>
+<p>建立
+<code>example.i</code>，定義匯出的模組名稱（<code>%module example</code>）與欲暴露給
+Python 的變數與函式宣告：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">/* example.i */</span></span><br><span class="line">%module example</span><br><span class="line">%&#123;</span><br><span class="line"><span class="comment">/* Put header files here or function declarations like below */</span></span><br><span class="line"><span class="keyword">extern</span> <span class="type">double</span> My_variable;</span><br><span class="line"><span class="keyword">extern</span> <span class="type">int</span> <span class="title function_">fact</span><span class="params">(<span class="type">int</span> n)</span>;</span><br><span class="line"><span class="keyword">extern</span> <span class="type">int</span> <span class="title function_">my_mod</span><span class="params">(<span class="type">int</span> x, <span class="type">int</span> y)</span>;</span><br><span class="line"><span class="keyword">extern</span> <span class="type">char</span> *<span class="title function_">get_time</span><span class="params">()</span>;</span><br><span class="line">%&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">extern</span> <span class="type">double</span> My_variable;</span><br><span class="line"><span class="keyword">extern</span> <span class="type">int</span> <span class="title function_">fact</span><span class="params">(<span class="type">int</span> n)</span>;</span><br><span class="line"><span class="keyword">extern</span> <span class="type">int</span> <span class="title function_">my_mod</span><span class="params">(<span class="type">int</span> x, <span class="type">int</span> y)</span>;</span><br><span class="line"><span class="keyword">extern</span> <span class="type">char</span> *<span class="title function_">get_time</span><span class="params">()</span>;</span><br></pre></td></tr></table></figure>
+<h3 id="透過-swig-生成橋接包裝程式碼">3. 透過 SWIG
+生成橋接包裝程式碼</h3>
+<p>在終端機執行以下指令，請 SWIG 針對 C++ 與 Python 產生封裝層：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">swig -c++ -python example.i</span><br></pre></td></tr></table></figure>
+<p>執行完成後，SWIG
+會自動產生對應的包裝檔案（<code>example_wrap.cxx</code> 與 Python
+介面模組 <code>example.py</code>），搭配原本的 <code>example.cpp</code>
+進行後續編譯。</p>
+<h3 id="使用-distutils-編譯為-python-擴充模組setup.py">4. 使用 Distutils
+編譯為 Python 擴充模組（<code>setup.py</code>）</h3>
+<p>新建 <code>setup.py</code>，將 <code>example_wrap.cxx</code> 與
+<code>example.cpp</code> 編譯成名為 <code>_example</code>
+的底層擴充模組：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> distutils.core <span class="keyword">import</span> setup, Extension</span><br><span class="line"></span><br><span class="line">example_module = Extension(</span><br><span class="line">    <span class="string">&#x27;_example&#x27;</span>,</span><br><span class="line">    sources=[<span class="string">&#x27;example_wrap.cxx&#x27;</span>, <span class="string">&#x27;example.cpp&#x27;</span>],</span><br><span class="line">)</span><br><span class="line"></span><br><span class="line">setup(</span><br><span class="line">    name=<span class="string">&#x27;example&#x27;</span>,</span><br><span class="line">    version=<span class="string">&#x27;1.0&#x27;</span>,</span><br><span class="line">    author=<span class="string">&quot;chwang&quot;</span>,</span><br><span class="line">    description=<span class="string">&quot;&quot;&quot;Simple swig example from docs&quot;&quot;&quot;</span>,</span><br><span class="line">    ext_modules=[example_module],</span><br><span class="line">    py_modules=[<span class="string">&quot;example&quot;</span>],</span><br><span class="line">)</span><br></pre></td></tr></table></figure>
+<p>執行建置指令，在當前目錄編譯並輸出動態連結擴充檔：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">python setup.py build_ext --inplace</span><br></pre></td></tr></table></figure>
+<h3 id="撰寫-python-測試程式驗證tea.py">5. 撰寫 Python
+測試程式驗證（<code>tea.py</code>）</h3>
+<p>建立 <code>tea.py</code> 並直接 <code>import example</code>
+呼叫剛剛編譯好的 C++ 函式：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> example</span><br><span class="line"></span><br><span class="line"><span class="built_in">print</span>(example.fact(<span class="number">4</span>))</span><br><span class="line"><span class="built_in">print</span>(example.my_mod(<span class="number">7</span>, <span class="number">3</span>))</span><br></pre></td></tr></table></figure>
+<p>執行 <code>python tea.py</code> 後，若正確印出 <code>24</code> 與
+<code>1</code>，即代表 Python 與 C++ 的跨語言介面整合已順利完成。</p>
+<h2 id="四參考資料references">四、參考資料（References）</h2>
+<ol type="1">
+<li>SWIG 實現 Python 呼叫 C/C++：<a target="_blank" rel="noopener" href="https://www.jianshu.com/p/ccd239bd11d9">簡書教學文章</a></li>
+<li>Python and C++ SWIG Example：<a target="_blank" rel="noopener" href="https://gist.github.com/redfish-lee/5bc979d13e55cc51ba2fc7772a34e65e">GitHub
+Gist 範例</a></li>
 </ol>
 
     </div>
@@ -333,18 +403,25 @@ https://gist.github.com/redfish-lee/5bc979d13e55cc51ba2fc7772a34e65e</li>
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Python/" rel="tag"># Python</a>
+              <a href="/tags/SWIG/" rel="tag"># SWIG</a>
+              <a href="/tags/C/" rel="tag"># C++</a>
+              <a href="/tags/Cross-Language-Integration/" rel="tag"># Cross-Language Integration</a>
+              <a href="/tags/Wrapper-Generator/" rel="tag"># Wrapper Generator</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2023/03/13/2023/March/Introductio%20to%20React/" rel="prev" title="Introductio to React">
-                  <i class="fa fa-angle-left"></i> Introductio to React
+                <a href="/2023/03/13/2023/March/Introductio%20to%20React/" rel="prev" title="React 入門指南：核心特性與 Create React App 常用指令（Introduction to React）">
+                  <i class="fa fa-angle-left"></i> React 入門指南：核心特性與 Create React App 常用指令（Introduction to React）
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2023/03/31/2023/March/React-Table/" rel="next" title="React Table">
-                  React Table <i class="fa fa-angle-right"></i>
+                <a href="/2023/03/31/2023/March/React-Table/" rel="next" title="React 表格元件拆解：Material UI Table 結構全解析（React Table）">
+                  React 表格元件拆解：Material UI Table 結構全解析（React Table） <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -376,13 +453,13 @@ https://gist.github.com/redfish-lee/5bc979d13e55cc51ba2fc7772a34e65e</li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

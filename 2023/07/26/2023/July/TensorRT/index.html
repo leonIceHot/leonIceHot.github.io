@@ -21,26 +21,31 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="簡介 TensorRT（TensorRT：Tensor Runtime）是由NVIDIA開發的深度學習推理（Inference）優化庫，旨在提高深度學習模型的推理性能。它針對 NVIDIA GPU 進行了高度優化，可用於加速各種深度學習工作負載，包括圖像分類、目標檢測、自然語言處理等任務。">
+    <meta name="description" content="在深度學習專案中，我們通常習慣使用 PyTorch 或 TensorFlow 進行模型開發與訓練；但當模型準備上線提供即時服務（例如高幀率物件偵測、即時語音轉譯或邊緣端視覺品檢）時，直接拿訓練框架執行推論往往會面臨延遲過高、GPU 利用率偏低與記憶體佔用過大等問題。 TensorRT（Tensor Runtime）是由 NVIDIA 專為其 GPU 打造的深度學習推論最佳化函式庫與執行環境">
 <meta property="og:type" content="article">
-<meta property="og:title" content="TensorRT">
+<meta property="og:title" content="TensorRT 深度學習推論加速引擎：核心最佳化技術與邊緣部署重點">
 <meta property="og:url" content="https://leonicehot.github.io/2023/07/26/2023/July/TensorRT/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="簡介 TensorRT（TensorRT：Tensor Runtime）是由NVIDIA開發的深度學習推理（Inference）優化庫，旨在提高深度學習模型的推理性能。它針對 NVIDIA GPU 進行了高度優化，可用於加速各種深度學習工作負載，包括圖像分類、目標檢測、自然語言處理等任務。">
+<meta property="og:description" content="在深度學習專案中，我們通常習慣使用 PyTorch 或 TensorFlow 進行模型開發與訓練；但當模型準備上線提供即時服務（例如高幀率物件偵測、即時語音轉譯或邊緣端視覺品檢）時，直接拿訓練框架執行推論往往會面臨延遲過高、GPU 利用率偏低與記憶體佔用過大等問題。 TensorRT（Tensor Runtime）是由 NVIDIA 專為其 GPU 打造的深度學習推論最佳化函式庫與執行環境">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2023-07-26T08:30:15.000Z">
-<meta property="article:modified_time" content="2026-04-09T07:33:37.681Z">
+<meta property="article:modified_time" content="2026-12-14T04:44:11.162Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="NVIDIA">
+<meta property="article:tag" content="Edge AI">
+<meta property="article:tag" content="TensorRT">
+<meta property="article:tag" content="Inference Optimization">
+<meta property="article:tag" content="Model Quantization">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2023/07/26/2023/July/TensorRT/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/07/26/2023/July/TensorRT/","path":"2023/07/26/2023/July/TensorRT/","title":"TensorRT"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/07/26/2023/July/TensorRT/","path":"2023/07/26/2023/July/TensorRT/","title":"TensorRT 深度學習推論加速引擎：核心最佳化技術與邊緣部署重點"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>TensorRT | 利醬の休憩房</title>
+<title>TensorRT 深度學習推論加速引擎：核心最佳化技術與邊緣部署重點 | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -146,7 +151,8 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%B0%A1%E4%BB%8B"><span class="nav-number">1.</span> <span class="nav-text">簡介</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E7%82%BA%E4%BD%95%E4%B8%8D%E7%9B%B4%E6%8E%A5%E7%94%A8%E8%A8%93%E7%B7%B4%E6%A1%86%E6%9E%B6%E9%83%A8%E7%BD%B2%E6%AD%A3%E5%BC%8F%E7%92%B0%E5%A2%83%E6%8E%A8%E8%AB%96"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：為何不直接用訓練框架部署正式環境推論？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8Ctensorrt-%E7%9A%84%E5%85%AD%E5%A4%A7%E6%A0%B8%E5%BF%83%E8%83%BD%E5%8A%9B%E8%88%87%E6%9C%80%E4%BD%B3%E5%8C%96%E7%89%B9%E8%89%B2"><span class="nav-number">2.</span> <span class="nav-text">二、TensorRT
+的六大核心能力與最佳化特色</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E5%8F%83%E8%80%83%E8%B3%87%E6%96%99"><span class="nav-number">3.</span> <span class="nav-text">三、參考資料</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -159,7 +165,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -170,7 +176,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -227,12 +233,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="TensorRT | 利醬の休憩房">
+      <meta itemprop="name" content="TensorRT 深度學習推論加速引擎：核心最佳化技術與邊緣部署重點 | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          TensorRT
+          TensorRT 深度學習推論加速引擎：核心最佳化技術與邊緣部署重點
         </h1>
 
         <div class="post-meta-container">
@@ -250,7 +256,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-04-09 15:33:37" itemprop="dateModified" datetime="2026-04-09T15:33:37+08:00">2026-04-09</time>
+      <time title="修改時間：2026-12-14 12:44:11" itemprop="dateModified" datetime="2026-12-14T12:44:11+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -277,14 +283,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>663</span>
+      <span>1.2k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>1 分鐘</span>
+      <span>2 分鐘</span>
     </span>
 </div>
 
@@ -294,29 +300,89 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><h1 id="簡介">簡介</h1>
-<p>TensorRT（TensorRT：Tensor
-Runtime）是由NVIDIA開發的深度學習推理（Inference）優化庫，旨在提高深度學習模型的推理性能。它針對
-NVIDIA GPU
-進行了高度優化，可用於加速各種深度學習工作負載，包括圖像分類、目標檢測、自然語言處理等任務。
-<span id="more"></span> # 用途 1. 加速深度學習推理：TensorRT
-通過對模型進行優化，包括網路結構剪枝、層融合和量化等技術，以提高推理性能。這使得深度學習模型在生產環境中能夠更快地進行推理，適用于即時應用。</p>
-<ol start="2" type="1">
-<li><p>支持多種深度學習框架：TensorRT 可與主流深度學習框架（如
-TensorFlow、PyTorch 和
-ONNX）集成，從而可以在這些框架中訓練模型，然後使用 TensorRT
-進行優化和推理。</p></li>
-<li><p>精確度和性能權衡：TensorRT
-允許使用者在精確度和性能之間進行權衡。你可以選擇通過降低精確度來獲得更高的推理速度，或者保持精確度以犧牲一些性能。</p></li>
-<li><p>支持 INT8 和 FP16 推理：TensorRT 支持 INT8 和 FP16
-推理，這些精度降低了模型的計算需求，從而提高了推理速度。</p></li>
-<li><p>動態尺寸支援：TensorRT
-可以處理動態輸入尺寸，這在某些應用中非常有用，因為輸入資料的尺寸可能會變化。</p></li>
-<li><p>部署到嵌入式設備：除了用於伺服器和工作站的部署外，TensorRT
-還可以用於嵌入式設備，如 NVIDIA 的 Jetson
-系列，以在邊緣設備上運行深度學習模型。 # TensorRT</p></li>
-<li><p>【猿代码科技】TensorRT保姆级实操手册快速入门
-https://zhuanlan.zhihu.com/p/653080202</p></li>
+    <div class="post-body" itemprop="articleBody"><p>在深度學習專案中，我們通常習慣使用 PyTorch 或 TensorFlow
+進行模型開發與訓練；但當模型準備上線提供即時服務（例如高幀率物件偵測、即時語音轉譯或邊緣端視覺品檢）時，直接拿訓練框架執行推論往往會面臨延遲過高、GPU
+利用率偏低與記憶體佔用過大等問題。</p>
+<p><strong>TensorRT（Tensor Runtime）</strong>是由 NVIDIA 專為其 GPU
+打造的深度學習推論最佳化函式庫與執行環境。透過底層計算圖最佳化、層融合與低精度量化等技術，TensorRT
+能將既有框架訓練好的模型轉化為極致高效的推論引擎，讓雲端伺服器與邊緣嵌入式裝置都能流暢運行即時
+AI 應用。</p>
+<span id="more"></span>
+<h2 id="一痛點分析為何不直接用訓練框架部署正式環境推論">一、痛點分析：為何不直接用訓練框架部署正式環境推論？</h2>
+<p>將訓練完成的深度學習模型直接投入正式生產環境（Production）執行推論時，開發團隊常會遇到以下四項瓶頸：</p>
+<ol type="1">
+<li><strong>訓練框架包含大量非推論必需的開銷</strong>：PyTorch、TensorFlow
+等框架設計初衷偏向彈性研發與反向傳播，直接部署容易產生多餘的記憶體拷貝與核心呼叫（Kernel
+Launch）延遲。</li>
+<li><strong>純 FP32
+運算浪費硬體峰值算力</strong>：未經低精度最佳化的模型無法充分利用 NVIDIA
+GPU 的 Tensor
+Cores，導致每秒吞吐量（Throughput）遠低於硬體理論極限。</li>
+<li><strong>輸入尺寸變動造成部署彈性不足</strong>：在自然語言處理或非固定解析度影像任務中，批次大小與輸入張量維度經常動態變化，若推論引擎不支援動態形狀便難以泛用。</li>
+<li><strong>邊緣裝置算力與功耗極為緊繃</strong>：部署至 NVIDIA Jetson
+等嵌入式平台時，若未經過徹底的模型與算子最佳化，極易因延遲超標或記憶體不足而無法滿足即時應用需求。</li>
+</ol>
+<hr>
+<h2 id="二tensorrt-的六大核心能力與最佳化特色">二、TensorRT
+的六大核心能力與最佳化特色</h2>
+<table>
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">核心特色</th>
+<th style="text-align: left;">技術說明與實務價值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1.
+深度推論加速最佳化</strong></td>
+<td style="text-align: left;">透過網路結構剪枝、計算圖優化與層融合（Layer
+&amp; Tensor Fusion，將多個相鄰算子合併為單一 GPU
+Kernel），大幅減少記憶體讀寫與延遲，滿足即時應用需求。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2.
+廣泛整合主流訓練框架</strong></td>
+<td style="text-align: left;">支援與
+<strong>PyTorch</strong>、<strong>TensorFlow</strong> 以及
+<strong>ONNX</strong>
+標準模型格式無縫銜接；團隊可在熟悉框架完成訓練後，匯出至 TensorRT
+建置最佳化推論引擎。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3.
+彈性的精度與效能權衡</strong></td>
+<td style="text-align: left;">開發者可依據業務對準確度與延遲的容忍度，自由在高精度模式與極速低精度模式之間取得最佳平衡。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4. 支援 FP16 與 INT8
+低精度推論</strong></td>
+<td style="text-align: left;">內建半精度浮點（FP16）與 8
+位元整數（INT8）量化推論支援，顯著降低運算量與記憶體頻寬需求，成倍提升吞吐量。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>5. 支援動態輸入尺寸（Dynamic
+Shapes）</strong></td>
+<td style="text-align: left;">可於執行時期彈性處理不同批次大小與輸入維度，滿足影像多解析度與變長文本序列等實務場景。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>6.
+跨雲端與邊緣嵌入式部署</strong></td>
+<td style="text-align: left;">除了資料中心伺服器與工作站
+GPU，更能直接部署至 <strong>NVIDIA Jetson</strong>
+系列等嵌入式邊緣裝置，實現高效能 Edge AI 落地。</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="三參考資料">三、參考資料</h2>
+<ol type="1">
+<li><a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/653080202">【猿代码科技】TensorRT
+保姆級實操手冊快速入門（知乎專欄）</a></li>
 </ol>
 
     </div>
@@ -326,18 +392,25 @@ https://zhuanlan.zhihu.com/p/653080202</p></li>
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/NVIDIA/" rel="tag"># NVIDIA</a>
+              <a href="/tags/Edge-AI/" rel="tag"># Edge AI</a>
+              <a href="/tags/TensorRT/" rel="tag"># TensorRT</a>
+              <a href="/tags/Inference-Optimization/" rel="tag"># Inference Optimization</a>
+              <a href="/tags/Model-Quantization/" rel="tag"># Model Quantization</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2023/07/24/2023/July/Chain-Of-Thought-Prompting/" rel="prev" title="Chain-Of-Thought Prompting">
-                  <i class="fa fa-angle-left"></i> Chain-Of-Thought Prompting
+                <a href="/2023/07/24/2023/July/Chain-Of-Thought-Prompting/" rel="prev" title="思維鏈提示（Chain-of-Thought Prompting）：引導大型語言模型展現邏輯推理能力">
+                  <i class="fa fa-angle-left"></i> 思維鏈提示（Chain-of-Thought Prompting）：引導大型語言模型展現邏輯推理能力
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2023/08/08/2023/August/Trustworthy%20AI%20with%20Causality%20Perspectives/" rel="next" title="Trustworthy AI with Causality Perspectives">
-                  Trustworthy AI with Causality Perspectives <i class="fa fa-angle-right"></i>
+                <a href="/2023/08/08/2023/August/Trustworthy%20AI%20with%20Causality%20Perspectives/" rel="next" title="從因果觀點看可信賴人工智慧（Trustworthy AI with Causality Perspectives）">
+                  從因果觀點看可信賴人工智慧（Trustworthy AI with Causality Perspectives） <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -369,13 +442,13 @@ https://zhuanlan.zhihu.com/p/653080202</p></li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

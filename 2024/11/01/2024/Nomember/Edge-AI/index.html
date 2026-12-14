@@ -21,26 +21,31 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="邊緣AI（Edge AI）是一種將人工智慧的運算能力從雲端延伸到資料產生源頭的技術。簡單來說，就是將AI模型部署在靠近資料產生端的設備上，例如IoT裝置、智慧型手機等，讓這些設備能夠在本地進行資料處理和分析，而不需要將所有資料傳送到雲端。">
+    <meta name="description" content="在智慧工廠的產線瑕疵檢測、自駕車的即時路況辨識，或是智慧型手機的離線語音助理等情境中，若每一筆感測資料都必須上傳至雲端伺服器才能完成推論，往往會因為網路延遲或頻寬瓶頸而錯失最佳反應時機。 邊緣人工智慧（Edge AI）正是為此而生的技術架構：它將 AI 模型的運算能力從雲端延伸至資料產生的源頭，直接部署在物聯網（IoT）裝置、嵌入式設備或智慧型手機上，讓終端裝置能在本地端即時完成資料處理與分">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Edge AI">
+<meta property="og:title" content="邊緣人工智慧（Edge AI）：概念與落地挑戰全解析">
 <meta property="og:url" content="https://leonicehot.github.io/2024/11/01/2024/Nomember/Edge-AI/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="邊緣AI（Edge AI）是一種將人工智慧的運算能力從雲端延伸到資料產生源頭的技術。簡單來說，就是將AI模型部署在靠近資料產生端的設備上，例如IoT裝置、智慧型手機等，讓這些設備能夠在本地進行資料處理和分析，而不需要將所有資料傳送到雲端。">
+<meta property="og:description" content="在智慧工廠的產線瑕疵檢測、自駕車的即時路況辨識，或是智慧型手機的離線語音助理等情境中，若每一筆感測資料都必須上傳至雲端伺服器才能完成推論，往往會因為網路延遲或頻寬瓶頸而錯失最佳反應時機。 邊緣人工智慧（Edge AI）正是為此而生的技術架構：它將 AI 模型的運算能力從雲端延伸至資料產生的源頭，直接部署在物聯網（IoT）裝置、嵌入式設備或智慧型手機上，讓終端裝置能在本地端即時完成資料處理與分">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2024-11-01T15:59:41.000Z">
-<meta property="article:modified_time" content="2026-04-09T14:44:04.054Z">
+<meta property="article:modified_time" content="2026-12-14T04:36:06.844Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="Edge AI">
+<meta property="article:tag" content="邊緣運算">
+<meta property="article:tag" content="IoT">
+<meta property="article:tag" content="模型壓縮">
+<meta property="article:tag" content="嵌入式系統">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2024/11/01/2024/Nomember/Edge-AI/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2024/11/01/2024/Nomember/Edge-AI/","path":"2024/11/01/2024/Nomember/Edge-AI/","title":"Edge AI"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2024/11/01/2024/Nomember/Edge-AI/","path":"2024/11/01/2024/Nomember/Edge-AI/","title":"邊緣人工智慧（Edge AI）：概念與落地挑戰全解析"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Edge AI | 利醬の休憩房</title>
+<title>邊緣人工智慧（Edge AI）：概念與落地挑戰全解析 | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -146,7 +151,9 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#reference"><span class="nav-number">1.</span> <span class="nav-text">Reference</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E7%82%BA%E4%BD%95%E5%82%B3%E7%B5%B1%E9%9B%B2%E7%AB%AF-ai-%E9%9B%A3%E4%BB%A5%E6%BB%BF%E8%B6%B3%E6%89%80%E6%9C%89%E6%87%89%E7%94%A8%E5%A0%B4%E6%99%AF"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：為何傳統雲端
+AI 難以滿足所有應用場景？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E9%82%8A%E7%B7%A3-ai-%E8%90%BD%E5%9C%B0%E7%9A%84%E5%85%AD%E5%A4%A7%E6%A0%B8%E5%BF%83%E6%8C%91%E6%88%B0"><span class="nav-number">2.</span> <span class="nav-text">二、邊緣 AI
+落地的六大核心挑戰</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%A1%AC%E9%AB%94%E9%99%90%E5%88%B6"><span class="nav-number">2.1.</span> <span class="nav-text">1. 硬體限制</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%BB%9F%E9%AB%94%E6%8C%91%E6%88%B0"><span class="nav-number">2.2.</span> <span class="nav-text">2. 軟體挑戰</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B3%87%E6%96%99%E6%8C%91%E6%88%B0"><span class="nav-number">2.3.</span> <span class="nav-text">3. 資料挑戰</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%83%A8%E7%BD%B2%E8%88%87%E7%B6%AD%E8%AD%B7"><span class="nav-number">2.4.</span> <span class="nav-text">4. 部署與維護</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A8%99%E6%BA%96%E5%8C%96%E4%B8%8D%E8%B6%B3"><span class="nav-number">2.5.</span> <span class="nav-text">5. 標準化不足</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%BA%E6%89%8D%E7%9F%AD%E7%BC%BA"><span class="nav-number">2.6.</span> <span class="nav-text">6. 人才短缺</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E6%8C%91%E6%88%B0%E7%B8%BD%E8%A6%BD%E8%88%87%E9%97%9C%E9%8D%B5%E8%80%83%E9%87%8F"><span class="nav-number">3.</span> <span class="nav-text">三、挑戰總覽與關鍵考量</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E7%B8%BD%E7%B5%90"><span class="nav-number">4.</span> <span class="nav-text">四、總結</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">5.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -159,7 +166,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -170,7 +177,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -227,12 +234,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Edge AI | 利醬の休憩房">
+      <meta itemprop="name" content="邊緣人工智慧（Edge AI）：概念與落地挑戰全解析 | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Edge AI
+          邊緣人工智慧（Edge AI）：概念與落地挑戰全解析
         </h1>
 
         <div class="post-meta-container">
@@ -250,7 +257,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-04-09 22:44:04" itemprop="dateModified" datetime="2026-04-09T22:44:04+08:00">2026-04-09</time>
+      <time title="修改時間：2026-12-14 12:36:06" itemprop="dateModified" datetime="2026-12-14T12:36:06+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -277,14 +284,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>1.3k</span>
+      <span>2.4k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>2 分鐘</span>
+      <span>4 分鐘</span>
     </span>
 </div>
 
@@ -294,49 +301,136 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>邊緣AI（Edge
-AI）是一種將人工智慧的運算能力從雲端延伸到資料產生源頭的技術。簡單來說，就是將AI模型部署在靠近資料產生端的設備上，例如IoT裝置、智慧型手機等，讓這些設備能夠在本地進行資料處理和分析，而不需要將所有資料傳送到雲端。
-<span id="more"></span> # 邊緣AI最大的挑戰
-邊緣AI，將AI運算能力從雲端延伸到資料產生的源頭，帶來許多優勢，如降低延遲、提升安全性等。然而，這項技術的發展也面臨著諸多挑戰：</p>
+    <div class="post-body" itemprop="articleBody"><p>在智慧工廠的產線瑕疵檢測、自駕車的即時路況辨識，或是智慧型手機的離線語音助理等情境中，若每一筆感測資料都必須上傳至雲端伺服器才能完成推論，往往會因為網路延遲或頻寬瓶頸而錯失最佳反應時機。</p>
+<p><strong>邊緣人工智慧（Edge AI）</strong>正是為此而生的技術架構：它將
+AI
+模型的運算能力從雲端延伸至資料產生的源頭，直接部署在物聯網（IoT）裝置、嵌入式設備或智慧型手機上，讓終端裝置能在本地端即時完成資料處理與分析，不必將所有原始資料回傳雲端。</p>
+<span id="more"></span>
+<h2 id="一痛點分析為何傳統雲端-ai-難以滿足所有應用場景">一、痛點分析：為何傳統雲端
+AI 難以滿足所有應用場景？</h2>
+<p>儘管雲端運算擁有強大的算力與彈性，但在許多即時性與隱私性要求極高的場域中，純雲端架構仍面臨以下核心痛點：</p>
 <ol type="1">
-<li><p>硬體限制 運算能力不足：
-邊緣裝置的運算資源有限，無法像雲端伺服器一樣處理複雜的AI模型。
-記憶體限制： 邊緣裝置的記憶體容量較小，限制了模型的大小和複雜度。
-功耗限制：
-邊緣裝置通常需要長時間運作，因此功耗是重要的考量因素。</p></li>
-<li><p>軟體挑戰 模型壓縮與最佳化：
-需要將大型的AI模型壓縮到適合邊緣裝置的尺寸，同時保持模型的精度。
-軟硬體協同最佳化： 軟體和硬體需要緊密協同，才能發揮邊緣AI的最大效能。
-軟體生態系統不成熟：
-相較於雲端AI，邊緣AI的軟體生態系統還不夠完善，開發者需要面對更多的挑戰。</p></li>
-<li><p>資料挑戰 資料品質不佳：
-邊緣裝置收集的資料可能受到雜訊、不完整等因素的影響，需要進行大量的資料清洗和預處理。
-資料標註成本高：
-訓練AI模型需要大量的標註資料，這是一項耗時且昂貴的工作。
-資料隱私與安全：
-邊緣裝置收集的資料可能包含敏感資訊，因此需要考慮資料的隱私和安全保護。</p></li>
-<li><p>部署與維護 部署複雜性：
-將AI模型部署到不同的邊緣裝置上，需要考慮硬體差異、軟體環境等因素，部署過程相對複雜。
-系統更新與維護： 邊緣裝置分散在各處，系統更新和維護的成本較高。</p></li>
-<li><p>標準化不足 缺乏統一的標準：
-目前邊緣AI領域缺乏統一的標準，不同廠商的產品之間兼容性較差。</p></li>
-<li><p>人才短缺 複合型人才需求：
-邊緣AI需要具備硬體、軟體、AI等多方面知識的複合型人才，而這樣的人才相對稀缺。</p></li>
+<li><strong>網路延遲過高</strong>：資料需經過「裝置上傳 → 雲端推論 →
+結果回傳」的往返流程，難以負荷毫秒級即時決策（如自動駕駛、工業機械手臂控制）。</li>
+<li><strong>頻寬成本與連線依賴</strong>：大量高解析度影像或感測器資料持續上傳會消耗龐大網路頻寬；一旦現場網路不穩或斷線，系統便會直接停擺。</li>
+<li><strong>資料隱私與資安風險</strong>：醫療影像、居家監控或個人生物特徵等敏感資料在傳輸與雲端儲存過程中，容易增加外洩與合規風險。</li>
 </ol>
-<h1 id="reference">Reference</h1>
+<p>Edge AI
+透過「本地端推論」有效緩解了上述問題，但將龐大的深度學習模型搬移至資源受限的終端裝置上，也隨之帶來了全新的工程挑戰。</p>
+<h2 id="二邊緣-ai-落地的六大核心挑戰">二、邊緣 AI
+落地的六大核心挑戰</h2>
+<p>從硬體資源到軟體生態，邊緣 AI
+在實際部署與規模化應用時，主要面臨以下六個面向的考驗：</p>
+<h3 id="硬體限制">1. 硬體限制</h3>
+<ul>
+<li><strong>運算能力不足</strong>：邊緣裝置的處理器算力有限，無法像雲端
+GPU 伺服器一樣直接執行參數量龐大的複雜模型。</li>
+<li><strong>記憶體限制</strong>：終端裝置的 RAM
+與儲存空間相對狹小，大幅限制了模型的體積與中間特徵圖（Feature
+Map）的暫存空間。</li>
+<li><strong>功耗限制</strong>：許多邊緣與 IoT
+裝置需依賴電池長時間運作，如何在效能與耗電量之間取得平衡是關鍵考量。</li>
+</ul>
+<h3 id="軟體挑戰">2. 軟體挑戰</h3>
+<ul>
+<li><strong>模型壓縮與最佳化</strong>：需透過量化（Quantization）、剪枝（Pruning）或知識蒸餾（Knowledge
+Distillation）等技術縮減模型體積，同時盡可能維持推論準確度。</li>
+<li><strong>軟硬體協同最佳化</strong>：軟體框架與底層硬體加速器（如
+NPU、DSP）必須緊密配合，才能充分發揮邊緣裝置的運算效能。</li>
+<li><strong>軟體生態系統尚未成熟</strong>：相較於雲端 AI
+擁有高度標準化的開發工具鏈，邊緣端的編譯器、推論引擎與除錯生態仍較為分散，開發門檻較高。</li>
+</ul>
+<h3 id="資料挑戰">3. 資料挑戰</h3>
+<ul>
+<li><strong>資料品質不佳</strong>：邊緣裝置在真實環境中收集的資料常夾雜雜訊、光線變化或資料缺失，需投入大量心力進行資料清洗與前處理。</li>
+<li><strong>資料標註成本高</strong>：訓練高品質的 AI
+模型仰賴大量精準標註的資料集，過程既耗時又昂貴。</li>
+<li><strong>資料隱私與安全</strong>：邊緣裝置本身也可能成為實體或網路攻擊目標，如何在本地端妥善保護敏感資料與模型權重至關重要。</li>
+</ul>
+<h3 id="部署與維護">4. 部署與維護</h3>
+<ul>
+<li><strong>部署複雜性高</strong>：邊緣裝置的硬體架構、作業系統與驅動程式差異甚大，將同一套模型跨平台部署至異質裝置的工程成本極高。</li>
+<li><strong>系統更新與維運困難</strong>：裝置通常分散在各地甚至偏遠場域，後續的模型更新（OTA）、效能監控與故障排除都比集中式雲端更具挑戰。</li>
+</ul>
+<h3 id="標準化不足">5. 標準化不足</h3>
+<ul>
+<li><strong>缺乏統一標準</strong>：目前邊緣 AI
+領域尚未形成完全統一的軟硬體介面規範，不同晶片廠商與平台之間的相容性較差，容易產生廠商鎖定（Vendor
+Lock-in）問題。</li>
+</ul>
+<h3 id="人才短缺">6. 人才短缺</h3>
+<ul>
+<li><strong>複合型人才稀缺</strong>：邊緣 AI
+開發橫跨嵌入式硬體、系統軟體與深度學習演算法，同時具備跨領域整合能力的工程人才在市場上相對稀缺。</li>
+</ul>
+<h2 id="三挑戰總覽與關鍵考量">三、挑戰總覽與關鍵考量</h2>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">挑戰面向</th>
+<th style="text-align: left;">核心瓶頸</th>
+<th style="text-align: left;">常見因應方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">硬體限制</td>
+<td style="text-align: left;">算力、記憶體、功耗受限</td>
+<td style="text-align: left;">採用專用
+NPU／微控制器、輕量化架構設計</td>
+</tr>
+<tr>
+<td style="text-align: left;">軟體挑戰</td>
+<td style="text-align: left;">模型過大、跨硬體最佳化不易</td>
+<td style="text-align: left;">量化、剪枝、軟硬體協同設計（Co-design）</td>
+</tr>
+<tr>
+<td style="text-align: left;">資料挑戰</td>
+<td style="text-align: left;">雜訊多、標註貴、隱私保護</td>
+<td style="text-align: left;">聯邦學習（Federated
+Learning）、資料前處理自動化</td>
+</tr>
+<tr>
+<td style="text-align: left;">部署與維護</td>
+<td style="text-align: left;">異質裝置多、遠端維運成本高</td>
+<td style="text-align: left;">容器化部署、OTA
+遠端更新與邊緣監控機制</td>
+</tr>
+<tr>
+<td style="text-align: left;">標準化不足</td>
+<td style="text-align: left;">跨廠商工具鏈相容性差</td>
+<td style="text-align: left;">導入 ONNX 等開放模型交換格式</td>
+</tr>
+<tr>
+<td style="text-align: left;">人才短缺</td>
+<td style="text-align: left;">跨領域門檻高</td>
+<td style="text-align: left;">善用自動化模型壓縮與跨平台部署工具鏈</td>
+</tr>
+</tbody>
+</table>
+<h2 id="四總結">四、總結</h2>
+<p>Edge AI
+讓人工智慧真正走入終端場域，帶來低延遲、省頻寬與高隱私等顯著優勢。然而，從模型輕量化、異質硬體相容到大規模遠端維運，每一個環節都考驗著團隊的系統整合能力。唯有在硬體選型、模型壓縮與維運流程上同步規劃，才能讓邊緣
+AI 穩定且具成本效益地落地運作。</p>
+<h2 id="參考文獻">參考文獻</h2>
 <ol type="1">
 <li>Mendez, J., Bierzynski, K., Cuéllar, M. P., &amp; Morales, D. P.
 (2022). Edge intelligence: concepts, architectures, applications, and
-future directions. ACM Transactions on Embedded Computing Systems
-(TECS), 21(5), 1-41.</li>
+future directions. <em>ACM Transactions on Embedded Computing Systems
+(TECS)</em>, 21(5), 1-41.</li>
 <li>Liu, H. I., Galindo, M., Xie, H., Wong, L. K., Shuai, H. H., Li, Y.
 H., &amp; Cheng, W. H. (2024). Lightweight deep learning for
-resource-constrained environments: A survey. ACM Computing Surveys,
-56(10), 1-42.</li>
+resource-constrained environments: A survey. <em>ACM Computing
+Surveys</em>, 56(10), 1-42.</li>
 <li>Luo, X., Liu, D., Kong, H., Huai, S., Chen, H., Xiong, G., &amp;
 Liu, W. (2024). Efficient deep learning infrastructures for embedded
-computing systems: a comprehensive survey and future envision. ACM
-Transactions on Embedded Computing Systems, 24(1), 1-100.</li>
+computing systems: a comprehensive survey and future envision. <em>ACM
+Transactions on Embedded Computing Systems</em>, 24(1), 1-100.</li>
 </ol>
 
     </div>
@@ -346,18 +440,25 @@ Transactions on Embedded Computing Systems, 24(1), 1-100.</li>
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Edge-AI/" rel="tag"># Edge AI</a>
+              <a href="/tags/%E9%82%8A%E7%B7%A3%E9%81%8B%E7%AE%97/" rel="tag"># 邊緣運算</a>
+              <a href="/tags/IoT/" rel="tag"># IoT</a>
+              <a href="/tags/%E6%A8%A1%E5%9E%8B%E5%A3%93%E7%B8%AE/" rel="tag"># 模型壓縮</a>
+              <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%B3%BB%E7%B5%B1/" rel="tag"># 嵌入式系統</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2024/11/01/2024/Nomember/Model-Trustworthiness/" rel="prev" title="Model Trustworthiness">
-                  <i class="fa fa-angle-left"></i> Model Trustworthiness
+                <a href="/2024/11/01/2024/Nomember/Model-Trustworthiness/" rel="prev" title="論文筆記：醫師判斷能否提升 AI 模型可信度？（Model Trustworthiness）">
+                  <i class="fa fa-angle-left"></i> 論文筆記：醫師判斷能否提升 AI 模型可信度？（Model Trustworthiness）
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2024/11/06/2024/Nomember/ERR-OSSL-EVP-UNSUPPORTED-Error/" rel="next" title="ERR_OSSL_EVP_UNSUPPORTED Error">
-                  ERR_OSSL_EVP_UNSUPPORTED Error <i class="fa fa-angle-right"></i>
+                <a href="/2024/11/06/2024/Nomember/ERR-OSSL-EVP-UNSUPPORTED-Error/" rel="next" title="Node.js 升級踩雷：解決 ERR_OSSL_EVP_UNSUPPORTED 錯誤">
+                  Node.js 升級踩雷：解決 ERR_OSSL_EVP_UNSUPPORTED 錯誤 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -389,13 +490,13 @@ Transactions on Embedded Computing Systems, 24(1), 1-100.</li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

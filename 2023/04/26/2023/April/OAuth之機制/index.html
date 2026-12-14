@@ -21,26 +21,31 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="簡介 OAuth（Open Authorization）是一個開放標準的授權協議，用於授權第三方應用程序訪問用戶資源，並保護用戶的資源免於被盜用。OAuth 協議可以讓用戶授權第三方應用程式訪問其資源，而不需要將用戶名稱和密碼直接提供給第三方應用程式，從而保護用戶的隱私和安全性。 OAuth 2.0 是一個用於授權的開放標準，旨在簡化基於網路的應用程式對第三方服務的訪問控制。相比於 O">
+    <meta name="description" content="OAuth（Open Authorization）是一套開放標準的授權協定，能讓使用者授權第三方應用程式存取特定資源，而無須直接交出自己的帳號與密碼。相較於早期的 OAuth 1.0，OAuth 2.0 更加簡潔、易於實作，並支援多種授權模式，如今已被 Google、Facebook、Twitter 等各大平台廣泛採用。本篇整理 OAuth 2.0 的四大核心角色、權杖類型與最常見的授權">
 <meta property="og:type" content="article">
-<meta property="og:title" content="OAuth之機制">
+<meta property="og:title" content="OAuth 與 OAuth 2.0 授權機制完整解析">
 <meta property="og:url" content="https://leonicehot.github.io/2023/04/26/2023/April/OAuth%E4%B9%8B%E6%A9%9F%E5%88%B6/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="簡介 OAuth（Open Authorization）是一個開放標準的授權協議，用於授權第三方應用程序訪問用戶資源，並保護用戶的資源免於被盜用。OAuth 協議可以讓用戶授權第三方應用程式訪問其資源，而不需要將用戶名稱和密碼直接提供給第三方應用程式，從而保護用戶的隱私和安全性。 OAuth 2.0 是一個用於授權的開放標準，旨在簡化基於網路的應用程式對第三方服務的訪問控制。相比於 O">
+<meta property="og:description" content="OAuth（Open Authorization）是一套開放標準的授權協定，能讓使用者授權第三方應用程式存取特定資源，而無須直接交出自己的帳號與密碼。相較於早期的 OAuth 1.0，OAuth 2.0 更加簡潔、易於實作，並支援多種授權模式，如今已被 Google、Facebook、Twitter 等各大平台廣泛採用。本篇整理 OAuth 2.0 的四大核心角色、權杖類型與最常見的授權">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2023-04-25T23:31:39.000Z">
-<meta property="article:modified_time" content="2024-12-11T10:57:35.420Z">
+<meta property="article:modified_time" content="2026-12-14T04:46:39.192Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="Authorization">
+<meta property="article:tag" content="OAuth">
+<meta property="article:tag" content="OAuth 2.0">
+<meta property="article:tag" content="Access Token">
+<meta property="article:tag" content="Web Security">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2023/04/26/2023/April/OAuth%E4%B9%8B%E6%A9%9F%E5%88%B6/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/04/26/2023/April/OAuth%E4%B9%8B%E6%A9%9F%E5%88%B6/","path":"2023/04/26/2023/April/OAuth之機制/","title":"OAuth之機制"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/04/26/2023/April/OAuth%E4%B9%8B%E6%A9%9F%E5%88%B6/","path":"2023/04/26/2023/April/OAuth之機制/","title":"OAuth 與 OAuth 2.0 授權機制完整解析"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>OAuth之機制 | 利醬の休憩房</title>
+<title>OAuth 與 OAuth 2.0 授權機制完整解析 | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -146,7 +151,9 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%B0%A1%E4%BB%8B"><span class="nav-number">1.</span> <span class="nav-text">簡介</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E8%85%B3%E8%89%B2%E4%BB%8B%E7%B4%B9"><span class="nav-number">2.</span> <span class="nav-text">腳色介紹</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#oauth-token"><span class="nav-number">3.</span> <span class="nav-text">OAuth Token</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%A1%9E%E5%9E%8B"><span class="nav-number">3.1.</span> <span class="nav-text">類型</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#oauth-2.0"><span class="nav-number">3.2.</span> <span class="nav-text">OAuth 2.0</span></a></li></ol></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E7%AC%AC%E4%B8%89%E6%96%B9%E6%95%B4%E5%90%88%E7%82%BA%E4%BD%95%E9%9C%80%E8%A6%81-oauth-%E6%8E%88%E6%AC%8A%E5%8D%94%E5%AE%9A"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：第三方整合為何需要
+OAuth 授權協定？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8Coauth-2.0-%E5%9B%9B%E5%A4%A7%E6%A0%B8%E5%BF%83%E8%A7%92%E8%89%B2"><span class="nav-number">2.</span> <span class="nav-text">二、OAuth 2.0 四大核心角色</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89oauth-token-%E7%9A%84%E9%A1%9E%E5%9E%8B%E8%88%87%E7%94%A8%E9%80%94"><span class="nav-number">3.</span> <span class="nav-text">三、OAuth Token 的類型與用途</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9Boauth-2.0-%E6%8E%88%E6%AC%8A%E7%A2%BC%E6%B5%81%E7%A8%8Bauthorization-code-grant"><span class="nav-number">4.</span> <span class="nav-text">四、OAuth 2.0
+授權碼流程（Authorization Code Grant）</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -159,7 +166,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -170,7 +177,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -227,12 +234,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="OAuth之機制 | 利醬の休憩房">
+      <meta itemprop="name" content="OAuth 與 OAuth 2.0 授權機制完整解析 | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          OAuth之機制
+          OAuth 與 OAuth 2.0 授權機制完整解析
         </h1>
 
         <div class="post-meta-container">
@@ -250,7 +257,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2024-12-11 18:57:35" itemprop="dateModified" datetime="2024-12-11T18:57:35+08:00">2024-12-11</time>
+      <time title="修改時間：2026-12-14 12:46:39" itemprop="dateModified" datetime="2026-12-14T12:46:39+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -277,14 +284,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>1.9k</span>
+      <span>1.7k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>4 分鐘</span>
+      <span>3 分鐘</span>
     </span>
 </div>
 
@@ -294,80 +301,115 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><h1 id="簡介">簡介</h1>
-<p>OAuth（Open
-Authorization）是一個開放標準的授權協議，用於授權第三方應用程序訪問用戶資源，並保護用戶的資源免於被盜用。OAuth
-協議可以讓用戶授權第三方應用程式訪問其資源，而不需要將用戶名稱和密碼直接提供給第三方應用程式，從而保護用戶的隱私和安全性。</p>
-<p>OAuth 2.0
-是一個用於授權的開放標準，旨在簡化基於網路的應用程式對第三方服務的訪問控制。相比於
-OAuth 1.0，OAuth 2.0 更為簡潔，易於實現和使用，並且支持多種授權類型。
-<span id="more"></span></p>
-<h1 id="腳色介紹">腳色介紹</h1>
-<p>OAuth 協議通常涉及到以下幾個角色：</p>
-<p>用戶（Resource
-Owner）：擁有資源的實體，可以授權第三方應用程序訪問其資源。</p>
-<p>第三方應用程序（Client）：需要訪問用戶資源的應用程序。</p>
-<p>授權服務器（Authorization
-Server）：用於授權的服務器，負責驗證用戶身份，並向第三方應用程序發放授權
-Token。</p>
-<p>資源服務器（Resource
-Server）：擁有用戶資源的服務器，負責處理第三方應用程序的請求，並向第三方應用程序返回用戶資源。</p>
-<p>在 OAuth
-協議中，第三方應用程序需要向用戶發送授權請求，用戶通過授權界面授權，然後授權服務器向第三方應用程序發放授權
-Token。第三方應用程序可以使用授權 Token
-向資源服務器發送請求，獲取用戶資源。</p>
-<p>OAuth
-協議的主要優勢在於保護用戶資源的安全性和隱私，同時也可以減輕用戶與第三方應用程序之間的安全負擔。許多知名的網站和應用程序都使用
-OAuth 協議，如 Google、Facebook、Twitter 等。</p>
-<h1 id="oauth-token">OAuth Token</h1>
-<p>OAuth Token 是 OAuth 協議中的一種
-Token，它用於代表授權方（即用戶）向第三方應用程序授權訪問其資源。在
-OAuth 協議中，用戶可以通過授權界面向第三方應用程序授權，然後獲得一個
-OAuth Token，該 Token
-代表了用戶授權第三方應用程序訪問其資源的權限。第三方應用程序可以使用
-OAuth Token 向授權方的資源服務器發送請求，獲取用戶的資源。</p>
-<h2 id="類型">類型</h2>
+    <div class="post-body" itemprop="articleBody"><p>OAuth（Open
+Authorization）是一套開放標準的授權協定，能讓使用者授權第三方應用程式存取特定資源，而<strong>無須直接交出自己的帳號與密碼</strong>。相較於早期的
+OAuth 1.0，<strong>OAuth 2.0</strong>
+更加簡潔、易於實作，並支援多種授權模式，如今已被
+Google、Facebook、Twitter 等各大平台廣泛採用。本篇整理 OAuth 2.0
+的四大核心角色、權杖類型與最常見的授權碼流程。</p>
+<span id="more"></span>
+<h2 id="一痛點分析第三方整合為何需要-oauth-授權協定">一、痛點分析：第三方整合為何需要
+OAuth 授權協定？</h2>
+<p>在網際網路服務高度串聯的環境下，若沒有標準化的第三方授權機制，系統與使用者將面臨以下痛點：</p>
 <ol type="1">
-<li><p>Access Token：Access Token 是 OAuth 協議中最常見的一種
-Token，它代表用戶授權第三方應用程序訪問其資源的權限。通常情況下，Access
-Token 的有效期較短，並且需要通過刷新或重新授權來更新。</p></li>
-<li><p>Refresh Token：Refresh Token 是一種可用於刷新 Access Token 的
-Token。當 Access Token 過期或失效時，第三方應用程序可以使用 Refresh
-Token 向授權方的資源服務器發送請求，獲取一個新的 Access Token。Refresh
-Token 通常比 Access Token
-的有效期更長，並且需要妥善保管以防止被竊取。</p></li>
-<li><p>Authorization Code：Authorization Code 是一種可用於獲取 Access
-Token
-的代碼。通常情況下，用戶在授權界面上授權第三方應用程序時，將獲得一個
-Authorization Code，然後第三方應用程序可以使用 Authorization Code
-向授權方的資源服務器發送請求，獲取一個 Access Token。</p></li>
+<li><strong>直接交出帳密的資安風險</strong>：若第三方應用程式要求使用者直接輸入
+Google
+或社群帳號密碼來取得資料，一旦第三方系統遭駭或惡意濫用，使用者的主帳號將完全暴露於風險之中。</li>
+<li><strong>權限無法細粒度控管</strong>：傳統帳密登入等同交出全部控制權，無法限制第三方應用程式「只能讀取個人檔案，不能發文或刪除資料」。</li>
+<li><strong>無法單獨撤銷特定應用權限</strong>：使用者若想停止某個第三方服務的存取權，往往只能被迫更改主帳號密碼，連帶影響所有已登入的正常服務。</li>
+<li><strong>不同應用場景的安全需求差異</strong>：傳統伺服器端網站、純前端
+SPA
+與後端服務對服務呼叫的執行環境不同，需要對應的授權流程來平衡安全性與可用性。</li>
 </ol>
-<p>OAuth Token
-的安全性非常重要，因為它代表了用戶對其資源的授權。因此，第三方應用程序應該妥善保管
-OAuth
-Token，防止被竊取或泄露。同時，授權方的資源服務器也需要實現嚴格的安全機制，以防止
-OAuth Token 被非法使用。</p>
-<h2 id="oauth-2.0">OAuth 2.0</h2>
-<p>OAuth 2.0
-協議中包含了四種主要角色：用戶、客戶端、授權服務器和資源服務器。這些角色之間的關係如下：</p>
-<p>用戶：擁有資源的實體，可以授權第三方應用程序訪問其資源。</p>
-<p>客戶端：需要訪問用戶資源的應用程序。</p>
-<p>授權服務器：用於授權的服務器，負責驗證用戶身份，並向客戶端發放授權
-Token。</p>
-<p>資源服務器：擁有用戶資源的服務器，負責處理客戶端的請求，並向客戶端返回用戶資源。</p>
-<p>OAuth 2.0
-協議中包含了多種授權類型，其中最常見的是授權碼（Authorization
-Code）流程。 該流程主要分為以下四個步驟：</p>
+<h2 id="二oauth-2.0-四大核心角色">二、OAuth 2.0 四大核心角色</h2>
+<p>OAuth 2.0 協定運作時涉及四個關鍵角色，彼此職責明確分離：</p>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">角色名稱</th>
+<th style="text-align: left;">英文術語</th>
+<th style="text-align: left;">職責說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>使用者（資源擁有者）</strong></td>
+<td style="text-align: left;">Resource Owner</td>
+<td style="text-align: left;">擁有受保護資源的實體，有權決定是否授權第三方應用程式存取其資源。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>第三方應用程式（用戶端）</strong></td>
+<td style="text-align: left;">Client</td>
+<td style="text-align: left;">想要存取使用者資源的應用程式（例如整合第三方登入的網站或
+App）。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>授權伺服器</strong></td>
+<td style="text-align: left;">Authorization Server</td>
+<td style="text-align: left;">負責驗證使用者身分，並在使用者同意授權後向用戶端核發授權權杖（Token）。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>資源伺服器</strong></td>
+<td style="text-align: left;">Resource Server</td>
+<td style="text-align: left;">存放使用者受保護資源的伺服器，負責驗證權杖有效性並回傳對應資源。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="三oauth-token-的類型與用途">三、OAuth Token 的類型與用途</h2>
+<p>在 OAuth 授權流程中，會依據不同階段使用三種核心憑證：</p>
 <ol type="1">
-<li><p>用戶通過客戶端訪問授權服務器，授權服務器返回授權請求頁面。</p></li>
-<li><p>用戶在授權請求頁面上輸入授權信息，授權服務器通過驗證用戶身份，返回授權碼。</p></li>
-<li><p>客戶端通過授權碼向授權服務器請求授權 Token。</p></li>
-<li><p>授權服務器通過驗證授權碼，返回授權 Token
-給客戶端。客戶端可以使用授權 Token 向資源服務器請求用戶資源。</p></li>
+<li><strong>Access Token（存取權杖）</strong>
+<ul>
+<li>代表使用者授權第三方應用程式存取特定資源的憑證。</li>
+<li>有效期限通常較短，過期後須透過刷新或重新授權取得新的權杖，以降低遭竊後的影響範圍。</li>
+</ul></li>
+<li><strong>Refresh Token（更新權杖）</strong>
+<ul>
+<li>專門用於在 Access Token 過期或失效時，向授權伺服器換發新的 Access
+Token。</li>
+<li>有效期限通常比 Access Token
+更長，因此必須嚴密保管，防止外洩或遭竊取。</li>
+</ul></li>
+<li><strong>Authorization Code（授權碼）</strong>
+<ul>
+<li>使用者在授權頁面同意授權後取得的一次性短效憑證。</li>
+<li>用戶端須透過後端將此 Authorization Code
+連同驗證資訊送至授權伺服器，才能換取正式的 Access Token。</li>
+</ul></li>
 </ol>
-<p>除了授權碼流程外，OAuth 2.0 還支持其他授權類型，如隱式授權（Implicit
-Grant）、密碼授權（Password Grant）、客戶端憑證授權（Client Credentials
-Grant）等。每種授權類型都有其特定的使用場景和限制，使用時需要注意其安全性和可用性。</p>
+<blockquote>
+<p><strong>安全提醒</strong>：OAuth Token
+直接代表使用者的資源存取權限，用戶端務必妥善保護 Token
+避免外洩，資源伺服器端也應落實嚴格的權杖驗證與權限檢查機制。</p>
+</blockquote>
+<h2 id="四oauth-2.0-授權碼流程authorization-code-grant">四、OAuth 2.0
+授權碼流程（Authorization Code Grant）</h2>
+<p>在 OAuth 2.0 支援的多種授權類型中，<strong>授權碼流程（Authorization
+Code Grant）</strong>
+是最常見且安全性較高的標準流程，主要包含四個步驟：</p>
+<ol type="1">
+<li><strong>發起授權請求</strong>：使用者透過用戶端導向至授權伺服器，授權伺服器呈現登入與授權確認頁面。</li>
+<li><strong>使用者同意並回傳授權碼</strong>：使用者在授權頁面上確認登入並同意授權，授權伺服器驗證身分無誤後，將<strong>授權碼（Authorization
+Code）</strong> 回傳給用戶端。</li>
+<li><strong>以授權碼換取
+Token</strong>：用戶端攜帶該授權碼向授權伺服器發起請求，申請正式的存取權杖。</li>
+<li><strong>核發 Token
+並存取資源</strong>：授權伺服器驗證授權碼有效後，回傳 <strong>Access
+Token</strong> 給用戶端；用戶端隨後即可攜帶此 Token
+向資源伺服器請求並取得使用者資源。</li>
+</ol>
+<p>除了授權碼流程外，OAuth 2.0 亦定義了其他授權模式，包括：</p>
+<ul>
+<li><strong>隱式授權（Implicit Grant）</strong></li>
+<li><strong>密碼授權（Password Grant）</strong></li>
+<li><strong>用戶端憑證授權（Client Credentials Grant）</strong></li>
+</ul>
+<p>每種授權類型皆有其適用場景與安全限制，實際導入時應依系統架構（例如是否具備安全後端）審慎選擇合適的流程。</p>
 
     </div>
 
@@ -376,18 +418,25 @@ Grant）等。每種授權類型都有其特定的使用場景和限制，使用
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Authorization/" rel="tag"># Authorization</a>
+              <a href="/tags/OAuth/" rel="tag"># OAuth</a>
+              <a href="/tags/OAuth-2-0/" rel="tag"># OAuth 2.0</a>
+              <a href="/tags/Access-Token/" rel="tag"># Access Token</a>
+              <a href="/tags/Web-Security/" rel="tag"># Web Security</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2023/04/26/2023/April/Cookie%E3%80%81Session%E3%80%81Token%E4%B9%8B%E6%A9%9F%E5%88%B6/" rel="prev" title="Cookie、Session、Token之機制">
-                  <i class="fa fa-angle-left"></i> Cookie、Session、Token之機制
+                <a href="/2023/04/26/2023/April/Cookie%E3%80%81Session%E3%80%81Token%E4%B9%8B%E6%A9%9F%E5%88%B6/" rel="prev" title="Cookie、Session 與 Token 之身分驗證機制解析">
+                  <i class="fa fa-angle-left"></i> Cookie、Session 與 Token 之身分驗證機制解析
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2023/04/26/2023/April/%E4%BD%BF%E7%94%A8docsify%E5%BF%AB%E9%80%9F%E6%92%B0%E5%AF%AB%E6%9B%B8%E7%B1%8D/" rel="next" title="使用docsify快速撰寫書籍">
-                  使用docsify快速撰寫書籍 <i class="fa fa-angle-right"></i>
+                <a href="/2023/04/26/2023/April/%E4%BD%BF%E7%94%A8docsify%E5%BF%AB%E9%80%9F%E6%92%B0%E5%AF%AB%E6%9B%B8%E7%B1%8D/" rel="next" title="使用 Docsify 快速撰寫技術文件與電子書">
+                  使用 Docsify 快速撰寫技術文件與電子書 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -419,13 +468,13 @@ Grant）等。每種授權類型都有其特定的使用場景和限制，使用
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

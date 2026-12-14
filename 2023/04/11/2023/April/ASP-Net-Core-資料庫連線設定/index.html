@@ -21,49 +21,54 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="簡介 MS SQL Server以Database First為主的連線設定">
+    <meta name="description" content="在實務開發企業系統時，資料庫結構往往早已存在，此時採用 Entity Framework Core 的 Database First 模式，直接從既有的 MS SQL Server 反向產生 Model 與 DbContext，是最有效率的做法。本篇完整記錄在 ASP.NET Core Web API 專案中安裝 EF Core 套件、執行 Scaffold-DbContext 以及設定">
 <meta property="og:type" content="article">
-<meta property="og:title" content="ASP.Net Core 資料庫連線設定">
+<meta property="og:title" content="ASP.NET Core 資料庫連線設定（EF Core Database First 與 LocalDB）">
 <meta property="og:url" content="https://leonicehot.github.io/2023/04/11/2023/April/ASP-Net-Core-%E8%B3%87%E6%96%99%E5%BA%AB%E9%80%A3%E7%B7%9A%E8%A8%AD%E5%AE%9A/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="簡介 MS SQL Server以Database First為主的連線設定">
+<meta property="og:description" content="在實務開發企業系統時，資料庫結構往往早已存在，此時採用 Entity Framework Core 的 Database First 模式，直接從既有的 MS SQL Server 反向產生 Model 與 DbContext，是最有效率的做法。本篇完整記錄在 ASP.NET Core Web API 專案中安裝 EF Core 套件、執行 Scaffold-DbContext 以及設定">
 <meta property="og:locale" content="zh_TW">
-<meta property="og:image" content="https://leonicehot.github.io/2023/04/11/2023/images/2023/ASP-NET-CORE-DATABASE/asp-net-core-web-api.png">
-<meta property="og:image" content="https://leonicehot.github.io/2023/04/11/2023/images/2023/ASP-NET-CORE-DATABASE/NuGet.png">
-<meta property="og:image" content="https://leonicehot.github.io/2023/04/11/2023/images/2023/ASP-NET-CORE-DATABASE/EntityFrameworkCore-SqlServer.png">
-<meta property="og:image" content="https://leonicehot.github.io/2023/04/11/2023/images/2023/ASP-NET-CORE-DATABASE/NuGetConsole.png">
-<meta property="og:image" content="https://leonicehot.github.io/2023/04/11/2023/images/2023/ASP-NET-CORE-DATABASE/Scaffold-DbContext.png">
-<meta property="og:image" content="https://leonicehot.github.io/2023/04/11/2023/images/2023/ASP-NET-CORE-DATABASE/ERPContext.png">
-<meta property="og:image" content="https://leonicehot.github.io/2023/04/11/2023/images/2023/ASP-NET-CORE-DATABASE/OnConfiguring.png">
-<meta property="og:image" content="https://leonicehot.github.io/2023/04/11/2023/images/2023/ASP-NET-CORE-DATABASE/program.png">
-<meta property="og:image" content="https://leonicehot.github.io/2023/04/11/2023/images/2023/ASP-NET-CORE-DATABASE/LocalDBDownload.png">
-<meta property="og:image" content="https://leonicehot.github.io/2023/04/11/2023/images/2023/ASP-NET-CORE-DATABASE/SqlLocalDB.png">
-<meta property="og:image" content="https://leonicehot.github.io/2023/04/11/2023/images/2023/ASP-NET-CORE-DATABASE/appsetting.png">
-<meta property="og:image" content="https://leonicehot.github.io/2023/04/11/2023/images/2023/ASP-NET-CORE-DATABASE/mdf.png">
-<meta property="og:image" content="https://leonicehot.github.io/2023/04/11/2023/images/2023/ASP-NET-CORE-DATABASE/database-attach1.png">
-<meta property="og:image" content="https://leonicehot.github.io/2023/04/11/2023/images/2023/ASP-NET-CORE-DATABASE/database-attach2.png">
-<meta property="og:image" content="https://leonicehot.github.io/2023/04/11/2023/images/2023/ASP-NET-CORE-DATABASE/server-management.png">
-<meta property="og:image" content="https://leonicehot.github.io/2023/04/11/2023/images/2023/ASP-NET-CORE-DATABASE/server-management2.png">
-<meta property="og:image" content="https://leonicehot.github.io/2023/04/11/2023/images/2023/ASP-NET-CORE-DATABASE/server-management3.png">
-<meta property="og:image" content="https://leonicehot.github.io/2023/04/11/2023/images/2023/ASP-NET-CORE-DATABASE/server-management4.png">
-<meta property="og:image" content="https://leonicehot.github.io/2023/04/11/2023/images/2023/ASP-NET-CORE-DATABASE/sql-server.png">
-<meta property="og:image" content="https://leonicehot.github.io/2023/04/11/2023/images/2023/ASP-NET-CORE-DATABASE/APIController.png">
-<meta property="og:image" content="https://leonicehot.github.io/2023/04/11/2023/images/2023/ASP-NET-CORE-DATABASE/TodoController.png">
-<meta property="og:image" content="https://leonicehot.github.io/2023/04/11/2023/images/2023/ASP-NET-CORE-DATABASE/json.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/asp-net-core-web-api.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/NuGet.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/EntityFrameworkCore-SqlServer.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/NuGetConsole.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/Scaffold-DbContext.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/ERPContext.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/OnConfiguring.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/program.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/LocalDBDownload.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/SqlLocalDB.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/appsetting.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/mdf.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/database-attach1.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/database-attach2.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/server-management.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/server-management2.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/server-management3.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/server-management4.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/sql-server.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/APIController.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/TodoController.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/json.png">
 <meta property="article:published_time" content="2023-04-11T01:06:43.000Z">
-<meta property="article:modified_time" content="2024-12-11T10:57:35.194Z">
+<meta property="article:modified_time" content="2026-12-14T04:45:17.584Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="ASP.NET Core">
+<meta property="article:tag" content="Entity Framework Core">
+<meta property="article:tag" content="SQL Server">
+<meta property="article:tag" content="LocalDB">
+<meta property="article:tag" content="Database First">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://leonicehot.github.io/2023/04/11/2023/images/2023/ASP-NET-CORE-DATABASE/asp-net-core-web-api.png">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/asp-net-core-web-api.png">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2023/04/11/2023/April/ASP-Net-Core-%E8%B3%87%E6%96%99%E5%BA%AB%E9%80%A3%E7%B7%9A%E8%A8%AD%E5%AE%9A/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/04/11/2023/April/ASP-Net-Core-%E8%B3%87%E6%96%99%E5%BA%AB%E9%80%A3%E7%B7%9A%E8%A8%AD%E5%AE%9A/","path":"2023/04/11/2023/April/ASP-Net-Core-資料庫連線設定/","title":"ASP.Net Core 資料庫連線設定"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/04/11/2023/April/ASP-Net-Core-%E8%B3%87%E6%96%99%E5%BA%AB%E9%80%A3%E7%B7%9A%E8%A8%AD%E5%AE%9A/","path":"2023/04/11/2023/April/ASP-Net-Core-資料庫連線設定/","title":"ASP.NET Core 資料庫連線設定（EF Core Database First 與 LocalDB）"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>ASP.Net Core 資料庫連線設定 | 利醬の休憩房</title>
+<title>ASP.NET Core 資料庫連線設定（EF Core Database First 與 LocalDB） | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -169,8 +174,15 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%B0%A1%E4%BB%8B"><span class="nav-number">1.</span> <span class="nav-text">簡介</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#asp.net-core-web-api"><span class="nav-number">2.</span> <span class="nav-text">ASP.Net Core Web API</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%AE%89%E8%A3%9D%E5%A5%97%E4%BB%B6"><span class="nav-number">3.</span> <span class="nav-text">安裝套件</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E9%80%A3%E7%B7%9A%E8%A8%AD%E5%AE%9A"><span class="nav-number">4.</span> <span class="nav-text">連線設定</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#localdb-%E8%A8%AD%E5%AE%9A"><span class="nav-number">5.</span> <span class="nav-text">LocalDB 設定</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#sql-server-2022-express-localdb-%E5%AE%89%E8%A3%9D"><span class="nav-number">5.1.</span> <span class="nav-text">SQL Server 2022 Express
-LocalDB 安裝</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8C%AF%E5%85%A5mdf"><span class="nav-number">5.2.</span> <span class="nav-text">匯入mdf</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%96%8B%E5%95%9Fnuget-console"><span class="nav-number">5.3.</span> <span class="nav-text">開啟NuGet-Console</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%96%8B%E5%95%9F%E4%BC%BA%E6%9C%8D%E5%99%A8%E7%AE%A1%E7%90%86"><span class="nav-number">5.4.</span> <span class="nav-text">開啟伺服器管理</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E8%B3%87%E6%96%99%E5%BA%AB%E7%89%A9%E4%BB%B6%E4%BD%BF%E7%94%A8"><span class="nav-number">6.</span> <span class="nav-text">資料庫物件使用</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#crud"><span class="nav-number">7.</span> <span class="nav-text">CRUD</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#create"><span class="nav-number">7.1.</span> <span class="nav-text">Create</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#read"><span class="nav-number">7.2.</span> <span class="nav-text">Read</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#update"><span class="nav-number">7.3.</span> <span class="nav-text">Update</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#delete"><span class="nav-number">7.4.</span> <span class="nav-text">Delete</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#references"><span class="nav-number">8.</span> <span class="nav-text">References</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90ef-core-database-first-%E9%80%A3%E7%B7%9A%E5%B8%B8%E8%A6%8B%E9%98%BB%E7%A4%99"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：EF
+Core Database First 連線常見阻礙</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E5%BB%BA%E7%AB%8B%E5%B0%88%E6%A1%88%E8%88%87%E5%AE%89%E8%A3%9D-ef-core-%E5%A5%97%E4%BB%B6"><span class="nav-number">2.</span> <span class="nav-text">二、建立專案與安裝 EF Core
+套件</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E4%BD%BF%E7%94%A8-scaffold-dbcontext-%E5%BB%BA%E7%AB%8B%E9%80%A3%E7%B7%9A%E8%88%87-model"><span class="nav-number">3.</span> <span class="nav-text">三、使用
+Scaffold-DbContext 建立連線與 Model</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9F%B7%E8%A1%8C-scaffold-%E6%8C%87%E4%BB%A4"><span class="nav-number">3.1.</span> <span class="nav-text">1. 執行 Scaffold 指令</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%A7%BB%E9%99%A4%E7%A1%AC%E7%B7%A8%E7%A2%BC%E9%80%A3%E7%B7%9A%E5%AD%97%E4%B8%B2%E4%B8%A6%E6%94%B9%E7%94%B1-program.cs-%E6%B3%A8%E5%85%A5"><span class="nav-number">3.2.</span> <span class="nav-text">2.
+移除硬編碼連線字串並改由 Program.cs 注入</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9Bsql-server-express-localdb-%E8%A8%AD%E5%AE%9A%E6%B5%81%E7%A8%8B"><span class="nav-number">4.</span> <span class="nav-text">四、SQL Server Express
+LocalDB 設定流程</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%89%E8%A3%9D-sql-server-2022-express-localdb-%E8%88%87%E8%A8%AD%E5%AE%9A%E9%80%A3%E7%B7%9A%E5%AD%97%E4%B8%B2"><span class="nav-number">4.1.</span> <span class="nav-text">1. 安裝 SQL
+Server 2022 Express LocalDB 與設定連線字串</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8C%AF%E5%85%A5-.mdf-%E8%B3%87%E6%96%99%E5%BA%AB%E6%AA%94%E6%A1%88"><span class="nav-number">4.2.</span> <span class="nav-text">2. 匯入 .mdf 資料庫檔案</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%80%8F%E9%81%8E-nuget-console-%E7%94%A2%E7%94%9F-localdb-model"><span class="nav-number">4.3.</span> <span class="nav-text">3. 透過 NuGet Console
+產生 LocalDB Model</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%96%8B%E5%95%9F%E4%BC%BA%E6%9C%8D%E5%99%A8%E7%AE%A1%E7%90%86%E8%88%87%E6%AA%A2%E8%A6%96%E8%B3%87%E6%96%99%E8%A1%A8"><span class="nav-number">4.4.</span> <span class="nav-text">4. 開啟伺服器管理與檢視資料表</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E5%BB%BA%E7%AB%8B-api-controller-%E9%A9%97%E8%AD%89%E8%B3%87%E6%96%99%E5%BA%AB%E6%9F%A5%E8%A9%A2"><span class="nav-number">5.</span> <span class="nav-text">五、建立 API Controller
+驗證資料庫查詢</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%ADreferences"><span class="nav-number">6.</span> <span class="nav-text">六、References</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -183,7 +195,7 @@ LocalDB 安裝</span></a></li><li class="nav-item nav-level-2"><a class="nav-lin
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -194,7 +206,7 @@ LocalDB 安裝</span></a></li><li class="nav-item nav-level-2"><a class="nav-lin
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -251,12 +263,12 @@ LocalDB 安裝</span></a></li><li class="nav-item nav-level-2"><a class="nav-lin
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="ASP.Net Core 資料庫連線設定 | 利醬の休憩房">
+      <meta itemprop="name" content="ASP.NET Core 資料庫連線設定（EF Core Database First 與 LocalDB） | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          ASP.Net Core 資料庫連線設定
+          ASP.NET Core 資料庫連線設定（EF Core Database First 與 LocalDB）
         </h1>
 
         <div class="post-meta-container">
@@ -274,7 +286,7 @@ LocalDB 安裝</span></a></li><li class="nav-item nav-level-2"><a class="nav-lin
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2024-12-11 18:57:35" itemprop="dateModified" datetime="2024-12-11T18:57:35+08:00">2024-12-11</time>
+      <time title="修改時間：2026-12-14 12:45:17" itemprop="dateModified" datetime="2026-12-14T12:45:17+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -301,14 +313,14 @@ LocalDB 安裝</span></a></li><li class="nav-item nav-level-2"><a class="nav-lin
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>1.2k</span>
+      <span>2.4k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>2 分鐘</span>
+      <span>4 分鐘</span>
     </span>
 </div>
 
@@ -318,57 +330,175 @@ LocalDB 安裝</span></a></li><li class="nav-item nav-level-2"><a class="nav-lin
     
     
     
-    <div class="post-body" itemprop="articleBody"><h1 id="簡介">簡介</h1>
-<p>MS SQL Server以Database First為主的連線設定 <span id="more"></span></p>
-<h1 id="asp.net-core-web-api">ASP.Net Core Web API</h1>
+    <div class="post-body" itemprop="articleBody"><p>在實務開發企業系統時，資料庫結構往往早已存在，此時採用 Entity
+Framework Core 的 <strong>Database First</strong> 模式，直接從既有的 MS
+SQL Server 反向產生 Model 與
+<code>DbContext</code>，是最有效率的做法。本篇完整記錄在 ASP.NET Core
+Web API 專案中安裝 EF Core 套件、執行 <code>Scaffold-DbContext</code>
+以及設定 SQL Server Express LocalDB 的實作步驟。</p>
+<span id="more"></span>
+<h2 id="一痛點分析ef-core-database-first-連線常見阻礙">一、痛點分析：EF
+Core Database First 連線常見阻礙</h2>
+<p>在將 ASP.NET Core 專案串接至 MS SQL Server 或本機 LocalDB
+時，新手與團隊常會遇到以下問題：</p>
+<ol type="1">
+<li><strong>SSL 憑證不受信任錯誤</strong>：新版 SQL Server
+驅動程式預設啟用加密連線，本機開發若未加上
+<code>TrustServerCertificate=True</code>，容易拋出「此憑證鏈結是由不受信任的授權單位發出的」例外。</li>
+<li><strong>連線字串硬編碼的安全性警告</strong>：使用
+<code>Scaffold-DbContext</code> 自動產生的 <code>DbContext</code>
+會將連線字串寫死在 <code>OnConfiguring</code>
+方法內，不僅觸發編譯器警告，也有機敏資訊外洩風險。</li>
+<li><strong>缺少 <code>Startup.cs</code> 的設定方式改變</strong>：自
+.NET 6 起合併為單一 <code>Program.cs</code>，需改用
+<code>builder.Services.AddDbContext</code> 註冊服務並讀取
+<code>appsettings.json</code>。</li>
+<li><strong>LocalDB 附加 <code>.mdf</code>
+檔案權限不足</strong>：匯入既有的 <code>.mdf</code>
+資料庫檔案時，若未開啟檔案的完全控制權限，容易導致附加失敗或唯讀錯誤。</li>
+</ol>
+<h2 id="二建立專案與安裝-ef-core-套件">二、建立專案與安裝 EF Core
+套件</h2>
+<p>首先在 Visual Studio 中建立 <strong>ASP.NET Core Web API</strong>
+專案：</p>
 <figure>
-<img src="../../images/2023/ASP-NET-CORE-DATABASE/asp-net-core-web-api.png" alt="asp-net-core-web-api">
+<img src="/images/2023/ASP-NET-CORE-DATABASE/asp-net-core-web-api.png" alt="asp-net-core-web-api">
 <figcaption aria-hidden="true">asp-net-core-web-api</figcaption>
 </figure>
-<h1 id="安裝套件">安裝套件</h1>
-<p><img src="../../images/2023/ASP-NET-CORE-DATABASE/NuGet.png" alt="NuGet"> <img src="../../images/2023/ASP-NET-CORE-DATABASE/EntityFrameworkCore-SqlServer.png" alt="EntityFrameworkCore-SqlServer"></p>
-<p>安裝下列套件 * Microsoft.EntityFrameworkCore *
-Microsoft.EntityFrameworkCore.SqlServer *
-Microsoft.EntityFrameworkCore.Tools *
-Microsoft.EntityFrameworkCore.Design</p>
-<h1 id="連線設定">連線設定</h1>
-<p><img src="../../images/2023/ASP-NET-CORE-DATABASE/NuGetConsole.png" alt="NuGetConsole"> <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">Scaffold-DbContext &quot;Server=伺服器位置;Database=資料庫;Trusted_Connection=True;</span><br><span class="line">TrustServerCertificate=True;User ID=帳號;Password=密碼&quot; Microsoft.EntityFrameworkCore.SqlServer -OutputDir Models -Force</span><br></pre></td></tr></table></figure> <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Scaffold-DbContext &quot;Server=DESKTOP-C7VSQGJ\SQLEXPRESS;Database=ERP;User ID=chwang;Password=Agh120986;Trusted_Connection=True;TrustServerCertificate=true;&quot; Microsoft.EntityFrameworkCore.SqlServer -OutputDir Models -Force -CoNtext ErpContext</span><br></pre></td></tr></table></figure> <img src="../../images/2023/ASP-NET-CORE-DATABASE/Scaffold-DbContext.png" alt="Scaffold-DbContext"></p>
-<p>產生ERPContext.cs會出現一個警告 <img src="../../images/2023/ASP-NET-CORE-DATABASE/ERPContext.png" alt="ERPContext"> #warning To protect potentially sensitive
-information in your connection string, you should move it out of source
-code. You can avoid scaffolding the connection string by using the Name=
-syntax to read it from configuration - see
-https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on
-storing connection strings, see
-http://go.microsoft.com/fwlink/?LinkId=723263.</p>
-<p>清空OnConfiguring <img src="../../images/2023/ASP-NET-CORE-DATABASE/OnConfiguring.png" alt="OnConfiguring"></p>
-<p>program.cs 增加下列之程式碼 <img src="../../images/2023/ASP-NET-CORE-DATABASE/program.png" alt="program"></p>
-<h1 id="localdb-設定">LocalDB 設定</h1>
-<h2 id="sql-server-2022-express-localdb-安裝">SQL Server 2022 Express
-LocalDB 安裝</h2>
-<p><img src="../../images/2023/ASP-NET-CORE-DATABASE/LocalDBDownload.png" alt="LocalDBDownload"> <img src="../../images/2023/ASP-NET-CORE-DATABASE/SqlLocalDB.png" alt="SqlLocalDB"> <img src="../../images/2023/ASP-NET-CORE-DATABASE/appsetting.png" alt="appsetting"></p>
-<h2 id="匯入mdf">匯入mdf</h2>
-<p>開啟完全控制權限 <img src="../../images/2023/ASP-NET-CORE-DATABASE/mdf.png" alt="mdf"> <img src="../../images/2023/ASP-NET-CORE-DATABASE/database-attach1.png" alt="database-attach1"> <img src="../../images/2023/ASP-NET-CORE-DATABASE/database-attach2.png" alt="database-attach2"></p>
-<h2 id="開啟nuget-console">開啟NuGet-Console</h2>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Scaffold-DbContext &quot;Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=D:\Todo.mdf;Integrated Security=True;Connect Timeout=30;TrustServerCertificate=true;&quot; Microsoft.EntityFrameworkCore.SqlServer -OutputDir Models -Force -CoNtext TodoContext</span><br></pre></td></tr></table></figure>
-<h2 id="開啟伺服器管理">開啟伺服器管理</h2>
-<p><img src="../../images/2023/ASP-NET-CORE-DATABASE/server-management.png" alt="server-management"> <img src="../../images/2023/ASP-NET-CORE-DATABASE/server-management2.png" alt="server-management2"> <img src="../../images/2023/ASP-NET-CORE-DATABASE/server-management3.png" alt="server-management3"> <img src="../../images/2023/ASP-NET-CORE-DATABASE/server-management4.png" alt="server-management4"> <img src="../../images/2023/ASP-NET-CORE-DATABASE/sql-server.png" alt="sql-server"></p>
-<h1 id="資料庫物件使用">資料庫物件使用</h1>
-<p><img src="../../images/2023/ASP-NET-CORE-DATABASE/APIController.png" alt="APIController"> <img src="../../images/2023/ASP-NET-CORE-DATABASE/TodoController.png" alt="TodoController"> https://localhost:7165/api/Todo <img src="../../images/2023/ASP-NET-CORE-DATABASE/json.png" alt="json"></p>
-<h1 id="crud">CRUD</h1>
-<h2 id="create">Create</h2>
-<h2 id="read">Read</h2>
-<h2 id="update">Update</h2>
-<h2 id="delete">Delete</h2>
-<h1 id="references">References</h1>
+<p>接著開啟 <strong>NuGet
+套件管理員</strong>，搜尋並安裝下列四個核心套件：</p>
+<ul>
+<li><code>Microsoft.EntityFrameworkCore</code></li>
+<li><code>Microsoft.EntityFrameworkCore.SqlServer</code></li>
+<li><code>Microsoft.EntityFrameworkCore.Tools</code></li>
+<li><code>Microsoft.EntityFrameworkCore.Design</code></li>
+</ul>
+<p><img src="/images/2023/ASP-NET-CORE-DATABASE/NuGet.png" alt="NuGet"> <img src="/images/2023/ASP-NET-CORE-DATABASE/EntityFrameworkCore-SqlServer.png" alt="EntityFrameworkCore-SqlServer"></p>
+<h2 id="三使用-scaffold-dbcontext-建立連線與-model">三、使用
+<code>Scaffold-DbContext</code> 建立連線與 Model</h2>
+<h3 id="執行-scaffold-指令">1. 執行 Scaffold 指令</h3>
+<p>開啟 <strong>套件管理器主控台（Package Manager
+Console）</strong>：</p>
+<figure>
+<img src="/images/2023/ASP-NET-CORE-DATABASE/NuGetConsole.png" alt="NuGetConsole">
+<figcaption aria-hidden="true">NuGetConsole</figcaption>
+</figure>
+<p>輸入 <code>Scaffold-DbContext</code> 指令，將資料庫結構反向產生至
+<code>Models</code> 資料夾。通用格式如下：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Scaffold<span class="literal">-DbContext</span> <span class="string">&quot;Server=伺服器位置;Database=資料庫;Trusted_Connection=True;TrustServerCertificate=True;User ID=帳號;Password=密碼&quot;</span> Microsoft.EntityFrameworkCore.SqlServer <span class="literal">-OutputDir</span> Models <span class="literal">-Force</span></span><br></pre></td></tr></table></figure>
+<p>實際指定 <code>DbContext</code> 名稱的範例：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Scaffold<span class="literal">-DbContext</span> <span class="string">&quot;Server=DESKTOP-C7VSQGJ\SQLEXPRESS;Database=ERP;User ID=chwang;Password=Agh120986;Trusted_Connection=True;TrustServerCertificate=true;&quot;</span> Microsoft.EntityFrameworkCore.SqlServer <span class="literal">-OutputDir</span> Models <span class="literal">-Force</span> <span class="literal">-CoNtext</span> ErpContext</span><br></pre></td></tr></table></figure>
+<figure>
+<img src="/images/2023/ASP-NET-CORE-DATABASE/Scaffold-DbContext.png" alt="Scaffold-DbContext">
+<figcaption aria-hidden="true">Scaffold-DbContext</figcaption>
+</figure>
+<h3 id="移除硬編碼連線字串並改由-program.cs-注入">2.
+移除硬編碼連線字串並改由 <code>Program.cs</code> 注入</h3>
+<p>產生 <code>ERPContext.cs</code> 後，系統會在
+<code>OnConfiguring</code>
+區塊顯示以下安全性警告，提醒不要將連線字串直接寫死在程式碼中：</p>
+<blockquote>
+<p><code>#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see http://go.microsoft.com/fwlink/?LinkId=723263.</code></p>
+</blockquote>
+<figure>
+<img src="/images/2023/ASP-NET-CORE-DATABASE/ERPContext.png" alt="ERPContext">
+<figcaption aria-hidden="true">ERPContext</figcaption>
+</figure>
+<p>將 <code>OnConfiguring</code> 方法內的連線字串清空：</p>
+<figure>
+<img src="/images/2023/ASP-NET-CORE-DATABASE/OnConfiguring.png" alt="OnConfiguring">
+<figcaption aria-hidden="true">OnConfiguring</figcaption>
+</figure>
+<p>接著在 <code>Program.cs</code> 中註冊 <code>DbContext</code>
+並改由設定檔（<code>appsettings.json</code>）讀取連線字串：</p>
+<figure>
+<img src="/images/2023/ASP-NET-CORE-DATABASE/program.png" alt="program">
+<figcaption aria-hidden="true">program</figcaption>
+</figure>
+<h2 id="四sql-server-express-localdb-設定流程">四、SQL Server Express
+LocalDB 設定流程</h2>
+<p>若要在單機快速測試或使用現成的 <code>.mdf</code> 資料庫檔案，可搭配
+SQL Server 2022 Express LocalDB 進行開發。</p>
+<h3 id="安裝-sql-server-2022-express-localdb-與設定連線字串">1. 安裝 SQL
+Server 2022 Express LocalDB 與設定連線字串</h3>
+<p>下載並安裝 SQL Server Express LocalDB，完成後於
+<code>appsettings.json</code> 設定對應的 LocalDB 連線字串：</p>
+<p><img src="/images/2023/ASP-NET-CORE-DATABASE/LocalDBDownload.png" alt="LocalDBDownload"> <img src="/images/2023/ASP-NET-CORE-DATABASE/SqlLocalDB.png" alt="SqlLocalDB"> <img src="/images/2023/ASP-NET-CORE-DATABASE/appsetting.png" alt="appsetting"></p>
+<h3 id="匯入-.mdf-資料庫檔案">2. 匯入 <code>.mdf</code> 資料庫檔案</h3>
+<p>在附加 <code>.mdf</code>
+檔案前，請先於檔案內容中開啟<strong>完全控制</strong>權限，避免 SQL
+Server 無法讀寫：</p>
+<p><img src="/images/2023/ASP-NET-CORE-DATABASE/mdf.png" alt="mdf">
+<img src="/images/2023/ASP-NET-CORE-DATABASE/database-attach1.png" alt="database-attach1"> <img src="/images/2023/ASP-NET-CORE-DATABASE/database-attach2.png" alt="database-attach2"></p>
+<h3 id="透過-nuget-console-產生-localdb-model">3. 透過 NuGet Console
+產生 LocalDB Model</h3>
+<p>在套件管理器主控台執行指令，指向本機的 <code>.mdf</code> 檔案：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Scaffold<span class="literal">-DbContext</span> <span class="string">&quot;Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=D:\Todo.mdf;Integrated Security=True;Connect Timeout=30;TrustServerCertificate=true;&quot;</span> Microsoft.EntityFrameworkCore.SqlServer <span class="literal">-OutputDir</span> Models <span class="literal">-Force</span> <span class="literal">-CoNtext</span> TodoContext</span><br></pre></td></tr></table></figure>
+<h3 id="開啟伺服器管理與檢視資料表">4. 開啟伺服器管理與檢視資料表</h3>
+<p>透過 Visual Studio 的伺服器總管 / SQL Server 物件總管確認 LocalDB
+連線狀態與資料表內容：</p>
+<p><img src="/images/2023/ASP-NET-CORE-DATABASE/server-management.png" alt="server-management"> <img src="/images/2023/ASP-NET-CORE-DATABASE/server-management2.png" alt="server-management2"> <img src="/images/2023/ASP-NET-CORE-DATABASE/server-management3.png" alt="server-management3"> <img src="/images/2023/ASP-NET-CORE-DATABASE/server-management4.png" alt="server-management4"> <img src="/images/2023/ASP-NET-CORE-DATABASE/sql-server.png" alt="sql-server"></p>
+<h2 id="五建立-api-controller-驗證資料庫查詢">五、建立 API Controller
+驗證資料庫查詢</h2>
+<p>新增 API Controller 並透過依賴注入取得 <code>TodoContext</code>
+來操作資料庫物件：</p>
+<p><img src="/images/2023/ASP-NET-CORE-DATABASE/APIController.png" alt="APIController"> <img src="/images/2023/ASP-NET-CORE-DATABASE/TodoController.png" alt="TodoController"></p>
+<p>啟動專案後，開啟 <code>https://localhost:7165/api/Todo</code>
+即可看到 API 成功回傳 JSON 格式資料：</p>
+<figure>
+<img src="/images/2023/ASP-NET-CORE-DATABASE/json.png" alt="json">
+<figcaption aria-hidden="true">json</figcaption>
+</figure>
+<p>後續實作完整的資料維護功能時，可依 RESTful API 規範對應以下 CRUD
+操作：</p>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">操作類型</th>
+<th style="text-align: left;">HTTP Method</th>
+<th style="text-align: left;">說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Create</strong></td>
+<td style="text-align: left;"><code>POST</code></td>
+<td style="text-align: left;">新增資料紀錄並呼叫
+<code>SaveChangesAsync()</code> 寫入資料庫</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Read</strong></td>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;">透過 LINQ 查詢單筆或多筆資料並回傳
+JSON</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Update</strong></td>
+<td style="text-align: left;"><code>PUT</code> / <code>PATCH</code></td>
+<td style="text-align: left;">更新既有實體欄位狀態並儲存變更</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Delete</strong></td>
+<td style="text-align: left;"><code>DELETE</code></td>
+<td style="text-align: left;">依主鍵查詢後標記移除並同步刪除資料庫紀錄</td>
+</tr>
+</tbody>
+</table>
+<h2 id="六references">六、References</h2>
 <ol type="1">
-<li><p>ASP.NET Core Web API 入門教學 - 文章目錄
-https://blog.talllkai.com/ASPNETCore/Catalog</p></li>
-<li><p>[解決方式] 此憑證鏈結是由不受信任的授權單位發出的
-https://www.ruyut.com/2023/02/sqlexception-ssl-provider.html</p></li>
-<li><p>ASP.NET Core 6 - how to deal with the missing Startup.cs file
-https://mobiletonster.com/blog/code/aspnet-core-6-how-to-deal-with-the-missing-startupcs-file</p></li>
-<li><p>如何下載與升級 SQL Server Express LocalDB 到最新版
-https://blog.miniasp.com/post/2020/02/16/install-and-upgrade-sql-server-express-localdb</p></li>
+<li><a target="_blank" rel="noopener" href="https://blog.talllkai.com/ASPNETCore/Catalog">ASP.NET Core
+Web API 入門教學 - 文章目錄</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.ruyut.com/2023/02/sqlexception-ssl-provider.html">[解決方式]
+此憑證鏈結是由不受信任的授權單位發出的</a></li>
+<li><a target="_blank" rel="noopener" href="https://mobiletonster.com/blog/code/aspnet-core-6-how-to-deal-with-the-missing-startupcs-file">ASP.NET
+Core 6 - how to deal with the missing Startup.cs file</a></li>
+<li><a target="_blank" rel="noopener" href="https://blog.miniasp.com/post/2020/02/16/install-and-upgrade-sql-server-express-localdb">如何下載與升級
+SQL Server Express LocalDB 到最新版</a></li>
 </ol>
 
     </div>
@@ -378,18 +508,25 @@ https://blog.miniasp.com/post/2020/02/16/install-and-upgrade-sql-server-express-
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/ASP-NET-Core/" rel="tag"># ASP.NET Core</a>
+              <a href="/tags/Entity-Framework-Core/" rel="tag"># Entity Framework Core</a>
+              <a href="/tags/SQL-Server/" rel="tag"># SQL Server</a>
+              <a href="/tags/LocalDB/" rel="tag"># LocalDB</a>
+              <a href="/tags/Database-First/" rel="tag"># Database First</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2023/04/11/2023/April/SQL-Server-%E6%96%B0%E5%A2%9E%E4%BD%BF%E7%94%A8%E8%80%85%E7%99%BB%E5%85%A5/" rel="prev" title="SQL Server 新增使用者登入">
-                  <i class="fa fa-angle-left"></i> SQL Server 新增使用者登入
+                <a href="/2023/04/11/2023/April/SQL-Server-%E6%96%B0%E5%A2%9E%E4%BD%BF%E7%94%A8%E8%80%85%E7%99%BB%E5%85%A5/" rel="prev" title="SQL Server 新增使用者登入與解決錯誤 18456 教學">
+                  <i class="fa fa-angle-left"></i> SQL Server 新增使用者登入與解決錯誤 18456 教學
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2023/04/16/2023/April/ChatGPT%E7%9A%84%E7%99%BC%E5%B1%95%E8%88%87%E6%87%89%E7%94%A8/" rel="next" title="ChatGPT的發展與應用">
-                  ChatGPT的發展與應用 <i class="fa fa-angle-right"></i>
+                <a href="/2023/04/16/2023/April/ChatGPT%E7%9A%84%E7%99%BC%E5%B1%95%E8%88%87%E6%87%89%E7%94%A8/" rel="next" title="ChatGPT 的發展歷程與實務應用分析">
+                  ChatGPT 的發展歷程與實務應用分析 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -421,13 +558,13 @@ https://blog.miniasp.com/post/2020/02/16/install-and-upgrade-sql-server-express-
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

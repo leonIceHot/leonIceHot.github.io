@@ -268,7 +268,7 @@ mjx-container[display="true"] + br {
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -279,7 +279,7 @@ mjx-container[display="true"] + br {
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -322,6 +322,134 @@ mjx-container[display="true"] + br {
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://leonicehot.github.io/2025/08/08/2025/August/Image-Pixel-to-Physical-Size-Conversion/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="利醬">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="利醬の休憩房">
+      <meta itemprop="description" content="本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，動手玩科學、品味技術細節，持續探索前沿知識。">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content=" | 利醬の休憩房">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/2025/08/08/2025/August/Image-Pixel-to-Physical-Size-Conversion/" class="post-title-link" itemprop="url">影像像素與實際物理尺寸換算（Pixel-to-Physical Size Conversion）</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">發表於</span>
+
+      <time title="創建時間：2025-08-08 21:16:32" itemprop="dateCreated datePublished" datetime="2025-08-08T21:16:32+08:00">2025-08-08</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新於</span>
+      <time title="修改時間：2026-12-14 12:24:28" itemprop="dateModified" datetime="2026-12-14T12:24:28+08:00">2026-12-14</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分類於</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/" itemprop="url" rel="index"><span itemprop="name">Computer Science</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/Artificial-Intelligence/" itemprop="url" rel="index"><span itemprop="name">Artificial Intelligence</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/Artificial-Intelligence/Computer-Vision/" itemprop="url" rel="index"><span itemprop="name">Computer Vision</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/Artificial-Intelligence/Computer-Vision/Machine-Vision/" itemprop="url" rel="index"><span itemprop="name">Machine Vision</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="文章字數">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">文章字數：</span>
+      <span>1.8k</span>
+    </span>
+    <span class="post-meta-item" title="所需閱讀時間">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
+      <span>3 分鐘</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>在做機器視覺零件量測、AOI
+瑕疵檢測或顯微鏡細胞觀察時，程式量出「目標長度為 100
+pixels」往往無法直接使用——工程與實驗需要的是真實世界的
+<code>µm</code>、<code>mm</code> 或
+<code>cm</code>。因為像素（pixel）只是影像上的取樣點，本身沒有物理單位，必須透過已知尺寸的校正物進行
+<strong>Pixel-to-Physical Size
+Conversion（像素與實際物理尺寸換算）</strong>。</p>
+<p>本文將以一張實際拍攝的方格紙影像（<code>4000 px × 2700 px</code>）為例，完整示範從
+<code>pixels/cm</code> 換算到 <code>µm/pixel</code>
+的計算流程與校正注意事項。</p>
+          <!--noindex-->
+            <div class="post-button">
+              <a class="btn" href="/2025/08/08/2025/August/Image-Pixel-to-Physical-Size-Conversion/#more" rel="contents">
+                閱讀全文 &raquo;
+              </a>
+            </div>
+          <!--/noindex-->
+        
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
     <link itemprop="mainEntityOfPage" href="https://leonicehot.github.io/2025/08/03/2025/August/Block-Matrix/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
@@ -340,7 +468,7 @@ mjx-container[display="true"] + br {
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2025/08/03/2025/August/Block-Matrix/" class="post-title-link" itemprop="url">Partitioned Matrices</a>
+          <a href="/2025/08/03/2025/August/Block-Matrix/" class="post-title-link" itemprop="url">分塊矩陣（Partitioned / Block Matrices）運算規則與完整計算範例</a>
         </h2>
 
         <div class="post-meta-container">
@@ -358,7 +486,7 @@ mjx-container[display="true"] + br {
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-08 13:50:40" itemprop="dateModified" datetime="2026-12-08T13:50:40+08:00">2026-12-08</time>
+      <time title="修改時間：2026-12-14 12:24:28" itemprop="dateModified" datetime="2026-12-14T12:24:28+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -381,7 +509,7 @@ mjx-container[display="true"] + br {
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>4.7k</span>
+      <span>4.8k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
@@ -399,13 +527,10 @@ mjx-container[display="true"] + br {
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>Partitioned Matrices（分割矩陣，也稱作 Block
-Matrices，中文常譯為「分塊矩陣」或「區塊矩陣」）是指：</p>
-<p>將一個大矩陣劃分成若干個子矩陣（blocks），並以子矩陣為基本單位來進行運算與分析的矩陣表示法。</p>
-<p>這在線性代數、數值分析、控制理論、資料分布式運算等領域中非常常見，尤其有助於處理大型矩陣或具有特定結構的矩陣。</p>
-<p>舉例：</p>
-<p><span class="math display"><mjx-container class="MathJax" jax="SVG" display="true"><svg style="vertical-align: -3.733ex;" xmlns="http://www.w3.org/2000/svg" width="16.963ex" height="8.597ex" role="img" focusable="false" viewbox="0 -2150 7497.8 3800"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D434" d="M208 74Q208 50 254 46Q272 46 272 35Q272 34 270 22Q267 8 264 4T251 0Q249 0 239 0T205 1T141 2Q70 2 50 0H42Q35 7 35 11Q37 38 48 46H62Q132 49 164 96Q170 102 345 401T523 704Q530 716 547 716H555H572Q578 707 578 706L606 383Q634 60 636 57Q641 46 701 46Q726 46 726 36Q726 34 723 22Q720 7 718 4T704 0Q701 0 690 0T651 1T578 2Q484 2 455 0H443Q437 6 437 9T439 27Q443 40 445 43L449 46H469Q523 49 533 63L521 213H283L249 155Q208 86 208 74ZM516 260Q516 271 504 416T490 562L463 519Q447 492 400 412L310 260L413 259Q516 259 516 260Z"/></g><g data-mml-node="mo" transform="translate(1027.8,0)"><path data-c="3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"/></g><g data-mml-node="mrow" transform="translate(2083.6,0)"><g data-mml-node="mo"><path data-c="23A1" d="M319 -645V1154H666V1070H403V-645H319Z" transform="translate(0,996)"/><path data-c="23A3" d="M319 -644V1155H403V-560H666V-644H319Z" transform="translate(0,-1006)"/><svg width="667" height="402" y="49" x="0" viewbox="0 100.5 667 402"><path data-c="23A2" d="M319 0V602H403V0H319Z" transform="scale(1,1.002)"/></svg></g><g data-mml-node="mtable" transform="translate(667,0)"><g data-mml-node="mtr" transform="translate(0,1400)"><g data-mml-node="mtd"><g data-mml-node="msub"><g data-mml-node="mi"><path data-c="1D434" d="M208 74Q208 50 254 46Q272 46 272 35Q272 34 270 22Q267 8 264 4T251 0Q249 0 239 0T205 1T141 2Q70 2 50 0H42Q35 7 35 11Q37 38 48 46H62Q132 49 164 96Q170 102 345 401T523 704Q530 716 547 716H555H572Q578 707 578 706L606 383Q634 60 636 57Q641 46 701 46Q726 46 726 36Q726 34 723 22Q720 7 718 4T704 0Q701 0 690 0T651 1T578 2Q484 2 455 0H443Q437 6 437 9T439 27Q443 40 445 43L449 46H469Q523 49 533 63L521 213H283L249 155Q208 86 208 74ZM516 260Q516 271 504 416T490 562L463 519Q447 492 400 412L310 260L413 259Q516 259 516 260Z"/></g><g data-mml-node="TeXAtom" transform="translate(783,-150) scale(0.707)" data-mjx-texclass="ORD"><g data-mml-node="mn"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"/><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z" transform="translate(500,0)"/></g></g></g></g><g data-mml-node="mtd" transform="translate(2540.1,0)"><g data-mml-node="msub"><g data-mml-node="mi"><path data-c="1D434" d="M208 74Q208 50 254 46Q272 46 272 35Q272 34 270 22Q267 8 264 4T251 0Q249 0 239 0T205 1T141 2Q70 2 50 0H42Q35 7 35 11Q37 38 48 46H62Q132 49 164 96Q170 102 345 401T523 704Q530 716 547 716H555H572Q578 707 578 706L606 383Q634 60 636 57Q641 46 701 46Q726 46 726 36Q726 34 723 22Q720 7 718 4T704 0Q701 0 690 0T651 1T578 2Q484 2 455 0H443Q437 6 437 9T439 27Q443 40 445 43L449 46H469Q523 49 533 63L521 213H283L249 155Q208 86 208 74ZM516 260Q516 271 504 416T490 562L463 519Q447 492 400 412L310 260L413 259Q516 259 516 260Z"/></g><g data-mml-node="TeXAtom" transform="translate(783,-150) scale(0.707)" data-mjx-texclass="ORD"><g data-mml-node="mn"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"/><path data-c="32" d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z" transform="translate(500,0)"/></g></g></g></g></g><g data-mml-node="mtr"><g data-mml-node="mtd" transform="translate(770.1,0)"/></g><g data-mml-node="mtr" transform="translate(0,-1400)"><g data-mml-node="mtd"><g data-mml-node="msub"><g data-mml-node="mi"><path data-c="1D434" d="M208 74Q208 50 254 46Q272 46 272 35Q272 34 270 22Q267 8 264 4T251 0Q249 0 239 0T205 1T141 2Q70 2 50 0H42Q35 7 35 11Q37 38 48 46H62Q132 49 164 96Q170 102 345 401T523 704Q530 716 547 716H555H572Q578 707 578 706L606 383Q634 60 636 57Q641 46 701 46Q726 46 726 36Q726 34 723 22Q720 7 718 4T704 0Q701 0 690 0T651 1T578 2Q484 2 455 0H443Q437 6 437 9T439 27Q443 40 445 43L449 46H469Q523 49 533 63L521 213H283L249 155Q208 86 208 74ZM516 260Q516 271 504 416T490 562L463 519Q447 492 400 412L310 260L413 259Q516 259 516 260Z"/></g><g data-mml-node="TeXAtom" transform="translate(783,-150) scale(0.707)" data-mjx-texclass="ORD"><g data-mml-node="mn"><path data-c="32" d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z"/><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z" transform="translate(500,0)"/></g></g></g></g><g data-mml-node="mtd" transform="translate(2540.1,0)"><g data-mml-node="msub"><g data-mml-node="mi"><path data-c="1D434" d="M208 74Q208 50 254 46Q272 46 272 35Q272 34 270 22Q267 8 264 4T251 0Q249 0 239 0T205 1T141 2Q70 2 50 0H42Q35 7 35 11Q37 38 48 46H62Q132 49 164 96Q170 102 345 401T523 704Q530 716 547 716H555H572Q578 707 578 706L606 383Q634 60 636 57Q641 46 701 46Q726 46 726 36Q726 34 723 22Q720 7 718 4T704 0Q701 0 690 0T651 1T578 2Q484 2 455 0H443Q437 6 437 9T439 27Q443 40 445 43L449 46H469Q523 49 533 63L521 213H283L249 155Q208 86 208 74ZM516 260Q516 271 504 416T490 562L463 519Q447 492 400 412L310 260L413 259Q516 259 516 260Z"/></g><g data-mml-node="TeXAtom" transform="translate(783,-150) scale(0.707)" data-mjx-texclass="ORD"><g data-mml-node="mn"><path data-c="32" d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z"/><path data-c="32" d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z" transform="translate(500,0)"/></g></g></g></g></g></g><g data-mml-node="mo" transform="translate(4747.2,0)"><path data-c="23A4" d="M0 1070V1154H347V-645H263V1070H0Z" transform="translate(0,996)"/><path data-c="23A6" d="M263 -560V1155H347V-644H0V-560H263Z" transform="translate(0,-1006)"/><svg width="667" height="402" y="49" x="0" viewbox="0 100.5 667 402"><path data-c="23A5" d="M263 0V602H347V0H263Z" transform="scale(1,1.002)"/></svg></g></g></g></g></svg></mjx-container></span></p>
-<p>其中 <mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.666ex;" xmlns="http://www.w3.org/2000/svg" width="3.096ex" height="2.286ex" role="img" focusable="false" viewbox="0 -716 1368.3 1010.2"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msub"><g data-mml-node="mi"><path data-c="1D434" d="M208 74Q208 50 254 46Q272 46 272 35Q272 34 270 22Q267 8 264 4T251 0Q249 0 239 0T205 1T141 2Q70 2 50 0H42Q35 7 35 11Q37 38 48 46H62Q132 49 164 96Q170 102 345 401T523 704Q530 716 547 716H555H572Q578 707 578 706L606 383Q634 60 636 57Q641 46 701 46Q726 46 726 36Q726 34 723 22Q720 7 718 4T704 0Q701 0 690 0T651 1T578 2Q484 2 455 0H443Q437 6 437 9T439 27Q443 40 445 43L449 46H469Q523 49 533 63L521 213H283L249 155Q208 86 208 74ZM516 260Q516 271 504 416T490 562L463 519Q447 492 400 412L310 260L413 259Q516 259 516 260Z"/></g><g data-mml-node="TeXAtom" transform="translate(783,-150) scale(0.707)" data-mjx-texclass="ORD"><g data-mml-node="mi"><path data-c="1D456" d="M184 600Q184 624 203 642T247 661Q265 661 277 649T290 619Q290 596 270 577T226 557Q211 557 198 567T184 600ZM21 287Q21 295 30 318T54 369T98 420T158 442Q197 442 223 419T250 357Q250 340 236 301T196 196T154 83Q149 61 149 51Q149 26 166 26Q175 26 185 29T208 43T235 78T260 137Q263 149 265 151T282 153Q302 153 302 143Q302 135 293 112T268 61T223 11T161 -11Q129 -11 102 10T74 74Q74 91 79 106T122 220Q160 321 166 341T173 380Q173 404 156 404H154Q124 404 99 371T61 287Q60 286 59 284T58 281T56 279T53 278T49 278T41 278H27Q21 284 21 287Z"/></g><g data-mml-node="mi" transform="translate(345,0)"><path data-c="1D457" d="M297 596Q297 627 318 644T361 661Q378 661 389 651T403 623Q403 595 384 576T340 557Q322 557 310 567T297 596ZM288 376Q288 405 262 405Q240 405 220 393T185 362T161 325T144 293L137 279Q135 278 121 278H107Q101 284 101 286T105 299Q126 348 164 391T252 441Q253 441 260 441T272 442Q296 441 316 432Q341 418 354 401T367 348V332L318 133Q267 -67 264 -75Q246 -125 194 -164T75 -204Q25 -204 7 -183T-12 -137Q-12 -110 7 -91T53 -71Q70 -71 82 -81T95 -112Q95 -148 63 -167Q69 -168 77 -168Q111 -168 139 -140T182 -74L193 -32Q204 11 219 72T251 197T278 308T289 365Q289 372 288 376Z"/></g></g></g></g></g></svg></mjx-container> 是子矩陣。</p>
+          <p>在線性代數、數值分析、控制理論與分散式運算中，當面對維度極大或具有特定結構（例如大量零區塊）的矩陣時，直接對整個矩陣進行乘法、求逆或計算行列式，往往既耗時又容易超出記憶體上限。</p>
+<p><strong>Partitioned Matrices（分割矩陣，亦稱 Block
+Matrices／分塊矩陣）</strong>
+的核心想法，就是將一個大矩陣切割成若干子矩陣（Blocks），改以子矩陣為基本單位進行運算與分析。本文整理分塊矩陣的常見運算規則，並透過實際數值範例完整走過一次分塊矩陣乘法。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2025/08/03/2025/August/Block-Matrix/#more" rel="contents">
@@ -457,7 +582,7 @@ Matrices，中文常譯為「分塊矩陣」或「區塊矩陣」）是指：</p
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2025/08/03/2025/August/Coarse-to-Fine/" class="post-title-link" itemprop="url">Coarse to Fine</a>
+          <a href="/2025/08/03/2025/August/Coarse-to-Fine/" class="post-title-link" itemprop="url">Coarse-to-Fine（由粗到細）：兼顧速度與精度的多尺度計算策略</a>
         </h2>
 
         <div class="post-meta-container">
@@ -475,7 +600,7 @@ Matrices，中文常譯為「分塊矩陣」或「區塊矩陣」）是指：</p
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2025-08-08 22:09:31" itemprop="dateModified" datetime="2025-08-08T22:09:31+08:00">2025-08-08</time>
+      <time title="修改時間：2026-12-14 12:24:28" itemprop="dateModified" datetime="2026-12-14T12:24:28+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -498,14 +623,14 @@ Matrices，中文常譯為「分塊矩陣」或「區塊矩陣」）是指：</p
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>739</span>
+      <span>1.3k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>1 分鐘</span>
+      <span>2 分鐘</span>
     </span>
 </div>
 
@@ -516,8 +641,10 @@ Matrices，中文常譯為「分塊矩陣」或「區塊矩陣」）是指：</p
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>「Coarse to
-Fine」（由粗到細）是一種常見的計算與處理策略，廣泛用於電腦視覺、影像處理與機器學習領域。其核心概念是從較為粗略或低解析度的資訊快速獲得初步結果，接著逐步提高解析度、增加細節或精度，以達成更準確的結果。</p>
+          <p>在處理高解析度影像（如 4K 攝影、3D
+醫學影像）或大範圍目標搜尋任務時，工程師常面臨兩難：直接用最高解析度做全圖運算，計算量與記憶體消耗往往難以承受；但若為了速度而直接降低解析度，細小物件與邊界資訊又會嚴重失真。</p>
+<p><strong>Coarse-to-Fine（由粗到細）</strong>
+正是電腦視覺、影像處理與機器學習中用來平衡「速度」與「精度」的核心策略——先用低解析度快速鎖定大致範圍，再逐步提高解析度精細修正。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2025/08/03/2025/August/Coarse-to-Fine/#more" rel="contents">
@@ -569,7 +696,7 @@ Fine」（由粗到細）是一種常見的計算與處理策略，廣泛用於�
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2025/05/24/2025/May/Mixture-of-Experts/" class="post-title-link" itemprop="url">Mixture-of-Experts</a>
+          <a href="/2025/05/24/2025/May/Mixture-of-Experts/" class="post-title-link" itemprop="url">Mixture-of-Experts (MoE) 混合專家架構原理、路由機制與挑戰</a>
         </h2>
 
         <div class="post-meta-container">
@@ -587,7 +714,7 @@ Fine」（由粗到細）是一種常見的計算與處理策略，廣泛用於�
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2025-05-27 18:44:02" itemprop="dateModified" datetime="2025-05-27T18:44:02+08:00">2025-05-27</time>
+      <time title="修改時間：2026-12-14 12:26:17" itemprop="dateModified" datetime="2026-12-14T12:26:17+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -610,14 +737,14 @@ Fine」（由粗到細）是一種常見的計算與處理策略，廣泛用於�
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>2.4k</span>
+      <span>2.8k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>4 分鐘</span>
+      <span>5 分鐘</span>
     </span>
 </div>
 
@@ -628,10 +755,11 @@ Fine」（由粗到細）是一種常見的計算與處理策略，廣泛用於�
     
     
     <div class="post-body" itemprop="articleBody">
-          <h2 id="概述">概述</h2>
-<p><strong>Mixture-of-Experts (MoE)</strong>
-是一種將神經網路模型「模組化與條件激活」的架構。
-其核心思想是：將模型拆成多個子網路（稱為「專家」），每次推論或訓練時，僅激活其中部分專家，以此實現模型能力擴展與計算效率提升。</p>
+          <p>隨著大型語言模型與多模態模型不斷擴大規模，傳統的「稠密（Dense）」神經網路在每次前向傳播時，都必須讓每一個
+Token 經過全部參數——這意味著模型越大、推論與訓練成本就越驚人。</p>
+<p><strong>Mixture-of-Experts（MoE，混合專家架構）</strong>
+透過「模組化」與「條件稀疏激活（Conditional
+Computation）」打破這個限制：將模型拆成多個子網路（稱為專家），每次處理輸入時只動態挑選其中少數幾位專家參與運算，從而在維持低推論成本的同時大幅擴展模型容量。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2025/05/24/2025/May/Mixture-of-Experts/#more" rel="contents">
@@ -683,7 +811,7 @@ Fine」（由粗到細）是一種常見的計算與處理策略，廣泛用於�
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2025/05/24/2025/May/Discriminative-AI-vs-Generative-AI/" class="post-title-link" itemprop="url">Discriminative AI vs. Generative AI</a>
+          <a href="/2025/05/24/2025/May/Discriminative-AI-vs-Generative-AI/" class="post-title-link" itemprop="url">判別式 AI vs. 生成式 AI（Discriminative AI vs. Generative AI）</a>
         </h2>
 
         <div class="post-meta-container">
@@ -693,9 +821,15 @@ Fine」（由粗到細）是一種常見的計算與處理策略，廣泛用於�
         <i class="far fa-calendar"></i>
       </span>
       <span class="post-meta-item-text">發表於</span>
-      
 
-      <time title="創建時間：2025-05-24 11:18:20 / 修改時間：11:26:38" itemprop="dateCreated datePublished" datetime="2025-05-24T11:18:20+08:00">2025-05-24</time>
+      <time title="創建時間：2025-05-24 11:18:20" itemprop="dateCreated datePublished" datetime="2025-05-24T11:18:20+08:00">2025-05-24</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新於</span>
+      <time title="修改時間：2026-12-14 12:26:17" itemprop="dateModified" datetime="2026-12-14T12:26:17+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -718,14 +852,14 @@ Fine」（由粗到細）是一種常見的計算與處理策略，廣泛用於�
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>1.7k</span>
+      <span>2.4k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>3 分鐘</span>
+      <span>4 分鐘</span>
     </span>
 </div>
 
@@ -736,13 +870,11 @@ Fine」（由粗到細）是一種常見的計算與處理策略，廣泛用於�
     
     
     <div class="post-body" itemprop="articleBody">
-          <h2 id="discriminative-ai判別式-ai">🔹 Discriminative AI（判別式
-AI）</h2>
-<p>用來「判斷輸入屬於哪一類」的模型。<br>
-它關注的是輸入與標籤之間的關係，例如看到一張圖片就判斷是「狗」還是「貓」。</p>
-<h2 id="generative-ai生成式-ai">🔹 Generative AI（生成式 AI）</h2>
-<p>用來「產生新資料」的模型。<br>
-它學習資料的生成方式，例如根據文字生成圖片、創作文章、模擬語音等。</p>
+          <p>在規劃 AI
+專案時，工程師常會面臨一個基本卻關鍵的選型問題：任務明明只需要「判斷這張影像是貓還是狗」或「辨識產品有沒有瑕疵」，到底該用輕量的分類模型，還是直接套用當紅的生成式模型？</p>
+<p>這背後對應的正是機器學習最經典的兩大典範——<strong>Discriminative
+AI（判別式 AI）</strong> 與 <strong>Generative AI（生成式
+AI）</strong>。本文將從機率建模目標、核心特點、代表模型與適用場景切入，帶你快速釐清兩者的本質差異。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2025/05/24/2025/May/Discriminative-AI-vs-Generative-AI/#more" rel="contents">
@@ -794,7 +926,7 @@ AI）</h2>
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2025/02/15/2025/February/Visual%20Grounding/" class="post-title-link" itemprop="url">Visual Grounding</a>
+          <a href="/2025/02/15/2025/February/Visual%20Grounding/" class="post-title-link" itemprop="url">視覺定位（Visual Grounding）完整指南：REC 與 Phrase Grounding 差異、技術演進與資料集</a>
         </h2>
 
         <div class="post-meta-container">
@@ -812,7 +944,7 @@ AI）</h2>
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2025-08-09 21:03:51" itemprop="dateModified" datetime="2025-08-09T21:03:51+08:00">2025-08-09</time>
+      <time title="修改時間：2026-12-14 12:26:17" itemprop="dateModified" datetime="2026-12-14T12:26:17+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -835,14 +967,14 @@ AI）</h2>
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>4.6k</span>
+      <span>2.3k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>8 分鐘</span>
+      <span>4 分鐘</span>
     </span>
 </div>
 
@@ -853,10 +985,13 @@ AI）</h2>
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>視覺定位（Visual Grounding），有時也稱作「短語定位（Phrase
-Grounding）」或「參照定位（Referential
-Grounding）」。此任務結合電腦視覺與自然語言處理，目標是：<strong>給定一張影像與一段文字描述（例如短語、句子或更複雜的敘述）時，自動在影像中找出對應文字描述所指涉的區域，並以邊界框（Bounding
-Box）或遮罩（Mask）等方式進行標註</strong>。以下為視覺定位的主要介紹與相關重點。</p>
+          <p>當我們對機器人下達指令「請幫我拿桌上最右邊那本紅色的書」，或在影像檢索中輸入「穿藍色牛仔褲的模特兒」時，傳統物件偵測模型（如
+YOLO）只能把畫面中所有的「書」或「人」全部框出來，卻無法根據語意修飾鎖定「唯一目標」。</p>
+<p><strong>視覺定位（Visual Grounding）</strong>
+正是結合電腦視覺與自然語言處理的關鍵任務：給定一張影像與一段文字描述，自動在影像中定位出對應的區域，並以邊界框（Bounding
+Box）或分割遮罩（Mask）標註出來。本文將一次釐清 Visual Grounding
+與其兩大子任務 <strong>REC</strong>、<strong>Phrase Grounding</strong>
+的差異，並整理核心技術演進、常用資料集與應用趨勢。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2025/02/15/2025/February/Visual%20Grounding/#more" rel="contents">
@@ -908,7 +1043,7 @@ Box）或遮罩（Mask）等方式進行標註</strong>。以下為視覺定位�
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2025/01/26/2025/January/Enterprise-Pattern/" class="post-title-link" itemprop="url">Enterprise Pattern</a>
+          <a href="/2025/01/26/2025/January/Enterprise-Pattern/" class="post-title-link" itemprop="url">企業應用設計模式總覽（Enterprise Patterns）：從分層架構到分散式容錯</a>
         </h2>
 
         <div class="post-meta-container">
@@ -918,9 +1053,15 @@ Box）或遮罩（Mask）等方式進行標註</strong>。以下為視覺定位�
         <i class="far fa-calendar"></i>
       </span>
       <span class="post-meta-item-text">發表於</span>
-      
 
-      <time title="創建時間：2025-01-26 18:59:40 / 修改時間：20:06:51" itemprop="dateCreated datePublished" datetime="2025-01-26T18:59:40+08:00">2025-01-26</time>
+      <time title="創建時間：2025-01-26 18:59:40" itemprop="dateCreated datePublished" datetime="2025-01-26T18:59:40+08:00">2025-01-26</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新於</span>
+      <time title="修改時間：2026-12-14 12:28:41" itemprop="dateModified" datetime="2026-12-14T12:28:41+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -943,14 +1084,14 @@ Box）或遮罩（Mask）等方式進行標註</strong>。以下為視覺定位�
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>1.4k</span>
+      <span>2.4k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>3 分鐘</span>
+      <span>4 分鐘</span>
     </span>
 </div>
 
@@ -961,8 +1102,9 @@ Box）或遮罩（Mask）等方式進行標註</strong>。以下為視覺定位�
     
     
     <div class="post-body" itemprop="articleBody">
-          <p><strong>企業模式</strong>
-是在設計與開發企業級軟體系統時，針對常見問題提供的可重複使用的解決方案。這些模式確保軟體具備可擴展性、可維護性及高效性，能有效應對大型企業中的複雜需求。</p>
+          <p>專案初期功能單純，把介面、商業邏輯和資料庫查詢寫在一起往往開發最快；但當系統成長為多人協作、跨部門串接的企業級應用後，程式碼很快就會變得牽一髮動全身。</p>
+<p><strong>企業模式（Enterprise Patterns）</strong>
+是針對大型企業軟體常見難題所歸納出的可重用設計解方。本文從<strong>表現層、商業邏輯層、資料存取層、系統整合與分散式系統</strong>五個層次，整理最核心的經典企業模式。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2025/01/26/2025/January/Enterprise-Pattern/#more" rel="contents">
@@ -1014,7 +1156,7 @@ Box）或遮罩（Mask）等方式進行標註</strong>。以下為視覺定位�
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2025/01/19/2025/January/Architecture-Style/" class="post-title-link" itemprop="url">Architecture Style</a>
+          <a href="/2025/01/19/2025/January/Architecture-Style/" class="post-title-link" itemprop="url">軟體架構風格全解析（Architecture Styles）：8 大經典架構與實務選型指南</a>
         </h2>
 
         <div class="post-meta-container">
@@ -1032,7 +1174,7 @@ Box）或遮罩（Mask）等方式進行標註</strong>。以下為視覺定位�
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2025-01-26 20:31:17" itemprop="dateModified" datetime="2025-01-26T20:31:17+08:00">2025-01-26</time>
+      <time title="修改時間：2026-12-14 12:28:41" itemprop="dateModified" datetime="2026-12-14T12:28:41+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -1055,7 +1197,7 @@ Box）或遮罩（Mask）等方式進行標註</strong>。以下為視覺定位�
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>2.6k</span>
+      <span>2.7k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
@@ -1073,8 +1215,10 @@ Box）或遮罩（Mask）等方式進行標註</strong>。以下為視覺定位�
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>軟體架構風格（Software Architecture
-Style）是指在設計軟體系統時，為解決特定類型的問題而採用的一組設計模式和規範的集合。它描述了系統內各部分的組織方式以及它們之間的互動關係。</p>
+          <p>每當新專案啟動或舊系統面臨重構時，團隊往往會陷入架構選型拉鋸戰：該用最穩妥的階層式單體架構，還是直接上微服務、事件驅動架構？選錯架構，輕則開發效率低落，重則上線後無法擴展或維運成本失控。</p>
+<p><strong>軟體架構風格（Software Architecture Style）</strong>
+描述了系統中各元件的組織方式與互動規範。本文整理 8
+種最常見的架構風格，並提供一套從需求、團隊到取捨分析的實務選型指南。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2025/01/19/2025/January/Architecture-Style/#more" rel="contents">
@@ -1126,7 +1270,7 @@ Style）是指在設計軟體系統時，為解決特定類型的問題而採用
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2025/01/05/2025/January/adacorr/" class="post-title-link" itemprop="url">adacorr</a>
+          <a href="/2025/01/05/2025/January/adacorr/" class="post-title-link" itemprop="url">論文筆記：Error-Bounded Correction of Noisy Labels（AdaCorr 與 LRT 標籤修正演算法）</a>
         </h2>
 
         <div class="post-meta-container">
@@ -1144,7 +1288,7 @@ Style）是指在設計軟體系統時，為解決特定類型的問題而採用
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2025-01-11 23:17:50" itemprop="dateModified" datetime="2025-01-11T23:17:50+08:00">2025-01-11</time>
+      <time title="修改時間：2026-12-14 12:32:55" itemprop="dateModified" datetime="2026-12-14T12:32:55+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -1167,14 +1311,14 @@ Style）是指在設計軟體系統時，為解決特定類型的問題而採用
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>29k</span>
+      <span>6.5k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>52 分鐘</span>
+      <span>12 分鐘</span>
     </span>
 </div>
 
@@ -1185,7 +1329,15 @@ Style）是指在設計軟體系統時，為解決特定類型的問題而採用
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>adacorr論文摘要整理。</p>
+          <p>在蒐集大規模機器學習資料集（例如群眾外包標註、自動爬蟲或醫療影像標註）時，<strong>標籤雜訊（Label
+Noise）</strong>幾乎無法避免。深度神經網路因為參數容量極大，訓練後期會把錯誤標籤完全「死記硬背」下來，造成嚴重的過擬合與泛化崩壞。</p>
+<p>過去許多實務上表現優異的抗雜訊方法（如
+Co-teaching、MentorNet）都採用一個看似矛盾的啟發式想法：<strong>用「在雜訊資料上訓練出來的分類器」去偵測哪些標籤是錯的</strong>。ICML
+2020 論文 <strong><em>Error-Bounded Correction of Noisy
+Labels</em></strong> 首度為這類「資料重校準（Data
+Re-calibrating）」方法提供嚴謹的統計理論解釋，並提出基於似然比檢定的
+<strong>LRT-Correction</strong> 與 <strong>AdaCorr</strong>
+深度網路訓練框架。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2025/01/05/2025/January/adacorr/#more" rel="contents">
@@ -1237,7 +1389,7 @@ Style）是指在設計軟體系統時，為解決特定類型的問題而採用
     </span>
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
-          <a href="/2025/01/04/2025/January/Modern-Software-Engineering/" class="post-title-link" itemprop="url">Modern Software Engineering</a>
+          <a href="/2025/01/04/2025/January/Modern-Software-Engineering/" class="post-title-link" itemprop="url">現代軟體工程全景指南：SWEBOK v4、SDLC 實務與 AI 時代的角色演變</a>
         </h2>
 
         <div class="post-meta-container">
@@ -1255,7 +1407,7 @@ Style）是指在設計軟體系統時，為解決特定類型的問題而採用
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2025-02-06 21:38:40" itemprop="dateModified" datetime="2025-02-06T21:38:40+08:00">2025-02-06</time>
+      <time title="修改時間：2026-12-14 12:28:41" itemprop="dateModified" datetime="2026-12-14T12:28:41+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -1274,14 +1426,14 @@ Style）是指在設計軟體系統時，為解決特定類型的問題而採用
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>8k</span>
+      <span>3.9k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>15 分鐘</span>
+      <span>7 分鐘</span>
     </span>
 </div>
 
@@ -1292,123 +1444,13 @@ Style）是指在設計軟體系統時，為解決特定類型的問題而採用
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>軟體工程是一個專注於設計、開發、測試、部署和維護高品質軟體的工程學科。軟體工程師的工作覆蓋了軟體開發生命周期（Software
-Development Life Cycle,
-SDLC）的所有階段，目的是在資源、時間和需求的約束下，設計出可用、可靠、可維護且高效的軟體系統。</p>
+          <p>軟體工程是一門專注於設計、開發、測試、部署與維護高品質軟體的工程學科。然而在實務上，許多開發者常面臨兩個困惑：面對龐大的技術生態，軟體工程完整的知識版圖究竟包含哪些領域？而在大型語言模型（LLM）能快速生成程式碼的今日，工程師的核心價值又該如何轉型？</p>
+<p>本文結合 <strong>IEEE SWEBOK v4 知識體系指南</strong>、<strong>SDLC
+軟體開發生命週期實務</strong>，以及 <strong>AI
+對開發流程的衝擊與工程師心態調適</strong>，整理出一份現代軟體工程的全景筆記。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2025/01/04/2025/January/Modern-Software-Engineering/#more" rel="contents">
-                閱讀全文 &raquo;
-              </a>
-            </div>
-          <!--/noindex-->
-        
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-</div>
-
-
-
-
-    
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://leonicehot.github.io/2025/01/04/2025/January/Maintainability/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="利醬">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="利醬の休憩房">
-      <meta itemprop="description" content="本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，動手玩科學、品味技術細節，持續探索前沿知識。">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content=" | 利醬の休憩房">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          <a href="/2025/01/04/2025/January/Maintainability/" class="post-title-link" itemprop="url">Maintainability</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">發表於</span>
-
-      <time title="創建時間：2025-01-04 20:55:45" itemprop="dateCreated datePublished" datetime="2025-01-04T20:55:45+08:00">2025-01-04</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar-check"></i>
-      </span>
-      <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2025-01-26 20:31:46" itemprop="dateModified" datetime="2025-01-26T20:31:46+08:00">2025-01-26</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-folder"></i>
-      </span>
-      <span class="post-meta-item-text">分類於</span>
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/Software-Engineering/" itemprop="url" rel="index"><span itemprop="name">Software Engineering</span></a>
-        </span>
-          ，
-        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-          <a href="/categories/Software-Engineering/Software-Architecture/" itemprop="url" rel="index"><span itemprop="name">Software Architecture</span></a>
-        </span>
-    </span>
-
-  
-    <span class="post-meta-break"></span>
-    <span class="post-meta-item" title="文章字數">
-      <span class="post-meta-item-icon">
-        <i class="far fa-file-lines"></i>
-      </span>
-      <span class="post-meta-item-text">文章字數：</span>
-      <span>14k</span>
-    </span>
-    <span class="post-meta-item" title="所需閱讀時間">
-      <span class="post-meta-item-icon">
-        <i class="far fa-clock"></i>
-      </span>
-      <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>25 分鐘</span>
-    </span>
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <p>概念整理</p>
-          <!--noindex-->
-            <div class="post-button">
-              <a class="btn" href="/2025/01/04/2025/January/Maintainability/#more" rel="contents">
                 閱讀全文 &raquo;
               </a>
             </div>
@@ -1454,13 +1496,13 @@ SDLC）的所有階段，目的是在資源、時間和需求的約束下，設�
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

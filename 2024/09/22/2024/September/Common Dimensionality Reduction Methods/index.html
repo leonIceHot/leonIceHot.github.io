@@ -21,26 +21,31 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="降維是指將高維資料轉換為低維資料的過程，同時保留資料的主要資訊和結構。高維資料在很多情況下會帶來計算負擔和雜訊，通過降維技術，可以減少維度，降低資料的複雜性，從而提升演算法效率，並且讓資料在低維空間中更易於理解和可視化。">
+    <meta name="description" content="在處理影像特徵、基因表現資料或自然語言嵌入向量時，資料集往往包含數百甚至數萬個維度。直接將這些高維資料送入模型訓練或進行探索性分析，不僅會讓運算時間大幅拉長，也難以直觀觀察資料背後的分群結構。 降維（Dimensionality Reduction）能在保留關鍵資訊與拓撲結構的前提下，將高維資料壓縮至低維空間。本文將探討高維資料帶來的實務痛點，並深入比較三種最常見的降維技術——PCA、t-SN">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Common Dimensionality Reduction Methods - PCA, t-SNE, UMAP">
+<meta property="og:title" content="常見降維方法解析：PCA、t-SNE 與 UMAP 比較（Common Dimensionality Reduction Methods）">
 <meta property="og:url" content="https://leonicehot.github.io/2024/09/22/2024/September/Common%20Dimensionality%20Reduction%20Methods/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="降維是指將高維資料轉換為低維資料的過程，同時保留資料的主要資訊和結構。高維資料在很多情況下會帶來計算負擔和雜訊，通過降維技術，可以減少維度，降低資料的複雜性，從而提升演算法效率，並且讓資料在低維空間中更易於理解和可視化。">
+<meta property="og:description" content="在處理影像特徵、基因表現資料或自然語言嵌入向量時，資料集往往包含數百甚至數萬個維度。直接將這些高維資料送入模型訓練或進行探索性分析，不僅會讓運算時間大幅拉長，也難以直觀觀察資料背後的分群結構。 降維（Dimensionality Reduction）能在保留關鍵資訊與拓撲結構的前提下，將高維資料壓縮至低維空間。本文將探討高維資料帶來的實務痛點，並深入比較三種最常見的降維技術——PCA、t-SN">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2024-09-22T02:08:08.000Z">
-<meta property="article:modified_time" content="2025-01-26T14:54:30.603Z">
+<meta property="article:modified_time" content="2026-12-14T04:36:50.769Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="Dimensionality Reduction">
+<meta property="article:tag" content="PCA">
+<meta property="article:tag" content="t-SNE">
+<meta property="article:tag" content="Machine Learning">
+<meta property="article:tag" content="UMAP">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2024/09/22/2024/September/Common%20Dimensionality%20Reduction%20Methods/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2024/09/22/2024/September/Common%20Dimensionality%20Reduction%20Methods/","path":"2024/09/22/2024/September/Common Dimensionality Reduction Methods/","title":"Common Dimensionality Reduction Methods - PCA, t-SNE, UMAP"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2024/09/22/2024/September/Common%20Dimensionality%20Reduction%20Methods/","path":"2024/09/22/2024/September/Common Dimensionality Reduction Methods/","title":"常見降維方法解析：PCA、t-SNE 與 UMAP 比較（Common Dimensionality Reduction Methods）"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Common Dimensionality Reduction Methods - PCA, t-SNE, UMAP | 利醬の休憩房</title>
+<title>常見降維方法解析：PCA、t-SNE 與 UMAP 比較（Common Dimensionality Reduction Methods） | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -93,7 +98,119 @@
   <noscript>
     <link rel="stylesheet" href="/css/noscript.css">
   </noscript>
-</head>
+<style>mjx-container[jax="SVG"] {
+  direction: ltr;
+}
+
+mjx-container[jax="SVG"] > svg {
+  overflow: visible;
+}
+
+mjx-container[jax="SVG"][display="true"] {
+  display: block;
+  text-align: center;
+  margin: 1em 0;
+}
+
+mjx-container[jax="SVG"][justify="left"] {
+  text-align: left;
+}
+
+mjx-container[jax="SVG"][justify="right"] {
+  text-align: right;
+}
+
+g[data-mml-node="merror"] > g {
+  fill: red;
+  stroke: red;
+}
+
+g[data-mml-node="merror"] > rect[data-background] {
+  fill: yellow;
+  stroke: none;
+}
+
+g[data-mml-node="mtable"] > line[data-line] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > rect[data-frame] {
+  stroke-width: 70px;
+  fill: none;
+}
+
+g[data-mml-node="mtable"] > .mjx-dashed {
+  stroke-dasharray: 140;
+}
+
+g[data-mml-node="mtable"] > .mjx-dotted {
+  stroke-linecap: round;
+  stroke-dasharray: 0,140;
+}
+
+g[data-mml-node="mtable"] > svg {
+  overflow: visible;
+}
+
+[jax="SVG"] mjx-tool {
+  display: inline-block;
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+[jax="SVG"] mjx-tool > mjx-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+mjx-tool > mjx-tip {
+  display: inline-block;
+  padding: .2em;
+  border: 1px solid #888;
+  font-size: 70%;
+  background-color: #F8F8F8;
+  color: black;
+  box-shadow: 2px 2px 5px #AAAAAA;
+}
+
+g[data-mml-node="maction"][data-toggle] {
+  cursor: pointer;
+}
+
+mjx-status {
+  display: block;
+  position: fixed;
+  left: 1em;
+  bottom: 1em;
+  min-width: 25%;
+  padding: .2em .4em;
+  border: 1px solid #888;
+  font-size: 90%;
+  background-color: #F8F8F8;
+  color: black;
+}
+
+foreignObject[data-mjx-xml] {
+  font-family: initial;
+  line-height: normal;
+  overflow: visible;
+}
+
+.MathJax path {
+  stroke-width: 3;
+}
+
+mjx-container[display="true"] {
+  overflow: auto hidden;
+}
+
+mjx-container[display="true"] + br {
+  display: none;
+}
+</style></head>
 
 <body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
   <div class="headband"></div>
@@ -146,7 +263,11 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%82%BA%E4%BB%80%E9%BA%BC%E9%9C%80%E8%A6%81%E9%99%8D%E7%B6%AD"><span class="nav-number">1.</span> <span class="nav-text">為什麼需要降維？</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E7%9A%84%E9%99%8D%E7%B6%AD%E6%96%B9%E6%B3%95"><span class="nav-number">2.</span> <span class="nav-text">常見的降維方法</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#pca"><span class="nav-number">2.1.</span> <span class="nav-text">PCA</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#t-sne"><span class="nav-number">2.2.</span> <span class="nav-text">t-SNE</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#umap"><span class="nav-number">2.3.</span> <span class="nav-text">UMAP</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%A6%82%E8%BF%B0"><span class="nav-number">2.4.</span> <span class="nav-text">概述：</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%B8%BD%E7%B5%90%E6%AF%94%E8%BC%83"><span class="nav-number">3.</span> <span class="nav-text">總結比較：</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#reference"><span class="nav-number">4.</span> <span class="nav-text">Reference</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E7%82%BA%E4%BB%80%E9%BA%BC%E9%AB%98%E7%B6%AD%E8%B3%87%E6%96%99%E9%9C%80%E8%A6%81%E9%99%8D%E7%B6%AD"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：為什麼高維資料需要降維？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E4%B8%89%E5%A4%A7%E5%B8%B8%E8%A6%8B%E9%99%8D%E7%B6%AD%E6%96%B9%E6%B3%95%E8%A9%B3%E8%A7%A3"><span class="nav-number">2.</span> <span class="nav-text">二、三大常見降維方法詳解</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#pca%E4%B8%BB%E6%88%90%E5%88%86%E5%88%86%E6%9E%90principal-component-analysis"><span class="nav-number">2.1.</span> <span class="nav-text">1.
+PCA（主成分分析，Principal Component Analysis）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#t-snet-distributed-stochastic-neighbor-embedding"><span class="nav-number">2.2.</span> <span class="nav-text">2.
+t-SNE（t-Distributed Stochastic Neighbor Embedding）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#umapuniform-manifold-approximation-and-projection"><span class="nav-number">2.3.</span> <span class="nav-text">3.
+UMAP（Uniform Manifold Approximation and Projection）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89pcat-sne-%E8%88%87-umap-%E7%B6%9C%E5%90%88%E6%AF%94%E8%BC%83%E8%88%87%E9%81%B8%E5%9E%8B%E5%BB%BA%E8%AD%B0"><span class="nav-number">3.</span> <span class="nav-text">三、PCA、t-SNE 與 UMAP
+綜合比較與選型建議</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E5%8F%83%E8%80%83%E8%B3%87%E6%96%99"><span class="nav-number">4.</span> <span class="nav-text">四、參考資料</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -159,7 +280,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -170,7 +291,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -227,12 +348,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Common Dimensionality Reduction Methods - PCA, t-SNE, UMAP | 利醬の休憩房">
+      <meta itemprop="name" content="常見降維方法解析：PCA、t-SNE 與 UMAP 比較（Common Dimensionality Reduction Methods） | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Common Dimensionality Reduction Methods - PCA, t-SNE, UMAP
+          常見降維方法解析：PCA、t-SNE 與 UMAP 比較（Common Dimensionality Reduction Methods）
         </h1>
 
         <div class="post-meta-container">
@@ -250,7 +371,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2025-01-26 22:54:30" itemprop="dateModified" datetime="2025-01-26T22:54:30+08:00">2025-01-26</time>
+      <time title="修改時間：2026-12-14 12:36:50" itemprop="dateModified" datetime="2026-12-14T12:36:50+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -277,14 +398,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>2.2k</span>
+      <span>2.6k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>4 分鐘</span>
+      <span>5 分鐘</span>
     </span>
 </div>
 
@@ -294,86 +415,183 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>降維是指將高維資料轉換為低維資料的過程，同時保留資料的主要資訊和結構。高維資料在很多情況下會帶來計算負擔和雜訊，通過降維技術，可以減少維度，降低資料的複雜性，從而提升演算法效率，並且讓資料在低維空間中更易於理解和可視化。</p>
+    <div class="post-body" itemprop="articleBody"><p>在處理影像特徵、基因表現資料或自然語言嵌入向量時，資料集往往包含數百甚至數萬個維度。直接將這些高維資料送入模型訓練或進行探索性分析，不僅會讓運算時間大幅拉長，也難以直觀觀察資料背後的分群結構。</p>
+<p>降維（Dimensionality
+Reduction）能在保留關鍵資訊與拓撲結構的前提下，將高維資料壓縮至低維空間。本文將探討高維資料帶來的實務痛點，並深入比較三種最常見的降維技術——PCA、t-SNE
+與 UMAP 的核心特性、局限與選型建議。</p>
 <span id="more"></span>
-<h1 id="為什麼需要降維">為什麼需要降維？</h1>
+<h2 id="一痛點分析為什麼高維資料需要降維">一、痛點分析：為什麼高維資料需要降維？</h2>
+<p>在機器學習與資料科學實務中，直接處理高維資料通常會面臨以下四個核心挑戰：</p>
 <ol type="1">
-<li><p>避免維度災難：隨著資料維度的增加，樣本量所需的急劇增大，計算量也隨之增加。這稱為維度災難，降維可以有效減少維度，降低運算和儲存的負擔。</p></li>
-<li><p>雜訊與冗餘：高維資料中常含有很多冗餘資訊和雜訊，這些可能會干擾機器學習模型的性能。降維有助於過濾掉這些冗餘和雜訊資訊，提取出資料中真正有用的特徵。</p></li>
-<li><p>可視化：高維資料難以可視化，人類只能直接理解 2D 或 3D
-空間中的資料。通過降維，可以將資料轉化為可視化的低維表示，更直觀地觀察資料的結構。</p></li>
-<li><p>提升模型性能：高維資料中的雜訊和冗餘特徵會影響模型的泛化能力。降維後，資料更簡潔，有助於避免過擬合，提升機器學習模型的性能。</p></li>
+<li><strong>維度災難（Curse of
+Dimensionality）</strong>：隨著特徵維度增加，資料空間體積呈指數級膨脹，樣本在空間中變得極度稀疏。為了維持相同的資料密度，所需樣本量與運算、儲存成本都會急劇上升。</li>
+<li><strong>雜訊與冗餘特徵干擾</strong>：高維資料常夾雜大量高度相關的冗餘欄位與測量雜訊，這些無關資訊不僅無助於預測，還會稀釋真正關鍵的特徵訊號。</li>
+<li><strong>難以進行直觀視覺化</strong>：人類視覺系統僅能直接理解二維（2D）或三維（3D）空間。若缺乏有效的降維投影，工程師與研究者很難透過圖表檢視資料的分佈與分群現象。</li>
+<li><strong>模型效能下降與過度擬合（Overfitting）</strong>：過多的雜訊與無效維度會讓模型記住訓練集的局部波動而非真實規律，進而降低泛化能力。透過降維精簡特徵，有助於提升模型穩定度與訓練效率。</li>
 </ol>
-<h1 id="常見的降維方法">常見的降維方法</h1>
-<p>PCA、t-SNE 和 UMAP
-是三種常見的降維方法，各自有不同的應用場景和特點。以下是對這三種方法的詳細比較和分析：</p>
-<h2 id="pca">PCA</h2>
-<p>論文: Principal components analysis (PCA)
-https://www.sciencedirect.com/science/article/abs/pii/009830049390090R</p>
-<p>概述： PCA
-是一種線性降維技術，通過計算資料集中變異最大的一些主成分，將資料從高維空間投影到低維空間。PCA
-保證了最大限度地保留資料的整體變異性。</p>
-<p>特點： 線性方法：假設資料中的重要結構是線性的，適合線性可分的資料集。
-全局結構：PCA
-更側重於保留資料的全局結構，能很好地保持資料集中較大的變異方向。
-計算效率高：PCA 是基於矩陣分解的方法，計算速度相對快。
-可解釋性強：結果易於解釋，主成分可以直接對應到資料中的變異方向，具備較強的可視化特性。
-局限性： 僅限線性關係：對於高度非線性的資料，PCA
-的效果可能不如非線性降維方法。 資訊損失風險：PCA
-雖然保留了最大變異的主成分，但一些較小的變異資訊可能被丟失。 適用場景：
-資料的變異主要是線性的。 高維資料集需要快速降維以進行進一步分析。</p>
-<h2 id="t-sne">t-SNE</h2>
-<p>論文: JMLR2008 - Visualizing data using t-SNE.
-https://www.jmlr.org/papers/volume9/vandermaaten08a/vandermaaten08a.pdf</p>
-<p>概述： t-SNE
-是一種非線性降維技術，專門用於將高維資料投影到低維空間中，同時保留資料的局部結構。t-SNE
-通常用於資料可視化，特別適合顯示高維資料中的聚類現象。</p>
+<h2 id="二三大常見降維方法詳解">二、三大常見降維方法詳解</h2>
+<p>PCA、t-SNE 與 UMAP
+是目前資料科學領域最常使用的三種降維方法，各自在線性假設、結構保留與運算速度上有明顯差異。</p>
+<h3 id="pca主成分分析principal-component-analysis">1.
+PCA（主成分分析，Principal Component Analysis）</h3>
+<ul>
+<li><strong>原始論文</strong>：<a target="_blank" rel="noopener" href="https://www.sciencedirect.com/science/article/abs/pii/009830049390090R">Principal
+components analysis (PCA)</a></li>
+</ul>
+<p><strong>核心概述</strong>： PCA
+是一種經典的<strong>線性降維技術</strong>，透過線性轉換找出資料集中變異數最大的正交方向（即主成分），並將資料投影至前
+<span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.025ex;" xmlns="http://www.w3.org/2000/svg" width="1.179ex" height="1.595ex" role="img" focusable="false" viewbox="0 -694 521 705"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D458" d="M121 647Q121 657 125 670T137 683Q138 683 209 688T282 694Q294 694 294 686Q294 679 244 477Q194 279 194 272Q213 282 223 291Q247 309 292 354T362 415Q402 442 438 442Q468 442 485 423T503 369Q503 344 496 327T477 302T456 291T438 288Q418 288 406 299T394 328Q394 353 410 369T442 390L458 393Q446 405 434 405H430Q398 402 367 380T294 316T228 255Q230 254 243 252T267 246T293 238T320 224T342 206T359 180T365 147Q365 130 360 106T354 66Q354 26 381 26Q429 26 459 145Q461 153 479 153H483Q499 153 499 144Q499 139 496 130Q455 -11 378 -11Q333 -11 305 15T277 90Q277 108 280 121T283 145Q283 167 269 183T234 206T200 217T182 220H180Q168 178 159 139T145 81T136 44T129 20T122 7T111 -2Q98 -11 83 -11Q66 -11 57 -1T48 16Q48 26 85 176T158 471L195 616Q196 629 188 632T149 637H144Q134 637 131 637T124 640T121 647Z"/></g></g></g></svg></mjx-container></span>
+個主成分所構成的低維子空間，藉此最大限度保留資料的整體變異性。</p>
+<ul>
+<li><strong>主要特點</strong>：
+<ul>
+<li><strong>線性轉換</strong>：假設資料中的主要結構呈線性關係，適合線性可分的資料集。</li>
+<li><strong>保留全域結構</strong>：著重於捕捉資料整體的最大變異方向，能良好維持全域尺度關係。</li>
+<li><strong>計算效率高</strong>：基於矩陣分解（如 SVD
+或特徵值分解），運算速度快且結果具確定性。</li>
+<li><strong>可解釋性強</strong>：每個主成分都是原始特徵的線性組合，便於分析各特徵的貢獻權重。</li>
+</ul></li>
+<li><strong>局限性</strong>：
+<ul>
+<li><strong>僅限線性關係</strong>：面對高度非線性的流形（Manifold）結構時，降維效果往往不如非線性方法。</li>
+<li><strong>次要資訊損失風險</strong>：捨棄變異數較小的主成分時，可能同時丟失對特定分類任務有助益的細微特徵。</li>
+</ul></li>
+<li><strong>適用場景</strong>：
+<ul>
+<li>資料變異主要呈線性分佈的場景。</li>
+<li>需要快速壓縮高維特徵以作為下游機器學習模型的前處理步驟。</li>
+</ul></li>
+</ul>
+<h3 id="t-snet-distributed-stochastic-neighbor-embedding">2.
+t-SNE（t-Distributed Stochastic Neighbor Embedding）</h3>
+<ul>
+<li><strong>原始論文</strong>：<a target="_blank" rel="noopener" href="https://www.jmlr.org/papers/volume9/vandermaaten08a/vandermaaten08a.pdf">JMLR
+2008 - Visualizing data using t-SNE</a></li>
+</ul>
+<p><strong>核心概述</strong>： t-SNE
+是一種<strong>非線性降維技術</strong>，透過將高維空間與低維空間中的點對距離轉換為條件機率分佈（高維使用高斯分佈、低維使用學生
+t 分佈），並最小化兩者之間的 KL
+散度，專門用於在低維空間保留資料的局部鄰近結構。</p>
+<ul>
+<li><strong>主要特點</strong>：
+<ul>
+<li><strong>擅長非線性結構</strong>：能有效展開複雜的非線性流形資料。</li>
+<li><strong>高度保留局部結構</strong>：特別強調維持高維空間中相鄰資料點的距離關係，極適合呈現資料分群（Clustering）現象。</li>
+<li><strong>視覺化效果出色</strong>：常應用於 2D 或 3D
+散佈圖，能清晰拉開不同類別的群集邊界。</li>
+</ul></li>
+<li><strong>局限性</strong>：
+<ul>
+<li><strong>全域結構容易失真</strong>：過度專注於局部鄰域，導致降維後不同群集之間的相對距離與大小不具可靠的全域意義。</li>
+<li><strong>計算速度較慢</strong>：隨著樣本數增加，運算複雜度顯著上升，難以直接套用於超大規模資料集。</li>
+<li><strong>結果具隨機性且對參數敏感</strong>：降維結果高度依賴困惑度（<code>perplexity</code>）與隨機初始化，每次執行可能產生不同排列。</li>
+</ul></li>
+<li><strong>適用場景</strong>：
+<ul>
+<li>中小規模高維資料集的 2D/3D 探索性視覺化。</li>
+<li>著重觀察局部鄰近關係與類別分群效果的分析任務。</li>
+</ul></li>
+</ul>
+<h3 id="umapuniform-manifold-approximation-and-projection">3.
+UMAP（Uniform Manifold Approximation and Projection）</h3>
+<ul>
+<li><strong>原始論文</strong>：<a target="_blank" rel="noopener" href="https://arxiv.org/abs/1802.03426">UMAP: Uniform Manifold
+Approximation and Projection for Dimension Reduction</a></li>
+</ul>
+<p><strong>核心概述</strong>： UMAP
+是一種基於黎曼幾何與代數拓撲理論的<strong>非線性降維技術</strong>。其目標是在低維空間中同時近似高維資料的局部與全域拓撲結構，在實務上常被視為
+t-SNE 的高效能替代方案。</p>
+<ul>
+<li><strong>主要特點</strong>：
+<ul>
+<li><strong>兼顧局部與全域結構</strong>：不僅能清晰呈現局部鄰域分群，相較於
+t-SNE 也能更好地保留群集之間的全域拓撲關係。</li>
+<li><strong>運算效率高</strong>：演算法擴展性佳，執行速度明顯快於
+t-SNE，適合處理大規模資料集。</li>
+<li><strong>參數調整靈活</strong>：提供鄰域大小（<code>n_neighbors</code>）與最小距離（<code>min_dist</code>）等直觀參數，方便使用者在局部細節與全域結構之間取得平衡。</li>
+</ul></li>
+<li><strong>局限性</strong>：
+<ul>
+<li><strong>調參需求較高</strong>：不同參數組合對最終投影形狀影響顯著，需搭配領域知識反覆驗證。</li>
+<li><strong>極度稠密資料的挑戰</strong>：當資料點分佈過於緊密或缺乏明確流形結構時，分離效果可能受限。</li>
+</ul></li>
+<li><strong>適用場景</strong>：
+<ul>
+<li>大規模非線性資料集的快速降維與視覺化。</li>
+<li>需同時保留局部聚類與全域結構的資料探索。</li>
+<li>分群分析、異常偵測等下游任務的特徵前處理。</li>
+</ul></li>
+</ul>
+<h2 id="三pcat-sne-與-umap-綜合比較與選型建議">三、PCA、t-SNE 與 UMAP
+綜合比較與選型建議</h2>
+<table>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">比較維度</th>
+<th style="text-align: left;">PCA</th>
+<th style="text-align: left;">t-SNE</th>
+<th style="text-align: left;">UMAP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>方法類型</strong></td>
+<td style="text-align: left;">線性降維</td>
+<td style="text-align: left;">非線性降維</td>
+<td style="text-align: left;">非線性降維</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>結構保留重點</strong></td>
+<td style="text-align: left;">全域結構（最大變異方向）</td>
+<td style="text-align: left;">局部鄰域結構</td>
+<td style="text-align: left;">局部與全域拓撲結構兼顧</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>計算效率</strong></td>
+<td style="text-align: left;">極快</td>
+<td style="text-align: left;">較慢（大資料集瓶頸明顯）</td>
+<td style="text-align: left;">快（適合大規模資料）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>結果穩定性</strong></td>
+<td style="text-align: left;">確定性（每次結果一致）</td>
+<td style="text-align: left;">具隨機性，對 <code>perplexity</code>
+敏感</td>
+<td style="text-align: left;">具隨機性，對參數調整敏感</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>可解釋性</strong></td>
+<td style="text-align: left;">高（主成分對應原始特徵權重）</td>
+<td style="text-align: left;">低</td>
+<td style="text-align: left;">低</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>典型適用場景</strong></td>
+<td style="text-align: left;">線性資料壓縮、模型前處理</td>
+<td style="text-align: left;">中小規模資料 2D/3D 分群視覺化</td>
+<td style="text-align: left;">大規模非線性資料視覺化、分群與異常偵測</td>
+</tr>
+</tbody>
+</table>
+<p><strong>實務選型建議</strong>： -
+若目標是<strong>快速去噪、壓縮特徵維度供模型訓練</strong>，且資料具備線性特質，優先選擇
+<strong>PCA</strong>（也常先用 PCA 降至數十維，再接 t-SNE 或 UMAP）。 -
+若目標是<strong>中小規模非線性資料的局部群集視覺化</strong>，<strong>t-SNE</strong>
+依然是可靠的經典工具。 -
+若面對<strong>大規模非線性資料</strong>，且希望在更快的速度下同時保留全域拓撲結構，<strong>UMAP</strong>
+通常是更佳選擇。</p>
+<h2 id="四參考資料">四、參考資料</h2>
 <ol type="1">
-<li><p>特點： 非線性方法：適合處理複雜的、高度非線性的資料。
-保留局部結構：在降維後，t-SNE
-更注重保持高維空間中資料點的鄰近關係，非常適合展示聚類和鄰域結構。
-可視化效果好：t-SNE 常用於 2D 或 3D
-空間中資料的可視化，能夠明顯展示資料中的聚類現象。</p></li>
-<li><p>局限性： 全局結構不保留：t-SNE
-更專注於局部鄰域，可能會丟失資料的全局拓撲結構，導致資料點之間的全局距離在降維後無法準確反映。
-計算較慢：特別是當資料集很大時，t-SNE 的計算效率會明顯下降。
-結果不穩定：t-SNE 的結果對參數（如
-perplexity）和初始條件比較敏感，且每次運行結果可能有所不同。 適用場景：
-高維資料集的可視化，尤其是當需要顯示資料中的聚類或鄰近關係時。
-非線性資料，且關注局部結構保留。</p></li>
-</ol>
-<h2 id="umap">UMAP</h2>
-<h2 id="概述">概述：</h2>
-<p>論文: Umap: Uniform manifold approximation and projection for
-dimension reduction. https://arxiv.org/abs/1802.03426</p>
-<p>UMAP
-是一種非線性降維技術，旨在通過保留高維資料的局部和全局結構，將資料投影到低維空間中。UMAP
-是 t-SNE 的改進版本，具備更快的計算速度和更好的全局結構保持能力。</p>
-<ol type="1">
-<li><p>特點： 非線性方法：與 t-SNE 一樣，UMAP 非常適合處理非線性資料。
-保留局部與全局結構：UMAP
-不僅能很好地保持資料點之間的局部鄰域關係，還能比 t-SNE
-更好地保持全局結構。 高效計算：UMAP 通常比 t-SNE
-更快，能夠處理更大規模的資料集。 可調參數靈活性：UMAP 提供了諸如鄰域大小
-(n_neighbors) 和最小距離 (min_dist)
-等參數，這讓用戶可以靈活控制局部與全局結構的權衡。</p></li>
-<li><p>局限性： 參數調整要求較高：UMAP
-的效果對於不同參數的選擇非常敏感，需要通過調參來達到最佳效果。
-在非常稠密的資料上效果不佳：當資料點間距極其緊密時，UMAP
-可能會面臨挑戰。 適用場景：
-大規模資料集的降維，要求效率高且需保留資料的全局結構。
-非線性資料的降維與可視化。 聚類、異常檢測等任務的降維處理。</p></li>
-</ol>
-<h1 id="總結比較">總結比較：</h1>
-<p>PCA 適合線性資料和需要快速降維的情況； t-SNE 和 UMAP
-都適合非線性資料的降維和可視化，但 UMAP
-在速度和全局結構保持上更具優勢，適合大規模資料。</p>
-<h1 id="reference">Reference</h1>
-<ol type="1">
-<li><p>常见的PCA、tSNE、UMAP降维及聚类基本原理及代码实例
-https://blog.csdn.net/qq_43337249/article/details/116612811</p></li>
-<li><p>understanding-umap
-https://pair-code.github.io/understanding-umap/</p></li>
+<li><a target="_blank" rel="noopener" href="https://blog.csdn.net/qq_43337249/article/details/116612811">常見的
+PCA、t-SNE、UMAP 降維及聚類基本原理及程式碼實例（CSDN）</a></li>
+<li><a target="_blank" rel="noopener" href="https://pair-code.github.io/understanding-umap/">Understanding
+UMAP（Google PAIR）</a></li>
 </ol>
 
     </div>
@@ -383,18 +601,25 @@ https://pair-code.github.io/understanding-umap/</p></li>
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Dimensionality-Reduction/" rel="tag"># Dimensionality Reduction</a>
+              <a href="/tags/PCA/" rel="tag"># PCA</a>
+              <a href="/tags/t-SNE/" rel="tag"># t-SNE</a>
+              <a href="/tags/Machine-Learning/" rel="tag"># Machine Learning</a>
+              <a href="/tags/UMAP/" rel="tag"># UMAP</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2024/02/26/2024/February/Feature-Decoupling/" rel="prev" title="Feature Decoupling">
-                  <i class="fa fa-angle-left"></i> Feature Decoupling
+                <a href="/2024/02/26/2024/February/Feature-Decoupling/" rel="prev" title="特徵解耦概念與常見方法解析（Feature Decoupling）">
+                  <i class="fa fa-angle-left"></i> 特徵解耦概念與常見方法解析（Feature Decoupling）
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2024/09/30/2024/September/GPS%20Track%20Recording/" rel="next" title="GPS Track Recording">
-                  GPS Track Recording <i class="fa fa-angle-right"></i>
+                <a href="/2024/09/30/2024/September/GPS%20Track%20Recording/" rel="next" title="使用 React 與 Leaflet 繪製 GPX 軌跡地圖（GPS Track Recording）">
+                  使用 React 與 Leaflet 繪製 GPX 軌跡地圖（GPS Track Recording） <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -426,13 +651,13 @@ https://pair-code.github.io/understanding-umap/</p></li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

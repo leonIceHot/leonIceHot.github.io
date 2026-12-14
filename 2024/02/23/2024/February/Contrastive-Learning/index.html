@@ -21,26 +21,31 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="Contrastive learning is a machine learning technique used for representation learning, where the goal is to learn useful representations of data points by contrasting them with each other. The basi">
+    <meta name="description" content="在電腦視覺、自然語言處理與語音辨識等領域中，蒐集海量原始資料相對容易，但要為每一筆資料進行精準的人工標註卻極為昂貴。當專案面臨「未標註資料龐大、標註樣本稀缺」的情境時，如何讓模型自主學會資料背後的語意特徵？ 對比學習（Contrastive Learning）正是表徵學習（Representation Learning）與自監督學習（Self-Supervised Learning）中最具代">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Contrastive Learning">
+<meta property="og:title" content="對比學習核心原理與訓練流程解析（Contrastive Learning）">
 <meta property="og:url" content="https://leonicehot.github.io/2024/02/23/2024/February/Contrastive-Learning/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="Contrastive learning is a machine learning technique used for representation learning, where the goal is to learn useful representations of data points by contrasting them with each other. The basi">
+<meta property="og:description" content="在電腦視覺、自然語言處理與語音辨識等領域中，蒐集海量原始資料相對容易，但要為每一筆資料進行精準的人工標註卻極為昂貴。當專案面臨「未標註資料龐大、標註樣本稀缺」的情境時，如何讓模型自主學會資料背後的語意特徵？ 對比學習（Contrastive Learning）正是表徵學習（Representation Learning）與自監督學習（Self-Supervised Learning）中最具代">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2024-02-23T09:02:30.000Z">
-<meta property="article:modified_time" content="2024-12-11T10:57:37.604Z">
+<meta property="article:modified_time" content="2026-12-14T04:36:02.914Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="Deep Learning">
+<meta property="article:tag" content="Representation Learning">
+<meta property="article:tag" content="Machine Learning">
+<meta property="article:tag" content="Self-Supervised Learning">
+<meta property="article:tag" content="Contrastive Learning">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2024/02/23/2024/February/Contrastive-Learning/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2024/02/23/2024/February/Contrastive-Learning/","path":"2024/02/23/2024/February/Contrastive-Learning/","title":"Contrastive Learning"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2024/02/23/2024/February/Contrastive-Learning/","path":"2024/02/23/2024/February/Contrastive-Learning/","title":"對比學習核心原理與訓練流程解析（Contrastive Learning）"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Contrastive Learning | 利醬の休憩房</title>
+<title>對比學習核心原理與訓練流程解析（Contrastive Learning） | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -146,7 +151,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#application"><span class="nav-number">1.</span> <span class="nav-text">Application</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E5%82%B3%E7%B5%B1%E7%9B%A3%E7%9D%A3%E5%BC%8F%E8%A1%A8%E5%BE%B5%E5%AD%B8%E7%BF%92%E9%9D%A2%E8%87%A8%E7%9A%84%E7%93%B6%E9%A0%B8"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：傳統監督式表徵學習面臨的瓶頸</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E5%B0%8D%E6%AF%94%E5%AD%B8%E7%BF%92%E7%9A%84%E9%81%8B%E4%BD%9C%E6%B5%81%E7%A8%8B"><span class="nav-number">2.</span> <span class="nav-text">二、對比學習的運作流程</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E6%A0%B8%E5%BF%83%E8%A6%81%E7%B4%A0%E8%88%87%E6%A6%82%E5%BF%B5%E5%B0%8D%E7%85%A7"><span class="nav-number">3.</span> <span class="nav-text">三、核心要素與概念對照</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E7%B8%BD%E7%B5%90"><span class="nav-number">4.</span> <span class="nav-text">四、總結</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -159,7 +164,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -170,7 +175,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -227,12 +232,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Contrastive Learning | 利醬の休憩房">
+      <meta itemprop="name" content="對比學習核心原理與訓練流程解析（Contrastive Learning） | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Contrastive Learning
+          對比學習核心原理與訓練流程解析（Contrastive Learning）
         </h1>
 
         <div class="post-meta-container">
@@ -250,7 +255,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2024-12-11 18:57:37" itemprop="dateModified" datetime="2024-12-11T18:57:37+08:00">2024-12-11</time>
+      <time title="修改時間：2026-12-14 12:36:02" itemprop="dateModified" datetime="2026-12-14T12:36:02+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -277,14 +282,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>2.1k</span>
+      <span>1.7k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>4 分鐘</span>
+      <span>3 分鐘</span>
     </span>
 </div>
 
@@ -294,49 +299,91 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>Contrastive learning is a machine learning technique used for
-representation learning, where the goal is to learn useful
-representations of data points by contrasting them with each other. The
-basic idea is to encourage similar data points to be closer to each
-other in the learned representation space while pushing dissimilar data
-points further apart. <span id="more"></span></p>
-<h1 id="application">Application</h1>
-<p>Contrastive learning can be applied in various domains, including
-computer vision, natural language processing, and speech
-recognition.</p>
-<p>Here’s a general overview of how contrastive learning works:</p>
+    <div class="post-body" itemprop="articleBody"><p>在電腦視覺、自然語言處理與語音辨識等領域中，蒐集海量原始資料相對容易，但要為每一筆資料進行精準的人工標註卻極為昂貴。當專案面臨「未標註資料龐大、標註樣本稀缺」的情境時，如何讓模型自主學會資料背後的語意特徵？</p>
+<p>對比學習（Contrastive Learning）正是表徵學習（Representation
+Learning）與自監督學習（Self-Supervised
+Learning）中最具代表性的技術之一。其核心思想非常直觀：<strong>在嵌入空間中拉近相似樣本的距離，同時推遠不相似樣本的距離</strong>。本文將系統性介紹對比學習解決的痛點與完整運作流程。</p>
+<span id="more"></span>
+<h2 id="一痛點分析傳統監督式表徵學習面臨的瓶頸">一、痛點分析：傳統監督式表徵學習面臨的瓶頸</h2>
+<p>在導入對比學習之前，傳統深度學習在特徵提取上常面臨三個實務挑戰：</p>
 <ol type="1">
-<li><p>Data Augmentation: To enable contrastive learning, data
-augmentation techniques are often applied to create pairs of augmented
-versions of the same input data point.</p></li>
-<li><p>Encoder Network: A neural network, typically called the encoder,
-is trained to map each augmented data point to a lower-dimensional
-representation (embedding) space. This encoder network aims to capture
-meaningful and discriminative features of the input data.</p></li>
-<li><p>Contrastive Objective Function: The key component of contrastive
-learning is the contrastive loss function. Given a pair of augmented
-data points, the contrastive loss measures the similarity between them
-in the embedding space. This is usually achieved by maximizing the
-similarity (e.g., cosine similarity or dot product) between positive
-pairs (augmented versions of the same data point) and simultaneously
-minimizing the similarity between negative pairs (augmented versions of
-different data points).</p></li>
-<li><p>Training: During training, the encoder network is optimized to
-minimize the contrastive loss across all pairs of data points. This
-encourages the learned representations to cluster similar data points
-together while separating dissimilar ones.</p></li>
-<li><p>Evaluation: Once the encoder network is trained, the learned
-representations can be evaluated on downstream tasks, such as
-classification or clustering. In many cases, the learned representations
-from a contrastive learning framework can achieve state-of-the-art
-performance when fine-tuned on specific tasks with limited labeled
-data.</p></li>
+<li><strong>人工標註成本高昂</strong>：監督式學習仰賴大量高品質標籤，在醫療影像、專業領域文本或語音資料中，標註不僅耗時，還需要高度專業的人力。</li>
+<li><strong>無監督特徵缺乏語意區辨力</strong>：傳統無監督方法（如單純的像素級重建）容易過度關注背景細節或雜訊，學到的表徵在分類、檢索等下游任務上表現不佳。</li>
+<li><strong>少量標籤下的遷移能力有限</strong>：當目標任務只有極少數標註樣本時，從頭訓練模型極易過度擬合，急需一種能先從無標註資料學出通用語意表徵的預訓練機制。</li>
 </ol>
-<p>Contrastive learning has gained popularity due to its effectiveness
-in learning semantically meaningful representations from unlabeled data,
-which can then be leveraged for various downstream tasks. It has been
-successfully applied in self-supervised learning settings where labeled
-data is scarce or expensive to obtain.</p>
+<h2 id="二對比學習的運作流程">二、對比學習的運作流程</h2>
+<p>對比學習廣泛應用於電腦視覺（Computer
+Vision）、自然語言處理（NLP）與語音辨識（Speech
+Recognition）。一套標準的對比學習框架通常包含以下五個核心步驟：</p>
+<ol type="1">
+<li><p><strong>資料增強（Data Augmentation）</strong>
+為了在沒有人工標籤的情況下構造訓練訊號，對比學習會對同一個輸入樣本套用不同的資料增強手法（例如影像裁切、翻轉、色彩抖動等），藉此產生同一筆資料的多個增強視角，形成<strong>正樣本對（Positive
+Pairs）</strong>；而來自不同原始資料的增強樣本則視為<strong>負樣本對（Negative
+Pairs）</strong>。</p></li>
+<li><p><strong>編碼器網路（Encoder Network）</strong>
+透過神經網路（即編碼器，Encoder）將每個增強後的樣本映射到低維度的表徵空間（Embedding
+Space）。編碼器的目標是捕捉輸入資料中具語意且具區辨力的關鍵特徵，同時對資料增強帶來的表面變化保持不變性。</p></li>
+<li><p><strong>對比損失函數（Contrastive Objective Function）</strong>
+對比損失是整個架構的核心元件。給定成對的增強樣本，損失函數會在嵌入空間中計算它們之間的相似度（常見指標為餘弦相似度
+Cosine Similarity 或點積 Dot Product），並同時達成兩個目標：</p>
+<ul>
+<li><strong>最大化</strong>正樣本對之間的相似度（拉近距離）。</li>
+<li><strong>最小化</strong>負樣本對之間的相似度（推遠距離）。</li>
+</ul></li>
+<li><p><strong>模型訓練（Training）</strong>
+在訓練階段，透過梯度下降最佳化編碼器參數，使所有樣本對的整體對比損失最小化。隨著訓練推進，語意相似的資料點會在嵌入空間中自然聚集，而不相似的資料點則會彼此分離。</p></li>
+<li><p><strong>下游任務評估（Evaluation）</strong>
+當編碼器完成預訓練後，即可將其提取出的表徵應用於分類（Classification）或分群（Clustering）等下游任務。實務經驗顯示，即使在標註資料極為有限的情況下，透過對比學習預訓練並微調（Fine-tune）的模型，往往能達到頂尖（State-of-the-Art）的效能表現。</p></li>
+</ol>
+<h2 id="三核心要素與概念對照">三、核心要素與概念對照</h2>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">核心元件</th>
+<th style="text-align: left;">角色與功能</th>
+<th style="text-align: left;">常見實作概念</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>正樣本對（Positive
+Pairs）</strong></td>
+<td style="text-align: left;">來自同一筆原始資料的不同增強版本</td>
+<td style="text-align: left;">視為語意相同，需在嵌入空間中拉近距離</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>負樣本對（Negative
+Pairs）</strong></td>
+<td style="text-align: left;">來自不同原始資料的樣本組合</td>
+<td style="text-align: left;">視為語意相異，需在嵌入空間中推遠距離</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>編碼器（Encoder）</strong></td>
+<td style="text-align: left;">將高維輸入轉換為低維特徵向量</td>
+<td style="text-align: left;">CNN、Transformer 等骨幹神經網路</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>相似度衡量（Similarity
+Metric）</strong></td>
+<td style="text-align: left;">量化嵌入向量之間的接近程度</td>
+<td style="text-align: left;">餘弦相似度（Cosine Similarity）、點積（Dot
+Product）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>下游應用（Downstream
+Tasks）</strong></td>
+<td style="text-align: left;">驗證與利用預訓練表徵的實務任務</td>
+<td style="text-align: left;">影像分類、語意檢索、分群分析、語音辨識</td>
+</tr>
+</tbody>
+</table>
+<h2 id="四總結">四、總結</h2>
+<p>對比學習憑藉「從無標註資料中學出高語意表徵」的能力，成為自監督學習領域的重要基石。當實務專案面臨標註資料取得困難或成本過高時，先以對比學習進行預訓練、再於少量標註資料上微調，已成為兼顧效能與成本的主流解決方案。</p>
 
     </div>
 
@@ -345,18 +392,25 @@ data is scarce or expensive to obtain.</p>
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Deep-Learning/" rel="tag"># Deep Learning</a>
+              <a href="/tags/Representation-Learning/" rel="tag"># Representation Learning</a>
+              <a href="/tags/Machine-Learning/" rel="tag"># Machine Learning</a>
+              <a href="/tags/Self-Supervised-Learning/" rel="tag"># Self-Supervised Learning</a>
+              <a href="/tags/Contrastive-Learning/" rel="tag"># Contrastive Learning</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2024/01/23/2024/January/Explainable-Artificial-Intelligence/" rel="prev" title="Explainable Artificial Intelligence">
-                  <i class="fa fa-angle-left"></i> Explainable Artificial Intelligence
+                <a href="/2024/01/23/2024/January/Explainable-Artificial-Intelligence/" rel="prev" title="可解釋人工智慧核心概念與分類解析（Explainable AI, XAI）">
+                  <i class="fa fa-angle-left"></i> 可解釋人工智慧核心概念與分類解析（Explainable AI, XAI）
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2024/02/23/2024/February/Dual-Learning/" rel="next" title="Dual Learning">
-                  Dual Learning <i class="fa fa-angle-right"></i>
+                <a href="/2024/02/23/2024/February/Dual-Learning/" rel="next" title="對偶學習原理與雙模型互動機制解析（Dual Learning）">
+                  對偶學習原理與雙模型互動機制解析（Dual Learning） <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -388,13 +442,13 @@ data is scarce or expensive to obtain.</p>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

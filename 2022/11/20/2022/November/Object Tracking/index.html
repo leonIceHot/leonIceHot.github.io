@@ -21,30 +21,36 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="簡介 物體追蹤（Object Tracking）是指在連續的圖像序列中追蹤特定物體的過程。物體追蹤的物體是準確地定位並追蹤物體的位置、形狀和運動。 多物體追蹤（Multi-object Tracking）是指在連續的圖像或視頻序列中同時追蹤多個不同物體的過程。多物體追蹤的物體是同時準確地定位和跟蹤多個物體的位置、形狀和運動。">
+    <meta name="description" content="物體追蹤（Object Tracking）與多物體追蹤（Multi-Object Tracking, MOT）是電腦視覺中極具代表性的任務，目標是在連續的影像序列中準確定位並持續追蹤單一或多個目標的位置、形狀與運動軌跡，廣泛應用於自動駕駛、智慧監控、交通流量分析與機器人視覺。 為了實際驗證開源物體追蹤專案的執行效果與限制，本文整理了 MOT 基礎概念、理論課程清單，並詳細記錄 YOLOv5">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Object Tracking">
+<meta property="og:title" content="物體追蹤（Object Tracking）與多物體追蹤（MOT）：理論資源與 YOLOv5 + StrongSORT 實作">
 <meta property="og:url" content="https://leonicehot.github.io/2022/11/20/2022/November/Object%20Tracking/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="簡介 物體追蹤（Object Tracking）是指在連續的圖像序列中追蹤特定物體的過程。物體追蹤的物體是準確地定位並追蹤物體的位置、形狀和運動。 多物體追蹤（Multi-object Tracking）是指在連續的圖像或視頻序列中同時追蹤多個不同物體的過程。多物體追蹤的物體是同時準確地定位和跟蹤多個物體的位置、形狀和運動。">
+<meta property="og:description" content="物體追蹤（Object Tracking）與多物體追蹤（Multi-Object Tracking, MOT）是電腦視覺中極具代表性的任務，目標是在連續的影像序列中準確定位並持續追蹤單一或多個目標的位置、形狀與運動軌跡，廣泛應用於自動駕駛、智慧監控、交通流量分析與機器人視覺。 為了實際驗證開源物體追蹤專案的執行效果與限制，本文整理了 MOT 基礎概念、理論課程清單，並詳細記錄 YOLOv5">
 <meta property="og:locale" content="zh_TW">
-<meta property="og:image" content="https://leonicehot.github.io/2022/11/20/2022/November/images/2022/%E7%89%A9%E9%AB%94%E8%BF%BD%E8%B9%A4%E7%B4%80%E9%8C%84/%E5%AE%89%E8%A3%9D%E7%AF%87.png">
-<meta property="og:image" content="https://leonicehot.github.io/2022/11/20/2022/November/images/2022/%E7%89%A9%E9%AB%94%E8%BF%BD%E8%B9%A4%E7%B4%80%E9%8C%84/cython_bbox.png">
-<meta property="og:image" content="https://leonicehot.github.io/2022/11/20/2022/November/images/2022/%E7%89%A9%E9%AB%94%E8%BF%BD%E8%B9%A4%E7%B4%80%E9%8C%84/%E7%89%A9%E9%AB%94%E8%BF%BD%E8%B9%A4.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/%E7%89%A9%E9%AB%94%E8%BF%BD%E8%B9%A4%E7%B4%80%E9%8C%84/%E5%AE%89%E8%A3%9D%E7%AF%87.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/%E7%89%A9%E9%AB%94%E8%BF%BD%E8%B9%A4%E7%B4%80%E9%8C%84/cython_bbox.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/%E7%89%A9%E9%AB%94%E8%BF%BD%E8%B9%A4%E7%B4%80%E9%8C%84/%E7%89%A9%E9%AB%94%E8%BF%BD%E8%B9%A4.png">
 <meta property="article:published_time" content="2022-11-20T11:26:11.000Z">
-<meta property="article:modified_time" content="2025-08-08T13:58:55.384Z">
+<meta property="article:modified_time" content="2026-12-14T04:51:40.765Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="Computer Vision">
+<meta property="article:tag" content="Object Tracking">
+<meta property="article:tag" content="MOT">
+<meta property="article:tag" content="YOLOv5">
+<meta property="article:tag" content="StrongSORT">
+<meta property="article:tag" content="ByteTrack">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://leonicehot.github.io/2022/11/20/2022/November/images/2022/%E7%89%A9%E9%AB%94%E8%BF%BD%E8%B9%A4%E7%B4%80%E9%8C%84/%E5%AE%89%E8%A3%9D%E7%AF%87.png">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2022/%E7%89%A9%E9%AB%94%E8%BF%BD%E8%B9%A4%E7%B4%80%E9%8C%84/%E5%AE%89%E8%A3%9D%E7%AF%87.png">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2022/11/20/2022/November/Object%20Tracking/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2022/11/20/2022/November/Object%20Tracking/","path":"2022/11/20/2022/November/Object Tracking/","title":"Object Tracking"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2022/11/20/2022/November/Object%20Tracking/","path":"2022/11/20/2022/November/Object Tracking/","title":"物體追蹤（Object Tracking）與多物體追蹤（MOT）：理論資源與 YOLOv5 + StrongSORT 實作"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Object Tracking | 利醬の休憩房</title>
+<title>物體追蹤（Object Tracking）與多物體追蹤（MOT）：理論資源與 YOLOv5 + StrongSORT 實作 | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -150,13 +156,9 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%B0%A1%E4%BB%8B"><span class="nav-number">1.</span> <span class="nav-text">簡介</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%89%A9%E9%AB%94%E8%BF%BD%E8%B9%A4"><span class="nav-number">2.</span> <span class="nav-text">物體追蹤</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%A4%9A%E7%89%A9%E9%AB%94%E8%BF%BD%E8%B9%A4"><span class="nav-number">3.</span> <span class="nav-text">多物體追蹤</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%89%8D%E8%A8%80"><span class="nav-number">4.</span> <span class="nav-text">前言</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%90%86%E8%AB%96%E6%8E%A2%E8%A8%8E"><span class="nav-number">5.</span> <span class="nav-text">理論探討</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#part-1-introduction-to-multiple-object-tracking-mot"><span class="nav-number">5.1.</span> <span class="nav-text">Part 1:
-Introduction to Multiple Object Tracking (MOT)</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#part-2-single-object-tracking-in-clutter"><span class="nav-number">5.2.</span> <span class="nav-text">Part 2: Single Object
-Tracking in clutter</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#part-3-tracking-a-known-number-of-objects-in-clutter"><span class="nav-number">5.3.</span> <span class="nav-text">Part 3:
-Tracking a known number of objects in clutter</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#part-4-random-finite-sets"><span class="nav-number">5.4.</span> <span class="nav-text">Part 4: Random Finite Sets</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#part-5-multiple-object-tracking-using-conjugate-priors"><span class="nav-number">5.5.</span> <span class="nav-text">Part 5:
-Multiple Object Tracking using conjugate priors</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#part-6-outlook---what-is-next"><span class="nav-number">5.6.</span> <span class="nav-text">Part 6: Outlook - what is
-next?</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#object-tracking-with-opencv"><span class="nav-number">6.</span> <span class="nav-text">Object Tracking with OpenCV</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%B7%A5%E7%A8%8B%E5%AF%A6%E4%BD%9C"><span class="nav-number">7.</span> <span class="nav-text">工程實作</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#yolov5-strongsort-with-osnet"><span class="nav-number">7.1.</span> <span class="nav-text">Yolov5 + StrongSORT with
-OSNet</span></a></li></ol></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E7%89%A9%E9%AB%94%E8%BF%BD%E8%B9%A4%E5%AF%A6%E5%8B%99%E8%88%87%E5%B7%A5%E7%A8%8B%E8%90%BD%E5%9C%B0%E7%9A%84%E5%B8%B8%E8%A6%8B%E9%9B%A3%E9%A1%8C"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：物體追蹤實務與工程落地的常見難題</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E7%89%A9%E9%AB%94%E8%BF%BD%E8%B9%A4%E8%88%87%E5%A4%9A%E7%89%A9%E9%AB%94%E8%BF%BD%E8%B9%A4%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5"><span class="nav-number">2.</span> <span class="nav-text">二、物體追蹤與多物體追蹤核心概念</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%89%A9%E9%AB%94%E8%BF%BD%E8%B9%A4object-tracking%E6%96%B9%E6%B3%95%E5%88%86%E9%A1%9E"><span class="nav-number">2.1.</span> <span class="nav-text">1. 物體追蹤（Object
+Tracking）方法分類</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A4%9A%E7%89%A9%E9%AB%94%E8%BF%BD%E8%B9%A4mot%E4%BA%94%E5%A4%A7%E9%97%9C%E9%8D%B5%E6%AD%A5%E9%A9%9F"><span class="nav-number">2.2.</span> <span class="nav-text">2. 多物體追蹤（MOT）五大關鍵步驟</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E5%A4%9A%E7%89%A9%E9%AB%94%E8%BF%BD%E8%B9%A4%E7%90%86%E8%AB%96%E8%AA%B2%E7%A8%8B%E8%B3%87%E6%BA%90"><span class="nav-number">3.</span> <span class="nav-text">三、多物體追蹤理論課程資源</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E9%96%8B%E6%BA%90%E5%B0%88%E6%A1%88%E5%AF%A6%E6%B8%AC%E8%88%87%E5%B7%A5%E7%A8%8B%E5%AF%A6%E4%BD%9C"><span class="nav-number">4.</span> <span class="nav-text">四、開源專案實測與工程實作</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#opencv-%E5%96%AE%E7%89%A9%E9%AB%94%E8%BF%BD%E8%B9%A4%E5%AF%A6%E6%B8%AC%E5%BF%83%E5%BE%97"><span class="nav-number">4.1.</span> <span class="nav-text">1. OpenCV 單物體追蹤實測心得</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#yolov5-strongsort-with-osnet-%E5%BB%BA%E7%BD%AE%E6%95%99%E5%AD%B8"><span class="nav-number">4.2.</span> <span class="nav-text">2. YOLOv5 + StrongSORT
+with OSNet 建置教學</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F%E4%B8%80%E4%B8%8B%E8%BC%89%E5%B0%88%E6%A1%88%E7%A8%8B%E5%BC%8F%E7%A2%BC"><span class="nav-number">4.2.1.</span> <span class="nav-text">步驟一：下載專案程式碼</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F%E4%BA%8C%E4%BE%9D%E5%BA%8F%E5%AE%89%E8%A3%9D%E5%9F%B7%E8%A1%8C%E7%92%B0%E5%A2%83"><span class="nav-number">4.2.2.</span> <span class="nav-text">步驟二：依序安裝執行環境</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F%E4%B8%89%E5%B8%B8%E7%94%A8%E5%9F%B7%E8%A1%8C%E8%88%87%E5%8F%83%E6%95%B8%E8%AA%BF%E6%95%B4%E6%8C%87%E4%BB%A4"><span class="nav-number">4.2.3.</span> <span class="nav-text">步驟三：常用執行與參數調整指令</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F%E5%9B%9B%E5%AE%A2%E8%A3%BD%E5%8C%96%E7%A8%8B%E5%BC%8F%E4%BF%AE%E6%94%B9%E5%8F%83%E8%80%83"><span class="nav-number">4.2.4.</span> <span class="nav-text">步驟四：客製化程式修改參考</span></a></li></ol></li></ol></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -169,7 +171,7 @@ OSNet</span></a></li></ol></li></ol></div>
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -180,7 +182,7 @@ OSNet</span></a></li></ol></li></ol></div>
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -237,12 +239,12 @@ OSNet</span></a></li></ol></li></ol></div>
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Object Tracking | 利醬の休憩房">
+      <meta itemprop="name" content="物體追蹤（Object Tracking）與多物體追蹤（MOT）：理論資源與 YOLOv5 + StrongSORT 實作 | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Object Tracking
+          物體追蹤（Object Tracking）與多物體追蹤（MOT）：理論資源與 YOLOv5 + StrongSORT 實作
         </h1>
 
         <div class="post-meta-container">
@@ -260,7 +262,7 @@ OSNet</span></a></li></ol></li></ol></div>
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2025-08-08 21:58:55" itemprop="dateModified" datetime="2025-08-08T21:58:55+08:00">2025-08-08</time>
+      <time title="修改時間：2026-12-14 12:51:40" itemprop="dateModified" datetime="2026-12-14T12:51:40+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -287,7 +289,7 @@ OSNet</span></a></li></ol></li></ol></div>
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>2.3k</span>
+      <span>2.1k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
@@ -304,96 +306,160 @@ OSNet</span></a></li></ol></li></ol></div>
     
     
     
-    <div class="post-body" itemprop="articleBody"><h1 id="簡介">簡介</h1>
-<p>物體追蹤（Object
-Tracking）是指在連續的圖像序列中追蹤特定物體的過程。物體追蹤的物體是準確地定位並追蹤物體的位置、形狀和運動。
-多物體追蹤（Multi-object
-Tracking）是指在連續的圖像或視頻序列中同時追蹤多個不同物體的過程。多物體追蹤的物體是同時準確地定位和跟蹤多個物體的位置、形狀和運動。
-<span id="more"></span></p>
-<h1 id="物體追蹤">物體追蹤</h1>
-<p>物體追蹤廣泛應用於計算機視覺、機器人技術、智能監控、自動駕駛等領域。它可以用於實時物體追蹤、視頻分析、行為識別、姿態估計等任務。</p>
-<p>物體追蹤的方法可以分為基於特徵的追蹤和基於深度學習的追蹤兩類。</p>
+    <div class="post-body" itemprop="articleBody"><p>物體追蹤（Object Tracking）與多物體追蹤（Multi-Object Tracking,
+MOT）是電腦視覺中極具代表性的任務，目標是在連續的影像序列中準確定位並持續追蹤單一或多個目標的位置、形狀與運動軌跡，廣泛應用於自動駕駛、智慧監控、交通流量分析與機器人視覺。</p>
+<p>為了實際驗證開源物體追蹤專案的執行效果與限制，本文整理了 MOT
+基礎概念、理論課程清單，並詳細記錄 <strong>YOLOv5 + StrongSORT +
+OSNet</strong> 在 Windows 環境下的建置步驟與常用指令。</p>
+<span id="more"></span>
+<h2 id="一痛點分析物體追蹤實務與工程落地的常見難題">一、痛點分析：物體追蹤實務與工程落地的常見難題</h2>
 <ol type="1">
-<li><p>基於特徵的追蹤方法：這些方法通過提取物體在圖像中的特徵（如顏色、紋理、邊緣、角點等），然後在連續的幀中匹配這些特徵來實現追蹤。常見的基於特徵的追蹤方法包括卡爾曼濾波器、粒子濾波器、均值漂移等。</p></li>
-<li><p>基於深度學習的追蹤方法：隨著深度學習的發展，基於深度學習的物體追蹤方法也得到了廣泛應用。這些方法通過深度卷積神經網絡（CNN）或循環神經網絡（RNN）來學習物體的特徵表示，從而實現追蹤。</p></li>
+<li><strong>遮擋、外觀變化與相似目標干擾</strong>：真實場景中目標經常彼此重疊或短暫消失，導致追蹤器容易發生
+ID 切換（ID Switch）或軌跡中斷。</li>
+<li><strong>傳統單目標追蹤器的侷限</strong>：使用 OpenCV
+內建追蹤器（Object Tracking with
+OpenCV）時，僅能進行單一目標追蹤且需事先手動框選初始位置，許多追蹤演算法選項在實測中亦無法穩定運作。</li>
+<li><strong>遠距離小目標偵測效能不足</strong>：即便採用
+<code>YOLOv5 + StrongSORT</code>
+達成多物體追蹤，實測仍偏向對近距離目標表現較佳，遠處小目標容易漏抓或追蹤不穩。</li>
+<li><strong>Windows 環境編譯相依套件易報錯</strong>：安裝
+<code>cython_bbox</code> 等底層擴充套件時，對 Python 版本、Cython 與
+Visual Studio C++ 編譯工具鏈有嚴格順序要求，稍有疏漏即會安裝失敗。</li>
 </ol>
-<p>物體追蹤的結果可以用於物體定位、行為分析、運動跟蹤等應用。然而，物體追蹤也面臨著一些挑戰，例如物體外觀變化、遮擋、相似物體的干擾等。因此，為了提高追蹤的準確性和魯棒性，需要綜合應用多種追蹤方法和技術，並結合適當的過濾和優化技術。</p>
-<h1 id="多物體追蹤">多物體追蹤</h1>
-<p>多物體追蹤在計算機視覺、機器人技術、智能監控、交通監測等領域具有廣泛的應用。它可以用於人體追蹤、車輛追蹤、物體計數、行為分析、交通流量分析等任務。</p>
-<p>多物體追蹤的方法通常包括以下關鍵步驟：</p>
+<h2 id="二物體追蹤與多物體追蹤核心概念">二、物體追蹤與多物體追蹤核心概念</h2>
+<h3 id="物體追蹤object-tracking方法分類">1. 物體追蹤（Object
+Tracking）方法分類</h3>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">類別</th>
+<th style="text-align: left;">核心原理</th>
+<th style="text-align: left;">常見方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>基於特徵的追蹤</strong></td>
+<td style="text-align: left;">擷取目標顏色、紋理、邊緣、角點等手工特徵，於連續影格間進行匹配。</td>
+<td style="text-align: left;">卡爾曼濾波器（Kalman
+Filter）、粒子濾波器（Particle Filter）、均值漂移（Mean Shift）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>基於深度學習的追蹤</strong></td>
+<td style="text-align: left;">透過深度卷積神經網路（CNN）或循環神經網路（RNN）學習目標的高階外觀與運動表徵。</td>
+<td style="text-align: left;">DeepSORT、StrongSORT、ByteTrack、OC-SORT</td>
+</tr>
+</tbody>
+</table>
+<h3 id="多物體追蹤mot五大關鍵步驟">2. 多物體追蹤（MOT）五大關鍵步驟</h3>
 <ol type="1">
-<li><p>物體檢測（Object
-Detection）：在每個影像幀中檢測出所有的物體，通常使用物體檢測算法（如基於深度學習的物體檢測器）來識別和定位物體。</p></li>
-<li><p>特徵提取（Feature
-Extraction）：對於每個檢測到的物體，提取其特徵表示，可以包括顏色、紋理、形狀、運動等特徵。</p></li>
-<li><p>物體關聯（Object
-Association）：通過匹配和關聯前後幀中的物體，建立物體軌跡。常見的物體關聯方法包括基於外觀相似性、運動預測、卡爾曼濾波器、關聯圖等。</p></li>
-<li><p>軌跡更新（Track
-Updating）：根據新的觀察信息（如新的檢測結果），更新已有軌跡的狀態和特徵，以適應物體運動的變化。</p></li>
-<li><p>軌跡管理（Track
-Management）：根據軌跡的信心度、持續性等指標，進行軌跡的初始化、合併、分割和刪除等操作，以適應場景中物體的動態變化。</p></li>
+<li><strong>物體偵測（Object
+Detection）</strong>：在每個影格中利用物件偵測器（如
+YOLOv5）找出所有目標的邊界框（Bounding Box）。</li>
+<li><strong>特徵提取（Feature
+Extraction）</strong>：針對每個偵測框提取外觀（ReID）或運動特徵向量。</li>
+<li><strong>物體關聯（Object
+Association）</strong>：結合外觀相似度、運動預測（卡爾曼濾波器）與匈牙利演算法等關聯機制，將前後影格的偵測結果配對成連續軌跡。</li>
+<li><strong>軌跡更新（Track
+Updating）</strong>：依據最新影格的觀測結果更新既有軌跡的狀態與特徵。</li>
+<li><strong>軌跡管理（Track
+Management）</strong>：依據信心分數與持續時間，執行新軌跡初始化、軌跡合併或刪除遺失過久的目標。</li>
 </ol>
-<p>多物體追蹤是一個具有挑戰性的問題，面臨著物體遮擋、外觀變化、相似物體的混淆等困難。為了提高追蹤的準確性和穩定性，常常需要結合多種追蹤算法、深度學習模型和機器學習技術，並進行場景建模、運動預測和融合等方法的應用。</p>
-<h1 id="前言">前言</h1>
-<p>為了了解物體追蹤實際狀況為如何，便找了開源專案來作探討。</p>
-<h1 id="理論探討">理論探討</h1>
-<h2 id="part-1-introduction-to-multiple-object-tracking-mot">Part 1:
-Introduction to Multiple Object Tracking (MOT)</h2>
-<p>https://www.youtube.com/playlist?list=PLadnyz93xCLhSlm2tMYJSKaik39EZV_Uk</p>
-<h2 id="part-2-single-object-tracking-in-clutter">Part 2: Single Object
-Tracking in clutter</h2>
-<p>https://www.youtube.com/playlist?list=PLadnyz93xCLiHWjLcLFdzc-SidNL1kRF7</p>
-<h2 id="part-3-tracking-a-known-number-of-objects-in-clutter">Part 3:
-Tracking a known number of objects in clutter</h2>
-<p>https://www.youtube.com/playlist?list=PLadnyz93xCLiCBQq1105j5Jeqi1Q6wjoJ</p>
-<h2 id="part-4-random-finite-sets">Part 4: Random Finite Sets</h2>
-<p>https://www.youtube.com/playlist?list=PLadnyz93xCLhFinI8NO30-1e6SwCGRTIM</p>
-<h2 id="part-5-multiple-object-tracking-using-conjugate-priors">Part 5:
-Multiple Object Tracking using conjugate priors</h2>
-<p>https://www.youtube.com/playlist?list=PLadnyz93xCLjl51PzSoFhLLSp2hAYDY0H</p>
-<h2 id="part-6-outlook---what-is-next">Part 6: Outlook - what is
-next?</h2>
-<p>https://www.youtube.com/playlist?list=PLadnyz93xCLh0Wm8jkQYCdwpyGFl2c-6a</p>
-<h1 id="object-tracking-with-opencv">Object Tracking with OpenCV</h1>
-<p>只能做到單個物體追蹤，而且需要事先標好，追蹤器選項大多無法使用
-https://medium.com/geekculture/object-tracking-with-opencv-4927a275bcb2</p>
-<h1 id="工程實作">工程實作</h1>
-<h2 id="yolov5-strongsort-with-osnet">Yolov5 + StrongSORT with
-OSNet</h2>
-<p>可做到多物體追蹤，但是多在近處抓到，遠處的物體不佳
-https://github.com/mikel-brostrom/Yolov5_StrongSORT_OSNet</p>
+<h2 id="三多物體追蹤理論課程資源">三、多物體追蹤理論課程資源</h2>
+<p>以下為系統化學習 MOT 數學模型與隨機有限集合（Random Finite
+Sets）的推薦教學播放清單：</p>
 <ol type="1">
-<li><p>下載 Yolov5_StrongSORT_OSNet專案</p></li>
-<li><p>下載yolov5專案</p>
+<li><strong>Part 1: Introduction to Multiple Object Tracking
+(MOT)</strong>
 <ul>
-<li>https://github.com/ultralytics/yolov5/tree/91a81d48fa4e34dbdbaf0e45a1f841c11216aab5</li>
+<li><a target="_blank" rel="noopener" href="https://www.youtube.com/playlist?list=PLadnyz93xCLhSlm2tMYJSKaik39EZV_Uk">YouTube
+播放清單</a></li>
 </ul></li>
-<li><p>環境安裝，請按照順序安裝</p>
+<li><strong>Part 2: Single Object Tracking in clutter</strong>
 <ul>
-<li>Python 版本 3.7.15</li>
-<li>pip install numpy</li>
-<li>pip install Cython</li>
-<li>安裝Visual Studio，安裝完請重開機 <img src="../images/2022/物體追蹤紀錄/安裝篇.png" alt="安裝篇"></li>
-<li>pip install -r requirements.txt</li>
+<li><a target="_blank" rel="noopener" href="https://www.youtube.com/playlist?list=PLadnyz93xCLiHWjLcLFdzc-SidNL1kRF7">YouTube
+播放清單</a></li>
+</ul></li>
+<li><strong>Part 3: Tracking a known number of objects in
+clutter</strong>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.youtube.com/playlist?list=PLadnyz93xCLiCBQq1105j5Jeqi1Q6wjoJ">YouTube
+播放清單</a></li>
+</ul></li>
+<li><strong>Part 4: Random Finite Sets</strong>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.youtube.com/playlist?list=PLadnyz93xCLhFinI8NO30-1e6SwCGRTIM">YouTube
+播放清單</a></li>
+</ul></li>
+<li><strong>Part 5: Multiple Object Tracking using conjugate
+priors</strong>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.youtube.com/playlist?list=PLadnyz93xCLjl51PzSoFhLLSp2hAYDY0H">YouTube
+播放清單</a></li>
+</ul></li>
+<li><strong>Part 6: Outlook - what is next?</strong>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.youtube.com/playlist?list=PLadnyz93xCLh0Wm8jkQYCdwpyGFl2c-6a">YouTube
+播放清單</a></li>
 </ul></li>
 </ol>
+<h2 id="四開源專案實測與工程實作">四、開源專案實測與工程實作</h2>
+<h3 id="opencv-單物體追蹤實測心得">1. OpenCV 單物體追蹤實測心得</h3>
 <ul>
-<li>錯誤請重裝 <img src="../images/2022/物體追蹤紀錄/cython_bbox.png" alt="cython_bbox"></li>
+<li>參考文章：<a target="_blank" rel="noopener" href="https://medium.com/geekculture/object-tracking-with-opencv-4927a275bcb2">Object
+Tracking with OpenCV（Medium）</a></li>
+<li>實測限制：僅支援單一物體追蹤，且必須在首幀手動標註目標區域，部分內建追蹤器在實務環境中相容性不佳。</li>
 </ul>
-<ol type="1">
-<li>下指令</li>
-</ol>
+<h3 id="yolov5-strongsort-with-osnet-建置教學">2. YOLOv5 + StrongSORT
+with OSNet 建置教學</h3>
 <ul>
-<li><p>執行指令<br>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">python track.py --tracking-method bytetrack </span><br><span class="line">                --source input.mp4 </span><br><span class="line">                --yolo-weights yolov5x.pt </span><br><span class="line">                --img 640 </span><br><span class="line">                --reid-weights osnet_x0_25_market1501.pt </span><br><span class="line">                --save-txt </span><br><span class="line">                --save-vid</span><br></pre></td></tr></table></figure></p></li>
-<li><p>追蹤方法 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">python track.py --tracking-method strongsort</span><br><span class="line">                                  ocsort</span><br><span class="line">                                  bytetrack</span><br></pre></td></tr></table></figure></p></li>
-<li><p>追蹤來源 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">python track.py --source 0  # webcam</span><br><span class="line">                         img.jpg  # image</span><br><span class="line">                         vid.mp4  # video</span><br><span class="line">                         path/  # directory</span><br><span class="line">                         path/*.jpg  # glob</span><br><span class="line">                         &#x27;https://youtu.be/Zgi9g1ksQHc&#x27;  # YouTube</span><br><span class="line">                         &#x27;rtsp://example.com/media.mp4&#x27;  # RTSP, RTMP, HTTP stream</span><br></pre></td></tr></table></figure></p></li>
-<li><p>選擇yolov5模型 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">python track.py --source 0 --yolo-weights yolov5n.pt --img 640</span><br><span class="line">                                          yolov5s.tflite</span><br><span class="line">                                          yolov5m.pt</span><br><span class="line">                                          yolov5l.onnx </span><br><span class="line">                                          yolov5x.pt --img 1280</span><br></pre></td></tr></table></figure></p></li>
-<li><p>選擇ReID模型 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">python track.py --source 0 --reid-weights osnet_x0_25_market1501.pt</span><br><span class="line">                                          mobilenetv2_x1_4_msmt17.engine</span><br><span class="line">                                          resnet50_msmt17.onnx</span><br><span class="line">                                          osnet_x1_0_msmt17.pt</span><br></pre></td></tr></table></figure></p></li>
+<li>專案來源：<a target="_blank" rel="noopener" href="https://github.com/mikel-brostrom/Yolov5_StrongSORT_OSNet">mikel-brostrom/Yolov5_StrongSORT_OSNet</a></li>
+<li>實測心得：可實現多物體即時追蹤，近距離目標效果良好，但遠處小目標偵測與追蹤精準度仍有改善空間。</li>
 </ul>
+<h4 id="步驟一下載專案程式碼">步驟一：下載專案程式碼</h4>
 <ol type="1">
-<li>程式修改 <img src="../images/2022/物體追蹤紀錄/物體追蹤.png" alt="物體追蹤"></li>
+<li>下載 <code>Yolov5_StrongSORT_OSNet</code> 專案。</li>
+<li>下載對應版本的 <code>yolov5</code> 專案：<a target="_blank" rel="noopener" href="https://github.com/ultralytics/yolov5/tree/91a81d48fa4e34dbdbaf0e45a1f841c11216aab5">ultralytics/yolov5（指定
+commit）</a>。</li>
 </ol>
+<h4 id="步驟二依序安裝執行環境">步驟二：依序安裝執行環境</h4>
+<p>請嚴格按照下列順序進行環境建置，避免底層套件編譯失敗：</p>
+<ol type="1">
+<li>建立 <strong>Python 3.7.15</strong> 環境。</li>
+<li>安裝基礎相依套件： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">pip install numpy</span><br><span class="line">pip install Cython</span><br></pre></td></tr></table></figure></li>
+<li>安裝 <strong>Visual Studio</strong>（勾選 C++
+桌面開發工具），安裝完成後<strong>務必重新開機</strong>： <img src="/images/2022/物體追蹤紀錄/安裝篇.png" alt="安裝篇"></li>
+<li>安裝專案需求套件： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pip install -r requirements.txt</span><br></pre></td></tr></table></figure></li>
+</ol>
+<blockquote>
+<p><strong>排錯提醒</strong>：若安裝過程出現 <code>cython_bbox</code>
+相關編譯錯誤，請確認編譯環境後重新安裝： <img src="/images/2022/物體追蹤紀錄/cython_bbox.png" alt="cython_bbox"></p>
+</blockquote>
+<h4 id="步驟三常用執行與參數調整指令">步驟三：常用執行與參數調整指令</h4>
+<ul>
+<li><p><strong>完整執行範例（以 ByteTrack 為例）</strong>：
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">python track.py --tracking-method bytetrack \</span><br><span class="line">                --<span class="built_in">source</span> input.mp4 \</span><br><span class="line">                --yolo-weights yolov5x.pt \</span><br><span class="line">                --img 640 \</span><br><span class="line">                --reid-weights osnet_x0_25_market1501.pt \</span><br><span class="line">                --save-txt \</span><br><span class="line">                --save-vid</span><br></pre></td></tr></table></figure></p></li>
+<li><p><strong>切換追蹤演算法（<code>--tracking-method</code>）</strong>：
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">python track.py --tracking-method strongsort   <span class="comment"># 或 ocsort / bytetrack</span></span><br></pre></td></tr></table></figure></p></li>
+<li><p><strong>指定輸入來源（<code>--source</code>）</strong>：
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">python track.py --<span class="built_in">source</span> 0                               <span class="comment"># 網路攝影機（Webcam）</span></span><br><span class="line">python track.py --<span class="built_in">source</span> img.jpg                         <span class="comment"># 單張影像</span></span><br><span class="line">python track.py --<span class="built_in">source</span> vid.mp4                         <span class="comment"># 影片檔案</span></span><br><span class="line">python track.py --<span class="built_in">source</span> path/                           <span class="comment"># 資料夾</span></span><br><span class="line">python track.py --<span class="built_in">source</span> path/*.jpg                      <span class="comment"># Glob 萬用字元</span></span><br><span class="line">python track.py --<span class="built_in">source</span> <span class="string">&#x27;https://youtu.be/Zgi9g1ksQHc&#x27;</span>  <span class="comment"># YouTube 連結</span></span><br><span class="line">python track.py --<span class="built_in">source</span> <span class="string">&#x27;rtsp://example.com/media.mp4&#x27;</span>  <span class="comment"># RTSP / RTMP / HTTP 串流</span></span><br></pre></td></tr></table></figure></p></li>
+<li><p><strong>切換 YOLOv5
+偵測權重（<code>--yolo-weights</code>）</strong>：
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">python track.py --<span class="built_in">source</span> 0 --yolo-weights yolov5n.pt --img 640</span><br><span class="line"><span class="comment"># 其他可選權重：yolov5s.tflite / yolov5m.pt / yolov5l.onnx / yolov5x.pt --img 1280</span></span><br></pre></td></tr></table></figure></p></li>
+<li><p><strong>切換 ReID
+外觀特徵權重（<code>--reid-weights</code>）</strong>：
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">python track.py --<span class="built_in">source</span> 0 --reid-weights osnet_x0_25_market1501.pt</span><br><span class="line"><span class="comment"># 其他可選權重：mobilenetv2_x1_4_msmt17.engine / resnet50_msmt17.onnx / osnet_x1_0_msmt17.pt</span></span><br></pre></td></tr></table></figure></p></li>
+</ul>
+<h4 id="步驟四客製化程式修改參考">步驟四：客製化程式修改參考</h4>
+<figure>
+<img src="/images/2022/物體追蹤紀錄/物體追蹤.png" alt="物體追蹤">
+<figcaption aria-hidden="true">物體追蹤</figcaption>
+</figure>
 
     </div>
 
@@ -402,18 +468,26 @@ https://github.com/mikel-brostrom/Yolov5_StrongSORT_OSNet</p>
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Computer-Vision/" rel="tag"># Computer Vision</a>
+              <a href="/tags/Object-Tracking/" rel="tag"># Object Tracking</a>
+              <a href="/tags/MOT/" rel="tag"># MOT</a>
+              <a href="/tags/YOLOv5/" rel="tag"># YOLOv5</a>
+              <a href="/tags/StrongSORT/" rel="tag"># StrongSORT</a>
+              <a href="/tags/ByteTrack/" rel="tag"># ByteTrack</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2022/11/19/2022/November/%E5%8D%B7%E7%A9%8D%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%E7%99%BC%E5%B1%95%E6%96%87%E7%8D%BB%E6%8E%A2%E8%A8%8E/" rel="prev" title="卷積神經網路發展文獻探討">
-                  <i class="fa fa-angle-left"></i> 卷積神經網路發展文獻探討
+                <a href="/2022/11/19/2022/November/%E5%8D%B7%E7%A9%8D%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%E7%99%BC%E5%B1%95%E6%96%87%E7%8D%BB%E6%8E%A2%E8%A8%8E/" rel="prev" title="卷積神經網路（CNN）發展文獻探討：物件偵測、多物體追蹤與進階卷積架構">
+                  <i class="fa fa-angle-left"></i> 卷積神經網路（CNN）發展文獻探討：物件偵測、多物體追蹤與進階卷積架構
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2022/11/20/2022/November/%E5%BE%85%E8%80%83%E8%AD%89%E7%85%A7%E7%B3%BB%E5%88%97/" rel="next" title="待考證照系列">
-                  待考證照系列 <i class="fa fa-angle-right"></i>
+                <a href="/2022/11/20/2022/November/%E5%BE%85%E8%80%83%E8%AD%89%E7%85%A7%E7%B3%BB%E5%88%97/" rel="next" title="資訊領域待考證照系列：雲端、網路、資安與系統工程學習地圖">
+                  資訊領域待考證照系列：雲端、網路、資安與系統工程學習地圖 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -445,13 +519,13 @@ https://github.com/mikel-brostrom/Yolov5_StrongSORT_OSNet</p>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

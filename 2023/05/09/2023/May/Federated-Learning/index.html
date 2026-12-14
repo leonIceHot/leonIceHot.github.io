@@ -21,26 +21,31 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="簡介 Federated Learning（聯邦學習）是一種分散式機器學習技術，它允許多個設備在本地訓練模型，而不需要將數據集集中在一個地方進行訓練。這種方法可以用於解決一些數據隱私和安全性問題，同時能夠在各種設備上訓練個性化模型。 在聯邦學習中，各個設備本地保存一部分數據集，然後通過在本地訓練模型，將更新後的模型參數傳回給中央伺服器。中央伺服器在接收到所有參與設備的模型更新後，將這些模型更">
+    <meta name="description" content="在醫療院所、金融機構或智慧型手機等場景中，資料往往高度分散且蘊含大量個人隱私與商業機密。傳統機器學習要求將所有原始資料集中上傳至雲端伺服器進行訓練，但在個資法規（如 GDPR）日趨嚴格、網路頻寬有限的現實條件下，這種集中式做法越來越行不通。 聯邦學習（Federated Learning, FL）正是一種為了解決資料孤島與隱私保護而生的分散式機器學習技術。它讓多個終端裝置或機構在「資料不離開">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Federated Learning">
+<meta property="og:title" content="聯邦學習（Federated Learning）核心架構、挑戰與開源框架解析">
 <meta property="og:url" content="https://leonicehot.github.io/2023/05/09/2023/May/Federated-Learning/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="簡介 Federated Learning（聯邦學習）是一種分散式機器學習技術，它允許多個設備在本地訓練模型，而不需要將數據集集中在一個地方進行訓練。這種方法可以用於解決一些數據隱私和安全性問題，同時能夠在各種設備上訓練個性化模型。 在聯邦學習中，各個設備本地保存一部分數據集，然後通過在本地訓練模型，將更新後的模型參數傳回給中央伺服器。中央伺服器在接收到所有參與設備的模型更新後，將這些模型更">
+<meta property="og:description" content="在醫療院所、金融機構或智慧型手機等場景中，資料往往高度分散且蘊含大量個人隱私與商業機密。傳統機器學習要求將所有原始資料集中上傳至雲端伺服器進行訓練，但在個資法規（如 GDPR）日趨嚴格、網路頻寬有限的現實條件下，這種集中式做法越來越行不通。 聯邦學習（Federated Learning, FL）正是一種為了解決資料孤島與隱私保護而生的分散式機器學習技術。它讓多個終端裝置或機構在「資料不離開">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2023-05-09T06:10:15.000Z">
-<meta property="article:modified_time" content="2024-12-11T10:57:37.208Z">
+<meta property="article:modified_time" content="2026-12-14T04:42:06.664Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="Trustworthy AI">
+<meta property="article:tag" content="Privacy-Preserving Computing">
+<meta property="article:tag" content="Federated Learning">
+<meta property="article:tag" content="Edge AI">
+<meta property="article:tag" content="Distributed Machine Learning">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2023/05/09/2023/May/Federated-Learning/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/05/09/2023/May/Federated-Learning/","path":"2023/05/09/2023/May/Federated-Learning/","title":"Federated Learning"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/05/09/2023/May/Federated-Learning/","path":"2023/05/09/2023/May/Federated-Learning/","title":"聯邦學習（Federated Learning）核心架構、挑戰與開源框架解析"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Federated Learning | 利醬の休憩房</title>
+<title>聯邦學習（Federated Learning）核心架構、挑戰與開源框架解析 | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -146,9 +151,8 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%B0%A1%E4%BB%8B"><span class="nav-number">1.</span> <span class="nav-text">簡介</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%AE%9A%E7%BE%A9"><span class="nav-number">2.</span> <span class="nav-text">定義</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%88%86%E9%A1%9E"><span class="nav-number">3.</span> <span class="nav-text">分類</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#design-aspects"><span class="nav-number">4.</span> <span class="nav-text">Design Aspects</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#data-partition"><span class="nav-number">4.1.</span> <span class="nav-text">Data Partition</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#aggregation-algorithms"><span class="nav-number">4.2.</span> <span class="nav-text">Aggregation algorithms</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#personalization-technques"><span class="nav-number">4.3.</span> <span class="nav-text">Personalization Technques</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#summary-of-fl-threat-model"><span class="nav-number">4.4.</span> <span class="nav-text">Summary OF FL threat model</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#core-challenge"><span class="nav-number">5.</span> <span class="nav-text">Core Challenge</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#communication-cost"><span class="nav-number">5.1.</span> <span class="nav-text">Communication Cost</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#systems-heterogeneity"><span class="nav-number">5.2.</span> <span class="nav-text">Systems Heterogeneity</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#statistical-heteogeneity"><span class="nav-number">5.3.</span> <span class="nav-text">Statistical Heteogeneity</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#privacy-security"><span class="nav-number">5.4.</span> <span class="nav-text">Privacy &#x2F; Security</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F"><span class="nav-number">6.</span> <span class="nav-text">步驟</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%84%AA%E7%BC%BA%E9%BB%9E"><span class="nav-number">7.</span> <span class="nav-text">優缺點</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%84%AA%E9%BB%9E"><span class="nav-number">7.1.</span> <span class="nav-text">優點</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%BC%BA%E9%BB%9E"><span class="nav-number">7.2.</span> <span class="nav-text">缺點</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%99%90%E5%88%B6"><span class="nav-number">7.3.</span> <span class="nav-text">限制</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#privacy-platform"><span class="nav-number">8.</span> <span class="nav-text">Privacy Platform</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#fate-federated-ai-technology-enabler"><span class="nav-number">8.1.</span> <span class="nav-text">FATE (Federated AI
-Technology Enabler)</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#flower"><span class="nav-number">8.2.</span> <span class="nav-text">Flower</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#fedml"><span class="nav-number">8.3.</span> <span class="nav-text">FedML</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#tensorflow-federated"><span class="nav-number">8.4.</span> <span class="nav-text">TensorFlow Federated</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#pysyft"><span class="nav-number">8.5.</span> <span class="nav-text">PySyft</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#paddlefl-paddle-federated-learning"><span class="nav-number">8.6.</span> <span class="nav-text">PaddleFL (Paddle Federated
-Learning)</span></a></li></ol></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E5%82%B3%E7%B5%B1%E9%9B%86%E4%B8%AD%E5%BC%8F%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E7%9A%84%E8%90%BD%E5%9C%B0%E5%9B%B0%E5%A2%83"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：傳統集中式機器學習的落地困境</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E8%81%AF%E9%82%A6%E5%AD%B8%E7%BF%92%E7%9A%84%E6%A0%B8%E5%BF%83%E5%AE%9A%E7%BE%A9%E8%88%87%E9%81%8B%E4%BD%9C%E6%B5%81%E7%A8%8B"><span class="nav-number">2.</span> <span class="nav-text">二、聯邦學習的核心定義與運作流程</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E8%81%AF%E9%82%A6%E5%AD%B8%E7%BF%92%E7%9A%84%E5%88%86%E9%A1%9E%E8%88%87%E8%A8%AD%E8%A8%88%E9%9D%A2%E5%90%91"><span class="nav-number">3.</span> <span class="nav-text">三、聯邦學習的分類與設計面向</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%B3%BB%E7%B5%B1%E6%9E%B6%E6%A7%8Bfl-architectures"><span class="nav-number">3.1.</span> <span class="nav-text">1. 系統架構（FL Architectures）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BE%9D%E8%B3%87%E6%96%99%E5%88%87%E5%88%86%E6%96%B9%E5%BC%8F%E5%88%86%E9%A1%9Edata-partitioning"><span class="nav-number">3.2.</span> <span class="nav-text">2. 依資料切分方式分類（Data
+Partitioning）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%97%9C%E9%8D%B5%E8%A8%AD%E8%A8%88%E9%9D%A2%E5%90%91%E8%88%87%E5%A8%81%E8%84%85%E6%A8%A1%E5%9E%8B"><span class="nav-number">3.3.</span> <span class="nav-text">3. 關鍵設計面向與威脅模型</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E8%81%AF%E9%82%A6%E5%AD%B8%E7%BF%92%E7%9A%84%E5%84%AA%E5%8B%A2%E8%88%87%E6%A0%B8%E5%BF%83%E6%8C%91%E6%88%B0"><span class="nav-number">4.</span> <span class="nav-text">四、聯邦學習的優勢與核心挑戰</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%BB%E8%A6%81%E5%84%AA%E5%8B%A2"><span class="nav-number">4.1.</span> <span class="nav-text">主要優勢</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A0%B8%E5%BF%83%E6%8C%91%E6%88%B0%E8%88%87%E9%99%90%E5%88%B6"><span class="nav-number">4.2.</span> <span class="nav-text">核心挑戰與限制</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E4%B8%BB%E6%B5%81%E6%87%89%E7%94%A8%E9%A0%98%E5%9F%9F%E8%88%87%E9%96%8B%E6%BA%90%E6%A1%86%E6%9E%B6"><span class="nav-number">5.</span> <span class="nav-text">五、主流應用領域與開源框架</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#flower"><span class="nav-number">5.1.</span> <span class="nav-text">1. Flower</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#fedml"><span class="nav-number">5.2.</span> <span class="nav-text">2. FedML</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#pysyft"><span class="nav-number">5.3.</span> <span class="nav-text">3. PySyft</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%85%B6%E4%BB%96%E5%B8%B8%E8%A6%8B%E9%96%8B%E6%BA%90%E7%94%9F%E6%85%8B%E7%B3%BB"><span class="nav-number">5.4.</span> <span class="nav-text">4. 其他常見開源生態系</span></a></li></ol></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -161,7 +165,7 @@ Learning)</span></a></li></ol></li></ol></div>
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -172,7 +176,7 @@ Learning)</span></a></li></ol></li></ol></div>
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -229,12 +233,12 @@ Learning)</span></a></li></ol></li></ol></div>
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Federated Learning | 利醬の休憩房">
+      <meta itemprop="name" content="聯邦學習（Federated Learning）核心架構、挑戰與開源框架解析 | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Federated Learning
+          聯邦學習（Federated Learning）核心架構、挑戰與開源框架解析
         </h1>
 
         <div class="post-meta-container">
@@ -252,7 +256,7 @@ Learning)</span></a></li></ol></li></ol></div>
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2024-12-11 18:57:37" itemprop="dateModified" datetime="2024-12-11T18:57:37+08:00">2024-12-11</time>
+      <time title="修改時間：2026-12-14 12:42:06" itemprop="dateModified" datetime="2026-12-14T12:42:06+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -287,14 +291,14 @@ Learning)</span></a></li></ol></li></ol></div>
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>4.2k</span>
+      <span>3.3k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>8 分鐘</span>
+      <span>6 分鐘</span>
     </span>
 </div>
 
@@ -304,167 +308,157 @@ Learning)</span></a></li></ol></li></ol></div>
     
     
     
-    <div class="post-body" itemprop="articleBody"><h1 id="簡介">簡介</h1>
-<p>Federated
-Learning（聯邦學習）是一種分散式機器學習技術，它允許多個設備在本地訓練模型，而不需要將數據集集中在一個地方進行訓練。這種方法可以用於解決一些數據隱私和安全性問題，同時能夠在各種設備上訓練個性化模型。</p>
-<p>在聯邦學習中，各個設備本地保存一部分數據集，然後通過在本地訓練模型，將更新後的模型參數傳回給中央伺服器。中央伺服器在接收到所有參與設備的模型更新後，將這些模型更新進行結合，並生成一個新的全局模型。這個新模型的參數被傳回給各個參與設備，以便在下一輪訓練中繼續使用。</p>
-<p>這種方法的優點之一是可以保護數據隱私，因為數據不需要集中在一個地方進行訓練。此外，由於每個設備只需要傳輸少量的模型更新參數，因此通信量比傳統的集中式機器學習方法要小得多。最後，聯邦學習可以用於訓練個性化模型，因為各個設備上的數據可能會反映出各種不同的使用情況和環境。</p>
+    <div class="post-body" itemprop="articleBody"><p>在醫療院所、金融機構或智慧型手機等場景中，資料往往高度分散且蘊含大量個人隱私與商業機密。傳統機器學習要求將所有原始資料集中上傳至雲端伺服器進行訓練，但在個資法規（如
+GDPR）日趨嚴格、網路頻寬有限的現實條件下，這種集中式做法越來越行不通。</p>
+<p>聯邦學習（Federated Learning,
+FL）正是一種為了解決資料孤島與隱私保護而生的分散式機器學習技術。它讓多個終端裝置或機構在「資料不離開本地」的前提下共同協作訓練模型，僅回傳模型參數更新至伺服器進行聚合，兼顧隱私安全、通訊效率與個人化模型需求。</p>
 <span id="more"></span>
-<h1 id="定義">定義</h1>
-<p>Federated
-Learning是一種分散式機器學習方法，該方法允許在不需要將數據集中到一個地方的情況下，對模型進行訓練和改進。在Federated
-Learning中，模型的訓練和改進是在多個本地設備（如智能手機、平板電腦或嵌入式設備）上進行的，這些設備通常包含私人用戶數據，因此不能直接將其傳輸到中央伺服器進行訓練。相反，模型的訓練是在本地設備上進行的，然後只傳遞模型的參數更新到中央伺服器進行合併，以生成下一個版本的全局模型。由於這種方法可以在不暴露敏感數據的情況下對模型進行訓練和改進，因此在隱私保護方面具有優勢。此外，Federated
-Learning還可以在網路帶寬有限的情況下進行分散式訓練，提高了整體的效率和可擴展性。</p>
-<h1 id="分類">分類</h1>
+<h2 id="一痛點分析傳統集中式機器學習的落地困境">一、痛點分析：傳統集中式機器學習的落地困境</h2>
+<p>在跨機構協作與邊緣裝置應用中，傳統集中式訓練面臨四大核心痛點：</p>
 <ol type="1">
-<li>Basic classification</li>
+<li><strong>資料隱私與法規合規風險</strong>：病歷、金融交易與個人使用紀錄等敏感資料無法合法跨機構集中共享，形成嚴重的「資料孤島（Data
+Silos）」。</li>
+<li><strong>龐大的傳輸與儲存成本</strong>：將大量邊緣裝置（如手機、IoT
+感測器）產生的原始影像或日誌全數上傳至雲端，不僅耗費高昂網路頻寬，也增加中心端儲存與算力負擔。</li>
+<li><strong>網路環境不穩定與延遲</strong>：在網路頻寬受限或間歇性連線的邊緣場域中，持續回傳原始資料難以維持穩定的訓練管線。</li>
+<li><strong>缺乏個人化適應能力</strong>：單一集中訓練的通用模型，往往難以反映不同終端使用者或機構各自獨特的使用習慣與資料分佈。</li>
 </ol>
+<h2 id="二聯邦學習的核心定義與運作流程">二、聯邦學習的核心定義與運作流程</h2>
+<p>聯邦學習允許在無需集中原始資料的情況下，由多個本地裝置（如智慧型手機、平板、嵌入式設備或跨機構伺服器）共同訓練與改進一個全域模型（Global
+Model）。</p>
+<p>其標準訓練流程包含以下六個步驟：</p>
+<ol type="1">
+<li><strong>準備初始全域模型</strong>：在中央伺服器上初始化一個全域模型（可以是隨機初始化或預訓練模型）。</li>
+<li><strong>選擇參與方</strong>：從可用的本地裝置或參與機構中，挑選本輪參與訓練的節點。</li>
+<li><strong>本地端模型訓練</strong>：各參與方下載全域模型，並僅使用各自的本地資料集進行訓練，產生本地模型更新。</li>
+<li><strong>回傳模型參數更新</strong>：參與方將加密或處理後的模型參數更新（如梯度或權重差異）傳送至中央伺服器，原始資料始終保留在本地。</li>
+<li><strong>聚合與更新全域模型</strong>：中央伺服器利用聚合演算法（如
+FedAvg）合併各方回傳的參數，產生新一版的全域模型。</li>
+<li><strong>迭代收斂</strong>：將新版全域模型分發回各參與方，重複步驟 2
+至 5，直到模型達到預期準確度或收斂。</li>
+</ol>
+<h2 id="三聯邦學習的分類與設計面向">三、聯邦學習的分類與設計面向</h2>
+<h3 id="系統架構fl-architectures">1. 系統架構（FL Architectures）</h3>
 <ul>
-<li>FL Architectures
-<ul>
-<li>client-server model</li>
-<li>peer-to-peer model</li>
-</ul></li>
-<li>Based on Data partitioning
-<ul>
-<li>Horizontal Federated Learning (HFL)</li>
-<li>Vertical Federated Learning (VFL)</li>
-<li>Federrated Transfer Learning</li>
-</ul></li>
+<li><strong>主從式架構（Client-Server
+Model）</strong>：由中央伺服器負責協調訓練輪次、分發模型與聚合參數，為目前最常見的架構。</li>
+<li><strong>點對點架構（Peer-to-Peer
+Model）</strong>：去中心化設計，各參與節點直接彼此交換模型參數，消除單點故障與對中央伺服器的信任依賴。</li>
 </ul>
-<ol start="2" type="1">
-<li>SubTopics
+<h3 id="依資料切分方式分類data-partitioning">2. 依資料切分方式分類（Data
+Partitioning）</h3>
+<table>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">分類</th>
+<th style="text-align: left;">英文名稱</th>
+<th style="text-align: left;">資料特徵</th>
+<th style="text-align: left;">典型應用場景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>水平聯邦學習</strong></td>
+<td style="text-align: left;">Horizontal Federated Learning (HFL)</td>
+<td style="text-align: left;">各參與方資料的<strong>特徵空間相同</strong>，但<strong>樣本（用戶）不同</strong>。</td>
+<td style="text-align: left;">多家區域醫院各自擁有不同病患的相同格式病歷；手機輸入法預測。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>垂直聯邦學習</strong></td>
+<td style="text-align: left;">Vertical Federated Learning (VFL)</td>
+<td style="text-align: left;">各參與方擁有<strong>重疊的樣本（用戶）</strong>，但<strong>特徵維度不同</strong>。</td>
+<td style="text-align: left;">銀行與電商平台針對同一批客戶，結合信用特徵與消費行為共同建模。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>聯邦遷移學習</strong></td>
+<td style="text-align: left;">Federated Transfer Learning (FTL)</td>
+<td style="text-align: left;">各參與方的<strong>樣本與特徵重疊度皆很低</strong>，需借助遷移學習彌補差異。</td>
+<td style="text-align: left;">跨領域、跨地區機構之間的協作建模。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="關鍵設計面向與威脅模型">3. 關鍵設計面向與威脅模型</h3>
+<p>在設計聯邦學習系統時，除了資料切分與系統架構，還需考量以下要素：</p>
+<ul>
+<li><strong>聚合技術（Aggregation
+Techniques）</strong>：如何在中心端有效整合多方更新（例如以水平聯邦學習為基礎的中心化加權平均演算法）。</li>
+<li><strong>個人化技術（Personalization
+Techniques）</strong>：針對各參與方資料分佈差異，在全域模型之外保留本地微調或個人化層，以提升個別裝置的表現。</li>
+<li><strong>威脅模型（Threat
+Model）</strong>：聯邦學習雖不傳輸原始資料，仍須防範兩大安全威脅：
 <ol type="1">
-<li>Design Aspects
-<ul>
-<li>Data Partitioning</li>
-<li>FL Architectures</li>
-<li>Aggregation Techniques</li>
-<li>Personalization Technques</li>
-</ul></li>
-<li>Core Challenges
-<ul>
-<li>Communication Cost</li>
-<li>Systems Heterogeneity</li>
-<li>Statistical Heteogeneity</li>
-<li>Privacy / Security</li>
-</ul></li>
-<li>Application Area
-<ul>
-<li>Industial Engineering</li>
-<li>Mobile Devices</li>
-<li>Healthcare</li>
-<li>IoT and Edge Devices</li>
-</ul></li>
+<li><strong>投毒攻擊（Poisoning
+Attack）</strong>：惡意參與方透過竄改本地資料或上傳惡意梯度，破壞全域模型的收斂或植入後門。</li>
+<li><strong>推論攻擊（Inference
+Attack）</strong>：攻擊者透過分析上傳的模型梯度或參數更新，反推參與方的敏感訓練資料或成員隱私。</li>
 </ol></li>
-</ol>
-<h1 id="design-aspects">Design Aspects</h1>
-<h2 id="data-partition">Data Partition</h2>
+</ul>
+<h2 id="四聯邦學習的優勢與核心挑戰">四、聯邦學習的優勢與核心挑戰</h2>
+<h3 id="主要優勢">主要優勢</h3>
+<ul>
+<li><strong>保護資料隱私</strong>：原始資料全程留存本地，大幅降低外洩風險並符合法規要求。</li>
+<li><strong>節省傳輸與儲存成本</strong>：僅需傳輸體積相對較小的模型參數更新，減少雲端集中儲存需求。</li>
+<li><strong>善用邊緣算力與擴充性</strong>：將訓練任務分散至各終端設備，具備良好的水平擴充能力。</li>
+</ul>
+<h3 id="核心挑戰與限制">核心挑戰與限制</h3>
 <ol type="1">
-<li>HFL</li>
-<li>VFL</li>
-<li>FTL</li>
+<li><strong>通訊成本（Communication
+Cost）</strong>：多輪迭代仍需在裝置與伺服器間反覆傳輸模型參數；當參與節點眾多或網路頻寬受限時，通訊延遲與頻寬瓶頸將直接影響收斂速度。</li>
+<li><strong>系統異質性（Systems
+Heterogeneity）</strong>：各參與裝置的硬體規格、算力、電量與網路狀態差異極大，容易出現「落後者效應（Stragglers）」與負載不平衡問題。</li>
+<li><strong>統計異質性（Statistical
+Heterogeneity）</strong>：各裝置上的本地資料通常呈現非獨立同分佈（Non-IID）與樣本數不均，可能導致全域模型收斂困難或準確率下降。</li>
+<li><strong>隱私與安全防護（Privacy &amp;
+Security）</strong>：模型參數仍可能洩露隱私資訊，實務上常需結合差分隱私（Differential
+Privacy）、安全多方計算（SMPC）或同態加密，並在隱私強度與模型效能間取得平衡。</li>
 </ol>
-<h2 id="aggregation-algorithms">Aggregation algorithms</h2>
-<p>HFL based on a centralized Architecture</p>
-<h2 id="personalization-technques">Personalization Technques</h2>
-<h2 id="summary-of-fl-threat-model">Summary OF FL threat model</h2>
-<ol type="1">
-<li>Poisoning Attack</li>
-<li>Inference Attack</li>
-</ol>
-<h1 id="core-challenge">Core Challenge</h1>
-<h2 id="communication-cost">Communication Cost</h2>
-<p>Communication</p>
-<h2 id="systems-heterogeneity">Systems Heterogeneity</h2>
-<h2 id="statistical-heteogeneity">Statistical Heteogeneity</h2>
-<h2 id="privacy-security">Privacy / Security</h2>
-<h1 id="步驟">步驟</h1>
-<p>Federated Learning的主要步驟如下：</p>
-<ol type="1">
-<li><p>準備全局模型：在Federated
-Learning開始之前，需要先準備一個初始的全局模型，通常是一個已經在中央伺服器上訓練好的模型。</p></li>
-<li><p>選擇參與方：Federated
-Learning需要多個本地設備參與模型訓練，因此需要選擇參與方。這些參與方可以是智能手機、平板電腦或嵌入式設備等。</p></li>
-<li><p>在本地設備上訓練模型：每個本地設備都會根據自己的本地數據集對全局模型進行訓練，以生成一個本地模型。</p></li>
-<li><p>將本地模型參數傳遞到中央伺服器：參與方將本地模型的參數更新傳遞到中央伺服器，這些參數會被合併成一個全局模型的新版本。</p></li>
-<li><p>更新全局模型：中央伺服器將接收到的本地模型參數更新進行合併，生成新的全局模型。這個新的全局模型會成為下一個訓練循環的起點，開始新一輪的訓練。</p></li>
-<li><p>重複以上步驟：重複以上步驟，直到全局模型達到預期的準確度或收斂至最優解。</p></li>
-</ol>
-<p>需要注意的是，Federated
-Learning中的每個參與方都只能訪問本地數據集，中央伺服器只負責模型的合併和更新，不會接觸到個人數據，因此保護了用戶的隱私。</p>
-<h1 id="優缺點">優缺點</h1>
-<h2 id="優點">優點</h2>
-<p>Federated Learning作為新興的機器學習方法，具有以下幾點優點： 1.
-保護隱私：Federated
-Learning能夠在不暴露數據的情況下進行模型訓練，從而有效保護數據的隱私和安全性。
-2. 節省成本：Federated
-Learning可以在設備上進行模型訓練，不需要將數據集中到單個中心位置進行訓練，因此可以節省數據傳輸和存儲成本。
-3. 提高效率：Federated
-Learning能夠在設備上進行模型訓練，減少了數據傳輸和存儲的時間，因此可以提高模型訓練的效率。
-4. 擴展性：Federated
-Learning可以適應不同的設備和數據分佈，從而提高了其應用的擴展性。</p>
-<h2 id="缺點">缺點</h2>
-<p>Federated
-Learning作為新興的機器學習方法，雖然具有許多優點，但也存在一些缺點，包括以下幾點：
-1. 寬頻限制：Federated
-Learning需要在多個設備之間傳輸大量數據，這可能會導致帶寬限制問題，從而影響模型更新的速度和準確性。
-2. 隱私問題：Federated
-Learning在使用設備上進行模型訓練時，需要在設備之間共享數據，這可能會引起隱私問題，特別是當涉及到敏感數據時。
-3. 設備異質性：Federated
-Learning在使用異質性設備進行模型訓練時，可能會受到設備異質性的限制，進而對模型更新的準確性和效率造成影響。
-4. 負載不平衡：在Federated
-Learning中，每個參與方的負載和數據分佈可能存在不平衡的情況，這可能會對模型的準確性和性能造成影響。</p>
-<h2 id="限制">限制</h2>
-<p>Federated
-Learning（聯邦學習）是一種機器學習方法，它允許多個參與者協作訓練一個共同的模型，而不需要將數據集中在一個地方。儘管聯邦學習具有許多優點，但也存在一些限制，包括以下幾個方面：</p>
-<ol type="1">
-<li>網路通信：在聯邦學習中，參與者需要通過網路傳輸數據和模型更新。因此，網路通信速度和帶寬可能成為限制因素，尤其是當參與者之間的距離較遠時。</li>
-<li>隱私和安全：在聯邦學習中，參與者需要分享部分數據或模型參數，這可能涉及敏感信息。因此，保護參與者的隱私和防止安全風險是非常重要的。</li>
-<li>參與者的異質性：在聯邦學習中，參與者可能具有不同的數據分布和特徵，這可能導致模型的效果下降。為了克服這個問題，需要採取特殊的方法來處理參與者的異質性。</li>
-<li>計算資源限制：在聯邦學習中，參與者可能具有不同的計算資源，這可能影響訓練模型的速度和效果。因此，需要考慮如何利用參與者的計算資源，以實現高效的聯邦學習。</li>
-</ol>
-<h1 id="privacy-platform">Privacy Platform</h1>
-<h2 id="fate-federated-ai-technology-enabler">FATE (Federated AI
-Technology Enabler)</h2>
-<h2 id="flower">Flower</h2>
+<h2 id="五主流應用領域與開源框架">五、主流應用領域與開源框架</h2>
+<p>聯邦學習已廣泛應用於<strong>工業工程（Industrial
+Engineering）</strong>、<strong>行動裝置（Mobile
+Devices）</strong>、<strong>醫療照護（Healthcare）</strong>以及<strong>物聯網與邊緣裝置（IoT
+and Edge
+Devices）</strong>。以下整理常見的隱私計算與聯邦學習開源框架：</p>
+<h3 id="flower">1. Flower</h3>
 <p>Flower
-是一個友好的聯邦學習框架，旨在簡化和促進分散式機器學習模型的訓練和部署。這個框架被設計用來處理聯邦學習的各種挑戰，例如在多個設備或位置上訓練模型而無需將數據集中到單一位置。</p>
-<p>Flower 的主要特點和優勢包括： 1. 易於使用：
-提供了簡潔且易於使用的API，使開發者能夠輕鬆地建立和訓練分散式機器學習模型。
-2. 聯邦學習支持：
-專為聯邦學習設計，能夠有效地管理分散式環境中的模型訓練。 3. 彈性架構：
-允許用戶定製不同的聯邦學習場景，並提供多種配置選項和模型結構。 4.
-開源和共享： Flower
-是開源框架，能夠促進知識共享和合作，使更多人能夠參與和貢獻到聯邦學習的領域。</p>
-<p>Website : https://flower.dev/ Github:
-https://github.com/adap/flower</p>
-<h2 id="fedml">FedML</h2>
+是一個友善且高彈性的聯邦學習開源框架，旨在簡化分散式機器學習模型的訓練與部署流程。
+- <strong>主要特點</strong>：提供簡潔易用的
+API、原生支援多種主流深度學習框架（如
+PyTorch、TensorFlow）、架構彈性高可客製不同聯邦學習場景，且社群活躍易於協作。
+- <strong>官方網站</strong>：<a target="_blank" rel="noopener" href="https://flower.dev/">https://flower.dev/</a> -
+<strong>GitHub</strong>：<a target="_blank" rel="noopener" href="https://github.com/adap/flower">https://github.com/adap/flower</a></p>
+<h3 id="fedml">2. FedML</h3>
 <p>FedML（Federated Machine
-Learning）是一個專注於聯邦機器學習的領域，致力於解決分散式數據的訓練和模型聚合挑戰。這個領域的主要目標是在多個設備或位置上訓練機器學習模型，同時保護用戶的數據隱私，而無需將數據集中到一個中心位置。</p>
-<p>FEDML 的主要特點和關注點包括： 1. 隱私保護：
-聚焦於如何在聯邦學習中保護個人或機構的數據隱私，同時進行模型訓練和更新。
-2. 模型聚合：
-解決分散式訓練後如何有效地將多個設備或位置的模型聚合成一個全局模型的問題。
-3. 垂直和水平聯邦學習：
-考慮了不同的聯邦學習方法，包括垂直和水平聯邦學習，這取決於數據的特定分佈。
-4. 分佈式優化算法：
-開發和使用分佈式優化算法，能夠在不同設備上有效地進行模型參數的優化。</p>
-<p>Website : https://www.fedml.ai/ Github:
-https://github.com/FedML-AI/FedML</p>
-<h2 id="tensorflow-federated">TensorFlow Federated</h2>
-<h2 id="pysyft">PySyft</h2>
-<p>PySyft是一個用於私隱保護機器學習的Python庫。它基於PyTorch，旨在實現安全和私隱保護的機器學習技術。PySyft提供了工具和功能，使得在分散式環境中進行機器學習模型訓練和預測時能夠保護敏感數據。</p>
-<p>主要功能： 1. 安全多方計算（Secure Multi-Party
-Computation，SMPC）：允許不同實體之間共同訓練機器學習模型，而不必直接共享原始數據。這意味著數據可以在參與者之間加密傳遞，從而確保了隱私。
-2. 差分隱私（Differential
-Privacy）：在機器學習過程中引入噪聲以保護個人數據。PySyft提供了實現差分隱私技術的工具，使得數據訓練過程中保持個人信息匿名化。
+Learning）是一個專注於聯邦學習研究與落地的開源平台與生態系，致力於解決分散式訓練與模型聚合挑戰。
+-
+<strong>主要特點</strong>：聚焦於隱私保護機制、高效模型聚合演算法、同時支援水平與垂直聯邦學習場景，並提供多樣化的分散式最佳化演算法。
+- <strong>官方網站</strong>：<a target="_blank" rel="noopener" href="https://www.fedml.ai/">https://www.fedml.ai/</a> -
+<strong>GitHub</strong>：<a target="_blank" rel="noopener" href="https://github.com/FedML-AI/FedML">https://github.com/FedML-AI/FedML</a></p>
+<h3 id="pysyft">3. PySyft</h3>
+<p>PySyft 是一個基於 PyTorch 的隱私保護機器學習 Python
+函式庫，專注於在分散式環境中實現安全的資料科學與模型訓練。 -
+<strong>主要功能</strong>： 1.
+<strong>安全多方計算（SMPC）</strong>：允許多方在不直接共享原始資料的情況下，透過加密計算共同訓練模型。
+2. <strong>差分隱私（Differential
+Privacy）</strong>：在訓練過程中注入受控雜訊，確保個人資料具備數學可證明的匿名化保護。
 3.
-安全模型交換：允許參與者在不暴露模型細節的情況下共同使用模型。這意味著模型權重和結構可以加密地傳遞，而不會被未經授權的用戶讀取。
-4.
-分散式機器學習：在分散式環境中，多個設備或節點之間共同訓練模型，同時保護數據隱私。</p>
-<h2 id="paddlefl-paddle-federated-learning">PaddleFL (Paddle Federated
-Learning)</h2>
+<strong>安全模型交換</strong>：加密傳遞模型權重與結構，防止未授權方窺探模型細節。
+4. <strong>分散式機器學習</strong>：支援多節點協同訓練與推論。</p>
+<h3 id="其他常見開源生態系">4. 其他常見開源生態系</h3>
+<ul>
+<li><strong>FATE（Federated AI Technology
+Enabler）</strong>：由微眾銀行開源的工業級聯邦學習框架，廣泛支援水平、垂直與遷移聯邦學習，並內建多種加密演算法，常見於金融與企業級跨機構合作。</li>
+<li><strong>TensorFlow Federated（TFF）</strong>：由 Google
+推出的開源框架，深度整合 TensorFlow
+生態系，適合用於聯邦學習演算法研究與模擬實驗。</li>
+<li><strong>PaddleFL（Paddle Federated
+Learning）</strong>：基於飛槳（PaddlePaddle）的開源聯邦學習框架，提供水平與垂直聯邦學習策略及差分隱私等保護機制。</li>
+</ul>
 
     </div>
 
@@ -473,18 +467,25 @@ Learning)</h2>
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Trustworthy-AI/" rel="tag"># Trustworthy AI</a>
+              <a href="/tags/Privacy-Preserving-Computing/" rel="tag"># Privacy-Preserving Computing</a>
+              <a href="/tags/Federated-Learning/" rel="tag"># Federated Learning</a>
+              <a href="/tags/Edge-AI/" rel="tag"># Edge AI</a>
+              <a href="/tags/Distributed-Machine-Learning/" rel="tag"># Distributed Machine Learning</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2023/05/04/2023/May/Component-Oriented-Programming/" rel="prev" title="Component-Oriented Programming">
-                  <i class="fa fa-angle-left"></i> Component-Oriented Programming
+                <a href="/2023/05/04/2023/May/Component-Oriented-Programming/" rel="prev" title="元件導向程式設計（Component-Oriented Programming, COP）核心概念與應用">
+                  <i class="fa fa-angle-left"></i> 元件導向程式設計（Component-Oriented Programming, COP）核心概念與應用
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2023/05/09/2023/May/Knowledge-Distillation/" rel="next" title="Knowledge Distillation">
-                  Knowledge Distillation <i class="fa fa-angle-right"></i>
+                <a href="/2023/05/09/2023/May/Knowledge-Distillation/" rel="next" title="知識蒸餾（Knowledge Distillation）原理、三大分類與應用場景">
+                  知識蒸餾（Knowledge Distillation）原理、三大分類與應用場景 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -516,13 +517,13 @@ Learning)</h2>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

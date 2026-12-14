@@ -21,26 +21,31 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="前言 當初撰寫畢業專題開發Firebase時，約莫也有三年了， 當初除了官方文件資料之外，其餘相關應用不是相當普遍，當初做起來也不是相當上手， 近期一些空檔，將一些常用功能做一些整理，應用至side project當中。">
+    <meta name="description" content="回想當初撰寫畢業專題時接觸 Firebase，至今已有三年左右。當年除了官方文件之外，社群上的中文實戰資源並不多，初次整合時花了不少時間摸索；近期趁著開發 Side Project 的空檔，重新整理了 Firebase 最常用的核心功能與平台特色，方便日後快速上手與選型參考。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Firebase 用途介紹">
+<meta property="og:title" content="Firebase 用途介紹與核心功能總覽：快速打造行動與 Web 應用程式">
 <meta property="og:url" content="https://leonicehot.github.io/2022/04/22/2022/April/Firebase-%E7%94%A8%E9%80%94/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="前言 當初撰寫畢業專題開發Firebase時，約莫也有三年了， 當初除了官方文件資料之外，其餘相關應用不是相當普遍，當初做起來也不是相當上手， 近期一些空檔，將一些常用功能做一些整理，應用至side project當中。">
+<meta property="og:description" content="回想當初撰寫畢業專題時接觸 Firebase，至今已有三年左右。當年除了官方文件之外，社群上的中文實戰資源並不多，初次整合時花了不少時間摸索；近期趁著開發 Side Project 的空檔，重新整理了 Firebase 最常用的核心功能與平台特色，方便日後快速上手與選型參考。">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2022-04-22T12:17:06.000Z">
-<meta property="article:modified_time" content="2024-12-11T10:57:34.362Z">
+<meta property="article:modified_time" content="2026-12-14T04:53:01.385Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="Firebase">
+<meta property="article:tag" content="Cloud Computing">
+<meta property="article:tag" content="BaaS">
+<meta property="article:tag" content="Web Development">
+<meta property="article:tag" content="Mobile Development">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2022/04/22/2022/April/Firebase-%E7%94%A8%E9%80%94/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2022/04/22/2022/April/Firebase-%E7%94%A8%E9%80%94/","path":"2022/04/22/2022/April/Firebase-用途/","title":"Firebase 用途介紹"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2022/04/22/2022/April/Firebase-%E7%94%A8%E9%80%94/","path":"2022/04/22/2022/April/Firebase-用途/","title":"Firebase 用途介紹與核心功能總覽：快速打造行動與 Web 應用程式"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Firebase 用途介紹 | 利醬の休憩房</title>
+<title>Firebase 用途介紹與核心功能總覽：快速打造行動與 Web 應用程式 | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -146,7 +151,9 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%89%8D%E8%A8%80"><span class="nav-number">1.</span> <span class="nav-text">前言</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%9F%BA%E6%9C%AC%E5%8A%9F%E8%83%BD"><span class="nav-number">2.</span> <span class="nav-text">基本功能</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E4%B8%AD%E5%B0%8F%E5%9E%8B%E5%B0%88%E6%A1%88%E8%88%87-side-project-%E7%9A%84%E5%BE%8C%E7%AB%AF%E5%BB%BA%E7%BD%AE%E6%8C%91%E6%88%B0"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：中小型專案與
+Side Project 的後端建置挑戰</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8Cfirebase-%E5%B9%B3%E5%8F%B0%E7%B0%A1%E4%BB%8B%E8%88%87%E6%94%AF%E6%8F%B4%E5%B0%88%E6%A1%88%E9%A1%9E%E5%9E%8B"><span class="nav-number">2.</span> <span class="nav-text">二、Firebase
+平台簡介與支援專案類型</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%94%AF%E6%8F%B4%E7%9A%84%E5%B0%88%E6%A1%88%E9%A1%9E%E5%9E%8B"><span class="nav-number">2.1.</span> <span class="nav-text">支援的專案類型</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89firebase-%E6%A0%B8%E5%BF%83%E5%9F%BA%E6%9C%AC%E5%8A%9F%E8%83%BD%E7%B8%BD%E8%A6%BD"><span class="nav-number">3.</span> <span class="nav-text">三、Firebase 核心基本功能總覽</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E7%B5%90%E8%AA%9E"><span class="nav-number">4.</span> <span class="nav-text">四、結語</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -159,7 +166,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -170,7 +177,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -227,12 +234,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Firebase 用途介紹 | 利醬の休憩房">
+      <meta itemprop="name" content="Firebase 用途介紹與核心功能總覽：快速打造行動與 Web 應用程式 | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Firebase 用途介紹
+          Firebase 用途介紹與核心功能總覽：快速打造行動與 Web 應用程式
         </h1>
 
         <div class="post-meta-container">
@@ -250,7 +257,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2024-12-11 18:57:34" itemprop="dateModified" datetime="2024-12-11T18:57:34+08:00">2024-12-11</time>
+      <time title="修改時間：2026-12-14 12:53:01" itemprop="dateModified" datetime="2026-12-14T12:53:01+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -277,14 +284,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>754</span>
+      <span>1.3k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>1 分鐘</span>
+      <span>2 分鐘</span>
     </span>
 </div>
 
@@ -294,38 +301,120 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><h1 id="前言">前言</h1>
-<p>當初撰寫畢業專題開發Firebase時，約莫也有三年了，
-當初除了官方文件資料之外，其餘相關應用不是相當普遍，當初做起來也不是相當上手，
-近期一些空檔，將一些常用功能做一些整理，應用至side project當中。
-<span id="more"></span> # 簡介 Firebase 是一個由 Google 開發的移動和 Web
-應用程式開發平台，它提供了一系列的工具和服務，幫助開發人員快速輕鬆地建立高質量的應用程式。</p>
-<p>Firebase
-提供了廣泛的功能和服務，包括即時數據庫、雲端儲存、託管、身份驗證、分析、消息等等。這些功能可以單獨使用或結合使用，創建強大的應用程式，可以擴展以處理數百萬用戶。</p>
-<p>Firebase
-的一個關鍵特點是其即時數據庫，它允許開發人員在多個客戶端之間實時存儲和同步數據。這對於構建協作應用程式（如聊天應用程式或共享待辦事項清單）特別有用。</p>
-<p>Firebase
-還提供了一個用戶身份驗證系統，可以輕鬆地集成到應用程式中，使開發人員可以輕鬆地實現用戶註冊、登錄和管理。Firebase
-的分析功能還可以幫助開發人員了解用戶如何使用他們的應用程式，從而改進應用程式的性能和功能。
-# 專案類型 1. APP * Android * IOS 2. Web : Using firebase with different
-frameworks</p>
-<h1 id="基本功能">基本功能</h1>
-<ol start="0" type="1">
-<li><p>Install the Firebase CLI
-https://firebase.google.com/docs/cli#install_the_firebase_cli</p></li>
-<li><p>Authentication</p></li>
-<li><p>App Check</p></li>
-<li><p>Databases</p>
-<ul>
-<li>Real-Time Database<br>
-</li>
-<li>Firestore Database</li>
-</ul></li>
-<li><p>Extensions</p></li>
-<li><p>Storage</p></li>
-<li><p>Hosting
-https://firebase.google.com/docs/hosting/quickstart</p></li>
+    <div class="post-body" itemprop="articleBody"><p>回想當初撰寫畢業專題時接觸
+Firebase，至今已有三年左右。當年除了官方文件之外，社群上的中文實戰資源並不多，初次整合時花了不少時間摸索；近期趁著開發
+Side Project 的空檔，重新整理了 Firebase
+最常用的核心功能與平台特色，方便日後快速上手與選型參考。</p>
+<span id="more"></span>
+<h2 id="一痛點分析中小型專案與-side-project-的後端建置挑戰">一、痛點分析：中小型專案與
+Side Project 的後端建置挑戰</h2>
+<ol type="1">
+<li><strong>從零架設後端基礎設施耗時費力</strong>：獨立開發者或小型團隊在驗證產品想法（MVP）時，若需自行架設伺服器、設定資料庫、撰寫會員驗證
+API 與處理部署維運，往往還沒完成核心功能就已耗盡心力。</li>
+<li><strong>跨平台即時資料同步實作門檻高</strong>：聊天室、協作工具或即時狀態看板需要在
+Web、Android 與 iOS 裝置間低延遲同步資料，自行維護 WebSocket
+連線與斷線重連機制成本高昂。</li>
+<li><strong>安全性與流量擴展難以兼顧</strong>：隨著使用者成長，身分驗證安全、API
+濫用防護與檔案儲存擴展都需要專業維運經驗。</li>
 </ol>
+<h2 id="二firebase-平台簡介與支援專案類型">二、Firebase
+平台簡介與支援專案類型</h2>
+<p><strong>Firebase</strong> 是由 Google 推出的行動與 Web
+應用程式開發平台（BaaS,
+Backend-as-a-Service），提供一系列開箱即用的雲端工具與服務，協助開發者免去繁瑣的伺服器維運，快速打造高品質且可擴展至數百萬使用者的應用程式。</p>
+<p>Firebase 的幾項核心優勢包括： -
+<strong>即時資料同步</strong>：允許應用程式在多個用戶端之間即時儲存與同步資料，非常適合開發聊天應用或共享待辦清單等協作型服務。
+-
+<strong>完整的會員驗證系統</strong>：內建多種登入與權限管理機制，能快速整合至前端專案。
+-
+<strong>使用行為分析</strong>：協助團隊追蹤使用者互動與效能表現，作為產品迭代依據。</p>
+<h3 id="支援的專案類型">支援的專案類型</h3>
+<table>
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">平台類型</th>
+<th style="text-align: left;">支援範圍</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>行動應用程式（App）</strong></td>
+<td style="text-align: left;">Android、iOS</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>網頁應用程式（Web）</strong></td>
+<td style="text-align: left;">原生 JavaScript 以及各大前端框架（如
+React、Vue、Angular 等）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="三firebase-核心基本功能總覽">三、Firebase 核心基本功能總覽</h2>
+<p>在開發 Side Project
+或正式產品時，可依需求單獨或組合使用以下核心服務：</p>
+<table>
+<colgroup>
+<col style="width: 38%">
+<col style="width: 30%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: center;">編號</th>
+<th style="text-align: left;">服務 / 工具</th>
+<th style="text-align: left;">用途說明與官方文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">0</td>
+<td style="text-align: left;"><strong>Firebase CLI</strong></td>
+<td style="text-align: left;">本機開發、測試與雲端部署的命令列工具，<a target="_blank" rel="noopener" href="https://firebase.google.com/docs/cli#install_the_firebase_cli">官方安裝指南</a></td>
+</tr>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><strong>Authentication</strong></td>
+<td style="text-align: left;">提供使用者註冊、登入（Email/密碼、第三方
+OAuth 等）與身分驗證管理</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;"><strong>App Check</strong></td>
+<td style="text-align: left;">保護後端資源免受濫用，確保請求確實來自合法的應用程式實例</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;"><strong>Databases</strong></td>
+<td style="text-align: left;">提供 <strong>Realtime
+Database</strong>（低延遲 JSON 樹狀即時資料庫）與 <strong>Cloud
+Firestore</strong>（彈性集合／文件結構的 NoSQL 雲端資料庫）</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;"><strong>Extensions</strong></td>
+<td style="text-align: left;">預先封裝好的雲端擴充套件，可快速啟用圖片縮圖、郵件發送等常見任務</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: left;"><strong>Storage</strong></td>
+<td style="text-align: left;">雲端物件儲存空間，適合存放使用者上傳的圖片、影音與各類檔案</td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td style="text-align: left;"><strong>Hosting</strong></td>
+<td style="text-align: left;">高速靜態網站與單頁應用程式（SPA）託管服務，內建
+SSL 憑證與全球 CDN，<a target="_blank" rel="noopener" href="https://firebase.google.com/docs/hosting/quickstart">快速入門指南</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="四結語">四、結語</h2>
+<p>對於需要快速推出原型、資源有限的畢業專題或個人 Side Project
+而言，Firebase 提供了一站式的後端解決方案。先從 Firebase
+CLI、Authentication、Firestore 與 Hosting
+切入，便能在極短時間內完成具備完整會員機制與雲端資料儲存的現代化應用程式。</p>
 
     </div>
 
@@ -334,18 +423,25 @@ https://firebase.google.com/docs/hosting/quickstart</p></li>
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Firebase/" rel="tag"># Firebase</a>
+              <a href="/tags/Cloud-Computing/" rel="tag"># Cloud Computing</a>
+              <a href="/tags/BaaS/" rel="tag"># BaaS</a>
+              <a href="/tags/Web-Development/" rel="tag"># Web Development</a>
+              <a href="/tags/Mobile-Development/" rel="tag"># Mobile Development</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2022/04/17/2022/April/L2T-ww/" rel="prev" title="L2T-ww - Learning What and Where to Transfer">
-                  <i class="fa fa-angle-left"></i> L2T-ww - Learning What and Where to Transfer
+                <a href="/2022/04/17/2022/April/L2T-ww/" rel="prev" title="L2T-ww（Learning What and Where to Transfer）環境建置與模型訓練實作紀錄">
+                  <i class="fa fa-angle-left"></i> L2T-ww（Learning What and Where to Transfer）環境建置與模型訓練實作紀錄
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2022/05/15/2022/May/%E6%87%89%E7%94%A8%E5%90%84%E7%A8%AE%E6%BF%BE%E6%B3%A2%E5%99%A8%E5%8E%BB%E9%99%A4%E5%90%84%E7%A8%AE%E9%9B%9C%E8%A8%8A%E5%BD%B1%E5%83%8F/" rel="next" title="應用各種濾波器去除各種雜訊影像">
-                  應用各種濾波器去除各種雜訊影像 <i class="fa fa-angle-right"></i>
+                <a href="/2022/05/15/2022/May/%E6%87%89%E7%94%A8%E5%90%84%E7%A8%AE%E6%BF%BE%E6%B3%A2%E5%99%A8%E5%8E%BB%E9%99%A4%E5%90%84%E7%A8%AE%E9%9B%9C%E8%A8%8A%E5%BD%B1%E5%83%8F/" rel="next" title="影像去噪與濾波器效能比較：雜訊模型建構、PSNR 評估與 OpenCV 實作">
+                  影像去噪與濾波器效能比較：雜訊模型建構、PSNR 評估與 OpenCV 實作 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -377,13 +473,13 @@ https://firebase.google.com/docs/hosting/quickstart</p></li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

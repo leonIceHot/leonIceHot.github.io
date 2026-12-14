@@ -21,26 +21,31 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="LaTeX（常寫作 LaTeX）是一套用「標記語法」寫文件、再由編譯器把原始文字轉成排版精美 PDF 的排版系統，特別適合學術論文、書籍、含大量公式&#x2F;圖表&#x2F;參考文獻的文件。">
+    <meta name="description" content="寫學術論文或含大量公式、圖表與參考文獻的文件時，LaTeX 幾乎是標準工具。許多人一開始會用線上平台 Overleaf，但當論文篇幅變大、需要離線編譯或結合 Git 進行版本控制時，往往會轉到本地端（例如 Windows + MiKTeX + VS Code）。然而剛把 Elsevier cas-dc 等期刊雙欄模板拉到本機，經常一按下編譯就跳出 LaTeX Error: File &#39;">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Latex installation">
+<meta property="og:title" content="LaTeX 環境建置與本地編譯排錯指南（解決 stfloats.sty 缺失）">
 <meta property="og:url" content="https://leonicehot.github.io/2025/12/29/2025/December/Latex-installation/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="LaTeX（常寫作 LaTeX）是一套用「標記語法」寫文件、再由編譯器把原始文字轉成排版精美 PDF 的排版系統，特別適合學術論文、書籍、含大量公式&#x2F;圖表&#x2F;參考文獻的文件。">
+<meta property="og:description" content="寫學術論文或含大量公式、圖表與參考文獻的文件時，LaTeX 幾乎是標準工具。許多人一開始會用線上平台 Overleaf，但當論文篇幅變大、需要離線編譯或結合 Git 進行版本控制時，往往會轉到本地端（例如 Windows + MiKTeX + VS Code）。然而剛把 Elsevier cas-dc 等期刊雙欄模板拉到本機，經常一按下編譯就跳出 LaTeX Error: File &#39;">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2025-12-29T08:04:50.000Z">
-<meta property="article:modified_time" content="2026-01-07T06:10:00.041Z">
+<meta property="article:modified_time" content="2026-12-14T04:22:47.500Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="LaTeX">
+<meta property="article:tag" content="MiKTeX">
+<meta property="article:tag" content="Overleaf">
+<meta property="article:tag" content="VS Code">
+<meta property="article:tag" content="論文排版">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2025/12/29/2025/December/Latex-installation/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2025/12/29/2025/December/Latex-installation/","path":"2025/12/29/2025/December/Latex-installation/","title":"Latex installation"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2025/12/29/2025/December/Latex-installation/","path":"2025/12/29/2025/December/Latex-installation/","title":"LaTeX 環境建置與本地編譯排錯指南（解決 stfloats.sty 缺失）"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Latex installation | 利醬の休憩房</title>
+<title>LaTeX 環境建置與本地編譯排錯指南（解決 stfloats.sty 缺失） | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -146,8 +151,9 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#online-editor"><span class="nav-number">1.</span> <span class="nav-text">Online Editor</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#local-installation"><span class="nav-number">2.</span> <span class="nav-text">Local installation</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#compiler-error-latex-error-file-stfloats.sty-not-found."><span class="nav-number">2.1.</span> <span class="nav-text">Compiler
-Error : LaTeX Error: File &#96;stfloats.sty’ not found.</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#solution"><span class="nav-number">2.2.</span> <span class="nav-text">Solution</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#reference"><span class="nav-number">3.</span> <span class="nav-text">Reference</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E7%82%BA%E4%BB%80%E9%BA%BC%E6%9C%AC%E5%9C%B0%E7%B7%A8%E8%AD%AF%E6%9C%9F%E5%88%8A%E6%A8%A1%E6%9D%BF%E5%AE%B9%E6%98%93%E5%A0%B1%E9%8C%AF"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：為什麼本地編譯期刊模板容易報錯？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E7%B7%9A%E4%B8%8A%E7%B7%A8%E8%BC%AF%E5%99%A8%E5%85%8D%E5%AE%89%E8%A3%9D%E7%92%B0%E5%A2%83"><span class="nav-number">2.</span> <span class="nav-text">二、線上編輯器（免安裝環境）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E6%9C%AC%E5%9C%B0%E7%AB%AF%E5%AE%89%E8%A3%9D%E8%88%87%E5%B8%B8%E8%A6%8B%E7%B7%A8%E8%AD%AF%E9%8C%AF%E8%AA%A4%E6%8E%92%E9%99%A4"><span class="nav-number">3.</span> <span class="nav-text">三、本地端安裝與常見編譯錯誤排除</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%8C%AF%E8%AA%A4%E8%A8%8A%E6%81%AF%E7%AF%84%E4%BE%8Bfile-stfloats.sty-not-found."><span class="nav-number">3.1.</span> <span class="nav-text">錯誤訊息範例：File &#39;stfloats.sty&#39; not found.</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%A7%A3%E6%B1%BA%E6%96%B9%E6%B3%95"><span class="nav-number">3.2.</span> <span class="nav-text">解決方法</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%96%B9%E6%B3%95-a%E6%9C%80%E6%8E%A8%E8%96%A6%E9%80%8F%E9%81%8E-ctan-%E4%B8%8B%E8%BC%89%E5%B7%B2%E6%89%93%E5%8C%85%E7%9A%84-.sty-%E6%94%BE%E5%85%A5%E5%B0%88%E6%A1%88"><span class="nav-number">3.2.1.</span> <span class="nav-text">方法
+A（最推薦）：透過 CTAN 下載已打包的 .sty 放入專案</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%96%B9%E6%B3%95-b%E5%BE%9E-.dtx-%E5%8E%9F%E5%A7%8B%E6%AA%94%E8%87%AA%E8%A1%8C%E7%94%9F%E6%88%90-stfloats.sty"><span class="nav-number">3.2.2.</span> <span class="nav-text">方法 B：從
+.dtx 原始檔自行生成 stfloats.sty</span></a></li></ol></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#reference"><span class="nav-number">4.</span> <span class="nav-text">Reference</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -160,7 +166,7 @@ Error : LaTeX Error: File &#96;stfloats.sty’ not found.</span></a></li><li cla
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -171,7 +177,7 @@ Error : LaTeX Error: File &#96;stfloats.sty’ not found.</span></a></li><li cla
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -228,12 +234,12 @@ Error : LaTeX Error: File &#96;stfloats.sty’ not found.</span></a></li><li cla
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Latex installation | 利醬の休憩房">
+      <meta itemprop="name" content="LaTeX 環境建置與本地編譯排錯指南（解決 stfloats.sty 缺失） | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Latex installation
+          LaTeX 環境建置與本地編譯排錯指南（解決 stfloats.sty 缺失）
         </h1>
 
         <div class="post-meta-container">
@@ -251,7 +257,7 @@ Error : LaTeX Error: File &#96;stfloats.sty’ not found.</span></a></li><li cla
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-01-07 14:10:00" itemprop="dateModified" datetime="2026-01-07T14:10:00+08:00">2026-01-07</time>
+      <time title="修改時間：2026-12-14 12:22:47" itemprop="dateModified" datetime="2026-12-14T12:22:47+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -278,14 +284,14 @@ Error : LaTeX Error: File &#96;stfloats.sty’ not found.</span></a></li><li cla
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>714</span>
+      <span>1.4k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>1 分鐘</span>
+      <span>3 分鐘</span>
     </span>
 </div>
 
@@ -295,38 +301,91 @@ Error : LaTeX Error: File &#96;stfloats.sty’ not found.</span></a></li><li cla
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>LaTeX（常寫作
-LaTeX）是一套用「標記語法」寫文件、再由編譯器把原始文字轉成排版精美 PDF
-的排版系統，特別適合學術論文、書籍、含大量公式/圖表/參考文獻的文件。</p>
+    <div class="post-body" itemprop="articleBody"><p>寫學術論文或含大量公式、圖表與參考文獻的文件時，LaTeX
+幾乎是標準工具。許多人一開始會用線上平台
+Overleaf，但當論文篇幅變大、需要離線編譯或結合 Git
+進行版本控制時，往往會轉到本地端（例如 Windows + MiKTeX + VS
+Code）。然而剛把 Elsevier <code>cas-dc</code>
+等期刊雙欄模板拉到本機，經常一按下編譯就跳出
+<code>LaTeX Error: File 'stfloats.sty' not found.</code> 直接卡住。</p>
+<p>本文整理 LaTeX 線上與本地端的使用情境，並提供遇到 <code>.sty</code>
+套件缺失時的完整解決步驟。</p>
 <span id="more"></span>
-<h1 id="online-editor">Online Editor</h1>
+<h2 id="一痛點分析為什麼本地編譯期刊模板容易報錯">一、痛點分析：為什麼本地編譯期刊模板容易報錯？</h2>
+<p>從線上轉到本地端編譯 LaTeX 時，最常遇到以下三個痛點：</p>
 <ol type="1">
-<li>Overleaf https://www.overleaf.com/</li>
+<li><strong>精簡安裝缺少冷門套件</strong>：Windows 常用的 MiKTeX
+預設只安裝基礎套件；期刊模板（如 Elsevier <code>cas-dc</code>）常依賴
+<code>sttools</code>（內含
+<code>stfloats.sty</code>）等額外套件，若未開啟自動安裝或網路受限就會直接報錯。</li>
+<li><strong>從 CTAN 下載到原始碼而非 <code>.sty</code>
+檔</strong>：手動上 CTAN 下載套件時，許多套件只提供 <code>.dtx</code> /
+<code>.ins</code> 原始檔，直接放進專案資料夾依然無法被編譯器識別。</li>
+<li><strong>線上與本地的取捨</strong>：Overleaf
+免設定環境、適合多人協作，但免費版在大型論文上容易遇到編譯逾時（Timeout）；本地端編譯快又好配
+Git，但前期套件排錯成本較高。</li>
 </ol>
-<h1 id="local-installation">Local installation</h1>
-<h2 id="compiler-error-latex-error-file-stfloats.sty-not-found.">Compiler
-Error : LaTeX Error: File `stfloats.sty’ not found.</h2>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br></pre></td><td class="code"><pre><span class="line">Document Class: cas-dc 2024/05/04, 2.4: Formatting class for CAS double column</span><br><span class="line">articles</span><br><span class="line">(C:\Users\hj098\AppData\Local\Programs\MiKTeX\tex/latex/base\article.cls</span><br><span class="line">Document Class: article 2025/01/22 v1.4n Standard LaTeX document class</span><br><span class="line">(C:\Users\hj098\AppData\Local\Programs\MiKTeX\tex/latex/base\fleqn.clo)</span><br><span class="line">(C:\Users\hj098\AppData\Local\Programs\MiKTeX\tex/latex/base\size10.clo))</span><br><span class="line">(C:\Users\hj098\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.sty</span><br><span class="line">(C:\Users\hj098\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty)</span><br><span class="line">(C:\Users\hj098\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.sty</span><br><span class="line">(C:\Users\hj098\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty)</span><br><span class="line">(C:\Users\hj098\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphics.c</span><br><span class="line">fg)</span><br><span class="line">(C:\Users\hj098\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.def</span><br><span class="line">))) (C:\Users\hj098\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty</span><br><span class="line">For additional information on amsmath, use the `?&#x27; option.</span><br><span class="line">(C:\Users\hj098\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.sty</span><br><span class="line">(C:\Users\hj098\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty))</span><br><span class="line">(C:\Users\hj098\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty)</span><br><span class="line">(C:\Users\hj098\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty))</span><br><span class="line">(C:\Users\hj098\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfonts.sty)</span><br><span class="line">(C:\Users\hj098\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amssymb.sty)</span><br><span class="line">(C:\Users\hj098\AppData\Local\Programs\MiKTeX\tex/latex/l3kernel\expl3.sty</span><br><span class="line">(C:\Users\hj098\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdf</span><br><span class="line">tex.def))</span><br><span class="line">(C:\Users\hj098\AppData\Local\Programs\MiKTeX\tex/latex/l3packages/xparse\xpars</span><br><span class="line">e.sty)</span><br><span class="line">(C:\Users\hj098\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.sty)</span><br><span class="line">(C:\Users\hj098\AppData\Local\Programs\MiKTeX\tex/latex/preprint\balance.sty)</span><br><span class="line">(C:\Users\hj098\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty)</span><br><span class="line">(C:\Users\hj098\AppData\Local\Programs\MiKTeX\tex/latex/makecell\makecell.sty</span><br><span class="line">(C:\Users\hj098\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty))</span><br><span class="line">(C:\Users\hj098\AppData\Local\Programs\MiKTeX\tex/latex/multirow\multirow.sty)</span><br><span class="line">(C:\Users\hj098\AppData\Local\Programs\MiKTeX\tex/latex/colortbl\colortbl.sty</span><br><span class="line">(C:\Users\hj098\AppData\Local\Programs\MiKTeX\tex/latex/graphics\color.sty</span><br><span class="line">(C:\Users\hj098\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\color.cfg)</span><br><span class="line">(C:\Users\hj098\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathcolor.ltx)</span><br><span class="line">)) (C:\Users\hj098\AppData\Local\Programs\MiKTeX\tex/latex/tools\dcolumn.sty)</span><br><span class="line"></span><br><span class="line">! LaTeX Error: File `stfloats.sty&#x27; not found.</span><br><span class="line"></span><br><span class="line">Type X to quit or &lt;RETURN&gt; to proceed,</span><br><span class="line">or enter new name. (Default extension: sty)</span><br></pre></td></tr></table></figure>
-<h2 id="solution">Solution</h2>
-<p>Place the .sty file in your project folder 方法 A（建議）：從 CTAN
-下載已打包好的 .sty 到 CTAN： https://ctan.org/pkg/sttools 點
-Download（zip）後解壓縮 在解壓後的內容裡應該能找到 stfloats.sty 把
-stfloats.sty 放到你的主 .tex 同一個資料夾，再重新編譯
-如果你下載的那包只有
-.dtx，通常是你拿到「來源檔」而不是「已生成檔」。</p>
-<p>方法 B：用 .dtx 自己生成 stfloats.sty 在 Windows（MiKTeX）照做：</p>
-<p>建一個資料夾，例如 C:<br>
-把 stfloats.dtx 複製到這個資料夾 在該資料夾空白處 Shift + 右鍵 → 開啟
-PowerShell/終端機 依序執行： 先解出檔案（會生成 stfloats.ins）：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">tex stfloats.dtx</span><br></pre></td></tr></table></figure>
-<p>再用 .ins 生成 .sty：</p>
-<p>tex stfloats.ins 完成後，資料夾裡應該會出現 stfloats.sty。</p>
-<p>把生成的 stfloats.sty 複製到你的專案主檔 .tex 同一層，重新編譯。</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">latexmk -pdf cas-dc-sample.tex</span><br></pre></td></tr></table></figure>
-<h1 id="reference">Reference</h1>
+<hr>
+<h2 id="二線上編輯器免安裝環境">二、線上編輯器（免安裝環境）</h2>
+<p>如果只需要快速撰寫、多人即時協作，或不想處理本機套件相依問題，建議直接使用雲端方案：</p>
+<ul>
+<li><strong>Overleaf</strong>：<a target="_blank" rel="noopener" href="https://www.overleaf.com/">https://www.overleaf.com/</a>（開瀏覽器即可編譯，內建多數常見期刊模板與套件）。</li>
+</ul>
+<hr>
+<h2 id="三本地端安裝與常見編譯錯誤排除">三、本地端安裝與常見編譯錯誤排除</h2>
+<h3 id="錯誤訊息範例file-stfloats.sty-not-found.">錯誤訊息範例：<code>File 'stfloats.sty' not found.</code></h3>
+<p>在 Windows（MiKTeX）環境編譯 <code>cas-dc</code>
+雙欄論文模板時，常會看到以下錯誤（已精簡無關載入行）：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">Document Class: cas-dc 2024/05/04, 2.4: Formatting class for CAS double column articles</span><br><span class="line">(C:\Users\&lt;USER&gt;\AppData\Local\Programs\MiKTeX\tex/latex/base\article.cls ...)</span><br><span class="line">...</span><br><span class="line">(C:\Users\&lt;USER&gt;\AppData\Local\Programs\MiKTeX\tex/latex/tools\dcolumn.sty)</span><br><span class="line"></span><br><span class="line">! LaTeX Error: File `stfloats.sty&#x27; not found.</span><br><span class="line"></span><br><span class="line">Type X to quit or &lt;RETURN&gt; to proceed,</span><br><span class="line">or enter new name. (Default extension: sty)</span><br></pre></td></tr></table></figure>
+<hr>
+<h3 id="解決方法">解決方法</h3>
+<p><code>stfloats.sty</code> 屬於 CTAN 上的 <code>sttools</code>
+套件包，可依需求選擇以下任一種方式解決：</p>
+<h4 id="方法-a最推薦透過-ctan-下載已打包的-.sty-放入專案">方法
+A（最推薦）：透過 CTAN 下載已打包的 <code>.sty</code> 放入專案</h4>
+<p>若只想快速讓當前論文專案編譯通過（或環境不方便全域安裝套件）：</p>
 <ol type="1">
-<li>使用VSCode上撰寫中文Latex文件
-https://kaibaoom.tw/posts/notes/vscode-latex/</li>
+<li>前往 CTAN 下載頁面：<a target="_blank" rel="noopener" href="https://ctan.org/pkg/sttools">https://ctan.org/pkg/sttools</a>。</li>
+<li>點擊 <strong>Download</strong> 下載 <code>.zip</code>
+壓縮檔並解壓縮。</li>
+<li>在解壓後的資料夾中找到 <code>stfloats.sty</code>。</li>
+<li>將 <code>stfloats.sty</code> 複製到你的主 <code>.tex</code>
+檔案同一層資料夾，重新編譯即可。</li>
+</ol>
+<blockquote>
+<p><strong>注意</strong>：若解壓後只看到 <code>.dtx</code> 檔案而沒有
+<code>.sty</code>，代表該壓縮包僅含套件原始碼，請繼續參考下方<strong>方法
+B</strong> 自行生成。</p>
+</blockquote>
+<h4 id="方法-b從-.dtx-原始檔自行生成-stfloats.sty">方法 B：從
+<code>.dtx</code> 原始檔自行生成 <code>stfloats.sty</code></h4>
+<p>在 Windows（已安裝 MiKTeX）環境下依序執行：</p>
+<ol type="1">
+<li>建立一個暫存資料夾，例如 <code>C:\temp\stfloats\</code>，並將
+<code>stfloats.dtx</code> 複製進去。</li>
+<li>在該資料夾空白處按 <code>Shift + 右鍵</code> → 開啟
+<strong>PowerShell / 終端機</strong>。</li>
+<li>先解出安裝腳本（會生成 <code>stfloats.ins</code>）：</li>
+</ol>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">tex stfloats.dtx</span><br></pre></td></tr></table></figure>
+<ol start="4" type="1">
+<li>再用 <code>.ins</code> 生成 <code>.sty</code> 檔：</li>
+</ol>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">tex stfloats.ins</span><br></pre></td></tr></table></figure>
+<ol start="5" type="1">
+<li>完成後資料夾內會出現 <code>stfloats.sty</code>，將它複製到專案主
+<code>.tex</code> 同一層目錄，重新執行編譯：</li>
+</ol>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">latexmk <span class="literal">-pdf</span> cas<span class="literal">-dc-sample</span>.tex</span><br></pre></td></tr></table></figure>
+<p><em>(補充：若希望日後所有專案都能直接使用，也可開啟 <strong>MiKTeX
+Console</strong> → <strong>Packages</strong> 搜尋並安裝
+<code>sttools</code>，即不需每次手動複製 <code>.sty</code>
+檔。)</em></p>
+<hr>
+<h2 id="reference">Reference</h2>
+<ol type="1">
+<li><a target="_blank" rel="noopener" href="https://kaibaoom.tw/posts/notes/vscode-latex/">使用 VSCode
+上撰寫中文 LaTeX 文件</a></li>
 </ol>
 
     </div>
@@ -336,13 +395,20 @@ https://kaibaoom.tw/posts/notes/vscode-latex/</li>
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/LaTeX/" rel="tag"># LaTeX</a>
+              <a href="/tags/MiKTeX/" rel="tag"># MiKTeX</a>
+              <a href="/tags/Overleaf/" rel="tag"># Overleaf</a>
+              <a href="/tags/VS-Code/" rel="tag"># VS Code</a>
+              <a href="/tags/%E8%AB%96%E6%96%87%E6%8E%92%E7%89%88/" rel="tag"># 論文排版</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2025/12/22/2025/December/Neural-Processing-Unit/" rel="prev" title="Neural Processing Unit">
-                  <i class="fa fa-angle-left"></i> Neural Processing Unit
+                <a href="/2025/12/22/2025/December/Neural-Processing-Unit/" rel="prev" title="Neural Processing Unit (NPU) 原理與跨平台部署指南">
+                  <i class="fa fa-angle-left"></i> Neural Processing Unit (NPU) 原理與跨平台部署指南
                 </a>
             </div>
             <div class="post-nav-item">
@@ -379,13 +445,13 @@ https://kaibaoom.tw/posts/notes/vscode-latex/</li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

@@ -21,64 +21,71 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="這篇主要介紹SuperPoint，透過PyTorch實作的過程。 SuperPoint: Self-Supervised Interest Point Detection and Description">
+    <meta name="description" content="SuperPoint 是電腦視覺領域中經典的自監督關鍵點偵測與描述子提取架構（Self-Supervised Interest Point Detection and Description）。本文紀錄如何透過 PyTorch 開源專案完整實作 SuperPoint 的訓練流程，從合成幾何資料集訓練基礎模型 MagicPoint，到於 MS-COCO 匯出偽標籤（Pseudo-Ground">
 <meta property="og:type" content="article">
-<meta property="og:title" content="SuperPoint Self-Supervised Interest Point Detection and Description">
+<meta property="og:title" content="SuperPoint 實作指南：Self-Supervised Interest Point Detection and Description">
 <meta property="og:url" content="https://leonicehot.github.io/2022/03/21/2022/March/SuperPoint-%E5%AF%A6%E4%BD%9C%E6%8C%87%E5%8D%97/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="這篇主要介紹SuperPoint，透過PyTorch實作的過程。 SuperPoint: Self-Supervised Interest Point Detection and Description">
+<meta property="og:description" content="SuperPoint 是電腦視覺領域中經典的自監督關鍵點偵測與描述子提取架構（Self-Supervised Interest Point Detection and Description）。本文紀錄如何透過 PyTorch 開源專案完整實作 SuperPoint 的訓練流程，從合成幾何資料集訓練基礎模型 MagicPoint，到於 MS-COCO 匯出偽標籤（Pseudo-Ground">
 <meta property="og:locale" content="zh_TW">
-<meta property="og:image" content="https://leonicehot.github.io/2022/03/21/2022/March/images/2022/uperPoint-Implementation/command.png">
-<meta property="og:image" content="https://leonicehot.github.io/2022/03/21/2022/March/images/2022/SuperPoint-Implementation/train4M.png">
-<meta property="og:image" content="https://leonicehot.github.io/2022/03/21/2022/March/images/2022/SuperPoint-Implementation/exportM.png">
-<meta property="og:image" content="https://leonicehot.github.io/2022/03/21/2022/March/images/2022/SuperPoint-Implementation/evaluationM.png">
-<meta property="og:image" content="https://leonicehot.github.io/2022/03/21/2022/March/images/2022/SuperPoint-Implementation/export_classicalM.png">
-<meta property="og:image" content="https://leonicehot.github.io/2022/03/21/2022/March/images/2022/SuperPoint-Implementation/train4-1.png">
-<meta property="og:image" content="https://leonicehot.github.io/2022/03/21/2022/March/images/2022/SuperPoint-Implementation/train4-2.png">
-<meta property="og:image" content="https://leonicehot.github.io/2022/03/21/2022/March/images/2022/SuperPoint-Implementation/train4-3.png">
-<meta property="og:image" content="https://leonicehot.github.io/2022/03/21/2022/March/images/2022/SuperPoint-Implementation/train4-4.png">
-<meta property="og:image" content="https://leonicehot.github.io/2022/03/21/2022/March/images/2022/SuperPoint-Implementation/train_joint.png">
-<meta property="og:image" content="https://leonicehot.github.io/2022/03/21/2022/March/images/2022/SuperPoint-Implementation/correspondence_finder-1.png">
-<meta property="og:image" content="https://leonicehot.github.io/2022/03/21/2022/March/images/2022/SuperPoint-Implementation/correspondence_finder-2.png">
-<meta property="og:image" content="https://leonicehot.github.io/2022/03/21/2022/March/images/2022/SuperPoint-Implementation/getWriterPath.png">
-<meta property="og:image" content="https://leonicehot.github.io/2022/03/21/2022/March/images/2022/SuperPoint-Implementation/get_save_path.png">
-<meta property="og:image" content="https://leonicehot.github.io/2022/03/21/2022/March/images/2022/SuperPoint-Implementation/dataLoader.png">
-<meta property="og:image" content="https://leonicehot.github.io/2022/03/21/2022/March/images/2022/SuperPoint-Implementation/export-1.png">
-<meta property="og:image" content="https://leonicehot.github.io/2022/03/21/2022/March/images/2022/SuperPoint-Implementation/export-2.png">
-<meta property="og:image" content="https://leonicehot.github.io/2022/03/21/2022/March/images/2022/SuperPoint-Implementation/SyntheticDataset_gaussian-1.png">
-<meta property="og:image" content="https://leonicehot.github.io/2022/03/21/2022/March/images/2022/SuperPoint-Implementation/SyntheticDataset_gaussian-2.png">
-<meta property="og:image" content="https://leonicehot.github.io/2022/03/21/2022/March/images/2022/SuperPoint-Implementation/SyntheticDataset_gaussian-3.png">
-<meta property="og:image" content="https://leonicehot.github.io/2022/03/21/2022/March/images/2022/SuperPoint-Implementation/SyntheticDataset_gaussian-4.png">
-<meta property="og:image" content="https://leonicehot.github.io/2022/03/21/2022/March/images/2022/SuperPoint-Implementation/SyntheticDataset_gaussian-5.png">
-<meta property="og:image" content="https://leonicehot.github.io/2022/03/21/2022/March/images/2022/SuperPoint-Implementation/Train_Model_frontend.png">
-<meta property="og:image" content="https://leonicehot.github.io/2022/03/21/2022/March/images/2022/SuperPoint-Implementation/loader.png">
-<meta property="og:image" content="https://leonicehot.github.io/2022/03/21/2022/March/images/2022/SuperPoint-Implementation/train1.png">
-<meta property="og:image" content="https://leonicehot.github.io/2022/03/21/2022/March/images/2022/SuperPoint-Implementation/train2.png">
-<meta property="og:image" content="https://leonicehot.github.io/2022/03/21/2022/March/images/2022/SuperPoint-Implementation/train3.png">
-<meta property="og:image" content="https://leonicehot.github.io/2022/03/21/2022/March/images/2022/SuperPoint-Implementation/train4.png">
-<meta property="og:image" content="https://leonicehot.github.io/2022/03/21/2022/March/images/2022/SuperPoint-Implementation/train5.png">
-<meta property="og:image" content="https://leonicehot.github.io/2022/03/21/2022/March/images/2022/SuperPoint-Implementation/export.png">
-<meta property="og:image" content="https://leonicehot.github.io/2022/03/21/2022/March/images/2022/SuperPoint-Implementation/magicpoint_coco_export_model_name.png">
-<meta property="og:image" content="https://leonicehot.github.io/2022/03/21/2022/March/images/2022/SuperPoint-Implementation/magicpoint_coco_export_train.png">
-<meta property="og:image" content="https://leonicehot.github.io/2022/03/21/2022/March/images/2022/SuperPoint-Implementation/magicpoint_coco_export_val.png">
-<meta property="og:image" content="https://leonicehot.github.io/2022/03/21/2022/March/images/2022/SuperPoint-Implementation/exportTrain.png">
-<meta property="og:image" content="https://leonicehot.github.io/2022/03/21/2022/March/images/2022/SuperPoint-Implementation/exportValidation.png">
-<meta property="og:image" content="https://leonicehot.github.io/2022/03/21/2022/March/images/2022/SuperPoint-Implementation/visualization.png">
-<meta property="og:image" content="https://leonicehot.github.io/2022/03/21/2022/March/images/2022/SuperPoint-Implementation/Training-Superpoint.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/SuperPoint-Implementation/command.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/SuperPoint-Implementation/train4M.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/SuperPoint-Implementation/exportM.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/SuperPoint-Implementation/evaluationM.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/SuperPoint-Implementation/export_classicalM.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/SuperPoint-Implementation/train4-1.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/SuperPoint-Implementation/train4-2.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/SuperPoint-Implementation/train4-3.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/SuperPoint-Implementation/train4-4.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/SuperPoint-Implementation/train_joint.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/SuperPoint-Implementation/train_joint2.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/SuperPoint-Implementation/correspondence_finder-1.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/SuperPoint-Implementation/correspondence_finder-2.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/SuperPoint-Implementation/getWriterPath.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/SuperPoint-Implementation/get_save_path.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/SuperPoint-Implementation/dataLoader.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/SuperPoint-Implementation/export-1.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/SuperPoint-Implementation/export-2.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/SuperPoint-Implementation/SyntheticDataset_gaussian-1.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/SuperPoint-Implementation/SyntheticDataset_gaussian-2.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/SuperPoint-Implementation/SyntheticDataset_gaussian-3.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/SuperPoint-Implementation/SyntheticDataset_gaussian-4.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/SuperPoint-Implementation/SyntheticDataset_gaussian-5.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/SuperPoint-Implementation/Train_Model_frontend.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/SuperPoint-Implementation/loader.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/SuperPoint-Implementation/train1.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/SuperPoint-Implementation/train2.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/SuperPoint-Implementation/train3.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/SuperPoint-Implementation/train4.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/SuperPoint-Implementation/train5.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/SuperPoint-Implementation/export.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/SuperPoint-Implementation/magicpoint_coco_export_model_name.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/SuperPoint-Implementation/magicpoint_coco_export_train.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/SuperPoint-Implementation/magicpoint_coco_export_val.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/SuperPoint-Implementation/exportTrain.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/SuperPoint-Implementation/exportValidation.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/SuperPoint-Implementation/visualization.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/SuperPoint-Implementation/Training-Superpoint.png">
 <meta property="article:published_time" content="2022-03-21T05:46:43.000Z">
-<meta property="article:modified_time" content="2025-08-08T13:59:48.920Z">
+<meta property="article:modified_time" content="2026-12-14T04:52:42.948Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="PyTorch">
+<meta property="article:tag" content="電腦視覺">
+<meta property="article:tag" content="特徵點偵測">
+<meta property="article:tag" content="SuperPoint">
+<meta property="article:tag" content="自監督學習">
+<meta property="article:tag" content="MS-COCO">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://leonicehot.github.io/2022/03/21/2022/March/images/2022/uperPoint-Implementation/command.png">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2022/SuperPoint-Implementation/command.png">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2022/03/21/2022/March/SuperPoint-%E5%AF%A6%E4%BD%9C%E6%8C%87%E5%8D%97/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2022/03/21/2022/March/SuperPoint-%E5%AF%A6%E4%BD%9C%E6%8C%87%E5%8D%97/","path":"2022/03/21/2022/March/SuperPoint-實作指南/","title":"SuperPoint Self-Supervised Interest Point Detection and Description"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2022/03/21/2022/March/SuperPoint-%E5%AF%A6%E4%BD%9C%E6%8C%87%E5%8D%97/","path":"2022/03/21/2022/March/SuperPoint-實作指南/","title":"SuperPoint 實作指南：Self-Supervised Interest Point Detection and Description"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>SuperPoint Self-Supervised Interest Point Detection and Description | 利醬の休憩房</title>
+<title>SuperPoint 實作指南：Self-Supervised Interest Point Detection and Description | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -184,9 +191,16 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%9F%BA%E6%9C%AC%E9%81%8E%E7%A8%8B"><span class="nav-number">1.</span> <span class="nav-text">基本過程</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E8%B3%87%E6%96%99%E9%9B%86"><span class="nav-number">2.</span> <span class="nav-text">資料集</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#ms-coco-dataset"><span class="nav-number">2.1.</span> <span class="nav-text">MS COCO dataset</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%92%B0%E5%A2%83%E5%AE%89%E8%A3%9D"><span class="nav-number">3.</span> <span class="nav-text">環境安裝</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%89%E8%A3%9D%E5%A5%97%E4%BB%B6"><span class="nav-number">3.1.</span> <span class="nav-text">安裝套件</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%B0%A1%E5%8C%96%E7%89%88"><span class="nav-number">3.2.</span> <span class="nav-text">簡化版</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#training-magicpoint-on-synthetic-shapes"><span class="nav-number">4.</span> <span class="nav-text">Training MagicPoint on
-Synthetic Shapes</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#train4-%E6%99%82%E9%96%93%E8%AA%BF%E6%95%B4"><span class="nav-number">4.1.</span> <span class="nav-text">train4 時間調整</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#exporting-detections-on-ms-coco"><span class="nav-number">5.</span> <span class="nav-text">Exporting detections on
-MS-COCO</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%AA%BF%E6%95%B4%E4%BA%8B%E9%A0%85"><span class="nav-number">5.1.</span> <span class="nav-text">調整事項</span></a></li></ol></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E5%BE%A9%E7%8F%BE-superpoint-%E7%9A%84%E5%AF%A6%E4%BD%9C%E6%8C%91%E6%88%B0"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：復現
+SuperPoint 的實作挑戰</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E6%95%B4%E9%AB%94%E5%AF%A6%E4%BD%9C%E6%B5%81%E7%A8%8B"><span class="nav-number">2.</span> <span class="nav-text">二、整體實作流程</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E8%B3%87%E6%96%99%E9%9B%86%E6%BA%96%E5%82%99"><span class="nav-number">3.</span> <span class="nav-text">三、資料集準備</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#ms-coco-dataset"><span class="nav-number">3.1.</span> <span class="nav-text">1. MS-COCO Dataset</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#hpatches-dataset"><span class="nav-number">3.2.</span> <span class="nav-text">2. HPatches Dataset</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E7%92%B0%E5%A2%83%E5%AE%89%E8%A3%9D%E8%88%87%E5%A5%97%E4%BB%B6%E8%A8%AD%E5%AE%9A"><span class="nav-number">4.</span> <span class="nav-text">四、環境安裝與套件設定</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8F%96%E5%BE%97%E5%8E%9F%E5%A7%8B%E7%A2%BC%E8%88%87%E5%AE%89%E8%A3%9D%E7%9B%B8%E4%BE%9D%E5%A5%97%E4%BB%B6"><span class="nav-number">4.1.</span> <span class="nav-text">1. 取得原始碼與安裝相依套件</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%B0%A1%E5%8C%96%E7%89%88%E6%8C%87%E4%BB%A4%E8%88%87%E8%85%B3%E6%9C%AC%E6%95%B4%E7%90%86"><span class="nav-number">4.2.</span> <span class="nav-text">2. 簡化版指令與腳本整理</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E9%9A%8E%E6%AE%B5%E4%B8%80training-magicpoint-on-synthetic-shapes"><span class="nav-number">5.</span> <span class="nav-text">五、階段一：Training
+MagicPoint on Synthetic Shapes</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#train4-%E6%99%82%E9%96%93%E8%AA%BF%E6%95%B4"><span class="nav-number">5.1.</span> <span class="nav-text">1. train4 時間調整</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#train4-yaml-%E8%A8%AD%E5%AE%9A%E8%AA%BF%E6%95%B4"><span class="nav-number">5.2.</span> <span class="nav-text">2. train4 YAML 設定調整</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#train4-%E8%88%87-train_joint-%E8%AA%BF%E6%95%B4"><span class="nav-number">5.3.</span> <span class="nav-text">3. train4 與
+train_joint 調整</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#correspondence_finder"><span class="nav-number">5.4.</span> <span class="nav-text">4.
+correspondence_finder</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#getwriterpath"><span class="nav-number">5.5.</span> <span class="nav-text">5. getWriterPath</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#get_save_path-%E8%88%87-dataloader"><span class="nav-number">5.6.</span> <span class="nav-text">6. get_save_path 與
+DataLoader</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#export-%E8%AA%BF%E6%95%B4"><span class="nav-number">5.7.</span> <span class="nav-text">7. export 調整</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#syntheticdataset_gaussian"><span class="nav-number">5.8.</span> <span class="nav-text">8.
+SyntheticDataset_gaussian</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#train_model_frontend"><span class="nav-number">5.9.</span> <span class="nav-text">9. Train_Model_frontend</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#loader-%E8%A8%AD%E5%AE%9A"><span class="nav-number">5.10.</span> <span class="nav-text">10. loader 設定</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%96%8B%E5%A7%8B%E8%A8%93%E7%B7%B4%E8%88%87%E7%9B%A3%E6%8E%A7"><span class="nav-number">5.11.</span> <span class="nav-text">11. 開始訓練與監控</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E9%9A%8E%E6%AE%B5%E4%BA%8Cexporting-detections-on-ms-coco"><span class="nav-number">6.</span> <span class="nav-text">六、階段二：Exporting
+Detections on MS-COCO</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8C%AF%E5%87%BA%E5%89%8D%E8%AA%BF%E6%95%B4%E4%BA%8B%E9%A0%85"><span class="nav-number">6.1.</span> <span class="nav-text">1. 匯出前調整事項</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9F%B7%E8%A1%8C%E5%8C%AF%E5%87%BA%E8%88%87%E8%A6%96%E8%A6%BA%E5%8C%96%E7%A2%BA%E8%AA%8D"><span class="nav-number">6.2.</span> <span class="nav-text">2. 執行匯出與視覺化確認</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E9%9A%8E%E6%AE%B5%E4%B8%89training-superpoint-on-ms-coco"><span class="nav-number">7.</span> <span class="nav-text">七、階段三：Training
+SuperPoint on MS-COCO</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AB%E9%9A%8E%E6%AE%B5%E5%9B%9Bexport-evaluate-metrics-on-hpatches"><span class="nav-number">8.</span> <span class="nav-text">八、階段四：Export
+&amp; Evaluate Metrics on HPatches</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -199,7 +213,7 @@ MS-COCO</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a clas
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -210,7 +224,7 @@ MS-COCO</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a clas
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -267,12 +281,12 @@ MS-COCO</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a clas
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="SuperPoint Self-Supervised Interest Point Detection and Description | 利醬の休憩房">
+      <meta itemprop="name" content="SuperPoint 實作指南：Self-Supervised Interest Point Detection and Description | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          SuperPoint Self-Supervised Interest Point Detection and Description
+          SuperPoint 實作指南：Self-Supervised Interest Point Detection and Description
         </h1>
 
         <div class="post-meta-container">
@@ -290,7 +304,7 @@ MS-COCO</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a clas
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2025-08-08 21:59:48" itemprop="dateModified" datetime="2025-08-08T21:59:48+08:00">2025-08-08</time>
+      <time title="修改時間：2026-12-14 12:52:42" itemprop="dateModified" datetime="2026-12-14T12:52:42+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -321,14 +335,14 @@ MS-COCO</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a clas
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>1k</span>
+      <span>2.4k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>2 分鐘</span>
+      <span>4 分鐘</span>
     </span>
 </div>
 
@@ -338,58 +352,183 @@ MS-COCO</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a clas
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>這篇主要介紹SuperPoint，透過PyTorch實作的過程。 SuperPoint:
-Self-Supervised Interest Point Detection and Description <span id="more"></span></p>
-<h1 id="基本過程">基本過程</h1>
+    <div class="post-body" itemprop="articleBody"><p>SuperPoint
+是電腦視覺領域中經典的自監督關鍵點偵測與描述子提取架構（Self-Supervised
+Interest Point Detection and Description）。本文紀錄如何透過 PyTorch
+開源專案完整實作 SuperPoint 的訓練流程，從合成幾何資料集訓練基礎模型
+MagicPoint，到於 MS-COCO 匯出偽標籤（Pseudo-Ground Truth）、正式訓練
+SuperPoint，最後於 HPatches 進行指標評估。</p>
+<span id="more"></span>
+<h2 id="一痛點分析復現-superpoint-的實作挑戰">一、痛點分析：復現
+SuperPoint 的實作挑戰</h2>
+<p>在實際動手復現開源的 <code>pytorch-superpoint</code>
+專案時，經常會遇到以下幾個實務痛點：</p>
 <ol type="1">
-<li>Dataset</li>
-<li>環境安裝</li>
-<li>Training MagicPoint on Synthetic Shapes</li>
-<li>Exporting detections on MS-COCO</li>
-<li>Training Superpoint on MS-COCO</li>
-<li>Export/ Evaluate the metrics on Hpatches</li>
+<li><strong>多階段訓練管線繁瑣</strong>：SuperPoint
+並非單一端到端訓練流程，必須依序完成「合成形狀預訓練（MagicPoint）→
+MS-COCO 單應性適應（Homographic Adaptation）匯出標籤 → SuperPoint
+聯合訓練 → HPatches
+評估」，任一階段路徑或權重設定錯誤都會導致中斷。</li>
+<li><strong>套件與 CUDA 版本相依性高</strong>：專案同時相依特定版本的
+OpenCV（<code>3.4.2.16</code>）、TensorFlow（<code>1.14.0</code>，供
+TensorBoard 紀錄使用）與
+PyTorch，若未妥善對應版本極易發生相容性錯誤。</li>
+<li><strong>本機環境路徑與設定檔需客製化調整</strong>：原始碼預設的寫入路徑、資料載入器（DataLoader）與
+YAML 設定檔在 Windows
+或特定硬體環境下往往需要手動修改才能順利執行。</li>
+<li><strong>資料集體積龐大</strong>：MS-COCO 資料集動輒數十
+GB，下載、解壓縮與特徵點匯出皆需耗費大量儲存空間與運算時間。</li>
 </ol>
-<h1 id="資料集">資料集</h1>
-<h2 id="ms-coco-dataset">MS COCO dataset</h2>
+<hr>
+<h2 id="二整體實作流程">二、整體實作流程</h2>
+<p>整個 SuperPoint 的復現流程可劃分為以下 6 個階段：</p>
+<ol type="1">
+<li><strong>Dataset 準備</strong>：下載 MS-COCO 與 HPatches
+資料集。</li>
+<li><strong>環境安裝</strong>：建置 Python 虛擬環境並安裝 PyTorch
+與相依套件。</li>
+<li><strong>Training MagicPoint on Synthetic
+Shapes</strong>：於合成幾何圖形上訓練基礎角點偵測器。</li>
+<li><strong>Exporting Detections on MS-COCO</strong>：利用訓練好的
+MagicPoint 在 MS-COCO 上產生偽標籤。</li>
+<li><strong>Training SuperPoint on
+MS-COCO</strong>：使用匯出的偽標籤正式訓練 SuperPoint（關鍵點 +
+描述子）。</li>
+<li><strong>Export / Evaluate Metrics on
+HPatches</strong>：匯出模型推論結果並於 HPatches
+基準資料集評估表現。</li>
+</ol>
+<hr>
+<h2 id="三資料集準備">三、資料集準備</h2>
+<h3 id="ms-coco-dataset">1. MS-COCO Dataset</h3>
+<p>下載網址：<a target="_blank" rel="noopener" href="https://cocodataset.org/#download">https://cocodataset.org/#download</a></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">版本</th>
+<th style="text-align: left;">資料集子集</th>
+<th style="text-align: left;">影像數量與容量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>MS-COCO 2014</strong></td>
+<td style="text-align: left;">2014 Train images</td>
+<td style="text-align: left;">83K / 13GB</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>MS-COCO 2014</strong></td>
+<td style="text-align: left;">2014 Val images</td>
+<td style="text-align: left;">41K / 6GB</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>MS-COCO 2014</strong></td>
+<td style="text-align: left;">2014 Test images</td>
+<td style="text-align: left;">41K / 6GB</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>MS-COCO 2017</strong></td>
+<td style="text-align: left;">2017 Train images</td>
+<td style="text-align: left;">118K / 18GB</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>MS-COCO 2017</strong></td>
+<td style="text-align: left;">2017 Val images</td>
+<td style="text-align: left;">5K / 1GB</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>MS-COCO 2017</strong></td>
+<td style="text-align: left;">2017 Test images</td>
+<td style="text-align: left;">41K / 6GB</td>
+</tr>
+</tbody>
+</table>
+<h3 id="hpatches-dataset">2. HPatches Dataset</h3>
+<p>下載網址：<a target="_blank" rel="noopener" href="https://github.com/hpatches/hpatches-dataset">https://github.com/hpatches/hpatches-dataset</a></p>
+<hr>
+<h2 id="四環境安裝與套件設定">四、環境安裝與套件設定</h2>
+<h3 id="取得原始碼與安裝相依套件">1. 取得原始碼與安裝相依套件</h3>
 <ul>
-<li>https://cocodataset.org/#download</li>
-<li>MS COCO 2014
-<ul>
-<li>2014 Train images [83K/13GB]</li>
-<li>2014 Val images [41K/6GB]</li>
-<li>2014 Test images [41K/6GB]</li>
-</ul></li>
-<li>MS COCO 2017
-<ul>
-<li>2017 Train images [118K/18GB]</li>
-<li>2017 Val images [5K/1GB]</li>
-<li>2017 Test images [41K/6GB] ## HPatches dataset</li>
-</ul></li>
-<li>https://github.com/hpatches/hpatches-dataset</li>
+<li><strong>Source Code</strong>：<a target="_blank" rel="noopener" href="https://github.com/eric-yyjau/pytorch-superpoint">https://github.com/eric-yyjau/pytorch-superpoint</a></li>
 </ul>
-<h1 id="環境安裝">環境安裝</h1>
-<h2 id="安裝套件">安裝套件</h2>
-<ul>
-<li>Source Code https://github.com/eric-yyjau/pytorch-superpoint</li>
-</ul>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pip install -r requirements.txt</span><br></pre></td></tr></table></figure>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line">argparse</span><br><span class="line">scipy</span><br><span class="line">opencv-python==3.4.2.16</span><br><span class="line">opencv-contrib-python==3.4.2.16</span><br><span class="line">matplotlib</span><br><span class="line">imageio</span><br><span class="line">tqdm</span><br><span class="line">tensorflow==1.14.0</span><br><span class="line">tensorboardX</span><br><span class="line">tqdm</span><br><span class="line">pyyaml</span><br><span class="line">imageio</span><br><span class="line">imgaug</span><br><span class="line">jupyter</span><br><span class="line">scikit-learn</span><br><span class="line"></span><br><span class="line">torchgeometry</span><br><span class="line">torchsummary</span><br><span class="line">coloredlogs</span><br></pre></td></tr></table></figure>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pip install torch==1.9.0+cu102 torchvision==0.10.0+cu102 torchaudio===0.9.0 -f https://download.pytorch.org/whl/torch_stable.html</span><br></pre></td></tr></table></figure>
-<h2 id="簡化版">簡化版</h2>
-<p><img src="../images/2022/uperPoint-Implementation/command.png" alt="command"> <img src="../images/2022/SuperPoint-Implementation/train4M.png" alt="train4M"> <img src="../images/2022/SuperPoint-Implementation/exportM.png" alt="exportM"> <img src="../images/2022/SuperPoint-Implementation/evaluationM.png" alt="evaluationM"> <img src="../images/2022/SuperPoint-Implementation/export_classicalM.png" alt="export_classicalM"></p>
-<h1 id="training-magicpoint-on-synthetic-shapes">Training MagicPoint on
-Synthetic Shapes</h1>
-<h2 id="train4-時間調整">train4 時間調整</h2>
-<p><img src="../images/2022/SuperPoint-Implementation/train4-1.png" alt="train4-1"> <img src="../images/2022/SuperPoint-Implementation/train4-2.png" alt="train4-2"> ## train4 yaml調整 <img src="../images/2022/SuperPoint-Implementation/train4-3.png" alt="train4-3"> <img src="../images/2022/SuperPoint-Implementation/train4-4.png" alt="train4-4"> ## train4 train_joint <img src="../images/2022/SuperPoint-Implementation/train_joint.png" alt="train_joint">
-![train_joint2(../images/2022/SuperPoint-Implementation/train_joint2.png)
-## correspondence_finder
-utils/correspondence_tools/correspondence_finder.py <img src="../images/2022/SuperPoint-Implementation/correspondence_finder-1.png" alt="correspondence_finder-1"> <img src="../images/2022/SuperPoint-Implementation/correspondence_finder-2.png" alt="correspondence_finder-2"> ## getWriterPath utils <img src="../images/2022/SuperPoint-Implementation/getWriterPath.png" alt="getWriterPath"> ## get_save_path loader.py <img src="../images/2022/SuperPoint-Implementation/get_save_path.png" alt="get_save_path"> <img src="../images/2022/SuperPoint-Implementation/dataLoader.png" alt="dataLoader"> ## export <img src="../images/2022/SuperPoint-Implementation/export-1.png" alt="export-1"> <img src="../images/2022/SuperPoint-Implementation/export-2.png" alt="export-2"> ## SyntheticDataset_gaussian <img src="../images/2022/SuperPoint-Implementation/SyntheticDataset_gaussian-1.png" alt="SyntheticDataset_gaussian-1"> <img src="../images/2022/SuperPoint-Implementation/SyntheticDataset_gaussian-2.png" alt="SyntheticDataset_gaussian-2"> <img src="../images/2022/SuperPoint-Implementation/SyntheticDataset_gaussian-3.png" alt="SyntheticDataset_gaussian-3"> <img src="../images/2022/SuperPoint-Implementation/SyntheticDataset_gaussian-4.png" alt="SyntheticDataset_gaussian-4"> <img src="../images/2022/SuperPoint-Implementation/SyntheticDataset_gaussian-5.png" alt="SyntheticDataset_gaussian-5"> ## Train_Model_frontend <img src="../images/2022/SuperPoint-Implementation/Train_Model_frontend.png" alt="Train_Model_frontend"> ## loader <img src="../images/2022/SuperPoint-Implementation/loader.png" alt="loader"> ## 訓練開始 <img src="../images/2022/SuperPoint-Implementation/train1.png" alt="train1"> <img src="../images/2022/SuperPoint-Implementation/train2.png" alt="train2"> <img src="../images/2022/SuperPoint-Implementation/train3.png" alt="train3"> <img src="../images/2022/SuperPoint-Implementation/train4.png" alt="train4"> <img src="../images/2022/SuperPoint-Implementation/train5.png" alt="train5"></p>
-<h1 id="exporting-detections-on-ms-coco">Exporting detections on
-MS-COCO</h1>
-<h2 id="調整事項">調整事項</h2>
-<p><img src="../images/2022/SuperPoint-Implementation/export.png" alt="export"> <img src="../images/2022/SuperPoint-Implementation/magicpoint_coco_export_model_name.png" alt="magicpoint_coco_export_model_name"> <img src="../images/2022/SuperPoint-Implementation/magicpoint_coco_export_train.png" alt="magicpoint_coco_export_train"> <img src="../images/2022/SuperPoint-Implementation/magicpoint_coco_export_val.png" alt="magicpoint_coco_export_val"> ## 匯出 <img src="../images/2022/SuperPoint-Implementation/exportTrain.png" alt="exportTrain"> <img src="../images/2022/SuperPoint-Implementation/exportValidation.png" alt="exportValidation"> <img src="../images/2022/SuperPoint-Implementation/visualization.png" alt="visualization"></p>
-<p>#　Training Superpoint on MS-COCO <img src="../images/2022/SuperPoint-Implementation/Training-Superpoint.png" alt="Training-Superpoint"></p>
-<p>#　Export the metrics on HPatches</p>
+<p>執行以下指令安裝 <code>requirements.txt</code>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pip install -r requirements.txt</span><br></pre></td></tr></table></figure>
+<p><code>requirements.txt</code> 內容清單如下：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line">argparse</span><br><span class="line">scipy</span><br><span class="line">opencv-python==3.4.2.16</span><br><span class="line">opencv-contrib-python==3.4.2.16</span><br><span class="line">matplotlib</span><br><span class="line">imageio</span><br><span class="line">tqdm</span><br><span class="line">tensorflow==1.14.0</span><br><span class="line">tensorboardX</span><br><span class="line">pyyaml</span><br><span class="line">imgaug</span><br><span class="line">jupyter</span><br><span class="line">scikit-learn</span><br><span class="line">torchgeometry</span><br><span class="line">torchsummary</span><br><span class="line">coloredlogs</span><br></pre></td></tr></table></figure>
+<p>接著安裝對應 CUDA 10.2 的 PyTorch 版本：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pip install torch==1.9.0+cu102 torchvision==0.10.0+cu102 torchaudio===0.9.0 -f https://download.pytorch.org/whl/torch_stable.html</span><br></pre></td></tr></table></figure>
+<h3 id="簡化版指令與腳本整理">2. 簡化版指令與腳本整理</h3>
+<p><img src="/images/2022/SuperPoint-Implementation/command.png" alt="command"> <img src="/images/2022/SuperPoint-Implementation/train4M.png" alt="train4M"> <img src="/images/2022/SuperPoint-Implementation/exportM.png" alt="exportM"> <img src="/images/2022/SuperPoint-Implementation/evaluationM.png" alt="evaluationM"> <img src="/images/2022/SuperPoint-Implementation/export_classicalM.png" alt="export_classicalM"></p>
+<hr>
+<h2 id="五階段一training-magicpoint-on-synthetic-shapes">五、階段一：Training
+MagicPoint on Synthetic Shapes</h2>
+<p>在開始訓練 MagicPoint 前，需針對本機環境微調以下程式碼與設定檔。</p>
+<h3 id="train4-時間調整">1. <code>train4</code> 時間調整</h3>
+<p><img src="/images/2022/SuperPoint-Implementation/train4-1.png" alt="train4-1"> <img src="/images/2022/SuperPoint-Implementation/train4-2.png" alt="train4-2"></p>
+<h3 id="train4-yaml-設定調整">2. <code>train4</code> YAML 設定調整</h3>
+<p><img src="/images/2022/SuperPoint-Implementation/train4-3.png" alt="train4-3"> <img src="/images/2022/SuperPoint-Implementation/train4-4.png" alt="train4-4"></p>
+<h3 id="train4-與-train_joint-調整">3. <code>train4</code> 與
+<code>train_joint</code> 調整</h3>
+<p><img src="/images/2022/SuperPoint-Implementation/train_joint.png" alt="train_joint"> <img src="/images/2022/SuperPoint-Implementation/train_joint2.png" alt="train_joint2"></p>
+<h3 id="correspondence_finder">4.
+<code>correspondence_finder</code></h3>
+<p>修改檔案：<code>utils/correspondence_tools/correspondence_finder.py</code></p>
+<p><img src="/images/2022/SuperPoint-Implementation/correspondence_finder-1.png" alt="correspondence_finder-1"> <img src="/images/2022/SuperPoint-Implementation/correspondence_finder-2.png" alt="correspondence_finder-2"></p>
+<h3 id="getwriterpath">5. <code>getWriterPath</code></h3>
+<p>修改檔案：<code>utils/utils.py</code></p>
+<figure>
+<img src="/images/2022/SuperPoint-Implementation/getWriterPath.png" alt="getWriterPath">
+<figcaption aria-hidden="true">getWriterPath</figcaption>
+</figure>
+<h3 id="get_save_path-與-dataloader">6. <code>get_save_path</code> 與
+DataLoader</h3>
+<p>修改檔案：<code>loader.py</code></p>
+<p><img src="/images/2022/SuperPoint-Implementation/get_save_path.png" alt="get_save_path"> <img src="/images/2022/SuperPoint-Implementation/dataLoader.png" alt="dataLoader"></p>
+<h3 id="export-調整">7. <code>export</code> 調整</h3>
+<p><img src="/images/2022/SuperPoint-Implementation/export-1.png" alt="export-1"> <img src="/images/2022/SuperPoint-Implementation/export-2.png" alt="export-2"></p>
+<h3 id="syntheticdataset_gaussian">8.
+<code>SyntheticDataset_gaussian</code></h3>
+<p><img src="/images/2022/SuperPoint-Implementation/SyntheticDataset_gaussian-1.png" alt="SyntheticDataset_gaussian-1"> <img src="/images/2022/SuperPoint-Implementation/SyntheticDataset_gaussian-2.png" alt="SyntheticDataset_gaussian-2"> <img src="/images/2022/SuperPoint-Implementation/SyntheticDataset_gaussian-3.png" alt="SyntheticDataset_gaussian-3"> <img src="/images/2022/SuperPoint-Implementation/SyntheticDataset_gaussian-4.png" alt="SyntheticDataset_gaussian-4"> <img src="/images/2022/SuperPoint-Implementation/SyntheticDataset_gaussian-5.png" alt="SyntheticDataset_gaussian-5"></p>
+<h3 id="train_model_frontend">9. <code>Train_Model_frontend</code></h3>
+<figure>
+<img src="/images/2022/SuperPoint-Implementation/Train_Model_frontend.png" alt="Train_Model_frontend">
+<figcaption aria-hidden="true">Train_Model_frontend</figcaption>
+</figure>
+<h3 id="loader-設定">10. <code>loader</code> 設定</h3>
+<figure>
+<img src="/images/2022/SuperPoint-Implementation/loader.png" alt="loader">
+<figcaption aria-hidden="true">loader</figcaption>
+</figure>
+<h3 id="開始訓練與監控">11. 開始訓練與監控</h3>
+<p><img src="/images/2022/SuperPoint-Implementation/train1.png" alt="train1"> <img src="/images/2022/SuperPoint-Implementation/train2.png" alt="train2">
+<img src="/images/2022/SuperPoint-Implementation/train3.png" alt="train3"> <img src="/images/2022/SuperPoint-Implementation/train4.png" alt="train4">
+<img src="/images/2022/SuperPoint-Implementation/train5.png" alt="train5"></p>
+<hr>
+<h2 id="六階段二exporting-detections-on-ms-coco">六、階段二：Exporting
+Detections on MS-COCO</h2>
+<h3 id="匯出前調整事項">1. 匯出前調整事項</h3>
+<p>設定模型名稱與 MS-COCO 訓練集、驗證集的匯出組態：</p>
+<p><img src="/images/2022/SuperPoint-Implementation/export.png" alt="export"> <img src="/images/2022/SuperPoint-Implementation/magicpoint_coco_export_model_name.png" alt="magicpoint_coco_export_model_name"> <img src="/images/2022/SuperPoint-Implementation/magicpoint_coco_export_train.png" alt="magicpoint_coco_export_train"> <img src="/images/2022/SuperPoint-Implementation/magicpoint_coco_export_val.png" alt="magicpoint_coco_export_val"></p>
+<h3 id="執行匯出與視覺化確認">2. 執行匯出與視覺化確認</h3>
+<p>完成 Train 與 Validation
+資料集的偽標籤匯出，並透過視覺化腳本確認關鍵點偵測結果：</p>
+<p><img src="/images/2022/SuperPoint-Implementation/exportTrain.png" alt="exportTrain"> <img src="/images/2022/SuperPoint-Implementation/exportValidation.png" alt="exportValidation"> <img src="/images/2022/SuperPoint-Implementation/visualization.png" alt="visualization"></p>
+<hr>
+<h2 id="七階段三training-superpoint-on-ms-coco">七、階段三：Training
+SuperPoint on MS-COCO</h2>
+<p>完成 MS-COCO 偽標籤匯出後，即可啟動 SuperPoint
+的聯合訓練（同時學習關鍵點偵測與描述子提取）：</p>
+<figure>
+<img src="/images/2022/SuperPoint-Implementation/Training-Superpoint.png" alt="Training-Superpoint">
+<figcaption aria-hidden="true">Training-Superpoint</figcaption>
+</figure>
+<hr>
+<h2 id="八階段四export-evaluate-metrics-on-hpatches">八、階段四：Export
+&amp; Evaluate Metrics on HPatches</h2>
+<p>完成 SuperPoint 訓練後，最後步驟為載入訓練好的權重檔案，對 HPatches
+資料集進行推論匯出，並計算關鍵點重複率（Repeatability）、定位誤差（Localization
+Error）與單應性估計準確度（Homography
+Estimation）等標準評估指標，以驗證模型在光照變化與視角變化下的穩健性。</p>
 
     </div>
 
@@ -398,18 +537,26 @@ MS-COCO</h1>
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/PyTorch/" rel="tag"># PyTorch</a>
+              <a href="/tags/%E9%9B%BB%E8%85%A6%E8%A6%96%E8%A6%BA/" rel="tag"># 電腦視覺</a>
+              <a href="/tags/%E7%89%B9%E5%BE%B5%E9%BB%9E%E5%81%B5%E6%B8%AC/" rel="tag"># 特徵點偵測</a>
+              <a href="/tags/SuperPoint/" rel="tag"># SuperPoint</a>
+              <a href="/tags/%E8%87%AA%E7%9B%A3%E7%9D%A3%E5%AD%B8%E7%BF%92/" rel="tag"># 自監督學習</a>
+              <a href="/tags/MS-COCO/" rel="tag"># MS-COCO</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2022/03/05/2022/March/Hexo-%E5%B8%B8%E7%94%A8%E5%8A%9F%E8%83%BD/" rel="prev" title="Hexo 常用功能集結">
-                  <i class="fa fa-angle-left"></i> Hexo 常用功能集結
+                <a href="/2022/03/05/2022/March/Hexo-%E5%B8%B8%E7%94%A8%E5%8A%9F%E8%83%BD/" rel="prev" title="Hexo 常用功能集結（NexT 主題設定指南）">
+                  <i class="fa fa-angle-left"></i> Hexo 常用功能集結（NexT 主題設定指南）
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2022/04/17/2022/April/L2T-ww/" rel="next" title="L2T-ww - Learning What and Where to Transfer">
-                  L2T-ww - Learning What and Where to Transfer <i class="fa fa-angle-right"></i>
+                <a href="/2022/04/17/2022/April/L2T-ww/" rel="next" title="L2T-ww（Learning What and Where to Transfer）環境建置與模型訓練實作紀錄">
+                  L2T-ww（Learning What and Where to Transfer）環境建置與模型訓練實作紀錄 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -441,13 +588,13 @@ MS-COCO</h1>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

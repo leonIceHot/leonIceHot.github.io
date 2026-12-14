@@ -21,26 +21,31 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="簡介 輕量化網路模型（Lightweight Deep Network Models）是指具有較小尺寸和低計算資源需求的深度學習模型。這些模型的設計旨在在保持良好性能的同時，減少模型的複雜性和計算成本，以適應資源受限的環境，例如移動設備、嵌入式系統或低功耗設備。">
+    <meta name="description" content="當我們在雲端多張高階 GPU 上訓練出準確率高達 99% 的深度神經網路，準備將它部署到智慧型手機、無人機或穿戴式 IoT 裝置時，往往會立刻撞上現實的高牆：模型檔案動輒數百 MB、單次推論延遲高達數秒，甚至執行幾分鐘就讓裝置發燙耗盡電量。 輕量化網路模型（Lightweight Deep Network Models）正是為了跨越雲端到邊緣裝置（Edge AI）之間的鴻溝而誕生。透過">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Lightweight Deep Network Model">
+<meta property="og:title" content="輕量化深度網路模型（Lightweight Deep Network Models）：四大壓縮加速策略與經典文獻">
 <meta property="og:url" content="https://leonicehot.github.io/2023/07/06/2023/July/Lightweight-Network-Models/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="簡介 輕量化網路模型（Lightweight Deep Network Models）是指具有較小尺寸和低計算資源需求的深度學習模型。這些模型的設計旨在在保持良好性能的同時，減少模型的複雜性和計算成本，以適應資源受限的環境，例如移動設備、嵌入式系統或低功耗設備。">
+<meta property="og:description" content="當我們在雲端多張高階 GPU 上訓練出準確率高達 99% 的深度神經網路，準備將它部署到智慧型手機、無人機或穿戴式 IoT 裝置時，往往會立刻撞上現實的高牆：模型檔案動輒數百 MB、單次推論延遲高達數秒，甚至執行幾分鐘就讓裝置發燙耗盡電量。 輕量化網路模型（Lightweight Deep Network Models）正是為了跨越雲端到邊緣裝置（Edge AI）之間的鴻溝而誕生。透過">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2023-07-06T04:51:06.000Z">
-<meta property="article:modified_time" content="2026-04-10T04:56:20.890Z">
+<meta property="article:modified_time" content="2026-12-14T04:44:11.111Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="Lightweight Models">
+<meta property="article:tag" content="Model Compression">
+<meta property="article:tag" content="Knowledge Distillation">
+<meta property="article:tag" content="Network Quantization">
+<meta property="article:tag" content="Edge AI">
 <meta name="twitter:card" content="summary">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2023/07/06/2023/July/Lightweight-Network-Models/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/07/06/2023/July/Lightweight-Network-Models/","path":"2023/07/06/2023/July/Lightweight-Network-Models/","title":"Lightweight Deep Network Model"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2023/07/06/2023/July/Lightweight-Network-Models/","path":"2023/07/06/2023/July/Lightweight-Network-Models/","title":"輕量化深度網路模型（Lightweight Deep Network Models）：四大壓縮加速策略與經典文獻"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Lightweight Deep Network Model | 利醬の休憩房</title>
+<title>輕量化深度網路模型（Lightweight Deep Network Models）：四大壓縮加速策略與經典文獻 | 利醬の休憩房</title>
   
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
   <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
@@ -146,7 +151,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%B0%A1%E4%BB%8B"><span class="nav-number">1.</span> <span class="nav-text">簡介</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#reference"><span class="nav-number">2.</span> <span class="nav-text">Reference</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E5%A4%A7%E5%9E%8B%E6%B7%B1%E5%BA%A6%E5%AD%B8%E7%BF%92%E6%A8%A1%E5%9E%8B%E9%83%A8%E7%BD%B2%E8%87%B3%E9%82%8A%E7%B7%A3%E8%A3%9D%E7%BD%AE%E7%9A%84%E5%9B%9B%E5%A4%A7%E7%93%B6%E9%A0%B8"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：大型深度學習模型部署至邊緣裝置的四大瓶頸</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E8%BC%95%E9%87%8F%E5%8C%96%E7%B6%B2%E8%B7%AF%E6%A8%A1%E5%9E%8B%E7%9A%84%E5%9B%9B%E5%A4%A7%E6%A0%B8%E5%BF%83%E8%A8%AD%E8%A8%88%E8%88%87%E5%A3%93%E7%B8%AE%E7%AD%96%E7%95%A5"><span class="nav-number">2.</span> <span class="nav-text">二、輕量化網路模型的四大核心設計與壓縮策略</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E7%B6%93%E5%85%B8%E7%B6%9C%E8%BF%B0%E8%88%87%E5%BB%B6%E4%BC%B8%E9%96%B1%E8%AE%80references"><span class="nav-number">3.</span> <span class="nav-text">三、經典綜述與延伸閱讀（References）</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -159,7 +164,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">197</span>
+          <span class="site-state-item-count">198</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -170,7 +175,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">159</span>
+        <span class="site-state-item-count">659</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -227,12 +232,12 @@
     </span>
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Lightweight Deep Network Model | 利醬の休憩房">
+      <meta itemprop="name" content="輕量化深度網路模型（Lightweight Deep Network Models）：四大壓縮加速策略與經典文獻 | 利醬の休憩房">
       <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
-          Lightweight Deep Network Model
+          輕量化深度網路模型（Lightweight Deep Network Models）：四大壓縮加速策略與經典文獻
         </h1>
 
         <div class="post-meta-container">
@@ -250,7 +255,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-04-10 12:56:20" itemprop="dateModified" datetime="2026-04-10T12:56:20+08:00">2026-04-10</time>
+      <time title="修改時間：2026-12-14 12:44:11" itemprop="dateModified" datetime="2026-12-14T12:44:11+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -277,14 +282,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>1.8k</span>
+      <span>2.5k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>3 分鐘</span>
+      <span>5 分鐘</span>
     </span>
 </div>
 
@@ -294,48 +299,105 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><h1 id="簡介">簡介</h1>
-<p>輕量化網路模型（Lightweight Deep Network
-Models）是指具有較小尺寸和低計算資源需求的深度學習模型。這些模型的設計旨在在保持良好性能的同時，減少模型的複雜性和計算成本，以適應資源受限的環境，例如移動設備、嵌入式系統或低功耗設備。
-<span id="more"></span> # 策略 輕量化網路模型的設計通常包括以下策略：</p>
-<p>模型結構簡化：將深度學習模型的結構簡化，例如減少層數、減少卷積核的數量或大小，以減少模型的參數量和計算量。</p>
+    <div class="post-body" itemprop="articleBody"><p>當我們在雲端多張高階 GPU 上訓練出準確率高達 99%
+的深度神經網路，準備將它部署到智慧型手機、無人機或穿戴式 IoT
+裝置時，往往會立刻撞上現實的高牆：模型檔案動輒數百
+MB、單次推論延遲高達數秒，甚至執行幾分鐘就讓裝置發燙耗盡電量。</p>
+<p><strong>輕量化網路模型（Lightweight Deep Network
+Models）</strong>正是為了跨越雲端到邊緣裝置（Edge
+AI）之間的鴻溝而誕生。透過架構精簡、知識蒸餾、稀疏剪枝與網路量化等模型壓縮技術，我們能在維持合理準確率的前提下，大幅削減參數量與運算開銷，讓深度學習真正落地於資源受限的終端環境。</p>
+<span id="more"></span>
+<h2 id="一痛點分析大型深度學習模型部署至邊緣裝置的四大瓶頸">一、痛點分析：大型深度學習模型部署至邊緣裝置的四大瓶頸</h2>
+<p>在行動裝置、嵌入式系統與低功耗硬體上執行深度學習推論，開發團隊最常面臨以下四項核心痛點：</p>
 <ol type="1">
-<li><p>知識蒸餾（Knowledge
-Distillation）：使用一個大型的、複雜的模型（稱為教師模型）訓練一個輕量化的模型（稱為學生模型），將教師模型的知識轉移給學生模型，以提高學生模型的性能。</p></li>
-<li><p>稀疏化（Sparsity）：通過稀疏矩陣或稀疏權重來減少模型的參數數量，從而減少模型的存儲和計算開銷。</p></li>
-<li><p>網路量化（Network
-Quantization）：將模型的權重和激活函數的精度由浮點數轉換為低位數值，以減少模型的存儲需求和計算成本。</p></li>
+<li><strong>儲存空間與記憶體容量受限</strong>：龐大的權重參數與中間特徵圖容易超出嵌入式裝置的
+Flash 與 RAM 上限，連載入模型都成問題。</li>
+<li><strong>算力不足導致高推論延遲</strong>：影像辨識、物件偵測與語音辨識多半要求即時（Real-time）回應，繁重的浮點運算會讓終端裝置無法滿足
+FPS 與延遲門檻。</li>
+<li><strong>功耗與散熱限制嚴格</strong>：行動裝置與無人機仰賴電池供電，密集的記憶體存取與矩陣運算會迅速耗盡電量並引發過熱降頻。</li>
+<li><strong>效能與輕量化的平衡難題</strong>：單純粗暴地縮減網路規模往往會造成模型準確率驟降，如何精準移除冗餘而不損及關鍵特徵表達成為核心挑戰。</li>
 </ol>
-<p>輕量化網路模型在許多場景中具有重要的應用價值，特別是在資源受限的設備和環境下，如移動設備上的圖像識別、物體檢測、語音辨識等。這些模型可以在保持合理的準確性的同時，降低模型的存儲需求和計算資源，從而實現更高效的部署和執行。</p>
-<h1 id="reference">Reference</h1>
+<hr>
+<h2 id="二輕量化網路模型的四大核心設計與壓縮策略">二、輕量化網路模型的四大核心設計與壓縮策略</h2>
+<p>為了在模型大小、推論速度與準確度之間取得最佳平衡，學界與產業界發展出四大主流輕量化策略：</p>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">策略類別</th>
+<th style="text-align: left;">核心技術原理</th>
+<th style="text-align: left;">主要效益</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1. 模型結構簡化（Compact
+Architecture Design）</strong></td>
+<td style="text-align: left;">從網路架構著手精簡，例如減少層數、縮小卷積核尺寸與通道數，或採用深度可分離卷積等高效模組。</td>
+<td style="text-align: left;">直接從源頭降低參數量與浮點運算量（FLOPs）。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2. 知識蒸餾（Knowledge
+Distillation）</strong></td>
+<td style="text-align: left;">利用大型且複雜的「教師模型（Teacher
+Model）」指導小型「學生模型（Student
+Model）」學習其輸出分佈與中間特徵。</td>
+<td style="text-align: left;">讓輕量學生模型獲得接近大型模型的泛化能力與準確率。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3. 稀疏化與剪枝（Sparsity &amp;
+Pruning）</strong></td>
+<td style="text-align: left;">透過移除不重要的連線、通道或利用稀疏矩陣表示權重，剔除網路中的冗餘參數。</td>
+<td style="text-align: left;">縮減儲存空間，搭配結構化稀疏更可直接加速推論。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4. 網路量化（Network
+Quantization）</strong></td>
+<td style="text-align: left;">將模型權重與活化函數的數值精度由 32
+位元浮點數（FP32）轉換為低位元表示（如 FP16、INT8 甚至二值化）。</td>
+<td style="text-align: left;">大幅減少記憶體頻寬佔用與硬體運算能耗，顯著提升推論速度。</td>
+</tr>
+</tbody>
+</table>
+<p>實務上，這四種策略並非互斥，而是經常組合使用（例如先設計緊湊架構，再透過知識蒸餾微調，最後進行
+INT8
+量化部署），廣泛應用於智慧型手機影像辨識、即時物件偵測與離線語音辨識等場景。</p>
+<hr>
+<h2 id="三經典綜述與延伸閱讀references">三、經典綜述與延伸閱讀（References）</h2>
 <ol type="1">
-<li>Cheng, Y., Wang, D., Zhou, P., &amp; Zhang, T. (2017). A survey of
-model compression and acceleration for deep neural networks. arXiv
-preprint arXiv:1710.09282.</li>
-<li>Cheng, Y., Wang, D., Zhou, P., &amp; Zhang, T. (2018). Model
+<li>Cheng, Y., Wang, D., Zhou, P., &amp; Zhang, T. (2017). <em>A survey
+of model compression and acceleration for deep neural networks</em>.
+arXiv preprint arXiv:1710.09282.</li>
+<li>Cheng, Y., Wang, D., Zhou, P., &amp; Zhang, T. (2018). <em>Model
 compression and acceleration for deep neural networks: The principles,
-progress, and challenges. IEEE Signal Processing Magazine, 35(1),
+progress, and challenges</em>. IEEE Signal Processing Magazine, 35(1),
 126-136.</li>
 <li>Cheng, J., Wang, P. S., Li, G., Hu, Q. H., &amp; Lu, H. Q. (2018).
-Recent advances in efficient computation of deep convolutional neural
-networks. Frontiers of Information Technology &amp; Electronic
-Engineering, 19(1), 64-77.</li>
+<em>Recent advances in efficient computation of deep convolutional
+neural networks</em>. Frontiers of Information Technology &amp;
+Electronic Engineering, 19(1), 64-77.</li>
 <li>Choudhary, T., Mishra, V., Goswami, A., &amp; Sarangapani, J.
-(2020). A comprehensive survey on model compression and acceleration.
-Artificial Intelligence Review, 53(7), 5113-5155.</li>
-<li>Deng, L., Li, G., Han, S., Shi, L., &amp; Xie, Y. (2020). Model
+(2020). <em>A comprehensive survey on model compression and
+acceleration</em>. Artificial Intelligence Review, 53(7),
+5113-5155.</li>
+<li>Deng, L., Li, G., Han, S., Shi, L., &amp; Xie, Y. (2020). <em>Model
 compression and hardware acceleration for neural networks: A
-comprehensive survey. Proceedings of the IEEE, 108(4), 485-532.</li>
+comprehensive survey</em>. Proceedings of the IEEE, 108(4),
+485-532.</li>
 <li>Liang, T., Glossner, J., Wang, L., Shi, S., &amp; Zhang, X. (2021).
-Pruning and quantization for deep neural network acceleration: A survey.
-Neurocomputing, 461, 370-403.</li>
+<em>Pruning and quantization for deep neural network acceleration: A
+survey</em>. Neurocomputing, 461, 370-403.</li>
 <li>Gholami, A., Kim, S., Dong, Z., Yao, Z., Mahoney, M. W., &amp;
-Keutzer, K. (2022). A survey of quantization methods for efficient
-neural network inference. In Low-power computer vision (pp. 291-326).
-Chapman and Hall/CRC.</li>
-<li>Menghani, G. (2023). Efficient deep learning: A survey on making
-deep learning models smaller, faster, and better. ACM Computing Surveys,
-55(12), 1-37.</li>
+Keutzer, K. (2022). <em>A survey of quantization methods for efficient
+neural network inference</em>. In Low-power computer vision
+(pp. 291-326). Chapman and Hall/CRC.</li>
+<li>Menghani, G. (2023). <em>Efficient deep learning: A survey on making
+deep learning models smaller, faster, and better</em>. ACM Computing
+Surveys, 55(12), 1-37.</li>
 </ol>
 
     </div>
@@ -345,18 +407,25 @@ deep learning models smaller, faster, and better. ACM Computing Surveys,
     
 
     <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Lightweight-Models/" rel="tag"># Lightweight Models</a>
+              <a href="/tags/Model-Compression/" rel="tag"># Model Compression</a>
+              <a href="/tags/Knowledge-Distillation/" rel="tag"># Knowledge Distillation</a>
+              <a href="/tags/Network-Quantization/" rel="tag"># Network Quantization</a>
+              <a href="/tags/Edge-AI/" rel="tag"># Edge AI</a>
+          </div>
 
         
 
           <div class="post-nav">
             <div class="post-nav-item">
-                <a href="/2023/07/06/2023/July/Automated-Machine-Learning/" rel="prev" title="Automated Machine Learning">
-                  <i class="fa fa-angle-left"></i> Automated Machine Learning
+                <a href="/2023/07/06/2023/July/Automated-Machine-Learning/" rel="prev" title="自動機器學習（AutoML）：自動化建模流程與主流開源框架總覽">
+                  <i class="fa fa-angle-left"></i> 自動機器學習（AutoML）：自動化建模流程與主流開源框架總覽
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2023/07/06/2023/July/Medical%20Image%20Analysis/" rel="next" title="Medical Image Analysis">
-                  Medical Image Analysis <i class="fa fa-angle-right"></i>
+                <a href="/2023/07/06/2023/July/Medical%20Image%20Analysis/" rel="next" title="醫學影像分析（Medical Image Analysis）完整入門：主流成像模態、MRI 序列與臨床應用">
+                  醫學影像分析（Medical Image Analysis）完整入門：主流成像模態、MRI 序列與臨床應用 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -388,13 +457,13 @@ deep learning models smaller, faster, and better. ACM Computing Surveys,
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">565k</span>
+    <span title="總字數">511k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">17:08</span>
+    <span title="所需總閱讀時間">15:29</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動
