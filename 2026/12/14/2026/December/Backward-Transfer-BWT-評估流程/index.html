@@ -21,21 +21,28 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="摘要：本文完整拆解多階段增量學習（Continual Learning）的理論與工程實戰，涵蓋臨床資料漂移背景、標準化的 Backward Transfer (BWT) &#x2F; FWT 評估流程、OrganVG 真實跨資料集實驗的雙表異常歸因、開源框架 Avalanche (avalanche-lib) 適用邊界，並提供可直接整合進 PyTorch 專案的 Experience Repla">
+    <meta name="description" content="本文完整拆解多階段增量學習（Continual Learning）的理論與工程實戰，涵蓋臨床資料漂移背景、標準化的 Backward Transfer (BWT) &#x2F; FWT 評估流程、OrganVG 真實跨資料集實驗的雙表異常歸因、開源框架 Avalanche (avalanche-lib) 適用邊界，並提供可直接整合進 PyTorch 專案的 Experience Replay 與">
 <meta property="og:type" content="article">
 <meta property="og:title" content="持續學習實戰：從臨床資料漂移、BWT 評估到 PyTorch Replay &#x2F; DER++ 落地指南">
 <meta property="og:url" content="https://leonicehot.github.io/2026/12/14/2026/December/Backward-Transfer-BWT-%E8%A9%95%E4%BC%B0%E6%B5%81%E7%A8%8B/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="摘要：本文完整拆解多階段增量學習（Continual Learning）的理論與工程實戰，涵蓋臨床資料漂移背景、標準化的 Backward Transfer (BWT) &#x2F; FWT 評估流程、OrganVG 真實跨資料集實驗的雙表異常歸因、開源框架 Avalanche (avalanche-lib) 適用邊界，並提供可直接整合進 PyTorch 專案的 Experience Repla">
+<meta property="og:description" content="本文完整拆解多階段增量學習（Continual Learning）的理論與工程實戰，涵蓋臨床資料漂移背景、標準化的 Backward Transfer (BWT) &#x2F; FWT 評估流程、OrganVG 真實跨資料集實驗的雙表異常歸因、開源框架 Avalanche (avalanche-lib) 適用邊界，並提供可直接整合進 PyTorch 專案的 Experience Replay 與">
 <meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://leonicehot.github.io/images/2026/December/Instance_Incremental.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2026/December/Class_Incremental.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2026/December/Task_Incremental.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2026/December/Domain_Incremental.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2026/December/Hybrid.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2026/December/Data_Drift.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2026/December/Evaluation.png">
 <meta property="og:image" content="https://leonicehot.github.io/images/2026/December/BWT.webp">
 <meta property="og:image" content="https://leonicehot.github.io/images/2026/December/Experience%20Replay.webp">
 <meta property="og:image" content="https://leonicehot.github.io/images/2026/December/Dark%20Experience%20Replay.webp">
 <meta property="article:published_time" content="2026-12-14T03:13:15.000Z">
-<meta property="article:modified_time" content="2026-12-14T06:03:11.768Z">
+<meta property="article:modified_time" content="2026-12-14T06:18:04.888Z">
 <meta property="article:author" content="利醬">
-<meta property="article:tag" content="Deep Learning">
 <meta property="article:tag" content="PyTorch">
+<meta property="article:tag" content="Deep Learning">
 <meta property="article:tag" content="Medical Imaging">
 <meta property="article:tag" content="Continual Learning">
 <meta property="article:tag" content="Domain Incremental">
@@ -45,7 +52,7 @@
 <meta property="article:tag" content="Dark Experience Replay">
 <meta property="article:tag" content="Avalanche">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://leonicehot.github.io/images/2026/December/BWT.webp">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2026/December/Instance_Incremental.png">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2026/12/14/2026/December/Backward-Transfer-BWT-%E8%A9%95%E4%BC%B0%E6%B5%81%E7%A8%8B/">
@@ -389,7 +396,7 @@ Logits</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href=
       <span class="post-meta-item-text">發表於</span>
       
 
-      <time title="創建時間：2026-12-14 11:13:15 / 修改時間：14:03:11" itemprop="dateCreated datePublished" datetime="2026-12-14T11:13:15+08:00">2026-12-14</time>
+      <time title="創建時間：2026-12-14 11:13:15 / 修改時間：14:18:04" itemprop="dateCreated datePublished" datetime="2026-12-14T11:13:15+08:00">2026-12-14</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -429,7 +436,7 @@ Logits</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href=
     
     
     
-    <div class="post-body" itemprop="articleBody"><p><strong>摘要</strong>：本文完整拆解多階段增量學習（Continual
+    <div class="post-body" itemprop="articleBody"><p>本文完整拆解多階段增量學習（Continual
 Learning）的理論與工程實戰，涵蓋臨床資料漂移背景、標準化的
 <strong>Backward Transfer (BWT) / FWT</strong>
 評估流程、<code>OrganVG</code> 真實跨資料集實驗的雙表異常歸因、開源框架
@@ -437,9 +444,10 @@ Learning）的理論與工程實戰，涵蓋臨床資料漂移背景、標準化
 適用邊界，並提供可直接整合進 PyTorch 專案的 <strong>Experience
 Replay</strong> 與 <strong>Dark Experience Replay (DER++)</strong>
 程式碼，最後給出「該從哪一階段開始回放」與「何時調整可塑性」的落地調優指南。</p>
+<span id="more"></span>
+<hr>
 <p><strong>問題描述</strong>：在跨院區、跨資料集的多階段模型微調中，直接拿新資料覆蓋訓練往往會引發嚴重的<strong>災難性遺忘（Catastrophic
 Forgetting）</strong>——模型在新資料集的分數看似節節高升，卻早已把舊資料集與缺標註類別的特徵洗刷殆盡。我們需要一套能準確量化遺忘、定位掉點原因，且能在客製化分割／偵測架構中輕量落地的防遺忘機制。</p>
-<span id="more"></span>
 <h2 id="情境描述從臨床資料漂移到-organvg-跨資料集任務">情境描述：從臨床資料漂移到
 <code>OrganVG</code> 跨資料集任務</h2>
 <h3 id="實驗情境與目標">1. 實驗情境與目標</h3>
@@ -469,7 +477,7 @@ Training）</strong>，核心在於平衡一組天生互斥的目標：</p>
 <h3 id="五大持續學習場景與醫療-ai-戰場定位">3. 五大持續學習場景與醫療 AI
 戰場定位</h3>
 <p>根據任務邊界、類別空間與資料分佈的變化方式，持續學習可歸納為五大場景（整理自
-Kumari et al., 2025）：</p>
+Kumari et al., 2025）： <img src="/images/2026/December/Instance_Incremental.png" alt="Instance_Incremental"> <img src="/images/2026/December/Class_Incremental.png" alt="Class_Incremental"> <img src="/images/2026/December/Task_Incremental.png" alt="Task_Incremental"> <img src="/images/2026/December/Domain_Incremental.png" alt="Domain_Incremental"> <img src="/images/2026/December/Hybrid.png" alt="Hybrid"></p>
 <table>
 <colgroup>
 <col style="width: 18%">
@@ -540,15 +548,21 @@ Task ID</strong> 切換。</td>
 <blockquote>
 <p><strong>為什麼 DIS 是醫療 AI 最主要的戰場（佔比高達
 44.4%）？</strong><br>
-臨床影像高度依賴硬體與跨院協作，導致資料漂移來源多元： 1.
-<strong>跨院區／跨地理（Cross-Site）</strong>：不同醫院病患群體（年齡、人種、生活型態）差異（如
-NIH vs. PadChest）。 2.
-<strong>跨設備／多機型（Multi-Scanner）</strong>：Siemens、Philips、GE
-等不同廠商的物理感測器與影像重建演算法差異。 3.
-<strong>成像協定改變（Imaging Protocol）</strong>：顯影劑劑量、MRI
-切片厚度、或 H&amp;E 染色配方濃度變化。 4. <strong>時間漂移（Temporal
+<img src="/images/2026/December/Data_Drift.png" alt="Data_Drift"></p>
+</blockquote>
+<p>臨床影像高度依賴硬體與跨院協作，導致資料漂移來源多元：</p>
+<ol type="1">
+<li><strong>跨院區／跨地理（Cross-Site）</strong>：不同醫院病患群體（年齡、人種、生活型態）差異（如
+NIH vs. PadChest）。</li>
+<li><strong>跨設備／多機型（Multi-Scanner）</strong>：Siemens、Philips、GE
+等不同廠商的物理感測器與影像重建演算法差異。</li>
+<li><strong>成像協定改變（Imaging Protocol）</strong>：顯影劑劑量、MRI
+切片厚度、或 H&amp;E 染色配方濃度變化。</li>
+<li><strong>時間漂移（Temporal
 Drift）</strong>：硬體長期老化，或新型傳染病（如 COVID-19
-併發症）導致的影像特徵漸變。</p>
+併發症）導致的影像特徵漸變。</li>
+</ol>
+<blockquote>
 <p>本文的 <code>OrganVG</code>
 跨資料集實驗（<code>Private → BTCV → WORD → AMOS22</code>），本質上就是以
 <strong>DIS（跨院區／跨設備）</strong>
@@ -573,6 +587,10 @@ Val mIoU
 <h2 id="評估指標與-backward-transfer-bwt-完整評估流程">評估指標與
 Backward Transfer (BWT) 完整評估流程</h2>
 <h3 id="核心權衡指標bwt-vs.-fwt">核心權衡指標：BWT vs. FWT</h3>
+<figure>
+<img src="/images/2026/December/Evaluation.png" alt="Evaluation">
+<figcaption aria-hidden="true">Evaluation</figcaption>
+</figure>
 <p>為了同時監控模型的「穩定性」與「可塑性」，持續學習常用一組互補指標：</p>
 <ul>
 <li><strong>向後轉移（Backward Transfer, BWT）—
@@ -1236,8 +1254,8 @@ comprehensive review of recent advancements and future prospects.
 
     <footer class="post-footer">
           <div class="post-tags">
-              <a href="/tags/Deep-Learning/" rel="tag"># Deep Learning</a>
               <a href="/tags/PyTorch/" rel="tag"># PyTorch</a>
+              <a href="/tags/Deep-Learning/" rel="tag"># Deep Learning</a>
               <a href="/tags/Medical-Imaging/" rel="tag"># Medical Imaging</a>
               <a href="/tags/Continual-Learning/" rel="tag"># Continual Learning</a>
               <a href="/tags/Domain-Incremental/" rel="tag"># Domain Incremental</a>
