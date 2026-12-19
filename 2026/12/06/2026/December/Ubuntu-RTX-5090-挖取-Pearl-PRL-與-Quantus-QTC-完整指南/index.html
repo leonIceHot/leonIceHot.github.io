@@ -21,25 +21,25 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="針對台灣 MAX 交易所未上架 Pearl（PRL）與 Quantus（QTC）導致無法直接變現的痛點，本文紀錄在 Ubuntu 環境下以 RTX 5090（限電 420W）搭配 SRBMiner-MULTI 進行挖礦的完整流程，並透過 Kryptex 帳號的自動換匯與餘額集中機制，讓礦工免去維護多個原生錢包與海外交易所轉帳的繁瑣步驟，在單一後台累積滿額後即可直接提領 USDT 至">
+    <meta name="description" content="對於使用高階顯卡投入新興小幣挖礦的台灣玩家而言，最大的現實阻礙往往不是啟動程式，而是變現斷層與硬體熱耗控制——台灣合規的 MAX 交易所目前未上架 Pearl（PRL） 與 Quantus（QTC），若採傳統路線需同時維護多個原生錢包並轉戰海外交易所，流程繁瑣且容易因小額手續費與跨鏈誤轉折損收益。本文完整紀錄在 Ubuntu 環境下以 NVIDIA RTX 5090（nvidia-smi 限">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Ubuntu + RTX 5090 挖取 Pearl (PRL) 與 Quantus (QTC) 完整指南">
 <meta property="og:url" content="https://leonicehot.github.io/2026/12/06/2026/December/Ubuntu-RTX-5090-%E6%8C%96%E5%8F%96-Pearl-PRL-%E8%88%87-Quantus-QTC-%E5%AE%8C%E6%95%B4%E6%8C%87%E5%8D%97/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="針對台灣 MAX 交易所未上架 Pearl（PRL）與 Quantus（QTC）導致無法直接變現的痛點，本文紀錄在 Ubuntu 環境下以 RTX 5090（限電 420W）搭配 SRBMiner-MULTI 進行挖礦的完整流程，並透過 Kryptex 帳號的自動換匯與餘額集中機制，讓礦工免去維護多個原生錢包與海外交易所轉帳的繁瑣步驟，在單一後台累積滿額後即可直接提領 USDT 至">
+<meta property="og:description" content="對於使用高階顯卡投入新興小幣挖礦的台灣玩家而言，最大的現實阻礙往往不是啟動程式，而是變現斷層與硬體熱耗控制——台灣合規的 MAX 交易所目前未上架 Pearl（PRL） 與 Quantus（QTC），若採傳統路線需同時維護多個原生錢包並轉戰海外交易所，流程繁瑣且容易因小額手續費與跨鏈誤轉折損收益。本文完整紀錄在 Ubuntu 環境下以 NVIDIA RTX 5090（nvidia-smi 限">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-06T04:39:59.000Z">
-<meta property="article:modified_time" content="2026-12-06T15:19:58.390Z">
+<meta property="article:modified_time" content="2026-12-19T05:08:58.316Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="Ubuntu">
 <meta property="article:tag" content="Pearl">
 <meta property="article:tag" content="Blockchain">
-<meta property="article:tag" content="SRBMiner-Multi">
 <meta property="article:tag" content="RTX 5090">
-<meta property="article:tag" content="Mining">
-<meta property="article:tag" content="Quantus">
 <meta property="article:tag" content="Kryptex">
 <meta property="article:tag" content="MAX 交易所">
+<meta property="article:tag" content="SRBMiner-Multi">
+<meta property="article:tag" content="Mining">
+<meta property="article:tag" content="Quantus">
 <meta name="twitter:card" content="summary">
 
 
@@ -155,17 +155,16 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%8C%96%E7%A4%A6%E8%88%87%E8%AE%8A%E7%8F%BE%E6%B5%81%E7%A8%8B%E5%9C%96"><span class="nav-number">1.</span> <span class="nav-text">挖礦與變現流程圖</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B8%B3%E8%99%9F%E8%88%87%E9%8C%A2%E5%8C%85%E6%BA%96%E5%82%99"><span class="nav-number">2.</span> <span class="nav-text">1. 帳號與錢包準備</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#kryptex-%E5%B8%B3%E8%99%9F%E8%B7%AF%E7%B7%9A-a-%E5%BF%85%E5%82%99%E6%9C%80%E6%8E%A8%E8%96%A6"><span class="nav-number">2.1.</span> <span class="nav-text">1.1 Kryptex 帳號（路線 A
-必備，最推薦）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8E%9F%E7%94%9F%E5%B9%A3%E5%AE%98%E6%96%B9%E9%8C%A2%E5%8C%85%E5%83%85%E8%B7%AF%E7%B7%9A-b-%E9%9C%80%E8%A6%81"><span class="nav-number">2.2.</span> <span class="nav-text">1.2 原生幣官方錢包（僅路線 B
-需要）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BB%BA%E7%AB%8B%E9%9B%99%E5%B9%A3%E5%95%9F%E5%8B%95%E8%85%B3%E6%9C%ACsrbminer-multi"><span class="nav-number">3.</span> <span class="nav-text">2.
-建立雙幣啟動腳本（SRBMiner-Multi）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#quantus-qtc-%E5%95%9F%E5%8B%95%E6%AA%94start_qtc_kryptex.sh"><span class="nav-number">3.1.</span> <span class="nav-text">2.1 Quantus (QTC)
-啟動檔（start_qtc_kryptex.sh）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#pearl-prl-%E5%95%9F%E5%8B%95%E6%AA%94start_prl_kryptex.sh"><span class="nav-number">3.2.</span> <span class="nav-text">2.2 Pearl (PRL)
-啟動檔（start_prl_kryptex.sh）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%8E%96%E5%AE%9A-rtx-5090-%E5%8A%9F%E8%80%97%E5%95%9F%E5%8B%95%E8%88%87%E5%88%87%E6%8F%9B%E5%B9%A3%E7%A8%AE"><span class="nav-number">4.</span> <span class="nav-text">3. 鎖定 RTX 5090
-功耗、啟動與切換幣種</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A6%82%E4%BD%95%E5%9C%A8-qtc-%E8%88%87-prl-%E4%B9%8B%E9%96%93%E5%88%87%E6%8F%9B"><span class="nav-number">4.1.</span> <span class="nav-text">如何在 QTC 與 PRL 之間切換？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E7%94%A8%E8%83%8C%E6%99%AF%E7%AE%A1%E7%90%86%E8%88%87%E5%81%9C%E6%AD%A2%E6%8C%87%E4%BB%A4"><span class="nav-number">4.2.</span> <span class="nav-text">常用背景管理與停止指令</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%9F%A5%E8%A9%A2%E7%B7%9A%E4%B8%8A%E7%AE%97%E5%8A%9B%E8%88%87%E6%94%B6%E7%9B%8A"><span class="nav-number">5.</span> <span class="nav-text">4. 查詢線上算力與收益</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B7%AF%E7%B7%9A-a%E4%BD%BF%E7%94%A8-kryptex-%E5%B8%B3%E8%99%9F"><span class="nav-number">5.1.</span> <span class="nav-text">路線 A（使用 Kryptex 帳號）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B7%AF%E7%B7%9A-b%E4%BD%BF%E7%94%A8%E5%8E%9F%E7%94%9F%E9%8C%A2%E5%8C%85%E5%9C%B0%E5%9D%80"><span class="nav-number">5.2.</span> <span class="nav-text">路線 B（使用原生錢包地址）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9F%A5%E4%B8%8D%E5%88%B0%E8%B3%87%E6%96%99%E6%88%96%E9%A1%AF%E7%A4%BA-0-%E7%9A%84%E5%B8%B8%E8%A6%8B%E5%8E%9F%E5%9B%A0"><span class="nav-number">5.3.</span> <span class="nav-text">查不到資料或顯示 0
-的常見原因</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B0%87%E6%94%B6%E7%9B%8A%E6%8F%9B%E6%88%90%E5%8F%B0%E5%B9%A3%E9%80%B2-max-%E4%BA%A4%E6%98%93%E6%89%80"><span class="nav-number">6.</span> <span class="nav-text">5. 將收益換成台幣（進 MAX
-交易所）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B7%AF%E7%B7%9A-a%E5%BE%9E-kryptex-%E5%BE%8C%E5%8F%B0%E7%9B%B4%E6%8E%A5%E6%8F%90%E9%A0%98-usdt-%E8%87%B3-max%E6%8E%A8%E8%96%A6"><span class="nav-number">6.1.</span> <span class="nav-text">路線 A：從
-Kryptex 後台直接提領 USDT 至 MAX（推薦）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B7%AF%E7%B7%9A-b%E5%BE%9E%E5%8E%9F%E7%94%9F%E9%8C%A2%E5%8C%85%E7%B6%93%E5%9C%8B%E9%9A%9B%E4%BA%A4%E6%98%93%E6%89%80%E8%BD%89%E8%87%B3-max"><span class="nav-number">6.2.</span> <span class="nav-text">路線
-B：從原生錢包經國際交易所轉至 MAX</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9C%80%E5%BE%8C%E4%B8%80%E6%AD%A5%E5%9C%A8-max-%E6%8F%9B%E6%88%90%E5%8F%B0%E5%B9%A3%E6%8F%90%E9%A0%98"><span class="nav-number">6.3.</span> <span class="nav-text">最後一步：在 MAX 換成台幣提領</span></a></li></ol></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0%E8%88%87%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%B7%B1%E5%BA%A6%E6%8E%A2%E8%A8%8E"><span class="nav-number">1.</span> <span class="nav-text">情境問題描述與痛點分析（深度探討）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%85%A9%E5%A4%A7%E5%B8%B8%E8%A6%8B%E5%AF%A6%E5%8B%99%E6%83%85%E5%A2%83"><span class="nav-number">1.1.</span> <span class="nav-text">兩大常見實務情境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AF%A6%E6%88%B0%E4%BA%94%E5%A4%A7%E7%B5%90%E6%A7%8B%E6%80%A7%E7%97%9B%E9%BB%9E%E5%89%96%E6%9E%90"><span class="nav-number">1.2.</span> <span class="nav-text">實戰五大結構性痛點剖析</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E9%9B%99%E8%B7%AF%E7%B7%9A%E6%8C%96%E7%A4%A6%E8%88%87%E8%AE%8A%E7%8F%BE%E5%85%A8%E6%B5%81%E7%A8%8B%E5%B0%8D%E7%85%A7"><span class="nav-number">2.</span> <span class="nav-text">一、雙路線挖礦與變現全流程對照</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E5%B8%B3%E8%99%9F%E9%A9%85%E5%8B%95%E8%88%87%E9%8C%A2%E5%8C%85%E6%BA%96%E5%82%99"><span class="nav-number">3.</span> <span class="nav-text">二、帳號、驅動與錢包準備</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%92%B0%E5%A2%83%E5%89%8D%E7%BD%AE%E6%AA%A2%E6%9F%A5rtx-5090"><span class="nav-number">3.1.</span> <span class="nav-text">2.1 環境前置檢查（RTX 5090）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#kryptex-%E5%B8%B3%E8%99%9F%E8%B7%AF%E7%B7%9A-a-%E5%BF%85%E5%82%99%E6%9C%80%E6%8E%A8%E8%96%A6"><span class="nav-number">3.2.</span> <span class="nav-text">2.2 Kryptex 帳號（路線 A
+必備，最推薦）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8E%9F%E7%94%9F%E5%B9%A3%E5%AE%98%E6%96%B9%E9%8C%A2%E5%8C%85%E5%83%85%E8%B7%AF%E7%B7%9A-b-%E9%9C%80%E8%A6%81"><span class="nav-number">3.3.</span> <span class="nav-text">2.3 原生幣官方錢包（僅路線 B
+需要）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E5%BB%BA%E7%AB%8B%E9%9B%99%E5%B9%A3%E5%95%9F%E5%8B%95%E8%85%B3%E6%9C%ACsrbminer-multi"><span class="nav-number">4.</span> <span class="nav-text">三、建立雙幣啟動腳本（SRBMiner-Multi）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#quantus-qtc-%E5%95%9F%E5%8B%95%E6%AA%94start_qtc_kryptex.sh"><span class="nav-number">4.1.</span> <span class="nav-text">3.1 Quantus (QTC)
+啟動檔（start_qtc_kryptex.sh）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#pearl-prl-%E5%95%9F%E5%8B%95%E6%AA%94start_prl_kryptex.sh"><span class="nav-number">4.2.</span> <span class="nav-text">3.2 Pearl (PRL)
+啟動檔（start_prl_kryptex.sh）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E9%8E%96%E5%AE%9A-rtx-5090-%E5%8A%9F%E8%80%97%E5%95%9F%E5%8B%95%E8%88%87%E9%9B%99%E5%B9%A3%E5%88%87%E6%8F%9B"><span class="nav-number">5.</span> <span class="nav-text">四、鎖定 RTX 5090
+功耗、啟動與雙幣切換</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A6%82%E4%BD%95%E5%9C%A8-qtc-%E8%88%87-prl-%E4%B9%8B%E9%96%93%E5%AE%89%E5%85%A8%E5%88%87%E6%8F%9B"><span class="nav-number">5.1.</span> <span class="nav-text">如何在 QTC 與 PRL
+之間安全切換？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E7%94%A8%E8%83%8C%E6%99%AF%E7%AE%A1%E7%90%86%E8%88%87%E5%81%9C%E6%AD%A2%E6%8C%87%E4%BB%A4"><span class="nav-number">5.2.</span> <span class="nav-text">常用背景管理與停止指令</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E6%9F%A5%E8%A9%A2%E7%B7%9A%E4%B8%8A%E7%AE%97%E5%8A%9B%E8%88%87%E6%94%B6%E7%9B%8A"><span class="nav-number">6.</span> <span class="nav-text">五、查詢線上算力與收益</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B7%AF%E7%B7%9A-a%E4%BD%BF%E7%94%A8-kryptex-%E5%B8%B3%E8%99%9F"><span class="nav-number">6.1.</span> <span class="nav-text">路線 A（使用 Kryptex 帳號）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B7%AF%E7%B7%9A-b%E4%BD%BF%E7%94%A8%E5%8E%9F%E7%94%9F%E9%8C%A2%E5%8C%85%E5%9C%B0%E5%9D%80"><span class="nav-number">6.2.</span> <span class="nav-text">路線 B（使用原生錢包地址）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E5%B0%87%E6%94%B6%E7%9B%8A%E6%8F%9B%E6%88%90%E5%8F%B0%E5%B9%A3%E9%80%B2-max-%E4%BA%A4%E6%98%93%E6%89%80"><span class="nav-number">7.</span> <span class="nav-text">六、將收益換成台幣（進 MAX
+交易所）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B7%AF%E7%B7%9A-a%E5%BE%9E-kryptex-%E5%BE%8C%E5%8F%B0%E7%9B%B4%E6%8E%A5%E6%8F%90%E9%A0%98-usdt-%E8%87%B3-max%E6%8E%A8%E8%96%A6"><span class="nav-number">7.1.</span> <span class="nav-text">路線 A：從
+Kryptex 後台直接提領 USDT 至 MAX（推薦）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B7%AF%E7%B7%9A-b%E5%BE%9E%E5%8E%9F%E7%94%9F%E9%8C%A2%E5%8C%85%E7%B6%93%E5%9C%8B%E9%9A%9B%E4%BA%A4%E6%98%93%E6%89%80%E8%BD%89%E8%87%B3-max"><span class="nav-number">7.2.</span> <span class="nav-text">路線
+B：從原生錢包經國際交易所轉至 MAX</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9C%80%E5%BE%8C%E4%B8%80%E6%AD%A5%E5%9C%A8-max-%E6%8F%9B%E6%88%90%E5%8F%B0%E5%B9%A3%E6%8F%90%E9%A0%98"><span class="nav-number">7.3.</span> <span class="nav-text">最後一步：在 MAX 換成台幣提領</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E5%B8%B8%E8%A6%8B%E7%95%B0%E5%B8%B8%E5%BF%AB%E9%80%9F%E6%8E%92%E6%9F%A5%E5%B0%8D%E7%85%A7%E8%A1%A8"><span class="nav-number">8.</span> <span class="nav-text">七、常見異常快速排查對照表</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">9.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -178,18 +177,18 @@ B：從原生錢包經國際交易所轉至 MAX</span></a></li><li class="nav-it
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">204</span>
+          <span class="site-state-item-count">208</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
           <a href="/categories/">
-        <span class="site-state-item-count">69</span>
+        <span class="site-state-item-count">70</span>
         <span class="site-state-item-name">分類</span></a>
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">706</span>
+        <span class="site-state-item-count">720</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -261,9 +260,15 @@ B：從原生錢包經國際交易所轉至 MAX</span></a></li><li class="nav-it
         <i class="far fa-calendar"></i>
       </span>
       <span class="post-meta-item-text">發表於</span>
-      
 
-      <time title="創建時間：2026-12-06 12:39:59 / 修改時間：23:19:58" itemprop="dateCreated datePublished" datetime="2026-12-06T12:39:59+08:00">2026-12-06</time>
+      <time title="創建時間：2026-12-06 12:39:59" itemprop="dateCreated datePublished" datetime="2026-12-06T12:39:59+08:00">2026-12-06</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新於</span>
+      <time title="修改時間：2026-12-19 13:08:58" itemprop="dateModified" datetime="2026-12-19T13:08:58+08:00">2026-12-19</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -286,14 +291,14 @@ B：從原生錢包經國際交易所轉至 MAX</span></a></li><li class="nav-it
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>3.8k</span>
+      <span>6.1k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>7 分鐘</span>
+      <span>11 分鐘</span>
     </span>
 </div>
 
@@ -303,174 +308,205 @@ B：從原生錢包經國際交易所轉至 MAX</span></a></li><li class="nav-it
     
     
     
-    <div class="post-body" itemprop="articleBody"><blockquote>
-<p>針對台灣 MAX 交易所未上架 Pearl（PRL）與
-Quantus（QTC）導致無法直接變現的痛點，本文紀錄在 Ubuntu 環境下以 RTX
-5090（限電 420W）搭配 <code>SRBMiner-MULTI</code>
-進行挖礦的完整流程，並透過 Kryptex
-帳號的自動換匯與餘額集中機制，讓礦工免去維護多個原生錢包與海外交易所轉帳的繁瑣步驟，在單一後台累積滿額後即可直接提領
-USDT 至 MAX 換回台幣。</p>
-</blockquote>
+    <div class="post-body" itemprop="articleBody"><p>對於使用高階顯卡投入新興小幣挖礦的台灣玩家而言，最大的現實阻礙往往不是啟動程式，而是<strong>變現斷層與硬體熱耗控制</strong>——台灣合規的
+MAX 交易所目前未上架 <strong>Pearl（PRL）</strong> 與
+<strong>Quantus（QTC）</strong>，若採傳統路線需同時維護多個原生錢包並轉戰海外交易所，流程繁瑣且容易因小額手續費與跨鏈誤轉折損收益。本文完整紀錄在
+Ubuntu 環境下以 <strong>NVIDIA RTX 5090（<code>nvidia-smi</code> 限電
+420W、溫控 70°C 保護）</strong> 搭配 <strong>SRBMiner-Multi</strong> 與
+<code>tmux</code> 背景常駐的雙幣切換實戰流程，並深入對照「<strong>路線
+A：Kryptex 帳號自動換匯直出 USDT（BEP20）至
+MAX</strong>」與「<strong>路線
+B：領取原生幣經國際交易所變現</strong>」的成本與操作差異，輔以啟動腳本範本、異常排查對照表與出金防呆檢核，協助玩家安全且高效率地打通從算力產出到台幣入帳的最後一哩路。</p>
 <span id="more"></span>
-<blockquote>
-<p><strong>重要觀念：</strong> 台灣 <strong>MAX 交易所</strong>
-目前沒有上架 Pearl（PRL）與 Quantus（QTC），無法直接轉進 MAX
-換成台幣。<br>
-強烈建議採用 <strong>路線 A（透過 Kryptex
-帳號自動換匯）</strong>，即可將兩種幣的收益統一累積在同一個後台，滿額直接提領
-USDT 到 MAX 換台幣。</p>
-</blockquote>
-<h2 id="挖礦與變現流程圖">挖礦與變現流程圖</h2>
-<pre><code class="mermaid">flowchart TD
-    A[Ubuntu + RTX 5090&lt;br&#x2F;&gt;SRBMiner-Multi 擇一執行&lt;br&#x2F;&gt;Quantus 或 PearlHash] --&gt; B&#123;選擇收款與變現路線&#125;
-
-    %% 路線 A：Kryptex 帳號（推薦）
-    B --&gt;|路線 A：最省事推薦&lt;br&#x2F;&gt;--wallet 填 Kryptex帳號&#x2F;PC01| C[Kryptex 個人後台&lt;br&#x2F;&gt;系統自動換算並統一累積餘額]
-    C --&gt;|滿 1.5 USDT 以上&lt;br&#x2F;&gt;左側：付款 → 付款請求| D[選擇 USDT BEP20（費率 0.5 USDT）&lt;br&#x2F;&gt;貼上 MAX 對應網路地址並信箱確認]
-
-    %% 路線 B：原生錢包
-    B --&gt;|路線 B：領取原生幣&lt;br&#x2F;&gt;--wallet 填 PRL 或 QTC 地址&#x2F;PC01| E[Kryptex Pool 礦池&lt;br&#x2F;&gt;PRL 滿 1 顆 &#x2F; QTC 滿 0.1 顆自動撥款]
-    E --&gt; F[官方錢包&lt;br&#x2F;&gt;Pearl 或 Quantus 錢包]
-    F --&gt;|轉入支援的國際交易所| G[國際交易所&lt;br&#x2F;&gt;賣成 USDT]
-    G --&gt;|提領 USDT&lt;br&#x2F;&gt;BEP-20 &#x2F; Arbitrum &#x2F; Polygon| H
-
-    %% 匯流至 MAX 交易所
-    D --&gt;|約 30 分鐘內到帳| H[台灣 MAX 交易所&lt;br&#x2F;&gt;收到 USDT]
-    H --&gt; I[交易區：USDT &#x2F; TWD 賣出]
-    I --&gt; J[提領新台幣至台灣銀行帳戶]</code></pre>
+<h2 id="情境問題描述與痛點分析深度探討">情境問題描述與痛點分析（深度探討）</h2>
+<h3 id="兩大常見實務情境">兩大常見實務情境</h3>
+<ul>
+<li><strong>高階顯卡工作站的離峰算力運用</strong>：在 Ubuntu
+工作站上配置 NVIDIA RTX 5090，希望於非運算或離峰時段在 Pearl（PRL）與
+Quantus（QTC）之間靈活切換，全程透過 SSH 搭配 <code>tmux</code>
+穩定背景運行，同時嚴格控管電費與硬體溫度。</li>
+<li><strong>追求極簡與低手續費的台灣台幣出金動線</strong>：希望把兩種幣的挖礦收益彙整至單一帳戶，免去維護多套原生錢包與在多家海外交易所來回轉帳的摩擦，累積滿額即可直接提領
+USDT 回台灣 MAX 交易所換成新台幣。</li>
+</ul>
+<h3 id="實戰五大結構性痛點剖析">實戰五大結構性痛點剖析</h3>
+<ol type="1">
+<li><strong>台灣交易所未上架引發的「多跳變現摩擦」</strong><br>
+台灣合規的 <strong>MAX 交易所</strong>目前未上架 Pearl（PRL）與
+Quantus（QTC），無法直接轉幣換台幣。若選擇領取原生幣，玩家必須歷經「原生錢包收款
+→ 轉入小眾國際交易所 → 賣成 USDT → 提領至 MAX →
+換台幣」等多段轉換，不僅操作繁雜，小額礦工也容易被多次鏈上手續費吃掉利潤。</li>
+<li><strong>旗艦顯卡高功耗與散熱／供電風險</strong><br>
+RTX 5090 預設功耗上限高達 575W，若未主動以 <code>nvidia-smi</code>
+鎖定功耗牆並加上溫控停機保護，除了電費開銷過高，長期滿載對機殼對流與高電流供電線材（特別是
+12V-2x6 接頭的插緊度與彎折角度）皆是嚴峻考驗。</li>
+<li><strong>雙幣切換與背景維運失誤</strong><br>
+同一張顯卡一次僅能執行單一演算法；透過 SSH 操作時若未啟用
+<code>tmux</code>，關閉視窗就會強制停挖；切換幣種前若未確實結束原背景行程，則會導致雙程式互搶
+GPU 造成算力暴跌或驅動異常。</li>
+<li><strong>提領網路費率陷阱與跨鏈不可逆風險</strong><br>
+同樣是將 USDT 從 Kryptex 提領至 MAX，走 <strong>BEP20（BNB Smart
+Chain）</strong> 手續費僅 <code>0.5 USDT</code>，誤選
+<strong>TRC20</strong> 卻高達 <code>5 USDT</code>（相差 10
+倍）；且只要轉出與收款端網路沒對齊，資產將面臨無法追回的損失。</li>
+<li><strong>查詢參數格式混淆與明文密碼風險</strong><br>
+礦池查詢欄僅認純錢包地址，多貼 <code>/PC01</code> 會查無紀錄；另由於
+Stratum 礦池的 <code>--password</code>
+採明文傳輸且僅供設定難度，若誤填入真實帳號密碼將導致嚴重資安外洩。</li>
+</ol>
 <hr>
-<h2 id="帳號與錢包準備">1. 帳號與錢包準備</h2>
-<h3 id="kryptex-帳號路線-a-必備最推薦">1.1 Kryptex 帳號（路線 A
+<h2 id="一雙路線挖礦與變現全流程對照">一、雙路線挖礦與變現全流程對照</h2>
+<p>強烈建議一般玩家優先採用 <strong>路線 A（Kryptex
+帳號自動換匯）</strong>，將 PRL 與 QTC
+收益統一累積於同一後台，滿額直接提領 USDT 至 MAX 換台幣：</p>
+<pre><code class="mermaid">flowchart TD
+    A[&quot;Ubuntu + RTX 5090 (限電 420W)：SRBMiner-Multi 擇一執行 Quantus 或 PearlHash&quot;] --&gt; B&#123;&quot;選擇收款與變現路線&quot;&#125;
+
+    B --&gt;|&quot;路線 A（推薦）：--wallet 填 Kryptex 帳號&#x2F;PC01&quot;| C[&quot;Kryptex 個人後台：系統自動換匯並統一累積餘額&quot;]
+    C --&gt;|&quot;滿 1.5 USDT 以上：付款 → 付款請求&quot;| D[&quot;選擇 USDT BEP20 (費率 0.5 USDT) 並完成信箱確認&quot;]
+
+    B --&gt;|&quot;路線 B（領原生幣）：--wallet 填 PRL 或 QTC 地址&#x2F;PC01&quot;| E[&quot;Kryptex Pool 礦池：PRL 滿 1 顆 &#x2F; QTC 滿 0.1 顆自動撥款&quot;]
+    E --&gt; F[&quot;官方原生錢包：Pearl 或 Quantus 錢包&quot;]
+    F --&gt;|&quot;轉入有上架該幣種之國際交易所&quot;| G[&quot;國際交易所賣出換成 USDT&quot;]
+    G --&gt;|&quot;透過對應網路提領 USDT&quot;| H
+
+    D --&gt;|&quot;約 30 分鐘內入帳&quot;| H[&quot;台灣 MAX 交易所收到 USDT&quot;]
+    H --&gt; I[&quot;交易區：USDT &#x2F; TWD 賣出換新台幣&quot;]
+    I --&gt; J[&quot;提領新台幣至綁定之台灣銀行帳戶&quot;]</code></pre>
+<hr>
+<h2 id="二帳號驅動與錢包準備">二、帳號、驅動與錢包準備</h2>
+<h3 id="環境前置檢查rtx-5090">2.1 環境前置檢查（RTX 5090）</h3>
+<ul>
+<li>確認 Ubuntu 已安裝新版 NVIDIA 官方驅動（RTX 50 系列建議使用 580
+版以上驅動）並能正常執行 <code>nvidia-smi</code> 顯示
+<code>RTX 5090</code> 狀態。</li>
+<li>確認已安裝 <code>tmux</code>（若無可執行
+<code>sudo apt update &amp;&amp; sudo apt install -y tmux</code>）。</li>
+</ul>
+<h3 id="kryptex-帳號路線-a-必備最推薦">2.2 Kryptex 帳號（路線 A
 必備，最推薦）</h3>
 <ul>
-<li><strong>註冊帳號：</strong> 前往 <a target="_blank" rel="noopener" href="https://www.kryptex.com/">Kryptex 主站</a>
+<li><strong>註冊帳號</strong>：前往 <a target="_blank" rel="noopener" href="https://www.kryptex.com/">Kryptex 主站</a>
 註冊並完成信箱驗證。</li>
-<li><strong>安全設定：</strong> 登入後於左側 <strong>Profile →
+<li><strong>安全設定</strong>：登入後於左側 <strong>Profile →
 Security</strong> 開啟 <strong>2FA（兩步驟驗證）</strong>，確保後續提領
-USDT 順暢。</li>
+USDT 順暢與帳戶安全。</li>
 </ul>
-<h3 id="原生幣官方錢包僅路線-b-需要">1.2 原生幣官方錢包（僅路線 B
+<h3 id="原生幣官方錢包僅路線-b-需要">2.3 原生幣官方錢包（僅路線 B
 需要）</h3>
 <ul>
-<li><strong>Pearl (PRL) 官方錢包：</strong> 使用 Pearl Desktop Wallet
+<li><strong>Pearl (PRL) 官方錢包</strong>：使用 Pearl Desktop Wallet
 取得 <code>prl1...</code> 開頭地址。</li>
-<li><strong>Quantus (QTC) 官方錢包：</strong>
+<li><strong>Quantus (QTC) 官方錢包</strong>：
 <ul>
-<li><strong>手機 App（推薦）：</strong> 至 Google Play / App Store 下載
+<li><strong>手機 App（推薦）</strong>：至 Google Play / App Store 下載
 <strong>Quantus Wallet</strong>（<strong>務必認明開發商為
-<code>Quantus Labs</code></strong>），建立新錢包並離線抄寫備份
+<code>Quantus Labs</code></strong>），建立新錢包並離線紙本抄寫備份
 <strong>24 個助記詞</strong>，即可於「Receive」取得
 <strong><code>qz</code> 開頭</strong>的 49 碼收款地址。</li>
-<li><strong>Ubuntu 終端機（進階）：</strong> 下載官方
+<li><strong>Ubuntu 終端機（進階）</strong>：下載官方
 <code>quantus-node</code> 後執行 <code>./quantus-node key quantus</code>
 產生助記詞與 <code>qz...</code> 地址。</li>
+<li><em>防誤認提醒</em>：操作原生幣與交易所儲值時，請認明專案為
+<strong>Quantus（QTC）</strong>，切勿與其他同名代號幣種混淆。</li>
 </ul></li>
 </ul>
 <hr>
-<h2 id="建立雙幣啟動腳本srbminer-multi">2.
-建立雙幣啟動腳本（SRBMiner-Multi）</h2>
+<h2 id="三建立雙幣啟動腳本srbminer-multi">三、建立雙幣啟動腳本（SRBMiner-Multi）</h2>
 <p>請先進入你的 SRBMiner-Multi 資料夾（例如
-<code>cd ~/srbminer/SRBMiner-Multi-3-9-3</code>，可輸入 <code>ls</code>
-確認目錄內有 <code>SRBMiner-MULTI</code> 主程式）。</p>
+<code>cd ~/srbminer/SRBMiner-Multi-&lt;版本號&gt;</code>，輸入
+<code>ls</code> 確認目錄內有 <code>SRBMiner-MULTI</code> 主程式）。</p>
 <blockquote>
-<p><strong>安全與溫控提醒：</strong> 1. Kryptex 礦池的
+<p><strong>安全與溫控提醒</strong>： 1. Kryptex 礦池的
 <code>--password</code> 僅用於填寫 <code>x</code>
-或自訂難度，並非帳號密碼，且為明文傳輸，請務必維持填寫 <code>x</code>。
-2. 腳本預設 <code>--gpu-off-temperature 70</code> 以保護顯卡；若日後發現
-RTX 5090 滿載時頻繁觸發 70°C 暫停，可將 <code>70</code> 調高至
-<code>75</code> 或 <code>80</code>。</p>
+或自訂難度，並非帳號密碼，且為明文傳輸，<strong>請務必維持填寫
+<code>x</code></strong>。 2. 腳本預設
+<code>--gpu-off-temperature 70</code> 以保護顯卡；若日後發現 RTX 5090
+滿載時頻繁觸發 70°C 暫停，可依機殼散熱條件調高至 <code>75</code> 或
+<code>80</code>。 3. <strong>加密連線與進階選項</strong>：若希望透過 TLS
+加密連線至礦池，可將埠號換為 SSL 埠（QTC 用 <code>8049</code>、PRL 用
+<code>8048</code>）並加上 <code>--tls true</code>；另外，Kryptex
+亦提供專為 PRL／QTC 打造的 0% Dev Fee 官方礦工
+<strong>KRig</strong>，追求極致費率者可另行評估。</p>
 </blockquote>
-<h3 id="quantus-qtc-啟動檔start_qtc_kryptex.sh">2.1 Quantus (QTC)
+<h3 id="quantus-qtc-啟動檔start_qtc_kryptex.sh">3.1 Quantus (QTC)
 啟動檔（<code>start_qtc_kryptex.sh</code>）</h3>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cat</span> &lt;&lt; <span class="string">&#x27;EOF&#x27;</span> &gt; start_qtc_kryptex.sh</span><br><span class="line"><span class="comment">#!/bin/bash</span></span><br><span class="line"><span class="built_in">cd</span> <span class="string">&quot;<span class="subst">$(dirname <span class="string">&quot;<span class="variable">$0</span>&quot;</span>)</span>&quot;</span></span><br><span class="line">./SRBMiner-MULTI \</span><br><span class="line">  --disable-cpu \</span><br><span class="line">  --algorithm quantus \</span><br><span class="line">  --pool qtc-hk.kryptex.network:7049 \</span><br><span class="line">  --wallet &lt;你的Kryptex註冊Email&gt;/PC01 \</span><br><span class="line">  --password x \</span><br><span class="line">  --gpu-off-temperature 70</span><br><span class="line">EOF</span><br><span class="line"></span><br><span class="line"><span class="built_in">chmod</span> +x start_qtc_kryptex.sh</span><br></pre></td></tr></table></figure>
 <p><em>(備用節點：新加坡 <code>qtc-sg.kryptex.network:7049</code>、全球
-<code>qtc.kryptex.network:7049</code>；若改領原生 QTC，將
-<code>--wallet</code> 換成
-<code>&lt;你的qz地址&gt;/PC01</code>)</em></p>
-<h3 id="pearl-prl-啟動檔start_prl_kryptex.sh">2.2 Pearl (PRL)
+<code>qtc.kryptex.network:7049</code>；路線 A 亦可改填 Kryptex 後台專屬
+Mining Username；若採路線 B 領取原生 QTC，請將 <code>--wallet</code>
+換成 <code>&lt;你的qz地址&gt;/PC01</code>)</em></p>
+<h3 id="pearl-prl-啟動檔start_prl_kryptex.sh">3.2 Pearl (PRL)
 啟動檔（<code>start_prl_kryptex.sh</code>）</h3>
 <ul>
-<li><strong>路線 A（自動換匯）：</strong> <code>--wallet</code> 填入
-<code>&lt;你的Kryptex註冊Email&gt;/PC01</code></li>
-<li><strong>路線 B（領取原生 PRL）：</strong> <code>--wallet</code> 改為
+<li><strong>路線 A（自動換匯）</strong>：<code>--wallet</code> 填入
+<code>&lt;你的Kryptex註冊Email&gt;/PC01</code>（或 Kryptex Mining
+Username）</li>
+<li><strong>路線 B（領取原生 PRL）</strong>：<code>--wallet</code> 改為
 <code>&lt;你的PRL官方錢包地址&gt;/PC01</code></li>
 </ul>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cat</span> &lt;&lt; <span class="string">&#x27;EOF&#x27;</span> &gt; start_prl_kryptex.sh</span><br><span class="line"><span class="comment">#!/bin/bash</span></span><br><span class="line"><span class="built_in">cd</span> <span class="string">&quot;<span class="subst">$(dirname <span class="string">&quot;<span class="variable">$0</span>&quot;</span>)</span>&quot;</span></span><br><span class="line">./SRBMiner-MULTI \</span><br><span class="line">  --disable-cpu \</span><br><span class="line">  --algorithm pearlhash \</span><br><span class="line">  --pool prl-hk.kryptex.network:7048 \</span><br><span class="line">  --wallet &lt;你的Kryptex註冊Email&gt;/PC01 \</span><br><span class="line">  --password x \</span><br><span class="line">  --gpu-off-temperature 70</span><br><span class="line">EOF</span><br><span class="line"></span><br><span class="line"><span class="built_in">chmod</span> +x start_prl_kryptex.sh</span><br></pre></td></tr></table></figure>
 <p><em>(備用節點：新加坡 <code>prl-sg.kryptex.network:7048</code>、全球
 <code>prl.kryptex.network:7048</code>)</em></p>
-<ul>
-<li><strong>驗證方式：</strong> 執行
+<blockquote>
+<p><strong>驗證方式</strong>：執行
 <code>ls -l start_*_kryptex.sh</code>，確認兩個檔案皆存在且權限包含
-<code>x</code>（可執行）。</li>
-</ul>
+<code>x</code>（可執行）。</p>
+</blockquote>
 <hr>
-<h2 id="鎖定-rtx-5090-功耗啟動與切換幣種">3. 鎖定 RTX 5090
-功耗、啟動與切換幣種</h2>
+<h2 id="四鎖定-rtx-5090-功耗啟動與雙幣切換">四、鎖定 RTX 5090
+功耗、啟動與雙幣切換</h2>
 <p>先開啟持久模式並將功耗上限鎖定在
 <strong>420W</strong>（大幅降低電費與發熱），再透過 <code>tmux</code>
 建立背景工作階段：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> nvidia-smi -pm 1</span><br><span class="line"><span class="built_in">sudo</span> nvidia-smi -pl 420</span><br><span class="line">tmux new -s miner</span><br></pre></td></tr></table></figure>
 <p>進入 <code>tmux</code> 後，<strong>擇一執行</strong>你想挖的幣種： *
-<strong>挖 Quantus (QTC)：</strong>
-<code>sudo ./start_qtc_kryptex.sh</code> * <strong>挖 Pearl
-(PRL)：</strong> <code>sudo ./start_prl_kryptex.sh</code></p>
-<ul>
-<li><strong>驗證方式：</strong> 終端機出現
+<strong>挖 Quantus
+(QTC)</strong>：<code>sudo ./start_qtc_kryptex.sh</code> * <strong>挖
+Pearl (PRL)</strong>：<code>sudo ./start_prl_kryptex.sh</code></p>
+<blockquote>
+<p><strong>驗證方式</strong>：終端機出現
 <code>CPU mining disabled</code>、<code>Connected to pool</code>、<code>Share accepted</code>
-與非零 GPU 算力後，按 <strong><code>Ctrl + B</code></strong> 再按
-<strong><code>D</code></strong> 放到背景執行。</li>
-</ul>
-<h3 id="如何在-qtc-與-prl-之間切換">如何在 QTC 與 PRL 之間切換？</h3>
+與非零 GPU 算力，且於另一終端機執行 <code>nvidia-smi</code>
+確認功耗穩定壓在 420W 以內後，按 <strong><code>Ctrl + B</code></strong>
+再按 <strong><code>D</code></strong> 放回背景執行。</p>
+</blockquote>
+<h3 id="如何在-qtc-與-prl-之間安全切換">如何在 QTC 與 PRL
+之間安全切換？</h3>
 <p>同一張 RTX 5090
-一次只能跑一種演算法，切換前請先停止原本的背景程序：</p>
+一次只能跑一種演算法，切換前務必先徹底終止原本的背景程序：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">tmux kill-session -t miner</span><br><span class="line">tmux new -s miner</span><br></pre></td></tr></table></figure>
 <p>接著再執行另一個幣種的啟動腳本即可。</p>
 <h3 id="常用背景管理與停止指令">常用背景管理與停止指令</h3>
 <ul>
-<li><strong>叫回挖礦畫面：</strong>
-<code>tmux attach -t miner</code></li>
-<li><strong>正常停止挖礦：</strong> 叫回畫面後按
+<li><strong>叫回挖礦畫面</strong>：<code>tmux attach -t miner</code></li>
+<li><strong>正常停止挖礦</strong>：叫回畫面後按
 <code>Ctrl + C</code>，再輸入 <code>exit</code></li>
-<li><strong>強制結束背景：</strong>
-<code>tmux kill-session -t miner</code> 或
-<code>sudo pkill -f SRBMiner-MULTI</code></li>
-<li><strong>檢查顯卡狀態：</strong> <code>nvidia-smi</code>（確認
-Processes 已無 <code>SRBMiner-MULTI</code>）</li>
-<li><strong>還原顯卡預設功耗：</strong>
-<code>sudo nvidia-smi -pl 575</code>（重開機亦會自動還原）</li>
+<li><strong>強制結束背景</strong>：<code>tmux kill-session -t miner</code>
+或 <code>sudo pkill -f SRBMiner-MULTI</code></li>
+<li><strong>檢查顯卡狀態</strong>：<code>nvidia-smi</code>（確認
+Processes 列表已無 <code>SRBMiner-MULTI</code>）</li>
+<li><strong>還原顯卡預設功耗</strong>：<code>sudo nvidia-smi -pl 575</code>（重開機亦會自動還原）</li>
 </ul>
 <hr>
-<h2 id="查詢線上算力與收益">4. 查詢線上算力與收益</h2>
+<h2 id="五查詢線上算力與收益">五、查詢線上算力與收益</h2>
 <h3 id="路線-a使用-kryptex-帳號">路線 A（使用 Kryptex 帳號）</h3>
 <ul>
-<li>啟動約 <strong>10–15 分鐘</strong> 後，登入 <a target="_blank" rel="noopener" href="https://www.kryptex.com/"><strong>Kryptex
+<li>啟動約 <strong>10–15 分鐘</strong>後，登入 <a target="_blank" rel="noopener" href="https://www.kryptex.com/"><strong>Kryptex
 主站後台</strong></a>，在左側 <strong>硬體（Hardware）</strong> 確認礦機
 <code>PC01</code> 上線，收益會自動換算並累積至「可以提取」餘額。</li>
 </ul>
 <h3 id="路線-b使用原生錢包地址">路線 B（使用原生錢包地址）</h3>
 <ul>
-<li><strong>查詢 Pearl (PRL)：</strong> 前往 <a target="_blank" rel="noopener" href="https://pool.kryptex.com/prl"><strong>Kryptex Pool PRL
+<li><strong>查詢 Pearl (PRL)</strong>：前往 <a target="_blank" rel="noopener" href="https://pool.kryptex.com/prl"><strong>Kryptex Pool PRL
 頁面</strong></a>，貼上純 PRL 地址（不含
 <code>/PC01</code>）查詢；累積滿 <strong>1 PRL</strong> 自動撥款。</li>
-<li><strong>查詢 Quantus (QTC)：</strong> 前往 <a target="_blank" rel="noopener" href="https://pool.kryptex.com/qtc"><strong>Kryptex Pool QTC
+<li><strong>查詢 Quantus (QTC)</strong>：前往 <a target="_blank" rel="noopener" href="https://pool.kryptex.com/qtc"><strong>Kryptex Pool QTC
 頁面</strong></a>，貼上純 <code>qz</code> 開頭的 QTC 地址（不含
 <code>/PC01</code>）查詢；累積滿 <strong>0.1 QTC</strong>
 自動撥款。</li>
 </ul>
-<h3 id="查不到資料或顯示-0-的常見原因">查不到資料或顯示 0
-的常見原因</h3>
-<ul>
-<li><strong>剛啟動未滿 10–15 分鐘：</strong> 礦池需收到至少 1 次以上
-<code>Share accepted</code> 才會建立紀錄。</li>
-<li><strong>多貼了 <code>/PC01</code>：</strong>
-礦池搜尋欄只認純錢包地址，包含礦機名稱會查無資料。</li>
-<li><strong>腳本地址打錯：</strong> 請執行
-<code>cat start_qtc_kryptex.sh</code> 或
-<code>cat start_prl_kryptex.sh</code> 核對 <code>--wallet</code>
-內容。</li>
-</ul>
 <hr>
-<h2 id="將收益換成台幣進-max-交易所">5. 將收益換成台幣（進 MAX
+<h2 id="六將收益換成台幣進-max-交易所">六、將收益換成台幣（進 MAX
 交易所）</h2>
 <h3 id="路線-a從-kryptex-後台直接提領-usdt-至-max推薦">路線 A：從
 Kryptex 後台直接提領 USDT 至 MAX（推薦）</h3>
@@ -484,37 +520,39 @@ Kryptex 後台直接提領 USDT 至 MAX（推薦）</h3>
 Chain，手續費僅 <code>0.5 USDT</code>）；<strong>請避開 USDT
 TRC20</strong>（Kryptex 提領費高達 <code>5 USDT</code>，為 BEP20 的 10
 倍）。</li>
-<li><em>驗證方式：</em> 確認右側卡片的「網路」欄位顯示為
+<li><em>驗證方式</em>：確認右側卡片的「網路」欄位顯示為
 <code>BNB Smart Chain (BEP20)</code>。</li>
 </ul></li>
 <li><strong>在 MAX App 複製相同網路的 USDT 地址</strong>
 <ul>
 <li>打開 <strong>MAX App → 錢包 → USDT → 接收</strong>，網路選擇
 <strong>BSC (BEP20)</strong>（<code>0x</code> 開頭）。</li>
-<li><em>驗證方式：</em> 確認地址開頭格式與 Kryptex
-輸入框範例一致，<strong>切勿選錯網路</strong>，否則會導致資產遺失。</li>
+<li><em>驗證方式</em>：確認地址開頭格式與 Kryptex
+輸入框範例一致，<strong>切勿選錯網路</strong>，否則會導致資產永久遺失。</li>
 </ul></li>
 <li><strong>填入提領金額與收款地址</strong>
 <ul>
 <li>點擊藍色的 <strong>發送全部</strong>（或手動輸入金額），將 MAX 的
 USDT 地址貼進 <strong>電子錢包</strong> 欄位。</li>
-<li><em>驗證方式：</em> 核對地址前 4 碼與後 4
-碼無誤，且右側「你收到」已顯示扣除手續費後的 USDT
+<li><em>驗證方式</em>：核對地址<strong>前 4 碼與後 4
+碼</strong>無誤，且右側「你收到」已顯示扣除手續費後的 USDT
 數量（首次操作建議先小額測試）。</li>
 </ul></li>
 <li><strong>點擊「提現」並至信箱確認</strong>
 <ul>
 <li>送出後立刻打開註冊 Kryptex
 的電子信箱，點擊系統寄出的<strong>提領確認連結</strong>。</li>
-<li><em>驗證方式：</em> 在 <strong>付款歷史</strong> 確認訂單成立，通常
-<strong>30 分鐘內</strong> 會入帳至 MAX 交易所。</li>
+<li><em>驗證方式</em>：在 <strong>付款歷史</strong> 確認訂單成立，通常
+<strong>30 分鐘內</strong>會入帳至 MAX 交易所。</li>
 </ul></li>
 </ol>
 <h3 id="路線-b從原生錢包經國際交易所轉至-max">路線
 B：從原生錢包經國際交易所轉至 MAX</h3>
 <ol type="1">
-<li>註冊有上架該幣種的國際交易所（例如 PRL 可用 <strong>Gate.io</strong>
-或 <strong>BigONE</strong>），將原生錢包的幣轉入並賣成
+<li>註冊有上架該幣種的國際交易所（例如 PRL 可評估
+<strong>Gate.io</strong> 或 <strong>BigONE</strong>，QTC 可評估
+<strong>BigONE</strong>
+等支援平台；下單前請留意流動性並優先以限價單分批賣出），將原生錢包的幣轉入並賣成
 <strong>USDT</strong>。</li>
 <li>於國際交易所提領 USDT 至 MAX
 交易所（務必選擇<strong>完全相同的區塊鏈網路</strong>，約 3–10
@@ -526,9 +564,88 @@ B：從原生錢包經國際交易所轉至 MAX</h3>
 賣出換成新台幣，再從錢包提領至你綁定的台灣銀行帳戶即可。</li>
 </ul>
 <hr>
+<h2 id="七常見異常快速排查對照表">七、常見異常快速排查對照表</h2>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">常見異常症狀</th>
+<th style="text-align: left;">可能原因</th>
+<th style="text-align: left;">排查與修正對策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">礦池查不到算力或後台一直顯示
+<code>0</code></td>
+<td style="text-align: left;">啟動未滿 10–15 分鐘尚未回報
+Share、搜尋欄多貼了 <code>/PC01</code>，或 <code>--wallet</code>
+打錯字</td>
+<td style="text-align: left;">先確認終端機已有
+<code>Share accepted</code>；查詢時<strong>只貼純地址（不含
+<code>/PC01</code>）</strong>，並用 <code>cat start_*_kryptex.sh</code>
+核對設定</td>
+</tr>
+<tr>
+<td style="text-align: left;">RTX 5090 無法啟動礦工或報 CUDA 錯誤</td>
+<td style="text-align: left;">NVIDIA
+驅動過舊，或前一個挖礦行程未關乾淨互搶顯卡</td>
+<td style="text-align: left;">確認驅動更新至支援 RTX 50
+系列之新版，並執行 <code>nvidia-smi</code> 與
+<code>sudo pkill -f SRBMiner-MULTI</code> 清除殘留程序</td>
+</tr>
+<tr>
+<td style="text-align: left;">算力每隔幾分鐘就歸零停頓再重啟</td>
+<td style="text-align: left;">顯卡滿載溫度頻繁撞上
+<code>--gpu-off-temperature 70</code> 停機保護</td>
+<td style="text-align: left;">檢查機殼進排風與風扇曲線，或將腳本溫控門檻微調至
+<code>75</code>／<code>80</code>，並確認 <code>nvidia-smi -pl 420</code>
+已套用</td>
+</tr>
+<tr>
+<td style="text-align: left;">主機重開機後發現顯卡功耗回到 575W</td>
+<td style="text-align: left;"><code>nvidia-smi -pl</code>
+設定不會在重開機後持久保留</td>
+<td style="text-align: left;">每次重開機啟動挖礦前先重新執行
+<code>sudo nvidia-smi -pm 1 &amp;&amp; sudo nvidia-smi -pl 420</code>（或寫進開機服務）</td>
+</tr>
+<tr>
+<td style="text-align: left;">點擊提領 USDT 後遲遲沒有發送</td>
+<td style="text-align: left;">未點擊 Kryptex
+寄到註冊信箱的提領確認信，或未完成 2FA 設定</td>
+<td style="text-align: left;">檢查信箱（含垃圾郵件匣）完成確認點擊，並確認
+<code>Profile → Security</code> 已啟用 2FA</td>
+</tr>
+</tbody>
+</table>
 <blockquote>
-<p><strong>免責與實務提醒</strong>：加密貨幣幣價、全網算力難度與各平台提領手續費皆會隨市場狀況調整，本文僅為個人技術實測紀錄，不構成任何投資建議；長時間高負載運行時，請務必留意電源線材安全與機殼散熱。</p>
+<p><strong>免責與實務安全提醒</strong>：加密貨幣幣價、全網算力難度、交易所上下架政策與各平台提領手續費皆會隨市場動態調整，本文僅為個人技術實測紀錄，不構成任何投資建議；長時間高負載運行時，請務必定期檢查電源線材接頭溫度、插緊度與機殼散熱安全。</p>
 </blockquote>
+<hr>
+<h2 id="參考文獻">參考文獻</h2>
+<ol type="1">
+<li>doktor83. <a target="_blank" rel="noopener" href="https://github.com/doktor83/SRBMiner-Multi"><em>SRBMiner-Multi
+Official GitHub Repository</em></a>.</li>
+<li>Kryptex. <a target="_blank" rel="noopener" href="https://www.kryptex.com/"><em>Kryptex Official
+Platform</em></a>.</li>
+<li>Kryptex Pool. <a target="_blank" rel="noopener" href="https://pool.kryptex.com/prl"><em>Pearl (PRL)
+Mining Pool</em></a> 與 <a target="_blank" rel="noopener" href="https://pool.kryptex.com/articles/pearl-miners-en"><em>Pearl
+Miners Overview</em></a>.</li>
+<li>Kryptex Pool. <a target="_blank" rel="noopener" href="https://pool.kryptex.com/qtc"><em>Quantus
+(QTC) Mining Pool</em></a> 與 <a target="_blank" rel="noopener" href="https://pool.kryptex.com/articles/how-to-mine-quantus-en"><em>How
+to Mine Quantus (QTC)</em></a>.</li>
+<li>Kryptex. <a target="_blank" rel="noopener" href="https://github.com/kryptex/krig-miner"><em>krig-miner — Official
+Miner for Pearl (PRL) &amp; Quantus (QTC) (GitHub)</em></a>.</li>
+<li>MAX 數位資產交易所. <a target="_blank" rel="noopener" href="https://max.maicoin.com/"><em>MAX
+Digital Asset Exchange Official Site</em></a>.</li>
+<li>NVIDIA. <a target="_blank" rel="noopener" href="https://developer.nvidia.com/system-management-interface"><em>NVIDIA
+System Management Interface (<code>nvidia-smi</code>)
+Documentation</em></a>.</li>
+</ol>
 
     </div>
 
@@ -541,12 +658,12 @@ B：從原生錢包經國際交易所轉至 MAX</h3>
               <a href="/tags/Ubuntu/" rel="tag"># Ubuntu</a>
               <a href="/tags/Pearl/" rel="tag"># Pearl</a>
               <a href="/tags/Blockchain/" rel="tag"># Blockchain</a>
-              <a href="/tags/SRBMiner-Multi/" rel="tag"># SRBMiner-Multi</a>
               <a href="/tags/RTX-5090/" rel="tag"># RTX 5090</a>
-              <a href="/tags/Mining/" rel="tag"># Mining</a>
-              <a href="/tags/Quantus/" rel="tag"># Quantus</a>
               <a href="/tags/Kryptex/" rel="tag"># Kryptex</a>
               <a href="/tags/MAX-%E4%BA%A4%E6%98%93%E6%89%80/" rel="tag"># MAX 交易所</a>
+              <a href="/tags/SRBMiner-Multi/" rel="tag"># SRBMiner-Multi</a>
+              <a href="/tags/Mining/" rel="tag"># Mining</a>
+              <a href="/tags/Quantus/" rel="tag"># Quantus</a>
           </div>
 
         
@@ -591,13 +708,13 @@ B：從原生錢包經國際交易所轉至 MAX</h3>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">546k</span>
+    <span title="總字數">607k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">16:32</span>
+    <span title="所需總閱讀時間">18:24</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

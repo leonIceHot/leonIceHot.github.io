@@ -21,21 +21,21 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="用 Lovable 做出網站只是第一步，真正要對外營運時，該繼續付月費託管，還是搬出來免費架站？本文以 Lovable + Supabase + 綠界金流專案為例，完整拆解三大前端部署方案的費用、痛點、適用情境與實作步驟。">
+    <meta name="description" content="透過 Lovable 等 AI 開發平台快速建置網站原型只是第一步，當專案準備綁定品牌網域並正式對外營運時，開發者隨即面臨「繼續支付平台訂閱費」或「獨立搬遷至免費靜態託管」的關鍵抉擇。本文以 Lovable（Vite SPA）＋ Supabase 後端 ＋ 綠界金流 的實戰架構為例，深入剖析專案上線最常遭遇的五大結構性痛點——包含訂閱成本鎖定、SPA 路由重整 404、更換網址引發的驗證">
 <meta property="og:type" content="article">
 <meta property="og:title" content="專案部署指南：三大前端託管方法比較與實戰 (Hosting)">
 <meta property="og:url" content="https://leonicehot.github.io/2026/12/03/2026/December/%E4%B8%89%E5%A4%A7%E5%89%8D%E7%AB%AF%E9%83%A8%E7%BD%B2%E6%96%B9%E6%B3%95%E7%B8%BD%E8%A6%BD/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="用 Lovable 做出網站只是第一步，真正要對外營運時，該繼續付月費託管，還是搬出來免費架站？本文以 Lovable + Supabase + 綠界金流專案為例，完整拆解三大前端部署方案的費用、痛點、適用情境與實作步驟。">
+<meta property="og:description" content="透過 Lovable 等 AI 開發平台快速建置網站原型只是第一步，當專案準備綁定品牌網域並正式對外營運時，開發者隨即面臨「繼續支付平台訂閱費」或「獨立搬遷至免費靜態託管」的關鍵抉擇。本文以 Lovable（Vite SPA）＋ Supabase 後端 ＋ 綠界金流 的實戰架構為例，深入剖析專案上線最常遭遇的五大結構性痛點——包含訂閱成本鎖定、SPA 路由重整 404、更換網址引發的驗證">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-03T06:40:57.000Z">
-<meta property="article:modified_time" content="2026-12-06T15:18:40.044Z">
+<meta property="article:modified_time" content="2026-12-19T04:44:24.879Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="Frontend">
 <meta property="article:tag" content="Lovable">
+<meta property="article:tag" content="Supabase">
 <meta property="article:tag" content="Cloudflare Pages">
 <meta property="article:tag" content="Firebase Hosting">
-<meta property="article:tag" content="Supabase">
 <meta property="article:tag" content="綠界金流">
 <meta name="twitter:card" content="summary">
 
@@ -152,12 +152,11 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80lovable-%E5%B0%88%E6%A1%88%E4%B8%8A%E7%B7%9A%E5%B8%B8%E8%A6%8B%E7%9A%84-4-%E5%A4%A7%E7%97%9B%E9%BB%9E"><span class="nav-number">1.</span> <span class="nav-text">一、Lovable 專案上線常見的 4
-大痛點</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E4%B8%89%E5%A4%A7%E5%89%8D%E7%AB%AF%E9%83%A8%E7%BD%B2%E6%96%B9%E6%B3%95%E7%B8%BD%E8%A6%BD%E6%AF%94%E8%BC%83"><span class="nav-number">2.</span> <span class="nav-text">二、三大前端部署方法總覽比較</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E6%83%85%E5%A2%83%E9%81%B8%E5%9E%8B%E6%8C%87%E5%8D%97%E6%88%91%E8%A9%B2%E9%81%B8%E5%93%AA%E4%B8%80%E7%A8%AE"><span class="nav-number">3.</span> <span class="nav-text">三、情境選型指南：我該選哪一種？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E5%90%84%E6%96%B9%E6%B3%95%E6%BF%83%E7%B8%AE%E5%AF%A6%E4%BD%9C%E6%B8%85%E5%96%AE"><span class="nav-number">4.</span> <span class="nav-text">四、各方法濃縮實作清單</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%B9%E6%B3%95%E4%B8%80lovable-%E5%85%A7%E5%BB%BA%E4%B8%80%E9%8D%B5%E7%99%BC%E5%B8%83%E6%9C%80%E5%BF%AB%E6%B8%AC%E8%A9%A6%E4%B8%8A%E7%B7%9A"><span class="nav-number">4.1.</span> <span class="nav-text">方法一：Lovable
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0%E8%88%87%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%B7%B1%E5%BA%A6%E6%8E%A2%E8%A8%8E"><span class="nav-number">1.</span> <span class="nav-text">情境問題描述與痛點分析（深度探討）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AF%A6%E5%8B%99%E6%83%85%E5%A2%83%E8%88%87%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0"><span class="nav-number">1.1.</span> <span class="nav-text">實務情境與問題描述</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%8A%E7%B7%9A%E8%88%87%E6%90%AC%E9%81%B7%E6%9C%80%E5%B8%B8%E8%A6%8B%E7%9A%84%E4%BA%94%E5%A4%A7%E7%B5%90%E6%A7%8B%E6%80%A7%E7%97%9B%E9%BB%9E"><span class="nav-number">1.2.</span> <span class="nav-text">上線與搬遷最常見的五大結構性痛點</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%83%A8%E7%BD%B2%E6%9E%B6%E6%A7%8B%E8%88%87%E8%B7%A8%E7%AB%99%E5%9B%9E%E8%B7%B3%E9%97%9C%E8%81%AF%E5%9C%96"><span class="nav-number">1.3.</span> <span class="nav-text">部署架構與跨站回跳關聯圖</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E4%B8%89%E5%A4%A7%E5%89%8D%E7%AB%AF%E9%83%A8%E7%BD%B2%E6%96%B9%E6%B3%95%E7%B8%BD%E8%A6%BD%E6%AF%94%E8%BC%83"><span class="nav-number">2.</span> <span class="nav-text">一、三大前端部署方法總覽比較</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E6%83%85%E5%A2%83%E9%81%B8%E5%9E%8B%E6%8C%87%E5%8D%97%E6%88%91%E8%A9%B2%E9%81%B8%E5%93%AA%E4%B8%80%E7%A8%AE"><span class="nav-number">3.</span> <span class="nav-text">二、情境選型指南：我該選哪一種？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E5%90%84%E6%96%B9%E6%B3%95%E6%BF%83%E7%B8%AE%E5%AF%A6%E4%BD%9C%E6%B8%85%E5%96%AE"><span class="nav-number">4.</span> <span class="nav-text">三、各方法濃縮實作清單</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%B9%E6%B3%95%E4%B8%80lovable-%E5%85%A7%E5%BB%BA%E4%B8%80%E9%8D%B5%E7%99%BC%E5%B8%83%E6%9C%80%E5%BF%AB%E6%B8%AC%E8%A9%A6%E4%B8%8A%E7%B7%9A"><span class="nav-number">4.1.</span> <span class="nav-text">方法一：Lovable
 內建一鍵發布（最快測試上線）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%B9%E6%B3%95%E4%BA%8Cgithub-cloudflare-pages%E6%AD%A3%E5%BC%8F%E9%96%8B%E5%BA%97%E6%9C%80%E6%8E%A8%E8%96%A6"><span class="nav-number">4.2.</span> <span class="nav-text">方法二：GitHub +
 Cloudflare Pages（正式開店最推薦）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%B9%E6%B3%95%E4%B8%89firebase-hostinggoogle-%E6%A9%9F%E6%88%BF%E8%A8%97%E7%AE%A1"><span class="nav-number">4.3.</span> <span class="nav-text">方法三：Firebase
-Hosting（Google 機房託管）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E7%9C%81%E6%99%82%E5%AF%A6%E6%88%B0%E8%B7%AF%E7%B7%9A%E8%88%87%E4%B8%8A%E7%B7%9A%E5%BF%85%E5%81%9A%E6%B8%85%E5%96%AE"><span class="nav-number">5.</span> <span class="nav-text">五、省時實戰路線與上線必做清單</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8F%9B%E7%B6%B2%E5%9D%80%E5%BE%8C%E5%BF%85%E6%94%B9%E8%A8%AD%E5%AE%9Asupabase-%E5%BE%8C%E5%8F%B0"><span class="nav-number">5.1.</span> <span class="nav-text">換網址後必改設定（Supabase
-後台）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%8A%E7%B7%9A%E5%89%8D-3-%E6%AD%A5%E9%A9%9F%E5%BF%AB%E9%80%9F%E9%A9%97%E6%94%B6"><span class="nav-number">5.2.</span> <span class="nav-text">上線前 3 步驟快速驗收</span></a></li></ol></li></ol></div>
+Hosting（Google 機房託管）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E7%9C%81%E6%99%82%E5%AF%A6%E6%88%B0%E8%B7%AF%E7%B7%9A%E7%95%B0%E5%B8%B8%E6%8E%92%E6%9F%A5%E8%88%87%E4%B8%8A%E7%B7%9A%E9%A9%97%E6%94%B6%E6%B8%85%E5%96%AE"><span class="nav-number">5.</span> <span class="nav-text">四、省時實戰路線、異常排查與上線驗收清單</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8F%9B%E7%B6%B2%E5%9D%80%E5%BE%8C%E5%BF%85%E6%94%B9%E8%A8%AD%E5%AE%9Asupabase-%E5%BE%8C%E5%8F%B0"><span class="nav-number">5.1.</span> <span class="nav-text">換網址後必改設定（Supabase
+後台）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%8A%E7%B7%9A%E5%B8%B8%E8%A6%8B%E7%95%B0%E5%B8%B8%E5%BF%AB%E9%80%9F%E6%8E%92%E6%9F%A5%E8%A1%A8"><span class="nav-number">5.2.</span> <span class="nav-text">上線常見異常快速排查表</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%8A%E7%B7%9A%E5%89%8D-3-%E6%AD%A5%E9%A9%9F%E5%BF%AB%E9%80%9F%E9%A9%97%E6%94%B6"><span class="nav-number">5.3.</span> <span class="nav-text">上線前 3 步驟快速驗收</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">6.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -170,18 +169,18 @@ Hosting（Google 機房託管）</span></a></li></ol></li><li class="nav-item na
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">204</span>
+          <span class="site-state-item-count">208</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
           <a href="/categories/">
-        <span class="site-state-item-count">69</span>
+        <span class="site-state-item-count">70</span>
         <span class="site-state-item-name">分類</span></a>
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">706</span>
+        <span class="site-state-item-count">720</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -261,7 +260,7 @@ Hosting（Google 機房託管）</span></a></li></ol></li><li class="nav-item na
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-06 23:18:40" itemprop="dateModified" datetime="2026-12-06T23:18:40+08:00">2026-12-06</time>
+      <time title="修改時間：2026-12-19 12:44:24" itemprop="dateModified" datetime="2026-12-19T12:44:24+08:00">2026-12-19</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -284,14 +283,14 @@ Hosting（Google 機房託管）</span></a></li></ol></li><li class="nav-item na
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>3.3k</span>
+      <span>5.8k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>6 分鐘</span>
+      <span>11 分鐘</span>
     </span>
 </div>
 
@@ -301,39 +300,71 @@ Hosting（Google 機房託管）</span></a></li></ol></li><li class="nav-item na
     
     
     
-    <div class="post-body" itemprop="articleBody"><blockquote>
-<p>用 Lovable
-做出網站只是第一步，真正要對外營運時，該繼續付月費託管，還是搬出來免費架站？本文以
-Lovable + Supabase +
-綠界金流專案為例，完整拆解三大前端部署方案的費用、痛點、適用情境與實作步驟。
-<span id="more"></span></p>
-</blockquote>
-<blockquote>
-<p>本文以 <strong>Lovable</strong> 開發、搭配 <strong>Supabase</strong>
-後端與<strong>綠界金流</strong>的專案為例，整理三種最常見的前端託管部署方案，幫你在「快速測試」與「零月費正式營運」之間找到最佳路線。</p>
-</blockquote>
-<h2 id="一lovable-專案上線常見的-4-大痛點">一、Lovable 專案上線常見的 4
-大痛點</h2>
-<p>許多人用 Lovable
-快速做出電商或系統原型後，準備正式對外上線時，往往會遇到以下幾個現實問題：</p>
+    <div class="post-body" itemprop="articleBody"><p>透過 Lovable 等 AI
+開發平台快速建置網站原型只是第一步，當專案準備綁定品牌網域並正式對外營運時，開發者隨即面臨「繼續支付平台訂閱費」或「獨立搬遷至免費靜態託管」的關鍵抉擇。本文以
+<strong>Lovable（Vite SPA）＋ Supabase 後端 ＋ 綠界金流</strong>
+的實戰架構為例，深入剖析專案上線最常遭遇的五大結構性痛點——包含訂閱成本鎖定、SPA
+路由重整
+404、更換網址引發的驗證與金流回跳斷鏈、免費額度隱藏限制，以及編譯期環境變數管理風險。文中系統性比較
+<strong>Lovable 內建發布、GitHub + Cloudflare Pages 與 Firebase
+Hosting</strong>
+三大主流方案的費用、流量、連線效能與操作門檻，並提供分情境選型建議、濃縮實作步驟、上線異常排查對照表與驗收清單，協助團隊在開發效率與零月費正式營運之間建立最穩健的部署路線。</p>
+<span id="more"></span>
+<h2 id="情境問題描述與痛點分析深度探討">情境問題描述與痛點分析（深度探討）</h2>
+<h3 id="實務情境與問題描述">實務情境與問題描述</h3>
+<p>假設你已經利用 <strong>Lovable</strong> 搭配
+<strong>Supabase</strong>
+後端與<strong>綠界金流</strong>，快速打造出一座電商網站或營運系統，在預設的
+<code>.lovable.app</code>
+測試網址上購物車、會員登入與測試結帳都運作順暢。接下來準備綁定品牌專屬網域、投放廣告並正式對外接單時，通常會立刻面臨兩個現實抉擇：</p>
+<ul>
+<li>應該留在 Lovable 內建環境，每月固定付費換取一鍵發布的便利？</li>
+<li>還是應該把程式碼同步到 GitHub，獨立託管到 Cloudflare Pages 或
+Firebase Hosting，將月費壓到零？</li>
+</ul>
+<p>一旦選擇將專案搬出原平台，由於系統同時牽涉<strong>前端單頁路由、雲端驗證白名單與第三方金流跨站回跳</strong>，任何一個環節沒對齊，上線當天就會直接出現無法登入或結帳跳轉失敗的事故。</p>
+<h3 id="上線與搬遷最常見的五大結構性痛點">上線與搬遷最常見的五大結構性痛點</h3>
 <ol type="1">
-<li><strong>綁定自訂網域就得長期繳月費</strong>：使用 Lovable
-內建發布雖然只要一鍵，但若想掛上自己的品牌網域，就必須持續維持 Pro
+<li><p><strong>平台訂閱鎖定與長期固定成本</strong><br>
+使用 Lovable 內建發布雖然只要點一下按鈕，但綁定自訂網域必須持續維持 Pro
 訂閱（約 $20
-美金/月），即使網站已經開發完成不再修改，這筆固定成本也省不下來。</li>
-<li><strong>頁面重新整理就跳 404（SPA 路由陷阱）</strong>：Lovable
-產出的是 Vite
-單頁應用程式（SPA），搬到外部託管平台後，若沒設定路由重導向（Rewrite），使用者只要在
-<code>/admin</code> 或商品頁按下重新整理，就會直接看到 404
-錯誤畫面。</li>
-<li><strong>換了網址後，會員登入與綠界金流直接壞掉</strong>：網站搬家後，常會忽略同步更新
-Supabase
-的跳轉白名單與環境變數，導致會員登入被擋、或是消費者刷卡與選擇超商門市後無法正確跳回網站。</li>
-<li><strong>免費額度暗藏限制（建置次數
-vs. 流量上限）</strong>：以為搬到免費平台就一勞永逸，卻可能在「頻繁對話修改」時不小心用光每月自動建置次數，或在「促銷活動爆流量」時因為免費流量超標而被迫停站。</li>
+美金／月）。當網站開發完成、進入穩定營運期不再頻繁修改時，單純為了維持網域與託管支付長期月費並不划算。</p></li>
+<li><p><strong>頁面重新整理就跳 404（SPA 路由底層陷阱）</strong><br>
+Lovable 產出的是基於 Vite 的單頁應用程式（SPA），網站內所有子路徑（如
+<code>/admin</code>
+或商品內頁）皆由前端瀏覽器動態渲染，伺服器上並不存在對應的實體檔案。搬到外部靜態託管平台後，若漏設路由重寫規則（Rewrite），使用者只要直接輸入內頁網址或按下
+<code>F5</code> 重新整理，就會直接撞上 404 錯誤畫面。</p></li>
+<li><p><strong>換網址後引發「雙重斷鏈」：會員登入與綠界金流同時失效</strong><br>
+正式站切換新網域後，最常遺漏的並非前端本身，而是後端的跨站信任設定——若沒有同步更新
+Supabase Authentication 的允許跳轉白名單，以及 Edge Functions 中的
+<code>FRONTEND_URL</code> 密鑰，就會導致會員登入／OAuth
+被阻擋，或消費者在綠界刷卡、選擇超商門市後無法正確導回正式站訂單頁。</p></li>
+<li><p><strong>免費額度暗藏不同瓶頸（建置次數上限
+vs. 流量超標停站）</strong><br>
+以為搬到免費平台就一勞永逸，卻忽略兩大主流平台的免費限制落在不同維度：Cloudflare
+Pages 提供不限頻寬的靜態流量，但免費版每月上限 <strong>500
+次自動建置</strong>，若在 Lovable 密集對話微調介面，每次推上 GitHub
+都會消耗一次建置額度；Firebase Hosting 則受限於 <strong>每日 360
+MB／每月 10 GB</strong>
+免費流量，促銷爆量時可能直接停站或產生超額費用。</p></li>
+<li><p><strong>編譯期環境變數注入與本機設定檔外洩風險</strong><br>
+Vite
+的前端環境變數（<code>VITE_*</code>）是在建置（<code>npm run build</code>）當下直接編譯進靜態資源中。許多開發者在託管後台修改完變數卻未手動重新部署（Redeploy），導致網站仍連向舊環境；此外，採本機
+CLI 部署若忘記將 <code>.env.*</code> 加入
+<code>.gitignore</code>，極易將環境設定檔誤推至公開倉庫。</p></li>
 </ol>
+<h3 id="部署架構與跨站回跳關聯圖">部署架構與跨站回跳關聯圖</h3>
+<p>在動手選擇方案前，先看懂程式碼同步、靜態託管與後端／金流回跳之間的連動關係：</p>
+<pre><code class="mermaid">flowchart LR
+    Lovable[&quot;Lovable 編輯器&quot;] --&gt;|&quot;同步原始碼&quot;| GitHub[&quot;GitHub 倉庫&quot;]
+    GitHub --&gt;|&quot;自動建置或 CLI 打包 (注入 VITE_* 變數)&quot;| Host[&quot;前端託管站：Cloudflare Pages &#x2F; Firebase&quot;]
+    User[&quot;使用者瀏覽器&quot;] --&gt;|&quot;存取頁面 (SPA Rewrite 導回 index.html)&quot;| Host
+    User --&gt;|&quot;會員登入與 OAuth&quot;| SupaAuth[&quot;Supabase Auth：檢查 Site URL 與 Redirect URLs&quot;]
+    User --&gt;|&quot;下單結帳&quot;| SupaFn[&quot;Supabase Edge Functions：讀取 FRONTEND_URL&quot;]
+    SupaFn --&gt;|&quot;導向刷卡或超商選門市&quot;| ECPay[&quot;綠界金流 &#x2F; 物流&quot;]
+    ECPay --&gt;|&quot;交易完成依 FRONTEND_URL 導回&quot;| Host</code></pre>
 <hr>
-<h2 id="二三大前端部署方法總覽比較">二、三大前端部署方法總覽比較</h2>
+<h2 id="一三大前端部署方法總覽比較">一、三大前端部署方法總覽比較</h2>
 <table>
 <colgroup>
 <col style="width: 25%">
@@ -343,75 +374,82 @@ vs. 流量上限）</strong>：以為搬到免費平台就一勞永逸，卻可
 </colgroup>
 <thead>
 <tr>
-<th>比較項目</th>
-<th>方法一：Lovable 內建發布</th>
-<th>方法二：GitHub + Cloudflare Pages（最推薦）</th>
-<th>方法三：Firebase Hosting</th>
+<th style="text-align: left;">比較項目</th>
+<th style="text-align: left;">方法一：Lovable 內建發布</th>
+<th style="text-align: left;">方法二：GitHub + Cloudflare
+Pages（最推薦）</th>
+<th style="text-align: left;">方法三：Firebase Hosting</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>託管費用</strong></td>
-<td>預設 <code>.lovable.app</code> 免費；綁定自訂網域需維持
-<strong>Lovable Pro 訂閱（約 $20 美金/月）</strong></td>
-<td><strong>完全免費</strong>（即使取消 Lovable
-訂閱，網站依然永久運作）</td>
-<td><strong>免費版可用</strong>（超過流量上限需綁卡升級 Blaze
-按量計費）</td>
+<td style="text-align: left;"><strong>託管費用</strong></td>
+<td style="text-align: left;">預設 <code>.lovable.app</code>
+免費；綁定自訂網域需維持 <strong>Lovable Pro 訂閱（約 $20
+美金/月）</strong></td>
+<td style="text-align: left;"><strong>完全免費</strong>（即使取消
+Lovable 訂閱，網站依然永久運作）</td>
+<td style="text-align: left;"><strong>免費版可用</strong>（超過流量上限需綁卡升級
+Blaze 按量計費）</td>
 </tr>
 <tr>
-<td><strong>免費流量限制</strong></td>
-<td>依訂閱方案額度計算</td>
-<td><strong>無上限</strong>（靜態網頁頻寬永久免費，不怕促銷爆流量；惟免費版每月上限
+<td style="text-align: left;"><strong>免費流量與建置限制</strong></td>
+<td style="text-align: left;">依訂閱方案額度計算</td>
+<td style="text-align: left;"><strong>流量無上限</strong>（靜態網頁頻寬永久免費，不怕促銷爆流量；惟免費版每月上限
 500 次自動建置）</td>
-<td><strong>每日 360 MB / 每月 10 GB</strong>（超額會暫時停站，升級後每
-GB $0.15 美金）</td>
+<td style="text-align: left;"><strong>每日 360 MB / 每月 10
+GB</strong>（超額會暫時停站，升級後每 GB $0.15 美金）</td>
 </tr>
 <tr>
-<td><strong>自訂網域 &amp; SSL</strong></td>
-<td>付費版支援（自動配發憑證）</td>
-<td><strong>免費支援</strong>（自動配發憑證）</td>
-<td><strong>免費支援</strong>（自動配發 Google 憑證）</td>
+<td style="text-align: left;"><strong>自訂網域 &amp; SSL</strong></td>
+<td style="text-align: left;">付費版支援（自動配發憑證）</td>
+<td style="text-align: left;"><strong>免費支援</strong>（自動配發憑證）</td>
+<td style="text-align: left;"><strong>免費支援</strong>（自動配發 Google
+憑證）</td>
 </tr>
 <tr>
-<td><strong>操作難度</strong></td>
-<td>★☆☆☆☆（點一下按鈕即完成）</td>
-<td>★★☆☆☆（網頁點選綁定 GitHub 即可）</td>
-<td>★★★☆☆（需開終端機打指令或設 GitHub Actions）</td>
+<td style="text-align: left;"><strong>操作難度</strong></td>
+<td style="text-align: left;">★☆☆☆☆（點一下按鈕即完成）</td>
+<td style="text-align: left;">★★☆☆☆（網頁點選綁定 GitHub 即可）</td>
+<td style="text-align: left;">★★★☆☆（需開終端機打指令或設 GitHub
+Actions）</td>
 </tr>
 <tr>
-<td><strong>後續更新方式</strong></td>
-<td>每次改完需手動點 <strong>Publish changes</strong></td>
-<td>Lovable 一修改完，<strong>全自動同步重新發布</strong></td>
-<td>需手動跑指令部署，或額外設定自動腳本</td>
+<td style="text-align: left;"><strong>後續更新方式</strong></td>
+<td style="text-align: left;">每次改完需手動點 <strong>Publish
+changes</strong></td>
+<td style="text-align: left;">Lovable
+一修改完，<strong>全自動同步重新發布</strong></td>
+<td style="text-align: left;">需手動跑指令部署，或額外設定自動腳本</td>
 </tr>
 <tr>
-<td><strong>台灣連線表現</strong></td>
-<td>穩定，依平台節點分配</td>
-<td><strong>極快</strong>（全球 CDN 含台灣節點）</td>
-<td>穩定（Google 全球 CDN 機房）</td>
+<td style="text-align: left;"><strong>台灣連線表現</strong></td>
+<td style="text-align: left;">穩定，依平台節點分配</td>
+<td style="text-align: left;"><strong>極快</strong>（全球 CDN
+含台灣節點）</td>
+<td style="text-align: left;">穩定（Google 全球 CDN 機房）</td>
 </tr>
 </tbody>
 </table>
 <hr>
-<h2 id="三情境選型指南我該選哪一種">三、情境選型指南：我該選哪一種？</h2>
+<h2 id="二情境選型指南我該選哪一種">二、情境選型指南：我該選哪一種？</h2>
 <ul>
-<li><strong>情境 A：MVP 開發期、Demo 展示、內部測試</strong> →
-<strong>選方法一（Lovable 內建發布）</strong>
+<li><strong>情境 A：MVP 開發期、Demo 展示、內部測試 → 選方法一（Lovable
+內建發布）</strong><br>
 還在密集微調介面、驗證購物車與綠界測試環境，只需要一個公開網址給客戶或團隊看。此時最不需要浪費時間處理部署設定，一鍵發布效率最高。</li>
-<li><strong>情境 B：正式對外營運、電商接單、追求零固定成本</strong> →
-<strong>選方法二（GitHub + Cloudflare Pages）</strong>
+<li><strong>情境 B：正式對外營運、電商接單、追求零固定成本 →
+選方法二（GitHub + Cloudflare Pages）</strong><br>
 網站功能已穩定，準備綁定專屬網域並投放廣告或辦促銷活動。Cloudflare Pages
 提供不限流量的免費靜態託管，台灣連線速度極佳，且未來就算暫停 Lovable
 訂閱，網站也能照常營運。</li>
-<li><strong>情境 C：重度 Google 雲端生態系、習慣 CLI 控制版本</strong> →
-<strong>選方法三（Firebase Hosting）</strong> 專案本身已整合 Google
-Cloud / Firebase
+<li><strong>情境 C：重度 Google 雲端生態系、習慣 CLI 控制版本 →
+選方法三（Firebase Hosting）</strong><br>
+專案本身已整合 Google Cloud / Firebase
 其他服務，且團隊習慣在終端機（CLI）手動掌控打包與上線節奏，或能自行維護
 GitHub Actions 自動化腳本。</li>
 </ul>
 <hr>
-<h2 id="四各方法濃縮實作清單">四、各方法濃縮實作清單</h2>
+<h2 id="三各方法濃縮實作清單">三、各方法濃縮實作清單</h2>
 <h3 id="方法一lovable-內建一鍵發布最快測試上線">方法一：Lovable
 內建一鍵發布（最快測試上線）</h3>
 <p>適合還在調整版面、測試購物車流程，還沒打算脫離 Lovable
@@ -452,11 +490,15 @@ Cloudflare Pages（正式開店最推薦）</h3>
 </ul></li>
 </ol>
 <blockquote>
-<p><strong>避坑提醒</strong>：Cloudflare Pages 免費版每月上限
+<p><strong>兩項關鍵避坑提醒</strong>： 1.
+<strong>建置次數配額</strong>：Cloudflare Pages 免費版每月上限
 <strong>500 次自動建置</strong>。若你在 Lovable
 頻繁對話微調版面，每次改動都會推送到 GitHub
 並觸發重新建置；大幅改版期間建議先到 Cloudflare 後台暫停自動部署（Pause
-deployments），等改完再一次手動觸發即可。</p>
+deployments），等改完再一次手動觸發即可。 2.
+<strong>修改環境變數須重新部署</strong>：由於 Vite 在編譯階段注入
+<code>VITE_*</code> 變數，日後若於 Cloudflare 後台更動環境變數，務必點擊
+<strong>Retry deployment</strong> 重新建置，新設定才會正式生效。</p>
 </blockquote>
 <h3 id="方法三firebase-hostinggoogle-機房託管">方法三：Firebase
 Hosting（Google 機房託管）</h3>
@@ -468,8 +510,8 @@ Hosting（Google 機房託管）</h3>
 <figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;hosting&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">    <span class="attr">&quot;public&quot;</span><span class="punctuation">:</span> <span class="string">&quot;dist&quot;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;ignore&quot;</span><span class="punctuation">:</span> <span class="punctuation">[</span><span class="string">&quot;firebase.json&quot;</span><span class="punctuation">,</span> <span class="string">&quot;**/.*&quot;</span><span class="punctuation">,</span> <span class="string">&quot;**/node_modules/**&quot;</span><span class="punctuation">]</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;rewrites&quot;</span><span class="punctuation">:</span> <span class="punctuation">[</span></span><br><span class="line">      <span class="punctuation">&#123;</span></span><br><span class="line">        <span class="attr">&quot;source&quot;</span><span class="punctuation">:</span> <span class="string">&quot;**&quot;</span><span class="punctuation">,</span></span><br><span class="line">        <span class="attr">&quot;destination&quot;</span><span class="punctuation">:</span> <span class="string">&quot;/index.html&quot;</span></span><br><span class="line">      <span class="punctuation">&#125;</span></span><br><span class="line">    <span class="punctuation">]</span></span><br><span class="line">  <span class="punctuation">&#125;</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure></li>
 <li><p><strong>同步並下載程式碼</strong>：從 Lovable 同步至 GitHub
 後，<code>git clone</code> 到本機，建立 <code>.env.production</code>
-填入 Supabase 連線網址與公開金鑰（請確認 <code>.gitignore</code> 已排除
-<code>.env.*</code>，避免日後誤推敏感設定上 GitHub）。</p></li>
+填入 Supabase 連線網址與公開金鑰（請務必確認 <code>.gitignore</code>
+已排除 <code>.env.*</code>，避免日後誤推敏感設定上 GitHub）。</p></li>
 <li><p><strong>終端機打包與部署</strong>：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">npm install &amp;&amp; npm run build</span><br><span class="line">npm install -g firebase-tools</span><br><span class="line">firebase login</span><br><span class="line">firebase use --add</span><br><span class="line">firebase deploy --only hosting</span><br></pre></td></tr></table></figure></li>
 <li><p>部署完成即取得 <code>.web.app</code> 網址，亦可進 Firebase
@@ -477,8 +519,8 @@ Hosting（Google 機房託管）</h3>
 自動部署）。</p></li>
 </ol>
 <hr>
-<h2 id="五省時實戰路線與上線必做清單">五、省時實戰路線與上線必做清單</h2>
-<p>實務上最順暢的路線是<strong>「開發期先用方法一測試，正式上線前轉移到方法二」</strong>——兩者完全不衝突，也能把初期時間花在產品本身，上線後再把月費壓到零。</p>
+<h2 id="四省時實戰路線異常排查與上線驗收清單">四、省時實戰路線、異常排查與上線驗收清單</h2>
+<p>實務上最順暢的路線是<strong>「開發期先用方法一測試，正式上線前轉移到方法二」</strong>——兩者完全不衝突，也能把初期時間花在產品本身，上線後再把固定月費壓到零。</p>
 <h3 id="換網址後必改設定supabase-後台">換網址後必改設定（Supabase
 後台）</h3>
 <p>無論最後選哪一個託管方法，只要<strong>換了新的正式網址</strong>，一定要去
@@ -492,16 +534,88 @@ Hosting（Google 機房託管）</h3>
 <code>FRONTEND_URL</code>
 更新為新網址（確保綠界刷卡與超商選門市完成後，能正確導回你的網站，而非跳回舊的測試網址）。</li>
 </ol>
+<h3 id="上線常見異常快速排查表">上線常見異常快速排查表</h3>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">常見異常症狀</th>
+<th style="text-align: left;">根因診斷</th>
+<th style="text-align: left;">修正對策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">首頁正常，但 <code>/admin</code>
+或商品頁按 <code>F5</code> 跳出 404</td>
+<td style="text-align: left;">靜態託管未設定 SPA 路由重寫規則</td>
+<td style="text-align: left;">檢查 Cloudflare 的
+<code>public/_redirects</code> 或 Firebase 的 <code>firebase.json</code>
+rewrites 設定</td>
+</tr>
+<tr>
+<td style="text-align: left;">網站開啟白畫面，或 Console 報 Supabase URL
+未定義</td>
+<td style="text-align: left;">建置當下缺少 <code>VITE_*</code>
+環境變數，或改完後未重新建置</td>
+<td style="text-align: left;">確認託管後台變數名稱完全一致，並手動觸發重新部署（Redeploy）</td>
+</tr>
+<tr>
+<td style="text-align: left;">點擊 Google
+登入或重設密碼後被導回舊站或遭拒絕</td>
+<td style="text-align: left;">Supabase Auth 白名單仍停留在
+<code>.lovable.app</code></td>
+<td style="text-align: left;">前往 Supabase
+<code>Authentication → URL Configuration</code> 補上新正式網址</td>
+</tr>
+<tr>
+<td style="text-align: left;">綠界刷卡或超商選門市完成後跳轉失敗／回到測試站</td>
+<td style="text-align: left;">Edge Functions 仍讀取舊的
+<code>FRONTEND_URL</code></td>
+<td style="text-align: left;">更新 Supabase
+<code>Edge Functions → Secrets</code> 內的 <code>FRONTEND_URL</code>
+並確認回調設定</td>
+</tr>
+</tbody>
+</table>
 <h3 id="上線前-3-步驟快速驗收">上線前 3 步驟快速驗收</h3>
-<p>部署完成並更新完 Supabase 設定後，建議用無痕視窗實際跑過一次：</p>
-<ul class="task-list">
-<li><label><input type="checkbox"><strong>SPA
-路由測試</strong>：直接進入某個商品內頁或 <code>/admin</code> 後按下
-<code>F5</code> 重新整理，確認不會出現 404。</label></li>
-<li><label><input type="checkbox"><strong>會員流程測試</strong>：執行註冊 /
-登入與登出，確認能順利導回正式網址。</label></li>
-<li><label><input type="checkbox"><strong>金流回跳測試</strong>：實際走一次綠界測試結帳或超商門市選擇，確認完成後能正確跳回正式站訂單頁。</label></li>
+<p>部署完成並更新完 Supabase
+設定後，建議開啟<strong>無痕視窗</strong>完整跑過一次：</p>
+<ul>
+<li><strong>SPA 路由測試</strong>：直接進入某個商品內頁或
+<code>/admin</code> 後按下 <code>F5</code> 重新整理，確認不會出現
+404。</li>
+<li><strong>會員流程測試</strong>：執行註冊、登入（含
+OAuth）與登出，確認能順利導回正式網址。</li>
+<li><strong>金流回跳測試</strong>：實際走一次綠界測試結帳或超商門市選擇，確認完成後能正確跳回正式站訂單頁。</li>
 </ul>
+<hr>
+<h2 id="參考文獻">參考文獻</h2>
+<ol type="1">
+<li>Lovable. <a target="_blank" rel="noopener" href="https://docs.lovable.dev/"><em>Lovable Official
+Documentation — Deployment &amp; Custom Domains</em></a>.</li>
+<li>Cloudflare. <a target="_blank" rel="noopener" href="https://developers.cloudflare.com/pages/"><em>Cloudflare Pages
+Documentation</em></a>.</li>
+<li>Cloudflare. <a target="_blank" rel="noopener" href="https://developers.cloudflare.com/pages/configuration/redirects/"><em>Cloudflare
+Pages — Redirects (<code>_redirects</code>) Configuration</em></a>.</li>
+<li>Cloudflare. <a target="_blank" rel="noopener" href="https://developers.cloudflare.com/pages/platform/limits/"><em>Cloudflare
+Pages — Platform Limits (Builds &amp; Bandwidth)</em></a>.</li>
+<li>Google Firebase. <a target="_blank" rel="noopener" href="https://firebase.google.com/docs/hosting"><em>Firebase Hosting
+Documentation — Configure Rewrites</em></a>.</li>
+<li>Google Firebase. <a target="_blank" rel="noopener" href="https://firebase.google.com/pricing"><em>Firebase Pricing Plans
+(Spark vs. Blaze)</em></a>.</li>
+<li>Supabase. <a target="_blank" rel="noopener" href="https://supabase.com/docs/guides/auth/redirect-urls"><em>Authentication
+— Redirect URLs Configuration</em></a>.</li>
+<li>Supabase. <a target="_blank" rel="noopener" href="https://supabase.com/docs/guides/functions/secrets"><em>Edge
+Functions — Managing Secrets</em></a>.</li>
+<li>Vite. <a target="_blank" rel="noopener" href="https://vite.dev/guide/env-and-mode"><em>Env
+Variables and Modes</em></a>.</li>
+<li>綠界科技 ECPay. <a target="_blank" rel="noopener" href="https://developers.ecpay.com.tw/"><em>綠界科技開發者文件中心</em></a>.</li>
+</ol>
 
     </div>
 
@@ -513,9 +627,9 @@ Hosting（Google 機房託管）</h3>
           <div class="post-tags">
               <a href="/tags/Frontend/" rel="tag"># Frontend</a>
               <a href="/tags/Lovable/" rel="tag"># Lovable</a>
+              <a href="/tags/Supabase/" rel="tag"># Supabase</a>
               <a href="/tags/Cloudflare-Pages/" rel="tag"># Cloudflare Pages</a>
               <a href="/tags/Firebase-Hosting/" rel="tag"># Firebase Hosting</a>
-              <a href="/tags/Supabase/" rel="tag"># Supabase</a>
               <a href="/tags/%E7%B6%A0%E7%95%8C%E9%87%91%E6%B5%81/" rel="tag"># 綠界金流</a>
           </div>
 
@@ -528,8 +642,8 @@ Hosting（Google 機房託管）</h3>
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2026/12/05/2026/December/%E8%87%AA%E7%84%B6%E8%AA%9E%E8%A8%80%E6%9F%A5%E8%B3%87%E6%96%99%E5%BA%AB%E6%80%8E%E9%BA%BC%E9%81%B8%EF%BC%9F-6-%E6%AC%BE%E4%B8%BB%E6%B5%81%E9%96%8B%E6%BA%90%E6%9B%BF%E4%BB%A3%E6%96%B9%E6%A1%88%E6%AF%94%E8%BC%83/" rel="next" title="自然語言查資料庫怎麼選？6 款主流開源替代方案比較">
-                  自然語言查資料庫怎麼選？6 款主流開源替代方案比較 <i class="fa fa-angle-right"></i>
+                <a href="/2026/12/05/2026/December/%E8%87%AA%E7%84%B6%E8%AA%9E%E8%A8%80%E6%9F%A5%E8%B3%87%E6%96%99%E5%BA%AB%E6%80%8E%E9%BA%BC%E9%81%B8%EF%BC%9F-6-%E6%AC%BE%E4%B8%BB%E6%B5%81%E9%96%8B%E6%BA%90%E6%9B%BF%E4%BB%A3%E6%96%B9%E6%A1%88%E6%AF%94%E8%BC%83/" rel="next" title="自然語言查資料庫怎麼選？6 款主流開源方案比較（SQLBot 與五大替代工具）">
+                  自然語言查資料庫怎麼選？6 款主流開源方案比較（SQLBot 與五大替代工具） <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -561,13 +675,13 @@ Hosting（Google 機房託管）</h3>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">546k</span>
+    <span title="總字數">607k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">16:32</span>
+    <span title="所需總閱讀時間">18:24</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

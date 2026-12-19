@@ -21,17 +21,18 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="身為現代前端工程師，你一定有過這樣的經驗：滿懷期待地請 AI 幫你寫一段網頁元件，結果它卻吐出滿滿的 jQuery、過時的 CSS 寫法，甚至是用 float 來排版。 雖然 AI 寫程式助手（如 Cursor、Copilot、Claude）極大地提升了我們的開發效率，但它們的「大腦」往往停留在過去。為了解決這個問題，Google Chrome 團隊聯手各大瀏覽器巨頭，推出了一個殺手級開">
+    <meta name="description" content="AI 寫程式助手（如 Claude Code、Cursor、GitHub Copilot、Antigravity）雖大幅加速了前端開發，卻常因訓練資料時間截止點與網路舊範例偏多，頻繁產出過時的 CSS 排版、冗餘第三方套件、缺乏無障礙（a11y）語意，甚至憑空捏造新 Web API 屬性的程式碼。本文深入解析由 Google Chrome 團隊發起、聯合 Firefox、Edge 與 MD">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Modern Web Guidance：次世代 AI 寫程式助手的「現代網頁技能包」">
 <meta property="og:url" content="https://leonicehot.github.io/2026/12/10/2026/December/Modern-Web-Guidance%EF%BC%9A%E6%AC%A1%E4%B8%96%E4%BB%A3-AI-%E5%AF%AB%E7%A8%8B%E5%BC%8F%E5%8A%A9%E6%89%8B%E7%9A%84%E3%80%8C%E7%8F%BE%E4%BB%A3%E7%B6%B2%E9%A0%81%E6%8A%80%E8%83%BD%E5%8C%85%E3%80%8D/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="身為現代前端工程師，你一定有過這樣的經驗：滿懷期待地請 AI 幫你寫一段網頁元件，結果它卻吐出滿滿的 jQuery、過時的 CSS 寫法，甚至是用 float 來排版。 雖然 AI 寫程式助手（如 Cursor、Copilot、Claude）極大地提升了我們的開發效率，但它們的「大腦」往往停留在過去。為了解決這個問題，Google Chrome 團隊聯手各大瀏覽器巨頭，推出了一個殺手級開">
+<meta property="og:description" content="AI 寫程式助手（如 Claude Code、Cursor、GitHub Copilot、Antigravity）雖大幅加速了前端開發，卻常因訓練資料時間截止點與網路舊範例偏多，頻繁產出過時的 CSS 排版、冗餘第三方套件、缺乏無障礙（a11y）語意，甚至憑空捏造新 Web API 屬性的程式碼。本文深入解析由 Google Chrome 團隊發起、聯合 Firefox、Edge 與 MD">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-10T13:11:06.000Z">
-<meta property="article:modified_time" content="2026-12-10T13:14:01.670Z">
+<meta property="article:modified_time" content="2026-12-19T04:59:56.708Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="GitHub">
+<meta property="article:tag" content="AI Agent">
 <meta property="article:tag" content="AI">
 <meta property="article:tag" content="Web">
 <meta property="article:tag" content="Chrome">
@@ -150,9 +151,19 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E7%82%BA%E4%BB%80%E9%BA%BC%E6%88%91%E5%80%91%E9%9C%80%E8%A6%81%E5%BC%95%E5%B0%8E-ai"><span class="nav-number">1.</span> <span class="nav-text">⚠️ 痛點分析：為什麼我們需要引導
-AI？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BB%80%E9%BA%BC%E6%98%AF-modern-web-guidance"><span class="nav-number">2.</span> <span class="nav-text">📌 什麼是 Modern Web Guidance？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B0%88%E6%A1%88%E4%BA%AE%E9%BB%9E%E8%88%87%E6%88%90%E6%95%88"><span class="nav-number">3.</span> <span class="nav-text">🌟 專案亮點與成效</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%B6%B5%E8%93%8B%E7%9A%84%E7%8F%BE%E4%BB%A3%E7%B6%B2%E9%A0%81%E6%8A%80%E8%A1%93-scope"><span class="nav-number">4.</span> <span class="nav-text">🛠️ 涵蓋的現代網頁技術 (Scope)</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%94%AF%E6%8F%B4%E7%9A%84%E4%B8%BB%E6%B5%81-ai-%E5%B7%A5%E5%85%B7"><span class="nav-number">5.</span> <span class="nav-text">🔌 支援的主流 AI 工具</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%89%E8%A3%9D%E8%88%87-cli-%E6%8C%87%E4%BB%A4%E7%8E%A9%E6%B3%95"><span class="nav-number">6.</span> <span class="nav-text">💻 安裝與 CLI 指令玩法</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9C%9F%E5%AF%A6%E4%B8%96%E7%95%8C%E7%9A%84%E6%88%90%E5%8A%9F%E6%A1%88%E4%BE%8B-case-studies"><span class="nav-number">7.</span> <span class="nav-text">🏆 真實世界的成功案例 (Case
-Studies)</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0%E8%88%87%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%B7%B1%E5%BA%A6%E6%8E%A2%E8%A8%8E"><span class="nav-number">1.</span> <span class="nav-text">情境問題描述與痛點分析（深度探討）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%89%E5%A4%A7%E5%B8%B8%E8%A6%8B%E5%AF%A6%E5%8B%99%E6%83%85%E5%A2%83"><span class="nav-number">1.1.</span> <span class="nav-text">三大常見實務情境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%82%BA%E4%BB%80%E9%BA%BC%E5%BF%85%E9%A0%88%E4%B8%BB%E5%8B%95%E5%BC%95%E5%B0%8E-ai%E5%9B%9B%E5%A4%A7%E7%B5%90%E6%A7%8B%E6%80%A7%E7%97%9B%E9%BB%9E%E5%89%96%E6%9E%90"><span class="nav-number">1.2.</span> <span class="nav-text">為什麼必須主動引導
+AI？四大結構性痛點剖析</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E4%BB%80%E9%BA%BC%E6%98%AF-modern-web-guidance"><span class="nav-number">2.</span> <span class="nav-text">一、什麼是 Modern Web
+Guidance？</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B0%88%E6%A1%88%E7%86%B1%E5%BA%A6%E8%88%87%E5%85%AC%E9%96%8B%E8%A9%95%E6%B8%AC%E6%88%90%E6%95%88"><span class="nav-number">2.1.</span> <span class="nav-text">專案熱度與公開評測成效</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%88%87-chrome-devtools-for-agents-%E6%A7%8B%E6%88%90%E5%AF%AB%E5%89%8D%E5%AF%AB%E5%BE%8C%E9%96%89%E7%92%B0"><span class="nav-number">2.2.</span> <span class="nav-text">與 Chrome
+DevTools for agents 構成「寫前＋寫後」閉環</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E6%B6%B5%E8%93%8B%E7%9A%84%E7%8F%BE%E4%BB%A3%E7%B6%B2%E9%A0%81%E6%8A%80%E8%A1%93%E7%AF%84%E7%96%87scope"><span class="nav-number">3.</span> <span class="nav-text">二、涵蓋的現代網頁技術範疇（Scope）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E6%94%AF%E6%8F%B4%E7%9A%84%E4%B8%BB%E6%B5%81-ai-%E5%B7%A5%E5%85%B7%E8%88%87%E5%AE%89%E8%A3%9Dcli-%E5%AF%A6%E6%88%B0"><span class="nav-number">4.</span> <span class="nav-text">三、支援的主流 AI
+工具與安裝／CLI 實戰</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%94%AF%E6%8F%B4%E7%94%9F%E6%85%8B"><span class="nav-number">4.1.</span> <span class="nav-text">支援生態</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%89%E8%A3%9D%E8%88%87%E5%B8%B8%E7%94%A8-cli-%E6%8C%87%E4%BB%A4%E9%9C%80-node.js-22"><span class="nav-number">4.2.</span> <span class="nav-text">安裝與常用 CLI 指令（需
+Node.js 22+）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E7%9C%9F%E5%AF%A6%E4%BC%81%E6%A5%AD%E6%87%89%E7%94%A8%E6%A1%88%E4%BE%8Bcase-studies"><span class="nav-number">5.</span> <span class="nav-text">四、真實企業應用案例（Case
+Studies）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E5%B0%8E%E5%85%A5%E9%99%90%E5%88%B6%E8%88%87%E5%B8%B8%E8%A6%8B%E7%95%B0%E5%B8%B8%E6%8E%92%E6%9F%A5%E5%B0%8D%E7%85%A7%E8%A1%A8"><span class="nav-number">6.</span> <span class="nav-text">五、導入限制與常見異常排查對照表</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">7.</span> <span class="nav-text">參考文獻</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#ai-agent"><span class="nav-number">8.</span> <span class="nav-text">AI Agent</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0%E8%88%87%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%B7%B1%E5%BA%A6%E6%8E%A2%E8%A8%8E-1"><span class="nav-number">9.</span> <span class="nav-text">情境問題描述與痛點分析（深度探討）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%89%E5%A4%A7%E5%B8%B8%E8%A6%8B%E5%AF%A6%E5%8B%99%E6%83%85%E5%A2%83-1"><span class="nav-number">9.1.</span> <span class="nav-text">三大常見實務情境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%82%BA%E4%BB%80%E9%BA%BC%E5%BF%85%E9%A0%88%E4%B8%BB%E5%8B%95%E5%BC%95%E5%B0%8E-ai%E5%9B%9B%E5%A4%A7%E7%B5%90%E6%A7%8B%E6%80%A7%E7%97%9B%E9%BB%9E%E5%89%96%E6%9E%90-1"><span class="nav-number">9.2.</span> <span class="nav-text">為什麼必須主動引導
+AI？四大結構性痛點剖析</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E4%BB%80%E9%BA%BC%E6%98%AF-modern-web-guidance-1"><span class="nav-number">10.</span> <span class="nav-text">一、什麼是 Modern Web
+Guidance？</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B0%88%E6%A1%88%E7%86%B1%E5%BA%A6%E8%88%87%E5%85%AC%E9%96%8B%E8%A9%95%E6%B8%AC%E6%88%90%E6%95%88-1"><span class="nav-number">10.1.</span> <span class="nav-text">專案熱度與公開評測成效</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%88%87-chrome-devtools-for-agents-%E6%A7%8B%E6%88%90%E5%AF%AB%E5%89%8D%E5%AF%AB%E5%BE%8C%E9%96%89%E7%92%B0-1"><span class="nav-number">10.2.</span> <span class="nav-text">與 Chrome
+DevTools for agents 構成「寫前＋寫後」閉環</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E6%B6%B5%E8%93%8B%E7%9A%84%E7%8F%BE%E4%BB%A3%E7%B6%B2%E9%A0%81%E6%8A%80%E8%A1%93%E7%AF%84%E7%96%87scope-1"><span class="nav-number">11.</span> <span class="nav-text">二、涵蓋的現代網頁技術範疇（Scope）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E6%94%AF%E6%8F%B4%E7%9A%84%E4%B8%BB%E6%B5%81-ai-%E5%B7%A5%E5%85%B7%E8%88%87%E5%AE%89%E8%A3%9Dcli-%E5%AF%A6%E6%88%B0-1"><span class="nav-number">12.</span> <span class="nav-text">三、支援的主流 AI
+工具與安裝／CLI 實戰</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%94%AF%E6%8F%B4%E7%94%9F%E6%85%8B-1"><span class="nav-number">12.1.</span> <span class="nav-text">支援生態</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%89%E8%A3%9D%E8%88%87%E5%B8%B8%E7%94%A8-cli-%E6%8C%87%E4%BB%A4%E9%9C%80-node.js-22-1"><span class="nav-number">12.2.</span> <span class="nav-text">安裝與常用 CLI 指令（需
+Node.js 22+）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E7%9C%9F%E5%AF%A6%E4%BC%81%E6%A5%AD%E6%87%89%E7%94%A8%E6%A1%88%E4%BE%8Bcase-studies-1"><span class="nav-number">13.</span> <span class="nav-text">四、真實企業應用案例（Case
+Studies）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E5%B0%8E%E5%85%A5%E9%99%90%E5%88%B6%E8%88%87%E5%B8%B8%E8%A6%8B%E7%95%B0%E5%B8%B8%E6%8E%92%E6%9F%A5%E5%B0%8D%E7%85%A7%E8%A1%A8-1"><span class="nav-number">14.</span> <span class="nav-text">五、導入限制與常見異常排查對照表</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB-1"><span class="nav-number">15.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -165,18 +176,18 @@ Studies)</span></a></li></ol></div>
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">204</span>
+          <span class="site-state-item-count">208</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
           <a href="/categories/">
-        <span class="site-state-item-count">69</span>
+        <span class="site-state-item-count">70</span>
         <span class="site-state-item-name">分類</span></a>
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">706</span>
+        <span class="site-state-item-count">720</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -248,9 +259,15 @@ Studies)</span></a></li></ol></div>
         <i class="far fa-calendar"></i>
       </span>
       <span class="post-meta-item-text">發表於</span>
-      
 
-      <time title="創建時間：2026-12-10 21:11:06 / 修改時間：21:14:01" itemprop="dateCreated datePublished" datetime="2026-12-10T21:11:06+08:00">2026-12-10</time>
+      <time title="創建時間：2026-12-10 21:11:06" itemprop="dateCreated datePublished" datetime="2026-12-10T21:11:06+08:00">2026-12-10</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新於</span>
+      <time title="修改時間：2026-12-19 12:59:56" itemprop="dateModified" datetime="2026-12-19T12:59:56+08:00">2026-12-19</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -273,14 +290,14 @@ Studies)</span></a></li></ol></div>
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>2.1k</span>
+      <span>10k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>4 分鐘</span>
+      <span>19 分鐘</span>
     </span>
 </div>
 
@@ -290,113 +307,507 @@ Studies)</span></a></li></ol></div>
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>身為現代前端工程師，你一定有過這樣的經驗：滿懷期待地請 AI
-幫你寫一段網頁元件，結果它卻吐出滿滿的 jQuery、過時的 CSS 寫法，甚至是用
-<code>float</code> 來排版。</p>
-<p>雖然 AI 寫程式助手（如
-Cursor、Copilot、Claude）極大地提升了我們的開發效率，但它們的「大腦」往往停留在過去。為了解決這個問題，Google
-Chrome 團隊聯手各大瀏覽器巨頭，推出了一個殺手級開源專案——<strong>Modern
-Web Guidance</strong>。它就像是給 AI
-裝上了一塊「最新網頁技術的記憶體」，強迫 AI 寫出符合 2026
-年最新標準的現代化程式碼！</p>
+    <div class="post-body" itemprop="articleBody"><p>AI 寫程式助手（如 Claude Code、Cursor、GitHub
+Copilot、Antigravity）雖大幅加速了前端開發，卻常因訓練資料時間截止點與網路舊範例偏多，頻繁產出過時的
+CSS 排版、冗餘第三方套件、缺乏無障礙（a11y）語意，甚至憑空捏造新 Web API
+屬性的程式碼。本文深入解析由 Google Chrome 團隊發起、聯合 Firefox、Edge
+與 MDN 共同維護的開源技能包 <strong>Modern Web
+Guidance（1.0）</strong>——如何透過按需檢索的精簡指南與零 Token
+成本的本機 <code>legacy-scan</code> 掃描工作流，將 284 項現代 Baseline
+網頁特性與瀏覽器相容性資料直接注入 AI
+代理，使公開評測的現代網頁程式碼通過率從約 51% 躍升至
+91%。文中完整涵蓋技術範疇、多平台安裝指令、搭配 Chrome DevTools for
+agents
+的實戰閉環、企業導入案例與使用邊界排查，協助前端團隊與開發者建立可驗證的現代
+AI 寫碼標準。</p>
 <span id="more"></span>
-<h2 id="痛點分析為什麼我們需要引導-ai">⚠️ 痛點分析：為什麼我們需要引導
-AI？</h2>
-<p>在 Modern Web Guidance 出現之前，依賴 AI
-寫前端程式碼通常會遇到以下幾個致命痛點：</p>
+<h2 id="情境問題描述與痛點分析深度探討">情境問題描述與痛點分析（深度探討）</h2>
+<h3 id="三大常見實務情境">三大常見實務情境</h3>
+<ul>
+<li><strong>用 AI 快速打造新介面與互動元件</strong>：請 Coding Agent
+實作彈出視窗、下拉選單、自適應卡片或表單驗證時，希望它優先採用瀏覽器原生且輕量的現代標準，而非搬出笨重的舊式套件或過時排版。</li>
+<li><strong>老舊前端專案現代化重構（Legacy
+Modernization）</strong>：維護多年累積的前端程式碼庫時，想系統性盤點過時寫法（例如用
+JS 監聽 <code>scrollHeight</code> 造成版面抖動與 INP
+劣化），同時避免盲目交給 AI 改寫而誤刪合理的相容性 Fallback。</li>
+<li><strong>把關 Core Web Vitals
+與無障礙體驗</strong>：產品與電商團隊重視載入速度（LCP）、互動延遲（INP）、版面穩定度（CLS）、表單自動填入與鍵盤／螢幕閱讀器相容性，卻發現
+AI 寫出來的頁面往往「表面能動，驗收時漏洞百出」。</li>
+</ul>
+<h3 id="為什麼必須主動引導-ai四大結構性痛點剖析">為什麼必須主動引導
+AI？四大結構性痛點剖析</h3>
 <ol type="1">
-<li><strong>訓練資料的時空背景太舊 (Legacy Patterns)：</strong> AI
-模型的訓練資料通常有時間截止點。當你問它如何置中一個元素，它可能還在教你用絕對定位加
-<code>transform</code>，而不是現代的 CSS Grid 或 Flexbox。</li>
-<li><strong>AI 幻覺與捏造 API：</strong> 遇到較新的網頁標準（例如 View
-Transitions API 或 Popover），AI
-很容易因為資料不足而開始「瞎掰」不存在的屬性。</li>
-<li><strong>除錯時間大於開發時間：</strong> 開發者往往需要花費大量時間去
-Review 並修正 AI 寫出的不合規、不具備無障礙設計 (a11y)
-的程式碼，反而拖慢了節奏。</li>
+<li><p><strong>訓練語料的「時代慣性」（Legacy Patterns
+Bias）</strong><br>
+網路上十多年累積的舊教學與問答遠多於近兩年的新標準。即使模型看過新文件，在沒有引導的情況下仍習慣輸出絕對定位加
+<code>transform</code>、<code>float</code> 排版、手寫 JS
+模擬原生元件，或為了簡單效果就引入整套外部套件。</p></li>
+<li><p><strong>新興 Web API 幻覺與相容性盲區</strong><br>
+面對 View Transitions API、CSS Anchor Positioning、Popover API
+或瀏覽器內建 AI 等前沿標準，AI
+常因語料不足而捏造不存在的屬性或參數；即便寫出新語法，也常忘記依瀏覽器
+Baseline 狀態補上輕量 Fallback，造成跨瀏覽器異常。</p></li>
+<li><p><strong>審查與除錯成本反超開發時間</strong><br>
+AI
+生成的元件容易忽略語意化標籤、鍵盤焦點陷阱、無障礙屬性，甚至是亞洲語系常見的
+<strong>IME 輸入法安全送出</strong>（中文選字按 Enter
+誤觸發送出）。工程師往往得花比自己寫更久的時間去 Review
+與修補細節。</p></li>
+<li><p><strong>把龐大規範直接塞進 Prompt 造成上下文稀釋</strong><br>
+若為了糾正 AI 而把數萬字前端規範通通寫進系統提示詞，不僅快速消耗
+Token，還會干擾模型對業務邏輯的專注度。更理想的做法是讓 AI
+像查手冊一樣，依任務<strong>按需檢索（On-Demand
+Retrieval）</strong>最精簡的對應指南。</p></li>
 </ol>
 <hr>
-<h2 id="什麼是-modern-web-guidance">📌 什麼是 Modern Web Guidance？</h2>
-<p><strong>Modern Web Guidance</strong> 是一個由 Google Chrome
-團隊發起，並與 Edge、Firefox、MDN
-團隊以及開源社群共同維護的開源專案（採用 Apache-2.0 授權）。</p>
-<p>它<strong>不是</strong>一個傳統的前端 UI 框架（像是 React 或
-Vue），而是一套專門設計給 <strong>AI 寫程式助手（Coding
-Agents）</strong> 讀取的「外掛技能包（Skills / Plugins）」。</p>
-<p>這個專案將專家審查過的最新網頁平台知識、最佳實踐指南以及瀏覽器相容性資料，直接嵌入到
-AI 工具中，從根本上解決了上述的痛點。</p>
-<hr>
-<h2 id="專案亮點與成效">🌟 專案亮點與成效</h2>
+<h2 id="一什麼是-modern-web-guidance">一、什麼是 Modern Web
+Guidance？</h2>
+<p><strong>Modern Web Guidance</strong> 是由 Google Chrome
+團隊發起（2026 年 5 月於 Google I/O 推出預覽版，並於 2026 年 11 月 10
+日發布 <strong>1.0 穩定版</strong>），聯手 Edge、Firefox、MDN
+團隊與開源社群共同維護的專案（程式碼採 <strong>Apache-2.0</strong>
+授權，指南內容採 <strong>CC BY 4.0</strong> 授權）。</p>
+<p>它<strong>不是</strong>另一個前端 UI 框架（如 React 或
+Vue），而是一套專為 <strong>AI 寫程式助手（Coding Agents）</strong>
+打造的「外掛技能包（Agent Skills /
+Plugins）」。它將專家審查過的現代網頁平台知識、Baseline
+瀏覽器相容性資料與可驗證範例打包成高 Token 效率的指南，讓 AI
+在動手寫碼前先翻閱正確標準。</p>
+<h3 id="專案熱度與公開評測成效">專案熱度與公開評測成效</h3>
 <ul>
-<li><strong>極高的社群熱度：</strong> 在 GitHub 上擁有超過
-<strong>30,000 顆星 (Stars)</strong> 和 1,300 多個
-Fork，是目前極受歡迎的開發工具。</li>
-<li><strong>大幅提升 AI 準確率：</strong>
-根據公開評測儀表板的數據，使用此工具引導後的
-AI，生成現代網頁程式碼的<strong>通過率高達
-91%</strong>（相較之下，未經引導的基礎 AI 模型僅有約 51%）。</li>
+<li><strong>高社群採納度</strong>：在
+GitHub（<code>GoogleChrome/modern-web-guidance</code>）已累積超過
+<strong>31,000 Stars</strong> 與 1,400+ Forks。</li>
+<li><strong>量化準確率躍升</strong>：在官方開源的受控 A/B
+實機瀏覽器評測儀表板中（涵蓋 Claude Code、Codex CLI 與 Antigravity
+CLI，並以 Playwright 在真實瀏覽器計分），導入 Modern Web Guidance
+後的現代網頁最佳實踐<strong>通過率高達
+91%</strong>，遠高於未引導基礎模型的約 <strong>51%</strong>。</li>
 </ul>
+<h3 id="與-chrome-devtools-for-agents-構成寫前寫後閉環">與 Chrome
+DevTools for agents 構成「寫前＋寫後」閉環</h3>
+<p>官方強烈建議將 <strong>Modern Web Guidance</strong> 與 <strong>Chrome
+DevTools for agents（MCP）</strong>
+搭配使用，形成完整的自動化品質閉環：</p>
+<pre><code class="mermaid">flowchart LR
+    Task[&quot;1. 開發或重構任務&quot;] --&gt; Scan[&quot;2. 本機零 Token 掃描：legacy-scan AST&#x2F;CSS 解析&quot;]
+    Scan --&gt; Skill[&quot;3. 寫前專家引導：Modern Web Guidance 按需檢索指南&quot;]
+    Skill --&gt; Code[&quot;4. AI 代理依 Baseline 與輕量 Fallback 撰寫程式碼&quot;]
+    Code --&gt; Verify[&quot;5. 寫後實機驗收：Chrome DevTools for agents 檢查效能 &#x2F; a11y &#x2F; 動畫&quot;]
+    Verify --&gt;|&quot;發現退化或異常：自動退回修正&quot;| Code
+    Verify --&gt;|&quot;通過驗證與人工抽檢&quot;| Done[&quot;6. 合併 PR 上線&quot;]</code></pre>
 <hr>
-<h2 id="涵蓋的現代網頁技術-scope">🛠️ 涵蓋的現代網頁技術 (Scope)</h2>
-<p>為了讓 AI 高效讀取（節省 Token），專案內含了精簡且強大的指南，涵蓋
-<strong>280 種現代網頁特性</strong>（包含 147 個 CSS/排版、38 個
-HTML/DOM、95 個 JS/API）以及 <strong>210
-個真實世界的開發案例</strong>。核心技術包含：</p>
+<h2 id="二涵蓋的現代網頁技術範疇scope">二、涵蓋的現代網頁技術範疇（Scope）</h2>
+<p>專案經過評測篩選，刻意剔除模型早就熟知的基礎常識以節省
+Token，集中涵蓋 <strong>284 項現代網頁特性</strong>（包含 <strong>150 個
+CSS／排版、39 個 HTML／DOM、95 個 JavaScript／Web API</strong>）與約
+<strong>200+ 個真實世界使用情境</strong>：</p>
 <ol type="1">
-<li><strong>現代 CSS 與排版：</strong> 容器查詢 (Container
-Queries)、Subgrid、現代色彩空間 <code>oklch()</code>、文字折行控制
-<code>text-wrap: balance/pretty</code>。</li>
-<li><strong>表單與原生 UI 元素：</strong> 錨點定位 (Anchor
-Positioning)、彈出視窗 API (Popover)、<code>&lt;dialog&gt;</code>
-標籤、<code>:user-invalid</code>、<code>field-sizing</code>。</li>
-<li><strong>效能與使用者體驗 (UX)：</strong> View Transitions
-API（轉場動畫）、INP 優化、<code>scheduler.yield</code>、Preloading
-(預先載入)。</li>
-<li><strong>瀏覽器內建 AI (Built-in AI)：</strong>
-呼叫瀏覽器原生支援的語言翻譯、摘要、語言檢測等 AI API。</li>
-<li><strong>核心基礎：</strong> 無障礙設計 (Accessibility / a11y)
-與安全性最佳實踐。</li>
+<li><strong>現代 CSS 與排版</strong>：Container
+Queries（容器查詢）、Subgrid、現代色彩空間
+<code>oklch()</code>、文字平衡換行
+<code>text-wrap: balance/pretty</code>、<code>sibling-count()</code>／<code>sibling-index()</code>。</li>
+<li><strong>表單與原生 UI 元件</strong>：CSS Anchor
+Positioning（錨點定位）、Popover API、原生 <code>&lt;dialog&gt;</code>
+彈窗、客製化可動畫 <code>&lt;select&gt;</code>
+選單、<code>:user-invalid</code>、<code>field-sizing</code>
+自動撐開輸入框、IME 安全 Enter
+送出與正確的自動填入（Autofill）屬性。</li>
+<li><strong>效能與使用者體驗（UX）</strong>：View Transitions
+API（轉場動畫）、INP
+長任務優化、<code>scheduler.yield</code>、連結懸停預載（Preloading）與
+LCP 圖片優先載入。</li>
+<li><strong>瀏覽器內建 AI（Built-in
+AI）</strong>：呼叫瀏覽器原生支援的翻譯、摘要與語言偵測等端側 AI
+API。</li>
+<li><strong>核心基礎與安全</strong>：無障礙設計（a11y）、Passkey／WebAuthn
+登入與內容安全政策（CSP）最佳實踐。</li>
 </ol>
 <hr>
-<h2 id="支援的主流-ai-工具">🔌 支援的主流 AI 工具</h2>
-<p>只要是主流的 AI
-開發環境，幾乎都能掛載這個技能包。儲存庫中提供了針對不同平台的專屬外掛：
-* <strong>Cursor 編輯器</strong> (<code>.cursor-plugin</code>) *
-<strong>Claude Code</strong> (<code>.claude-plugin</code>) *
-<strong>GitHub Copilot / Codex</strong> (<code>.codex-plugin</code>) *
-<strong>Vercel Skills</strong> * 其他如 Gemini Extensions, Grok, Kimi
-等。</p>
+<h2 id="三支援的主流-ai-工具與安裝cli-實戰">三、支援的主流 AI
+工具與安裝／CLI 實戰</h2>
+<h3 id="支援生態">支援生態</h3>
+<p>幾乎所有主流 AI 開發環境皆已提供原生外掛或標準 Skills 支援，包含
+<strong>Claude Code、Cursor、GitHub Copilot CLI、Codex CLI、Google
+Antigravity CLI、Vercel Agent Skills、WebStorm、Kimi Code 與 Grok
+Build</strong>。</p>
+<h3 id="安裝與常用-cli-指令需-node.js-22">安裝與常用 CLI 指令（需
+Node.js 22+）</h3>
+<ol type="1">
+<li><p><strong>互動式一鍵安裝（官方最推薦）</strong><br>
+在專案根目錄執行，依精靈指示為對應 Agent 安裝技能（日後升級可將
+<code>install</code> 改為 <code>update</code>）： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npx modern-web-guidance@latest install</span><br></pre></td></tr></table></figure></p></li>
+<li><p><strong>各主流 Agent 專屬外掛指令（選用）</strong>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># Claude Code</span></span><br><span class="line">claude plugin marketplace add GoogleChrome/modern-web-guidance</span><br><span class="line">claude plugin install modern-web-guidance@googlechrome</span><br><span class="line"></span><br><span class="line"><span class="comment"># Antigravity CLI</span></span><br><span class="line">agy plugin install [https://github.com/GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance)</span><br><span class="line"></span><br><span class="line"><span class="comment"># Vercel Agent Skills</span></span><br><span class="line">npx skills add GoogleChrome/modern-web-guidance</span><br></pre></td></tr></table></figure></p></li>
+<li><p><strong>舊專案現代化掃描（本機 AST 執行，零 LLM 呼叫、不耗
+Token）</strong><br>
+該指令會在本機透過 AST／DOM／CSS 解析器快速掃描過時模式（涵蓋經約 45,000
+個開源專案驗證的高精準度規則，並附帶
+<code>keepWhen</code>/<code>dropWhen</code> 準則避免誤傷刻意保留的
+<code>@supports</code> 或 Fallback）： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npx modern-web-guidance@latest legacy-scan .</span><br></pre></td></tr></table></figure></p></li>
+<li><p><strong>免安裝直接檢索或讀取指定指南</strong>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 依關鍵字搜尋相關現代寫法指南</span></span><br><span class="line">npx modern-web-guidance@latest search <span class="string">&quot;animate a dialog modal backdrop&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 依指南 ID 直接讀取精簡規範內容</span></span><br><span class="line">npx modern-web-guidance@latest retrieve <span class="string">&quot;animate-to-from-top-layer&quot;</span></span><br></pre></td></tr></table></figure></p></li>
+</ol>
 <hr>
-<h2 id="安裝與-cli-指令玩法">💻 安裝與 CLI 指令玩法</h2>
-<p>如果您的環境安裝了 Node.js 22+，可以直接透過終端機 (Terminal)
-進行安裝或測試：</p>
+<h2 id="四真實企業應用案例case-studies">四、真實企業應用案例（Case
+Studies）</h2>
+<p>這套工具鏈已在多個大型線上產品中驗證實戰成效（部分效能除錯與驗收數據為搭配
+<strong>Chrome DevTools for agents</strong> 的綜合成果）：</p>
 <ul>
-<li><strong>推薦的互動式安裝：</strong> <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npx modern-web-guidance@latest install</span><br></pre></td></tr></table></figure></li>
-<li><strong>舊專案程式碼掃描</strong>
-(檢查你的專案是否有過時寫法並提供升級建議)： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npx modern-web-guidance@latest legacy-scan .</span><br></pre></td></tr></table></figure></li>
-<li><strong>免安裝直接查詢現代寫法</strong>
-(例如查詢如何做彈出視窗的背景動畫)： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npx modern-web-guidance@latest search <span class="string">&quot;animate a dialog modal backdrop&quot;</span></span><br></pre></td></tr></table></figure></li>
-</ul>
-<hr>
-<h2 id="真實世界的成功案例-case-studies">🏆 真實世界的成功案例 (Case
-Studies)</h2>
-<p>這套工具不僅是理論，更已在多個大型企業專案中發揮巨大價值：</p>
-<ul>
-<li><strong>MetaMask：</strong> 將其作為 PR (Pull Request)
-審查機器人，在約 480 個 PR 中成功揪出並修復了 43
-個無障礙與語意化問題，且中位數處理時間僅需 15 分鐘。</li>
-<li><strong>WeTV (騰訊視頻海外版)：</strong> 透過 AI 的精準引導，縮短了
-87% 的 CI/CD 效能除錯時間，並自動修復了 90% 反覆出現的
+<li><strong>MetaMask</strong>：將 Modern Web Guidance 導入 PR
+審查流程，在約 480 個 Pull Request 中揪出並修復了 43
+個無障礙與語意化問題，中位數修復時間僅 15 分鐘。</li>
+<li><strong>WeTV（騰訊視頻海外版）</strong>：搭配 Chrome DevTools for
+agents 進行實機追蹤與引導修復，縮短了 <strong>87%</strong> 的 CI/CD
+效能除錯時間，並自動修復 <strong>90%</strong> 反覆出現的
 CLS（累計版面配置轉移）退化問題。</li>
-<li><strong>Google Chat：</strong> 成功找出並修復了 30
-多個棘手的記憶體流失 (Memory leaks) 問題。</li>
+<li><strong>note inc.（日本創作者平台）</strong>：結合自家設計系統改造
+Next.js 前端，現代網頁規範通過率由 <strong>60.8% 提升至
+94.0%</strong>，LCP 圖片優先載入採用率提升 28%、表單自動填入採用率提升
+69%。</li>
+<li><strong>Pensionbazaar 與 Google Chat</strong>：Pensionbazaar
+將新頁面開發與驗證週期從約 4 天縮短至數小時（UI Bug 減少超過
+90%）；Google Chat 則透過代理工具鏈排查並修復了 30
+多個棘手的記憶體流失（Memory Leaks）問題。</li>
 </ul>
 <hr>
-<p><strong>總結來說：</strong> 「Modern Web Guidance」是現代前端工程師與
-AI 協作的完美橋樑。它將 MDN 與 Chrome 開發者文件的精華濃縮成 AI
-聽得懂的「外掛大腦」，讓您的 AI
-助手瞬間升級成精通最新技術的資深前端專家。趕快幫你的 AI
-助手安裝這個技能包吧！</p>
+<h2 id="五導入限制與常見異常排查對照表">五、導入限制與常見異常排查對照表</h2>
+<p>為了避免對工具產生不切實際的期待，導入前務必掌握以下使用邊界與排查方法：</p>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">常見疑問或異常症狀</th>
+<th style="text-align: left;">根因說明</th>
+<th style="text-align: left;">實戰應對與排查對策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">執行
+<code>npx modern-web-guidance@latest</code> 報語法或版本錯誤</td>
+<td style="text-align: left;">執行環境 Node.js 版本低於需求門檻</td>
+<td style="text-align: left;">先執行 <code>node -v</code> 確認版本為
+<strong>Node.js 22 以上</strong>，必要時以 <code>nvm</code>
+切換版本</td>
+</tr>
+<tr>
+<td style="text-align: left;">裝完技能包後，AI
+寫元件時似乎沒有自動去查指南</td>
+<td style="text-align: left;">任務提示詞未提及目標情境，或代理未優先觸發
+Skill 檢索</td>
+<td style="text-align: left;">在 Prompt 中明確指示「套用 Modern Web
+Guidance 並先檢索對應指南」，或直接先跑 <code>legacy-scan</code>
+產出清單</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>legacy-scan</code>
+沒有抓出專案中所有想升級的舊語法</td>
+<td style="text-align: left;">為壓低誤報率，目前僅預設啟用約 20%
+高確信度可靜態偵測規則</td>
+<td style="text-align: left;">新功能開發直接讓 Agent 即時呼叫
+<code>search</code>／<code>retrieve</code>；舊碼重構則採「掃描＋人工指定目標資料夾」並行</td>
+</tr>
+<tr>
+<td style="text-align: left;">以為裝了技能包就代表 100% 符合 WCAG
+無障礙法規</td>
+<td style="text-align: left;">Baseline
+未追蹤所有輔助科技相容細節，且自動化檢查無法涵蓋全部 WCAG 項目</td>
+<td style="text-align: left;">切勿把技能當成合規背書；關鍵結帳與表單頁面仍須搭配鍵盤實測、螢幕閱讀器與真實瀏覽器驗收</td>
+</tr>
+<tr>
+<td style="text-align: left;">企業內網或隱私政策禁止外傳匿名使用遙測</td>
+<td style="text-align: left;">工具預設會匿名回報安裝數、Agent
+名稱、搜尋詞與指南 ID（不含原始 Prompt）</td>
+<td style="text-align: left;">於 Shell 或專案環境變數設定
+<code>export DISABLE_TELEMETRY=1</code> 即可完全關閉遙測</td>
+</tr>
+</tbody>
+</table>
+<p>當所有開發者都開始使用 AI
+寫程式，純粹的「出碼速度」已不再是護城河——真正的差距在於<strong>誰的 AI
+寫得更符合現代標準、效能更穩、驗收更嚴謹</strong>。<strong>Modern Web
+Guidance</strong> 把瀏覽器核心團隊與 MDN 的實戰經驗濃縮成 AI
+能即時取用的技能手冊，若再搭配實機瀏覽器驗收工具，就能讓你的 AI
+助手從「拼裝舊寫法的初級工」升級為精通現代 Web 平台的資深工程師。</p>
+<hr>
+<h2 id="參考文獻">參考文獻</h2>
+<ol type="1">
+<li>Google Chrome. <a target="_blank" rel="noopener" href="https://github.com/GoogleChrome/modern-web-guidance"><em>GoogleChrome/modern-web-guidance
+(GitHub Repository)</em></a>.</li>
+<li>Chrome for Developers. <a target="_blank" rel="noopener" href="https://developer.chrome.com/docs/modern-web-guidance"><em>Modern
+Web Guidance — Official Documentation</em></a>.</li>
+<li>Chrome for Developers. <a target="_blank" rel="noopener" href="https://developer.chrome.com/docs/modern-web-guidance/modernization-workflow"><em>How
+Modern Web Guidance Modernizes Your Codebase — Modernization Workflow
+(<code>legacy-scan</code>)</em></a>.</li>
+<li>Google Chrome. <a target="_blank" rel="noopener" href="https://googlechrome.github.io/modern-web-guidance-src/"><em>Modern
+Web Guidance Evals — Public Evaluation Dashboard</em></a>.</li>
+<li>Google Chrome. <a target="_blank" rel="noopener" href="https://github.com/GoogleChrome/modern-web-guidance-src/blob/main/docs/CONTEXT.md"><em>modern-web-guidance-src
+— Architecture &amp; Evaluation Harness
+(<code>CONTEXT.md</code>)</em></a>.</li>
+<li>MDN Web Docs. <a target="_blank" rel="noopener" href="https://developer.mozilla.org/"><em>MDN Web
+Docs — Web Technology Reference &amp; Baseline</em></a>.— title: Modern
+Web Guidance：次世代 AI 寫程式助手的「現代網頁技能包」 author: 利醬
+date: 2026-12-10 21:11:06 categories:</li>
+</ol>
+<ul>
+<li>Software Engineering</li>
+<li>Web Development tags:</li>
+<li>AI</li>
+<li>Web</li>
+<li>Chrome</li>
+<li>GitHub</li>
+<li><h2 id="ai-agent">AI Agent</h2></li>
+</ul>
+<p>AI 寫程式助手（如 Claude Code、Cursor、GitHub
+Copilot、Antigravity）雖大幅加速了前端開發，卻常因訓練資料時間截止點與網路舊範例偏多，頻繁產出過時的
+CSS 排版、冗餘第三方套件、缺乏無障礙（a11y）語意，甚至憑空捏造新 Web API
+屬性的程式碼。本文深入解析由 Google Chrome 團隊發起、聯合 Firefox、Edge
+與 MDN 共同維護的開源技能包 <strong>Modern Web
+Guidance（1.0）</strong>——如何透過按需檢索的精簡指南與零 Token
+成本的本機 <code>legacy-scan</code> 掃描工作流，將 284 項現代 Baseline
+網頁特性與瀏覽器相容性資料直接注入 AI
+代理，使公開評測的現代網頁程式碼通過率從約 51% 躍升至
+91%。文中完整涵蓋技術範疇、多平台安裝指令、搭配 Chrome DevTools for
+agents
+的實戰閉環、企業導入案例與使用邊界排查，協助前端團隊與開發者建立可驗證的現代
+AI 寫碼標準。</p>
+<!-- more -->
+<h2 id="情境問題描述與痛點分析深度探討-1">情境問題描述與痛點分析（深度探討）</h2>
+<h3 id="三大常見實務情境-1">三大常見實務情境</h3>
+<ul>
+<li><strong>用 AI 快速打造新介面與互動元件</strong>：請 Coding Agent
+實作彈出視窗、下拉選單、自適應卡片或表單驗證時，希望它優先採用瀏覽器原生且輕量的現代標準，而非搬出笨重的舊式套件或過時排版。</li>
+<li><strong>老舊前端專案現代化重構（Legacy
+Modernization）</strong>：維護多年累積的前端程式碼庫時，想系統性盤點過時寫法（例如用
+JS 監聽 <code>scrollHeight</code> 造成版面抖動與 INP
+劣化），同時避免盲目交給 AI 改寫而誤刪合理的相容性 Fallback。</li>
+<li><strong>把關 Core Web Vitals
+與無障礙體驗</strong>：產品與電商團隊重視載入速度（LCP）、互動延遲（INP）、版面穩定度（CLS）、表單自動填入與鍵盤／螢幕閱讀器相容性，卻發現
+AI 寫出來的頁面往往「表面能動，驗收時漏洞百出」。</li>
+</ul>
+<h3 id="為什麼必須主動引導-ai四大結構性痛點剖析-1">為什麼必須主動引導
+AI？四大結構性痛點剖析</h3>
+<ol type="1">
+<li><p><strong>訓練語料的「時代慣性」（Legacy Patterns
+Bias）</strong><br>
+網路上十多年累積的舊教學與問答遠多於近兩年的新標準。即使模型看過新文件，在沒有引導的情況下仍習慣輸出絕對定位加
+<code>transform</code>、<code>float</code> 排版、手寫 JS
+模擬原生元件，或為了簡單效果就引入整套外部套件。</p></li>
+<li><p><strong>新興 Web API 幻覺與相容性盲區</strong><br>
+面對 View Transitions API、CSS Anchor Positioning、Popover API
+或瀏覽器內建 AI 等前沿標準，AI
+常因語料不足而捏造不存在的屬性或參數；即便寫出新語法，也常忘記依瀏覽器
+Baseline 狀態補上輕量 Fallback，造成跨瀏覽器異常。</p></li>
+<li><p><strong>審查與除錯成本反超開發時間</strong><br>
+AI
+生成的元件容易忽略語意化標籤、鍵盤焦點陷阱、無障礙屬性，甚至是亞洲語系常見的
+<strong>IME 輸入法安全送出</strong>（中文選字按 Enter
+誤觸發送出）。工程師往往得花比自己寫更久的時間去 Review
+與修補細節。</p></li>
+<li><p><strong>把龐大規範直接塞進 Prompt 造成上下文稀釋</strong><br>
+若為了糾正 AI 而把數萬字前端規範通通寫進系統提示詞，不僅快速消耗
+Token，還會干擾模型對業務邏輯的專注度。更理想的做法是讓 AI
+像查手冊一樣，依任務<strong>按需檢索（On-Demand
+Retrieval）</strong>最精簡的對應指南。</p></li>
+</ol>
+<hr>
+<h2 id="一什麼是-modern-web-guidance-1">一、什麼是 Modern Web
+Guidance？</h2>
+<p><strong>Modern Web Guidance</strong> 是由 Google Chrome
+團隊發起（2026 年 5 月於 Google I/O 推出預覽版，並於 2026 年 11 月 10
+日發布 <strong>1.0 穩定版</strong>），聯手 Edge、Firefox、MDN
+團隊與開源社群共同維護的專案（程式碼採 <strong>Apache-2.0</strong>
+授權，指南內容採 <strong>CC BY 4.0</strong> 授權）。</p>
+<p>它<strong>不是</strong>另一個前端 UI 框架（如 React 或
+Vue），而是一套專為 <strong>AI 寫程式助手（Coding Agents）</strong>
+打造的「外掛技能包（Agent Skills /
+Plugins）」。它將專家審查過的現代網頁平台知識、Baseline
+瀏覽器相容性資料與可驗證範例打包成高 Token 效率的指南，讓 AI
+在動手寫碼前先翻閱正確標準。</p>
+<h3 id="專案熱度與公開評測成效-1">專案熱度與公開評測成效</h3>
+<ul>
+<li><strong>高社群採納度</strong>：在
+GitHub（<code>GoogleChrome/modern-web-guidance</code>）已累積超過
+<strong>31,000 Stars</strong> 與 1,400+ Forks。</li>
+<li><strong>量化準確率躍升</strong>：在官方開源的受控 A/B
+實機瀏覽器評測儀表板中（涵蓋 Claude Code、Codex CLI 與 Antigravity
+CLI，並以 Playwright 在真實瀏覽器計分），導入 Modern Web Guidance
+後的現代網頁最佳實踐<strong>通過率高達
+91%</strong>，遠高於未引導基礎模型的約 <strong>51%</strong>。</li>
+</ul>
+<h3 id="與-chrome-devtools-for-agents-構成寫前寫後閉環-1">與 Chrome
+DevTools for agents 構成「寫前＋寫後」閉環</h3>
+<p>官方強烈建議將 <strong>Modern Web Guidance</strong> 與 <strong>Chrome
+DevTools for agents（MCP）</strong>
+搭配使用，形成完整的自動化品質閉環：</p>
+<pre><code class="mermaid">flowchart LR
+    Task[&quot;1. 開發或重構任務&quot;] --&gt; Scan[&quot;2. 本機零 Token 掃描：legacy-scan AST&#x2F;CSS 解析&quot;]
+    Scan --&gt; Skill[&quot;3. 寫前專家引導：Modern Web Guidance 按需檢索指南&quot;]
+    Skill --&gt; Code[&quot;4. AI 代理依 Baseline 與輕量 Fallback 撰寫程式碼&quot;]
+    Code --&gt; Verify[&quot;5. 寫後實機驗收：Chrome DevTools for agents 檢查效能 &#x2F; a11y &#x2F; 動畫&quot;]
+    Verify --&gt;|&quot;發現退化或異常：自動退回修正&quot;| Code
+    Verify --&gt;|&quot;通過驗證與人工抽檢&quot;| Done[&quot;6. 合併 PR 上線&quot;]</code></pre>
+<hr>
+<h2 id="二涵蓋的現代網頁技術範疇scope-1">二、涵蓋的現代網頁技術範疇（Scope）</h2>
+<p>專案經過評測篩選，刻意剔除模型早就熟知的基礎常識以節省
+Token，集中涵蓋 <strong>284 項現代網頁特性</strong>（包含 <strong>150 個
+CSS／排版、39 個 HTML／DOM、95 個 JavaScript／Web API</strong>）與約
+<strong>200+ 個真實世界使用情境</strong>：</p>
+<ol type="1">
+<li><strong>現代 CSS 與排版</strong>：Container
+Queries（容器查詢）、Subgrid、現代色彩空間
+<code>oklch()</code>、文字平衡換行
+<code>text-wrap: balance/pretty</code>、<code>sibling-count()</code>／<code>sibling-index()</code>。</li>
+<li><strong>表單與原生 UI 元件</strong>：CSS Anchor
+Positioning（錨點定位）、Popover API、原生 <code>&lt;dialog&gt;</code>
+彈窗、客製化可動畫 <code>&lt;select&gt;</code>
+選單、<code>:user-invalid</code>、<code>field-sizing</code>
+自動撐開輸入框、IME 安全 Enter
+送出與正確的自動填入（Autofill）屬性。</li>
+<li><strong>效能與使用者體驗（UX）</strong>：View Transitions
+API（轉場動畫）、INP
+長任務優化、<code>scheduler.yield</code>、連結懸停預載（Preloading）與
+LCP 圖片優先載入。</li>
+<li><strong>瀏覽器內建 AI（Built-in
+AI）</strong>：呼叫瀏覽器原生支援的翻譯、摘要與語言偵測等端側 AI
+API。</li>
+<li><strong>核心基礎與安全</strong>：無障礙設計（a11y）、Passkey／WebAuthn
+登入與內容安全政策（CSP）最佳實踐。</li>
+</ol>
+<hr>
+<h2 id="三支援的主流-ai-工具與安裝cli-實戰-1">三、支援的主流 AI
+工具與安裝／CLI 實戰</h2>
+<h3 id="支援生態-1">支援生態</h3>
+<p>幾乎所有主流 AI 開發環境皆已提供原生外掛或標準 Skills 支援，包含
+<strong>Claude Code、Cursor、GitHub Copilot CLI、Codex CLI、Google
+Antigravity CLI、Vercel Agent Skills、WebStorm、Kimi Code 與 Grok
+Build</strong>。</p>
+<h3 id="安裝與常用-cli-指令需-node.js-22-1">安裝與常用 CLI 指令（需
+Node.js 22+）</h3>
+<ol type="1">
+<li><p><strong>互動式一鍵安裝（官方最推薦）</strong><br>
+在專案根目錄執行，依精靈指示為對應 Agent 安裝技能（日後升級可將
+<code>install</code> 改為 <code>update</code>）： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npx modern-web-guidance@latest install</span><br></pre></td></tr></table></figure></p></li>
+<li><p><strong>各主流 Agent 專屬外掛指令（選用）</strong>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># Claude Code</span></span><br><span class="line">claude plugin marketplace add GoogleChrome/modern-web-guidance</span><br><span class="line">claude plugin install modern-web-guidance@googlechrome</span><br><span class="line"></span><br><span class="line"><span class="comment"># Antigravity CLI</span></span><br><span class="line">agy plugin install [https://github.com/GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance)</span><br><span class="line"></span><br><span class="line"><span class="comment"># Vercel Agent Skills</span></span><br><span class="line">npx skills add GoogleChrome/modern-web-guidance</span><br></pre></td></tr></table></figure></p></li>
+<li><p><strong>舊專案現代化掃描（本機 AST 執行，零 LLM 呼叫、不耗
+Token）</strong><br>
+該指令會在本機透過 AST／DOM／CSS 解析器快速掃描過時模式（涵蓋經約 45,000
+個開源專案驗證的高精準度規則，並附帶
+<code>keepWhen</code>/<code>dropWhen</code> 準則避免誤傷刻意保留的
+<code>@supports</code> 或 Fallback）： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npx modern-web-guidance@latest legacy-scan .</span><br></pre></td></tr></table></figure></p></li>
+<li><p><strong>免安裝直接檢索或讀取指定指南</strong>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 依關鍵字搜尋相關現代寫法指南</span></span><br><span class="line">npx modern-web-guidance@latest search <span class="string">&quot;animate a dialog modal backdrop&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 依指南 ID 直接讀取精簡規範內容</span></span><br><span class="line">npx modern-web-guidance@latest retrieve <span class="string">&quot;animate-to-from-top-layer&quot;</span></span><br></pre></td></tr></table></figure></p></li>
+</ol>
+<hr>
+<h2 id="四真實企業應用案例case-studies-1">四、真實企業應用案例（Case
+Studies）</h2>
+<p>這套工具鏈已在多個大型線上產品中驗證實戰成效（部分效能除錯與驗收數據為搭配
+<strong>Chrome DevTools for agents</strong> 的綜合成果）：</p>
+<ul>
+<li><strong>MetaMask</strong>：將 Modern Web Guidance 導入 PR
+審查流程，在約 480 個 Pull Request 中揪出並修復了 43
+個無障礙與語意化問題，中位數修復時間僅 15 分鐘。</li>
+<li><strong>WeTV（騰訊視頻海外版）</strong>：搭配 Chrome DevTools for
+agents 進行實機追蹤與引導修復，縮短了 <strong>87%</strong> 的 CI/CD
+效能除錯時間，並自動修復 <strong>90%</strong> 反覆出現的
+CLS（累計版面配置轉移）退化問題。</li>
+<li><strong>note inc.（日本創作者平台）</strong>：結合自家設計系統改造
+Next.js 前端，現代網頁規範通過率由 <strong>60.8% 提升至
+94.0%</strong>，LCP 圖片優先載入採用率提升 28%、表單自動填入採用率提升
+69%。</li>
+<li><strong>Pensionbazaar 與 Google Chat</strong>：Pensionbazaar
+將新頁面開發與驗證週期從約 4 天縮短至數小時（UI Bug 減少超過
+90%）；Google Chat 則透過代理工具鏈排查並修復了 30
+多個棘手的記憶體流失（Memory Leaks）問題。</li>
+</ul>
+<hr>
+<h2 id="五導入限制與常見異常排查對照表-1">五、導入限制與常見異常排查對照表</h2>
+<p>為了避免對工具產生不切實際的期待，導入前務必掌握以下使用邊界與排查方法：</p>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">常見疑問或異常症狀</th>
+<th style="text-align: left;">根因說明</th>
+<th style="text-align: left;">實戰應對與排查對策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">執行
+<code>npx modern-web-guidance@latest</code> 報語法或版本錯誤</td>
+<td style="text-align: left;">執行環境 Node.js 版本低於需求門檻</td>
+<td style="text-align: left;">先執行 <code>node -v</code> 確認版本為
+<strong>Node.js 22 以上</strong>，必要時以 <code>nvm</code>
+切換版本</td>
+</tr>
+<tr>
+<td style="text-align: left;">裝完技能包後，AI
+寫元件時似乎沒有自動去查指南</td>
+<td style="text-align: left;">任務提示詞未提及目標情境，或代理未優先觸發
+Skill 檢索</td>
+<td style="text-align: left;">在 Prompt 中明確指示「套用 Modern Web
+Guidance 並先檢索對應指南」，或直接先跑 <code>legacy-scan</code>
+產出清單</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>legacy-scan</code>
+沒有抓出專案中所有想升級的舊語法</td>
+<td style="text-align: left;">為壓低誤報率，目前僅預設啟用約 20%
+高確信度可靜態偵測規則</td>
+<td style="text-align: left;">新功能開發直接讓 Agent 即時呼叫
+<code>search</code>／<code>retrieve</code>；舊碼重構則採「掃描＋人工指定目標資料夾」並行</td>
+</tr>
+<tr>
+<td style="text-align: left;">以為裝了技能包就代表 100% 符合 WCAG
+無障礙法規</td>
+<td style="text-align: left;">Baseline
+未追蹤所有輔助科技相容細節，且自動化檢查無法涵蓋全部 WCAG 項目</td>
+<td style="text-align: left;">切勿把技能當成合規背書；關鍵結帳與表單頁面仍須搭配鍵盤實測、螢幕閱讀器與真實瀏覽器驗收</td>
+</tr>
+<tr>
+<td style="text-align: left;">企業內網或隱私政策禁止外傳匿名使用遙測</td>
+<td style="text-align: left;">工具預設會匿名回報安裝數、Agent
+名稱、搜尋詞與指南 ID（不含原始 Prompt）</td>
+<td style="text-align: left;">於 Shell 或專案環境變數設定
+<code>export DISABLE_TELEMETRY=1</code> 即可完全關閉遙測</td>
+</tr>
+</tbody>
+</table>
+<p>當所有開發者都開始使用 AI
+寫程式，純粹的「出碼速度」已不再是護城河——真正的差距在於<strong>誰的 AI
+寫得更符合現代標準、效能更穩、驗收更嚴謹</strong>。<strong>Modern Web
+Guidance</strong> 把瀏覽器核心團隊與 MDN 的實戰經驗濃縮成 AI
+能即時取用的技能手冊，若再搭配實機瀏覽器驗收工具，就能讓你的 AI
+助手從「拼裝舊寫法的初級工」升級為精通現代 Web 平台的資深工程師。</p>
+<hr>
+<h2 id="參考文獻-1">參考文獻</h2>
+<ol type="1">
+<li>Google Chrome. <a target="_blank" rel="noopener" href="https://github.com/GoogleChrome/modern-web-guidance"><em>GoogleChrome/modern-web-guidance
+(GitHub Repository)</em></a>.</li>
+<li>Chrome for Developers. <a target="_blank" rel="noopener" href="https://developer.chrome.com/docs/modern-web-guidance"><em>Modern
+Web Guidance — Official Documentation</em></a>.</li>
+<li>Chrome for Developers. <a target="_blank" rel="noopener" href="https://developer.chrome.com/docs/modern-web-guidance/modernization-workflow"><em>How
+Modern Web Guidance Modernizes Your Codebase — Modernization Workflow
+(<code>legacy-scan</code>)</em></a>.</li>
+<li>Google Chrome. <a target="_blank" rel="noopener" href="https://googlechrome.github.io/modern-web-guidance-src/"><em>Modern
+Web Guidance Evals — Public Evaluation Dashboard</em></a>.</li>
+<li>Google Chrome. <a target="_blank" rel="noopener" href="https://github.com/GoogleChrome/modern-web-guidance-src/blob/main/docs/CONTEXT.md"><em>modern-web-guidance-src
+— Architecture &amp; Evaluation Harness
+(<code>CONTEXT.md</code>)</em></a>.</li>
+<li>MDN Web Docs. <a target="_blank" rel="noopener" href="https://developer.mozilla.org/"><em>MDN Web
+Docs — Web Technology Reference &amp; Baseline</em></a>.</li>
+</ol>
 
     </div>
 
@@ -407,6 +818,7 @@ AI 協作的完美橋樑。它將 MDN 與 Chrome 開發者文件的精華濃縮�
     <footer class="post-footer">
           <div class="post-tags">
               <a href="/tags/GitHub/" rel="tag"># GitHub</a>
+              <a href="/tags/AI-Agent/" rel="tag"># AI Agent</a>
               <a href="/tags/AI/" rel="tag"># AI</a>
               <a href="/tags/Web/" rel="tag"># Web</a>
               <a href="/tags/Chrome/" rel="tag"># Chrome</a>
@@ -454,13 +866,13 @@ AI 協作的完美橋樑。它將 MDN 與 Chrome 開發者文件的精華濃縮�
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">546k</span>
+    <span title="總字數">607k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">16:32</span>
+    <span title="所需總閱讀時間">18:24</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

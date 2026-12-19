@@ -21,15 +21,15 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="在 Windows 與 Ubuntu 26.04 之間建立遠端連線時，如果照過去的習慣使用 AnyDesk，畫面上會直接跳出 display_server_not_supported 錯誤並強制中斷連線。更麻煩的是，照著網路上舊教學去修改 &#x2F;etc&#x2F;gdm3&#x2F;custom.conf 關閉 Wayland 也完全無效；若轉而改用 RustDesk，又可能遇到 The connection i">
+    <meta name="description" content="在 Windows 與 Ubuntu 26.04 之間建立遠端桌面連線時，傳統慣用的 AnyDesk 會直接跳出 display_server_not_supported 錯誤並強制中斷連線，且過去流傳透過修改 &#x2F;etc&#x2F;gdm3&#x2F;custom.conf 停用 Wayland 的解法已完全失效；若轉而改用開源工具 RustDesk 替代，近期亦常遭遇 The connection is">
 <meta property="og:type" content="article">
 <meta property="og:title" content="遠端連線：解決 Ubuntu 26.04 無法使用 AnyDesk 連線（含 RustDesk 踩雷排除）">
 <meta property="og:url" content="https://leonicehot.github.io/2026/12/10/2026/December/%E9%81%A0%E7%AB%AF%E9%80%A3%E7%B7%9A-Ubuntu-26-04-%E7%84%A1%E6%B3%95%E9%80%A3%E7%B7%9A/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="在 Windows 與 Ubuntu 26.04 之間建立遠端連線時，如果照過去的習慣使用 AnyDesk，畫面上會直接跳出 display_server_not_supported 錯誤並強制中斷連線。更麻煩的是，照著網路上舊教學去修改 &#x2F;etc&#x2F;gdm3&#x2F;custom.conf 關閉 Wayland 也完全無效；若轉而改用 RustDesk，又可能遇到 The connection i">
+<meta property="og:description" content="在 Windows 與 Ubuntu 26.04 之間建立遠端桌面連線時，傳統慣用的 AnyDesk 會直接跳出 display_server_not_supported 錯誤並強制中斷連線，且過去流傳透過修改 &#x2F;etc&#x2F;gdm3&#x2F;custom.conf 停用 Wayland 的解法已完全失效；若轉而改用開源工具 RustDesk 替代，近期亦常遭遇 The connection is">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-10T03:55:25.000Z">
-<meta property="article:modified_time" content="2026-12-10T03:58:00.442Z">
+<meta property="article:modified_time" content="2026-12-19T04:52:42.040Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="Ubuntu 26.04">
 <meta property="article:tag" content="AnyDesk">
@@ -151,13 +151,14 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E7%82%BA%E4%BB%80%E9%BA%BC%E8%88%8A%E6%96%B9%E6%B3%95%E5%9C%A8-ubuntu-26.04-%E5%85%A8%E9%83%A8%E5%A4%B1%E6%95%88"><span class="nav-number">1.</span> <span class="nav-text">痛點分析：為什麼舊方法在
-Ubuntu 26.04 全部失效？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%96%B9%E6%A1%88%E4%B8%80%E6%94%B9%E7%94%A8-ubuntu-%E5%85%A7%E5%BB%BA%E9%81%A0%E7%AB%AF%E6%A1%8C%E9%9D%A2%E6%9C%80%E6%8E%A8%E8%96%A6%E5%85%8D%E6%8F%9B%E6%A1%8C%E9%9D%A2"><span class="nav-number">2.</span> <span class="nav-text">方案一：改用
-Ubuntu 內建遠端桌面（最推薦，免換桌面）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%96%B9%E6%A1%88%E4%BA%8C%E4%BF%9D%E7%95%99-gnome-50%E6%94%B9%E7%94%A8%E9%96%8B%E6%BA%90%E6%9B%BF%E4%BB%A3%E5%93%81-rustdesk"><span class="nav-number">3.</span> <span class="nav-text">方案二：保留 GNOME
-50，改用開源替代品 RustDesk</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B8%A9%E9%9B%B7%E6%8E%92%E9%99%A4rustdesk-%E5%87%BA%E7%8F%BE-the-connection-is-not-allowed"><span class="nav-number">3.1.</span> <span class="nav-text">踩雷排除：RustDesk
-出現 The connection is not allowed</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E7%99%BB%E5%85%A5%E5%85%8D%E8%B2%BB%E5%B8%B3%E8%99%9F%E8%B7%A8%E7%B6%B2%E6%AE%B5%E9%81%A9%E7%94%A8"><span class="nav-number">3.1.1.</span> <span class="nav-text">1. 登入免費帳號（跨網段適用）</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%94%B9%E7%94%A8%E5%8D%80%E7%B6%B2%E7%9B%B4%E6%8E%A5-ip-%E9%80%A3%E7%B7%9A%E5%85%8D%E7%99%BB%E5%85%A5%E5%BB%B6%E9%81%B2%E6%9C%80%E4%BD%8E"><span class="nav-number">3.1.2.</span> <span class="nav-text">2. 改用區網「直接 IP
-連線」（免登入、延遲最低）</span></a></li></ol></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%96%B9%E6%A1%88%E4%B8%89%E9%9D%9E%E7%94%A8-anydesk-%E4%B8%8D%E5%8F%AF%E5%AE%89%E8%A3%9D%E6%94%AF%E6%8F%B4-x11-%E7%9A%84%E6%A1%8C%E9%9D%A2%E7%92%B0%E5%A2%83"><span class="nav-number">4.</span> <span class="nav-text">方案三：非用
-AnyDesk 不可？安裝支援 X11 的桌面環境</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%88%87%E6%8F%9B%E8%87%B3-x11-%E6%A1%8C%E9%9D%A2%E4%B8%A6%E6%B8%AC%E8%A9%A6"><span class="nav-number">4.1.</span> <span class="nav-text">切換至 X11 桌面並測試</span></a></li></ol></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0%E8%88%87%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%B7%B1%E5%BA%A6%E6%8E%A2%E8%A8%8E"><span class="nav-number">1.</span> <span class="nav-text">情境問題描述與痛點分析（深度探討）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E5%AF%A6%E5%8B%99%E6%83%85%E5%A2%83"><span class="nav-number">1.1.</span> <span class="nav-text">常見實務情境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%82%BA%E4%BB%80%E9%BA%BC%E8%88%8A%E6%96%B9%E6%B3%95%E5%9C%A8-ubuntu-26.04-%E5%85%A8%E9%83%A8%E5%A4%B1%E6%95%88%E5%9B%9B%E5%A4%A7%E6%B7%B1%E5%B1%A4%E7%97%9B%E9%BB%9E%E5%89%96%E6%9E%90"><span class="nav-number">1.2.</span> <span class="nav-text">為什麼舊方法在
+Ubuntu 26.04 全部失效？四大深層痛點剖析</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E4%B8%89%E5%A4%A7%E5%8F%AF%E8%A1%8C%E6%96%B9%E6%A1%88%E5%BF%AB%E9%80%9F%E6%AF%94%E8%BC%83%E8%88%87%E9%81%B8%E5%9E%8B%E6%B1%BA%E7%AD%96"><span class="nav-number">2.</span> <span class="nav-text">一、三大可行方案快速比較與選型決策</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E6%96%B9%E6%A1%88%E4%B8%80%E6%94%B9%E7%94%A8-ubuntu-%E5%85%A7%E5%BB%BA%E9%81%A0%E7%AB%AF%E6%A1%8C%E9%9D%A2%E6%9C%80%E6%8E%A8%E8%96%A6%E5%85%8D%E6%8F%9B%E6%A1%8C%E9%9D%A2"><span class="nav-number">3.</span> <span class="nav-text">二、方案一：改用
+Ubuntu 內建遠端桌面（最推薦，免換桌面）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E6%96%B9%E6%A1%88%E4%BA%8C%E4%BF%9D%E7%95%99-gnome-50%E6%94%B9%E7%94%A8%E9%96%8B%E6%BA%90%E6%9B%BF%E4%BB%A3%E5%93%81-rustdesk"><span class="nav-number">4.</span> <span class="nav-text">三、方案二：保留
+GNOME 50，改用開源替代品 RustDesk</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B8%A9%E9%9B%B7%E6%8E%92%E9%99%A4rustdesk-%E5%87%BA%E7%8F%BE-the-connection-is-not-allowed"><span class="nav-number">4.1.</span> <span class="nav-text">踩雷排除：RustDesk
+出現 The connection is not allowed</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%96%B9%E6%B3%95-a%E7%99%BB%E5%85%A5%E5%85%8D%E8%B2%BB%E5%B8%B3%E8%99%9F%E8%B7%A8%E7%B6%B2%E6%AE%B5%E9%81%A9%E7%94%A8"><span class="nav-number">4.1.1.</span> <span class="nav-text">方法
+A：登入免費帳號（跨網段適用）</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%96%B9%E6%B3%95-b%E6%94%B9%E7%94%A8%E5%8D%80%E7%B6%B2%E7%9B%B4%E6%8E%A5-ip-%E9%80%A3%E7%B7%9A%E5%85%8D%E7%99%BB%E5%85%A5%E5%BB%B6%E9%81%B2%E6%9C%80%E4%BD%8E"><span class="nav-number">4.1.2.</span> <span class="nav-text">方法 B：改用區網「直接
+IP 連線」（免登入、延遲最低）</span></a></li></ol></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E6%96%B9%E6%A1%88%E4%B8%89%E9%9D%9E%E7%94%A8-anydesk-%E4%B8%8D%E5%8F%AF%E5%AE%89%E8%A3%9D%E6%94%AF%E6%8F%B4-x11-%E7%9A%84%E6%A1%8C%E9%9D%A2%E7%92%B0%E5%A2%83"><span class="nav-number">5.</span> <span class="nav-text">四、方案三：非用
+AnyDesk 不可？安裝支援 X11 的桌面環境</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%88%87%E6%8F%9B%E8%87%B3-x11-%E6%A1%8C%E9%9D%A2%E4%B8%A6%E9%A9%97%E8%AD%89"><span class="nav-number">5.1.</span> <span class="nav-text">切換至 X11 桌面並驗證</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E5%B8%B8%E8%A6%8B%E7%95%B0%E5%B8%B8%E5%BF%AB%E9%80%9F%E6%8E%92%E6%9F%A5%E5%B0%8D%E7%85%A7%E8%A1%A8"><span class="nav-number">6.</span> <span class="nav-text">五、常見異常快速排查對照表</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">7.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -170,18 +171,18 @@ AnyDesk 不可？安裝支援 X11 的桌面環境</span></a><ol class="nav-child
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">204</span>
+          <span class="site-state-item-count">208</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
           <a href="/categories/">
-        <span class="site-state-item-count">69</span>
+        <span class="site-state-item-count">70</span>
         <span class="site-state-item-name">分類</span></a>
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">706</span>
+        <span class="site-state-item-count">720</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -253,9 +254,15 @@ AnyDesk 不可？安裝支援 X11 的桌面環境</span></a><ol class="nav-child
         <i class="far fa-calendar"></i>
       </span>
       <span class="post-meta-item-text">發表於</span>
-      
 
-      <time title="創建時間：2026-12-10 11:55:25 / 修改時間：11:58:00" itemprop="dateCreated datePublished" datetime="2026-12-10T11:55:25+08:00">2026-12-10</time>
+      <time title="創建時間：2026-12-10 11:55:25" itemprop="dateCreated datePublished" datetime="2026-12-10T11:55:25+08:00">2026-12-10</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新於</span>
+      <time title="修改時間：2026-12-19 12:52:42" itemprop="dateModified" datetime="2026-12-19T12:52:42+08:00">2026-12-19</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -278,14 +285,14 @@ AnyDesk 不可？安裝支援 X11 的桌面環境</span></a><ol class="nav-child
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>2.3k</span>
+      <span>4.9k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>4 分鐘</span>
+      <span>9 分鐘</span>
     </span>
 </div>
 
@@ -295,104 +302,200 @@ AnyDesk 不可？安裝支援 X11 的桌面環境</span></a><ol class="nav-child
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>在 Windows 與 Ubuntu 26.04 之間建立遠端連線時，如果照過去的習慣使用
-AnyDesk，畫面上會直接跳出 <code>display_server_not_supported</code>
-錯誤並強制中斷連線。更麻煩的是，照著網路上舊教學去修改
-<code>/etc/gdm3/custom.conf</code> 關閉 Wayland 也完全無效；若轉而改用
-RustDesk，又可能遇到 <code>The connection is not allowed</code>
-的連線阻擋。</p>
-<p>這篇文章整理了 Ubuntu 26.04
-遠端連線失效的真正原因，並提供三種實測可行的解決方案，以及 RustDesk
-近期連線報錯的排除方式。</p>
+    <div class="post-body" itemprop="articleBody"><p>在 Windows 與 Ubuntu 26.04 之間建立遠端桌面連線時，傳統慣用的 AnyDesk
+會直接跳出 <code>display_server_not_supported</code>
+錯誤並強制中斷連線，且過去流傳透過修改
+<code>/etc/gdm3/custom.conf</code> 停用 Wayland
+的解法已完全失效；若轉而改用開源工具 RustDesk 替代，近期亦常遭遇
+<code>The connection is not allowed</code>
+的連線阻擋。本文從底層顯示協定與 GNOME 50 架構變動切入，深入剖析 Ubuntu
+26.04
+遠端控制失效的真正原因，完整比較並實作三種經實測可行的解法（<strong>Ubuntu
+內建原生 RDP、RustDesk 帳號驗證／區網直連、安裝 X11 桌面環境相容
+AnyDesk</strong>），並附上決策流程圖、防火牆放行與常見異常排查對照表，協助使用者快速恢復穩定的跨平台遠端操作環境。</p>
 <span id="more"></span>
-<h2 id="痛點分析為什麼舊方法在-ubuntu-26.04-全部失效">痛點分析：為什麼舊方法在
-Ubuntu 26.04 全部失效？</h2>
-<p>這次踩雷的核心原因有兩個：</p>
+<h2 id="情境問題描述與痛點分析深度探討">情境問題描述與痛點分析（深度探討）</h2>
+<h3 id="常見實務情境">常見實務情境</h3>
+<ul>
+<li><strong>雙系統工作站跨平台操作</strong>：日常使用 Windows
+筆電或桌機，需要穩定遠端連線至 Ubuntu 26.04
+工作站操作圖形介面工具，升級系統後原本慣用的 AnyDesk
+突然直接報錯斷線。</li>
+<li><strong>沿用舊教學反覆碰壁</strong>：搜尋錯誤碼後照網路舊文修改 GDM
+設定檔卻完全無效；轉而安裝開源替代品 RustDesk，卻又立刻跳出
+<code>The connection is not allowed</code>，陷入雙重卡關。</li>
+</ul>
+<h3 id="為什麼舊方法在-ubuntu-26.04-全部失效四大深層痛點剖析">為什麼舊方法在
+Ubuntu 26.04 全部失效？四大深層痛點剖析</h3>
 <ol type="1">
-<li><strong>AnyDesk 尚未支援 Wayland</strong>：AnyDesk 需要底層為 X11
-顯示協定才能擷取與控制整個桌面畫面。</li>
-<li><strong>GNOME 50 徹底移除 X11 (Xorg) 支援</strong>：Ubuntu 26.04
-預設搭載的 GNOME 50 已經從原始碼層級移除 X11
-工作階段，並不是少裝套件或設定檔被關閉，因此<strong>無法透過
+<li><p><strong>Wayland
+安全隔離模型與舊式遠端控制機制的結構衝突</strong><br>
+傳統 X11 架構允許應用程式直接擷取全螢幕畫面並注入全域鍵鼠事件；但
+Wayland
+為了防堵惡意程式側錄畫面，嚴格實施視窗與行程隔離，所有螢幕共享與輸入控制都必須經由
+<code>xdg-desktop-portal</code> 與 PipeWire 系統介面授權。由於 AnyDesk
+仍高度依賴 X11 顯示協定，在純 Wayland 桌面下會直接回傳
+<code>display_server_not_supported</code> 並拒絕連線。</p></li>
+<li><p><strong>GNOME 50 從原始碼層級徹底移除
+X11（Xorg）支援</strong><br>
+Ubuntu 26.04 預設搭載的 GNOME 50 已正式移除 X11
+工作階段，並非只是缺少套件或設定檔被停用，因此<strong>無法透過
 <code>apt</code> 把 GNOME 的 X11 模式裝回來</strong>。過去常見的「修改
-<code>/etc/gdm3/custom.conf</code>」或「登入畫面切換 Ubuntu on
-Xorg」在預設桌面下都已經失效。</li>
-</ol>
-<blockquote>
-<p><strong>補充</strong>：雖然 Ubuntu 26.04 仍保留了
+<code>/etc/gdm3/custom.conf</code> 停用 Wayland」或「登入畫面切換 Ubuntu
+on Xorg」在預設桌面下都已完全失效。 &gt;
+<strong>觀念釐清</strong>：Ubuntu 26.04 雖然仍保留了
 <strong>XWayland</strong>（讓舊版 X11 應用程式能在 Wayland 下執行），但
-AnyDesk 需要整個桌面底層都是 X11，因此 XWayland 無法解決
-<code>display_server_not_supported</code> 的問題。</p>
-</blockquote>
+AnyDesk 需要的是「整個桌面底層顯示伺服器都是 X11」，因此 XWayland
+無法解決 <code>display_server_not_supported</code> 問題。</p></li>
+<li><p><strong>公共中繼伺服器防濫用新制，導致 RustDesk
+出現連線阻擋</strong><br>
+改用原生支援 Wayland 的 RustDesk 後，近期經常遇到
+<code>The connection is not allowed</code>。這並非本機權限損壞，而是
+RustDesk 官方免費公共伺服器（Public
+Server）因遭到詐騙與殭屍網路濫用，已強制要求控制端必須登入帳號，若不了解這項限制或不知道改走區網直連
+IP，很容易誤判為網路故障。</p></li>
+<li><p><strong>無人值守重開機與防火牆設定盲區</strong><br>
+即使改用原生支援 Wayland 的內建
+RDP，若未區分「桌面共享（需先本機登入桌面）」與「遠端登入（開機未登入即可連）」，主機一旦重開機就會失聯；同時，若
+Ubuntu 端有啟用 UFW 防火牆卻忘記放行對應埠號（RDP
+<code>3389</code>、RustDesk 直連
+<code>21118</code>），也會造成連線逾時。</p></li>
+</ol>
 <hr>
-<h2 id="方案一改用-ubuntu-內建遠端桌面最推薦免換桌面">方案一：改用
+<h2 id="一三大可行方案快速比較與選型決策">一、三大可行方案快速比較與選型決策</h2>
+<p>在動手設定前，可先透過下圖與對照表決定最適合自己工作流的路線：</p>
+<pre><code class="mermaid">flowchart LR
+    Start[&quot;Ubuntu 26.04 遠端連線需求&quot;] --&gt; Keep&#123;&quot;是否堅持非用 AnyDesk 不可？&quot;&#125;
+    Keep --&gt;|&quot;是：必須維持 AnyDesk&quot;| S3[&quot;方案三：安裝 Cinnamon &#x2F; XFCE 切換 X11 桌面&quot;]
+    Keep --&gt;|&quot;否：接受換成原生 Wayland 方案&quot;| Net&#123;&quot;連線環境屬於哪一種？&quot;&#125;
+    Net --&gt;|&quot;同區網或已用 Tailscale &#x2F; VPN&quot;| S1[&quot;方案一：Ubuntu 內建原生 RDP（最推薦）&quot;]
+    Net --&gt;|&quot;需要免 VPN 跨網段 ID 連線&quot;| S2[&quot;方案二：保留 GNOME 50 改用 RustDesk&quot;]</code></pre>
+<table>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">比較維度</th>
+<th style="text-align: left;">方案一：Ubuntu 內建 RDP（最推薦）</th>
+<th style="text-align: left;">方案二：RustDesk（保留 GNOME 50）</th>
+<th style="text-align: left;">方案三：安裝 X11 桌面 ＋ AnyDesk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>是否需更換桌面</strong></td>
+<td style="text-align: left;">免換（保留 GNOME 50）</td>
+<td style="text-align: left;">免換（保留 GNOME 50）</td>
+<td style="text-align: left;">需改用 Cinnamon 或 XFCE</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>原生支援 Wayland</strong></td>
+<td style="text-align: left;">✅ 完整原生支援</td>
+<td style="text-align: left;">✅ 支援</td>
+<td style="text-align: left;">❌ 改切回 X11 繞過</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Windows 端需求</strong></td>
+<td style="text-align: left;">內建 <code>mstsc</code>（免裝軟體）</td>
+<td style="text-align: left;">需安裝 RustDesk 客戶端</td>
+<td style="text-align: left;">維持原本 AnyDesk</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>跨網段連線能力</strong></td>
+<td style="text-align: left;">需搭配 Tailscale／VPN</td>
+<td style="text-align: left;">登入免費帳號即可直接跨網段</td>
+<td style="text-align: left;">直接跨網段</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>重開機未登入前連線</strong></td>
+<td style="text-align: left;">開啟「遠端登入」即可支援</td>
+<td style="text-align: left;">視系統服務與鎖定狀態而定</td>
+<td style="text-align: left;">支援無人值守存取</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="二方案一改用-ubuntu-內建遠端桌面最推薦免換桌面">二、方案一：改用
 Ubuntu 內建遠端桌面（最推薦，免換桌面）</h2>
-<p>Ubuntu 26.04 內建的遠端桌面 (RDP) 原生支援 Wayland，直接用 Windows
+<p>Ubuntu 26.04 內建的遠端桌面（GNOME Remote Desktop, RDP）原生支援
+Wayland，直接用 Windows
 內建的「遠端桌面連線」就能連，最穩定也最省事。</p>
 <ol type="1">
-<li><strong>開啟 Ubuntu 遠端桌面</strong> 打開 Ubuntu 的 <strong>設定
-(Settings)</strong> &gt; <strong>系統 (System)</strong> &gt;
-<strong>遠端桌面 (Remote Desktop)</strong>，開啟 <strong>桌面共享
-(Desktop Sharing)</strong>（若希望重開機、尚未登入前就能連線，改開啟
-<strong>遠端登入 (Remote
-Login)</strong>），並勾選「遠端控制」。開啟後記下畫面顯示的使用者名稱與密碼。</li>
-<li><strong>查詢 Ubuntu 區網 IP</strong> 在終端機輸入以下指令記下內網
-IP（例如 <code>192.168.1.100</code>）： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">hostname -I</span><br></pre></td></tr></table></figure></li>
-<li><strong>從 Windows 連線</strong> 按下 <code>Win + R</code>，輸入
-<code>mstsc</code> 後按 Enter，填入 Ubuntu 的 IP
-與剛才設定的帳密即可連線。</li>
+<li><strong>開啟 Ubuntu 遠端桌面</strong><br>
+打開 Ubuntu 的 <strong>設定 (Settings)</strong> → <strong>系統
+(System)</strong> → <strong>遠端桌面 (Remote Desktop)</strong>：
+<ul>
+<li>若平常本機已經登入桌面：開啟 <strong>桌面共享 (Desktop
+Sharing)</strong> 並勾選「遠端控制」。</li>
+<li>若希望重開機後、尚未在本機輸入密碼前就能連線：改開啟
+<strong>遠端登入 (Remote Login)</strong>。<br>
+開啟後記下畫面顯示的使用者名稱與密碼。</li>
+</ul></li>
+<li><strong>查詢 Ubuntu 區網 IP 並確認防火牆</strong><br>
+在終端機查詢內網 IP（例如 <code>192.168.1.100</code>）；若有啟用 UFW
+防火牆，記得放行 RDP 預設埠號 <code>3389</code>： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">hostname -I</span><br><span class="line"><span class="built_in">sudo</span> ufw status</span><br><span class="line"><span class="comment"># 若防火牆為 active，可限制僅允許區網連線至 3389 埠：</span></span><br><span class="line"><span class="comment"># sudo ufw allow from 192.168.0.0/16 to any port 3389 proto tcp</span></span><br></pre></td></tr></table></figure></li>
+<li><strong>從 Windows 連線與驗證</strong><br>
+按下 <code>Win + R</code>，輸入 <code>mstsc</code> 後按 Enter，填入
+Ubuntu 的 IP
+與剛才設定的帳密即可連線。成功進入桌面且滑鼠鍵盤操作無延遲即完成設定。</li>
 </ol>
-<p><em>(註：若有跨網段或外網連線需求，可搭配 Tailscale
-等虛擬區網工具使用。)</em></p>
+<p><em>(註：若有跨網段或外網連線需求，建議搭配
+<strong>Tailscale</strong> 等虛擬區網工具使用，避免直接將
+<code>3389</code> 埠暴露於公網。)</em></p>
 <hr>
-<h2 id="方案二保留-gnome-50改用開源替代品-rustdesk">方案二：保留 GNOME
-50，改用開源替代品 RustDesk</h2>
+<h2 id="三方案二保留-gnome-50改用開源替代品-rustdesk">三、方案二：保留
+GNOME 50，改用開源替代品 RustDesk</h2>
 <p>如果不想更換桌面環境，又習慣 AnyDesk「輸入 ID
 與密碼即可跨網段連線」的操作邏輯，可以直接改用原生支援 Wayland
 的開源工具 <strong>RustDesk</strong>。</p>
 <h3 id="踩雷排除rustdesk-出現-the-connection-is-not-allowed">踩雷排除：RustDesk
 出現 <code>The connection is not allowed</code></h3>
-<p>近期使用 RustDesk 連線時，可能會遇到
-<code>The connection is not allowed</code> 錯誤。這是因為
-<strong>RustDesk 官方的免費公共伺服器（Public
-Server）近期因遭到詐騙與殭屍網路濫用，已強制要求「控制端」必須先登入帳號才能建立連線</strong>。</p>
-<p>解決方式有兩種：</p>
-<h4 id="登入免費帳號跨網段適用">1. 登入免費帳號（跨網段適用）</h4>
+<p>近期使用 RustDesk 連線時若跳出
+<code>The connection is not allowed</code>，是因為 <strong>RustDesk
+官方的免費公共伺服器（Public
+Server）已強制要求「控制端」必須先登入帳號才能建立連線</strong>。解決方式有兩種：</p>
+<h4 id="方法-a登入免費帳號跨網段適用">方法
+A：登入免費帳號（跨網段適用）</h4>
 <p>不需要另外註冊，直接用現有的 Google 或 GitHub 帳號即可： 1. 在
-Windows 端 RustDesk 主畫面進入 <strong>設定</strong> &gt; <strong>帳號
+Windows 端 RustDesk 主畫面進入 <strong>設定</strong> → <strong>帳號
 (Account)</strong>，點擊 <strong>登入</strong>。 2. 選擇
 <strong>Google</strong> 或 <strong>GitHub</strong>
 完成授權登入（首次登入會自動建立帳號）。 3.
-確認介面已顯示登入狀態後，回到主畫面重新點擊目標 Ubuntu 的 ID
-即可正常連線。</p>
-<h4 id="改用區網直接-ip-連線免登入延遲最低">2. 改用區網「直接 IP
-連線」（免登入、延遲最低）</h4>
-<p>如果 Windows 與 Ubuntu 在同一個區域網路內，直接走內網 IP
-連線最安全，也能直接繞過官方伺服器驗證： 1. <strong>Ubuntu 端開啟直接 IP
-存取</strong>：打開 Ubuntu 的 RustDesk，進入 <strong>設定
-(Settings)</strong> &gt; <strong>安全 (Security)</strong>，點擊
-<strong>解鎖安全設定</strong>，勾選 <strong>啟用直接 IP 存取 (Enable
-direct IP access)</strong>（預設埠號通常為 <code>21118</code>）。 2.
-<strong>查詢 Ubuntu IP</strong>：在終端機執行 <code>hostname -I</code>
-取得區網 IP。 3. <strong>Windows 端輸入 IP 連線</strong>：在 Windows 端
-RustDesk 的「遠端桌面 ID」欄位中，<strong>不要輸入 9 位數 ID，改直接輸入
-Ubuntu 的區網 IP</strong> 並按下連線，輸入存取密碼後即可進入桌面。</p>
+確認介面左上角或帳號頁已顯示登入狀態後，回到主畫面重新點擊目標 Ubuntu 的
+ID 即可正常連線。</p>
+<h4 id="方法-b改用區網直接-ip-連線免登入延遲最低">方法 B：改用區網「直接
+IP 連線」（免登入、延遲最低）</h4>
+<p>如果 Windows 與 Ubuntu 在同一個區域網路（或同一組 Tailscale
+虛擬網段）內，直接走內網 IP 連線最安全，也能直接繞過官方伺服器驗證： 1.
+<strong>Ubuntu 端開啟直接 IP 存取</strong>：打開 Ubuntu 的
+RustDesk，進入 <strong>設定 (Settings)</strong> → <strong>安全
+(Security)</strong>，點擊 <strong>解鎖安全設定</strong>，勾選
+<strong>啟用直接 IP 存取 (Enable direct IP access)</strong>（預設埠號為
+<code>21118</code>）。 2. <strong>查詢 Ubuntu IP（並確認防火牆放行
+<code>21118</code>）</strong>： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">hostname -I</span><br><span class="line"><span class="comment"># 若有啟用 UFW 防火牆，放行 21118/tcp：</span></span><br><span class="line"><span class="comment"># sudo ufw allow from 192.168.0.0/16 to any port 21118 proto tcp</span></span><br></pre></td></tr></table></figure> 3. <strong>Windows 端輸入
+IP 連線</strong>：在 Windows 端 RustDesk 的「遠端桌面
+ID」欄位中，<strong>不要輸入 9 位數 ID，改直接輸入 Ubuntu 的區網
+IP</strong> 並按下連線，輸入存取密碼後即可進入桌面。</p>
 <hr>
-<h2 id="方案三非用-anydesk-不可安裝支援-x11-的桌面環境">方案三：非用
+<h2 id="四方案三非用-anydesk-不可安裝支援-x11-的桌面環境">四、方案三：非用
 AnyDesk 不可？安裝支援 X11 的桌面環境</h2>
-<p>雖然 GNOME 50 移除了 X11，但 Ubuntu 26.04 系統底層仍支援
-X11。只要安裝其他支援 X11 的桌面環境並切換過去，AnyDesk
-就能恢復正常。</p>
+<p>雖然 GNOME 50 移除了 X11，但 Ubuntu 26.04 系統底層仍保留 X11
+支援。只要安裝其他支援 X11 的桌面環境並切換過去，AnyDesk
+就能恢復正常運作。</p>
 <p>以下提供兩種桌面選擇（擇一安裝即可）：</p>
 <ul>
 <li><strong>Cinnamon（推薦）</strong>：從 GNOME
 衍生而來，介面較現代且貼近 Windows 操作習慣。 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> apt update &amp;&amp; <span class="built_in">sudo</span> apt install -y cinnamon-desktop-environment</span><br></pre></td></tr></table></figure></li>
-<li><strong>XFCE（輕量）</strong>：介面較復古，但資源佔用極低，適合單純當作遠端工作站使用。
+<li><strong>XFCE（輕量）</strong>：介面較復古，但記憶體與顯示資源佔用極低，適合單純當作遠端工作站使用。
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> apt update &amp;&amp; <span class="built_in">sudo</span> apt install -y xfce4 xfce4-goodies</span><br></pre></td></tr></table></figure></li>
 </ul>
-<p><em>(安裝過程中若跳出選擇顯示管理器的藍色畫面，維持預設的
+<p><em>(安裝過程中若跳出選擇顯示管理器的藍色視窗，維持預設的
 <code>gdm3</code> 即可。)</em></p>
-<h3 id="切換至-x11-桌面並測試">切換至 X11 桌面並測試</h3>
+<h3 id="切換至-x11-桌面並驗證">切換至 X11 桌面並驗證</h3>
 <ol type="1">
 <li>安裝完成後重新開機： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> reboot</span><br></pre></td></tr></table></figure></li>
 <li>進入登入畫面時，先點選你的使用者名稱（<strong>先不要輸入密碼</strong>），點擊畫面右下角的
@@ -400,9 +503,82 @@ X11。只要安裝其他支援 X11 的桌面環境並切換過去，AnyDesk
 <strong>Cinnamon</strong>（注意不要選標註 Wayland 的選項）或
 <strong>Xfce Session</strong>，再輸入密碼登入。</li>
 <li>進入桌面後，打開終端機確認目前的顯示協定： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">echo</span> <span class="variable">$XDG_SESSION_TYPE</span></span><br></pre></td></tr></table></figure>
-若輸出結果為 <code>x11</code> 即代表切換成功，此時回到 Windows 重新透過
+若輸出結果為 <code>x11</code> 即代表切換成功；此時回到 Windows 重新透過
 AnyDesk 連線，就不會再出現 <code>display_server_not_supported</code>
 錯誤。</li>
+</ol>
+<hr>
+<h2 id="五常見異常快速排查對照表">五、常見異常快速排查對照表</h2>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">常見異常症狀</th>
+<th style="text-align: left;">根因診斷</th>
+<th style="text-align: left;">排查與修正步驟</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Windows <code>mstsc</code> 連不上
+Ubuntu，顯示連線逾時</td>
+<td style="text-align: left;">UFW 防火牆阻擋 <code>3389</code>
+埠，或跨網段未建立 VPN</td>
+<td style="text-align: left;">執行 <code>sudo ufw status</code> 放行區網
+<code>3389/tcp</code>，並確認雙方可互相 <code>ping</code> 通</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ubuntu 重開機後，原本正常的 RDP
+卻連不進去</td>
+<td style="text-align: left;">只開啟了「桌面共享（Desktop
+Sharing）」，鎖定或未登入前服務未啟動</td>
+<td style="text-align: left;">改在設定中開啟 <strong>遠端登入 (Remote
+Login)</strong> 模式</td>
+</tr>
+<tr>
+<td style="text-align: left;">RustDesk 跳出
+<code>The connection is not allowed</code></td>
+<td style="text-align: left;">控制端未登入免費帳號，遭官方公共伺服器攔截</td>
+<td style="text-align: left;">於 Windows 端登入 Google／GitHub
+帳號，或改用「直接 IP 連線」繞過公共伺服器</td>
+</tr>
+<tr>
+<td style="text-align: left;">裝完 Cinnamon 後開 AnyDesk 仍報
+<code>display_server_not_supported</code></td>
+<td style="text-align: left;">登入畫面齒輪選到 Wayland
+選項，或尚未登出重進</td>
+<td style="text-align: left;">執行 <code>echo $XDG_SESSION_TYPE</code>
+確認是否為 <code>x11</code>，若顯示 <code>wayland</code> 請登出重選</td>
+</tr>
+</tbody>
+</table>
+<p>整體而言，若沒有強制綁定 AnyDesk 的團隊規範，在 Ubuntu 26.04
+上直接切換為 <strong>內建原生 RDP（搭配 Tailscale 跨網段）</strong> 或
+<strong>RustDesk</strong>，是最符合 GNOME 50 與 Wayland
+長期演進趨勢的無痛解法；只有在必須相容既有 AnyDesk 流程時，再透過安裝
+Cinnamon／XFCE 切換至 X11 即可。</p>
+<hr>
+<h2 id="參考文獻">參考文獻</h2>
+<ol type="1">
+<li>GNOME Project. <a target="_blank" rel="noopener" href="https://gitlab.gnome.org/GNOME/gnome-remote-desktop"><em>GNOME
+Remote Desktop (grd) — Official Repository &amp;
+Documentation</em></a>.</li>
+<li>Ubuntu. <a target="_blank" rel="noopener" href="https://help.ubuntu.com/"><em>Ubuntu Official
+Desktop Help — Share Your Desktop</em></a>.</li>
+<li>Freedesktop.org. <a target="_blank" rel="noopener" href="https://wayland.freedesktop.org/"><em>Wayland Display Server
+Protocol Documentation</em></a> 與 <a target="_blank" rel="noopener" href="https://flatpak.github.io/xdg-desktop-portal/"><em>XDG Desktop
+Portal Specification</em></a>.</li>
+<li>AnyDesk. <a target="_blank" rel="noopener" href="https://support.anydesk.com/"><em>AnyDesk Help
+Center — Linux &amp; Wayland Compatibility</em></a>.</li>
+<li>RustDesk. <a target="_blank" rel="noopener" href="https://rustdesk.com/docs/"><em>RustDesk Official
+Documentation</em></a> 與 <a target="_blank" rel="noopener" href="https://github.com/rustdesk/rustdesk"><em>GitHub
+Repository</em></a>.</li>
+<li>Tailscale. <a target="_blank" rel="noopener" href="https://tailscale.com/kb/"><em>Tailscale
+Knowledge Base — Mesh VPN for Remote Access</em></a>.</li>
 </ol>
 
     </div>
@@ -462,13 +638,13 @@ AnyDesk 連線，就不會再出現 <code>display_server_not_supported</code>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">546k</span>
+    <span title="總字數">607k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">16:32</span>
+    <span title="所需總閱讀時間">18:24</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

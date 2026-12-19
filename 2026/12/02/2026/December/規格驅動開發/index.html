@@ -21,19 +21,19 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="深入解析規格驅動開發（Spec-Driven Development, SDD）的核心工作流程、三種實踐層級（Spec-first、Spec-anchored、Spec-as-source）與實務導入權衡，幫助開發者在 AI 時代建立可驗證的工程標準。">
+    <meta name="description" content="在 AI 輔助開發工具普及的時代，許多開發者習慣以「Vibe Coding（憑感覺對話寫程式）」快速產出原型，卻在跨檔案連動、多人協作或長期維護階段頻繁遭遇上下文漂移、AI 過度腦補、改 A 壞 B 與驗收成本飆升等瓶頸。本文深入解析規格驅動開發（Spec-Driven Development, SDD）的核心方法論——如何將版本控制下的規格文件確立為單一事實來源（SSOT），以結構化契">
 <meta property="og:type" content="article">
 <meta property="og:title" content="規格驅動開發（SDD）：告別 Vibe Coding 混亂，讓 AI 精準產出可維護程式碼">
 <meta property="og:url" content="https://leonicehot.github.io/2026/12/02/2026/December/%E8%A6%8F%E6%A0%BC%E9%A9%85%E5%8B%95%E9%96%8B%E7%99%BC/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="深入解析規格驅動開發（Spec-Driven Development, SDD）的核心工作流程、三種實踐層級（Spec-first、Spec-anchored、Spec-as-source）與實務導入權衡，幫助開發者在 AI 時代建立可驗證的工程標準。">
+<meta property="og:description" content="在 AI 輔助開發工具普及的時代，許多開發者習慣以「Vibe Coding（憑感覺對話寫程式）」快速產出原型，卻在跨檔案連動、多人協作或長期維護階段頻繁遭遇上下文漂移、AI 過度腦補、改 A 壞 B 與驗收成本飆升等瓶頸。本文深入解析規格驅動開發（Spec-Driven Development, SDD）的核心方法論——如何將版本控制下的規格文件確立為單一事實來源（SSOT），以結構化契">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-02T05:06:45.000Z">
-<meta property="article:modified_time" content="2026-12-06T16:08:51.101Z">
+<meta property="article:modified_time" content="2026-12-19T04:51:09.759Z">
 <meta property="article:author" content="利醬">
-<meta property="article:tag" content="AI Coding">
 <meta property="article:tag" content="Vibe Coding">
 <meta property="article:tag" content="SDD">
+<meta property="article:tag" content="AI Coding">
 <meta property="article:tag" content="Agentic AI">
 <meta name="twitter:card" content="summary">
 
@@ -150,15 +150,11 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%A6%8F%E6%A0%BC%E9%A9%85%E5%8B%95%E9%96%8B%E7%99%BCspec-driven-development%E7%B0%A1%E7%A8%B1-sdd%E6%98%AF%E4%B8%80%E7%A8%AE%E5%85%88%E5%AE%9A%E7%BE%A9%E6%B8%85%E6%A5%9A%E8%A6%8F%E6%A0%BC%E5%86%8D%E6%92%B0%E5%AF%AB%E6%88%96%E7%94%9F%E6%88%90%E7%A8%8B%E5%BC%8F%E7%A2%BC%E7%9A%84%E8%BB%9F%E9%AB%94%E9%96%8B%E7%99%BC%E6%96%B9%E6%B3%95%E8%AB%96%E5%9C%A8-ai-%E8%BC%94%E5%8A%A9%E9%96%8B%E7%99%BC%E6%99%AE%E5%8F%8A%E5%BE%8Csdd-%E7%9A%84%E6%A0%B8%E5%BF%83%E7%9B%AE%E6%A8%99%E5%BE%9E%E5%96%AE%E7%B4%94%E7%9A%84%E5%9C%98%E9%9A%8A%E6%BA%9D%E9%80%9A%E8%BD%89%E8%AE%8A%E7%82%BA%E6%B6%88%E9%99%A4-vibe-coding%E6%86%91%E6%84%9F%E8%A6%BA%E5%AF%AB%E7%A8%8B%E5%BC%8F%E7%9A%84%E4%B8%8D%E7%A2%BA%E5%AE%9A%E6%80%A7%E5%B0%87%E8%A6%8F%E6%A0%BC%E6%96%87%E4%BB%B6%E4%BD%9C%E7%82%BA%E5%96%AE%E4%B8%80%E4%BA%8B%E5%AF%A6%E4%BE%86%E6%BA%90single-source-of-truth-ssot%E7%94%A8%E4%BE%86%E7%B4%84%E6%9D%9F-ai-%E7%94%A2%E5%87%BA%E7%AC%A6%E5%90%88%E9%A0%90%E6%9C%9F%E5%8F%AF%E7%B6%AD%E8%AD%B7%E4%B8%94%E5%8F%AF%E9%A9%97%E8%AD%89%E7%9A%84%E7%A8%8B%E5%BC%8F%E7%A2%BC"><span class="nav-number">1.</span> <span class="nav-text">規格驅動開發（Spec-Driven
-Development，簡稱
-SDD）是一種「先定義清楚規格，再撰寫或生成程式碼」的軟體開發方法論。在 AI
-輔助開發普及後，SDD 的核心目標從單純的團隊溝通，轉變為消除 Vibe
-Coding（憑感覺寫程式）的不確定性——將規格文件作為單一事實來源（Single
-Source of Truth, SSOT），用來約束 AI
-產出符合預期、可維護且可驗證的程式碼。</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%81%A9%E7%94%A8%E6%83%85%E5%A2%83%E8%88%87-vibe-coding-%E5%B8%B8%E8%A6%8B%E7%97%9B%E9%BB%9E"><span class="nav-number">2.</span> <span class="nav-text">適用情境與 Vibe Coding
-常見痛點</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%81%A9%E7%94%A8%E6%83%85%E5%A2%83"><span class="nav-number">2.1.</span> <span class="nav-text">適用情境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%82%BA%E4%BB%80%E9%BA%BC%E4%B8%8D%E8%83%BD%E5%8F%AA%E9%9D%A0-vibe-coding%E5%9B%9B%E5%A4%A7%E5%B8%B8%E8%A6%8B%E7%97%9B%E9%BB%9E"><span class="nav-number">2.2.</span> <span class="nav-text">為什麼不能只靠 Vibe
-Coding？四大常見痛點</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%A0%B8%E5%BF%83%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%A8%8B"><span class="nav-number">3.</span> <span class="nav-text">核心工作流程</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B0%88%E6%A1%88%E7%9B%AE%E9%8C%84%E7%B5%90%E6%A7%8B%E7%A4%BA%E6%84%8F"><span class="nav-number">3.1.</span> <span class="nav-text">專案目錄結構示意</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E7%A8%AE%E5%AF%A6%E8%B8%90%E5%B1%A4%E7%B4%9A"><span class="nav-number">4.</span> <span class="nav-text">三種實踐層級</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E5%B7%A5%E5%85%B7%E8%88%87%E5%AF%A6%E5%8B%99%E6%AC%8A%E8%A1%A1"><span class="nav-number">5.</span> <span class="nav-text">常見工具與實務權衡</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AF%A6%E5%8B%99%E5%B0%8E%E5%85%A5%E6%B1%BA%E7%AD%96%E5%8F%83%E8%80%83"><span class="nav-number">5.1.</span> <span class="nav-text">實務導入決策參考</span></a></li></ol></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0%E8%88%87%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%B7%B1%E5%BA%A6%E6%8E%A2%E8%A8%8E"><span class="nav-number">1.</span> <span class="nav-text">情境問題描述與痛點分析（深度探討）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%89%E5%A4%A7%E5%B8%B8%E8%A6%8B%E5%AF%A6%E5%8B%99%E6%83%85%E5%A2%83"><span class="nav-number">1.1.</span> <span class="nav-text">三大常見實務情境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%82%BA%E4%BB%80%E9%BA%BC%E4%B8%8D%E8%83%BD%E5%8F%AA%E9%9D%A0-vibe-coding%E4%BA%94%E5%A4%A7%E7%B5%90%E6%A7%8B%E6%80%A7%E7%97%9B%E9%BB%9E%E6%B7%B1%E5%BA%A6%E5%89%96%E6%9E%90"><span class="nav-number">1.2.</span> <span class="nav-text">為什麼不能只靠
+Vibe Coding？五大結構性痛點深度剖析</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80sdd-%E6%A0%B8%E5%BF%83%E4%BA%94%E9%9A%8E%E6%AE%B5%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%A8%8B%E8%88%87%E5%B0%88%E6%A1%88%E7%B5%90%E6%A7%8B"><span class="nav-number">2.</span> <span class="nav-text">一、SDD
+核心五階段工作流程與專案結構</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B0%88%E6%A1%88%E7%9B%AE%E9%8C%84%E7%B5%90%E6%A7%8B%E7%A4%BA%E6%84%8F"><span class="nav-number">2.1.</span> <span class="nav-text">專案目錄結構示意</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E4%B8%89%E7%A8%AE%E5%AF%A6%E8%B8%90%E5%B1%A4%E7%B4%9Amartin-fowler-%E5%9C%98%E9%9A%8A%E5%88%86%E9%A1%9E"><span class="nav-number">3.</span> <span class="nav-text">二、三種實踐層級（Martin
+Fowler 團隊分類）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E5%B8%B8%E8%A6%8B%E5%B7%A5%E5%85%B7%E7%94%9F%E6%85%8B%E5%AF%A6%E5%8B%99%E6%AC%8A%E8%A1%A1%E8%88%87%E5%B0%8E%E5%85%A5%E6%B1%BA%E7%AD%96"><span class="nav-number">4.</span> <span class="nav-text">三、常見工具生態、實務權衡與導入決策</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AF%A6%E5%8B%99%E5%B0%8E%E5%85%A5%E6%B1%BA%E7%AD%96%E5%8F%83%E8%80%83"><span class="nav-number">4.1.</span> <span class="nav-text">實務導入決策參考</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9Bsdd-%E8%90%BD%E5%9C%B0%E5%B8%B8%E8%A6%8B%E7%95%B0%E5%B8%B8%E6%8E%92%E6%9F%A5%E5%B0%8D%E7%85%A7%E8%A1%A8"><span class="nav-number">5.</span> <span class="nav-text">四、SDD
+落地常見異常排查對照表</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">6.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -171,18 +167,18 @@ Coding？四大常見痛點</span></a></li></ol></li><li class="nav-item nav-lev
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">204</span>
+          <span class="site-state-item-count">208</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
           <a href="/categories/">
-        <span class="site-state-item-count">69</span>
+        <span class="site-state-item-count">70</span>
         <span class="site-state-item-name">分類</span></a>
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">706</span>
+        <span class="site-state-item-count">720</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -262,7 +258,7 @@ Coding？四大常見痛點</span></a></li></ol></li><li class="nav-item nav-lev
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-07 00:08:51" itemprop="dateModified" datetime="2026-12-07T00:08:51+08:00">2026-12-07</time>
+      <time title="修改時間：2026-12-19 12:51:09" itemprop="dateModified" datetime="2026-12-19T12:51:09+08:00">2026-12-19</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -285,14 +281,14 @@ Coding？四大常見痛點</span></a></li></ol></li><li class="nav-item nav-lev
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>2.1k</span>
+      <span>4.2k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>4 分鐘</span>
+      <span>8 分鐘</span>
     </span>
 </div>
 
@@ -302,72 +298,96 @@ Coding？四大常見痛點</span></a></li></ol></li><li class="nav-item nav-lev
     
     
     
-    <div class="post-body" itemprop="articleBody"><blockquote>
-<p>深入解析規格驅動開發（Spec-Driven Development,
-SDD）的核心工作流程、三種實踐層級（Spec-first、Spec-anchored、Spec-as-source）與實務導入權衡，幫助開發者在
-AI 時代建立可驗證的工程標準。 <span id="more"></span></p>
-</blockquote>
-<h2 id="規格驅動開發spec-driven-development簡稱-sdd是一種先定義清楚規格再撰寫或生成程式碼的軟體開發方法論在-ai-輔助開發普及後sdd-的核心目標從單純的團隊溝通轉變為消除-vibe-coding憑感覺寫程式的不確定性將規格文件作為單一事實來源single-source-of-truth-ssot用來約束-ai-產出符合預期可維護且可驗證的程式碼">規格驅動開發（Spec-Driven
-Development，簡稱
-SDD）是一種「先定義清楚規格，再撰寫或生成程式碼」的軟體開發方法論。在 AI
-輔助開發普及後，SDD 的核心目標從單純的團隊溝通，轉變為<strong>消除 Vibe
-Coding（憑感覺寫程式）的不確定性</strong>——將規格文件作為單一事實來源（Single
-Source of Truth, SSOT），用來約束 AI
-產出符合預期、可維護且可驗證的程式碼。</h2>
-<h2 id="適用情境與-vibe-coding-常見痛點">適用情境與 Vibe Coding
-常見痛點</h2>
-<h3 id="適用情境">適用情境</h3>
+    <div class="post-body" itemprop="articleBody"><p>在 AI 輔助開發工具普及的時代，許多開發者習慣以「Vibe
+Coding（憑感覺對話寫程式）」快速產出原型，卻在跨檔案連動、多人協作或長期維護階段頻繁遭遇上下文漂移、AI
+過度腦補、改 A 壞 B
+與驗收成本飆升等瓶頸。本文深入解析<strong>規格驅動開發（Spec-Driven
+Development,
+SDD）</strong>的核心方法論——如何將版本控制下的規格文件確立為單一事實來源（SSOT），以結構化契約約束
+AI 產出可維護且可驗證的程式碼。文中完整拆解 SDD
+的<strong>五階段標準工作流程</strong>與目錄結構、Martin Fowler
+團隊提出的<strong>三種演進實踐層級（Spec-first、Spec-anchored、Spec-as-source）</strong>，並比較
+<strong>GitHub Spec Kit、OpenSpec、BMAD</strong>
+等主流工具生態與導入權衡，輔以異常排查與分級決策表，協助團隊在開發速度與工程品質之間建立穩健標準。</p>
+<span id="more"></span>
+<h2 id="情境問題描述與痛點分析深度探討">情境問題描述與痛點分析（深度探討）</h2>
+<p><strong>規格驅動開發（Spec-Driven Development，簡稱
+SDD）</strong>是一種「先定義清楚規格，再撰寫或生成程式碼」的軟體開發方法論。進入
+AI 輔助編程時代後，SDD
+的核心價值已從傳統的跨部門文件溝通，升級為<strong>消除 Vibe Coding
+的高度不確定性</strong>——將規格文件直接納管為程式碼庫中的單一事實來源（Single
+Source of Truth, SSOT），作為驅動與約束 AI Agent 的明確契約。</p>
+<h3 id="三大常見實務情境">三大常見實務情境</h3>
 <ul>
 <li><strong>跨端與多檔案連動的功能開發</strong>：使用 Claude
-Code、Cursor 或 GitHub Copilot 開發牽涉前端畫面、後端 API
-與資料庫結構的功能時，需要一份明確的契約對齊實作細節。</li>
-<li><strong>長期演進與多人協作專案</strong>：專案歷經多輪迭代或不同開發者（與多個
-AI Session）接手時，需透過與程式碼共存的規格文件保留設計決策。</li>
-<li><strong>高可靠性核心模組</strong>：涉及金流、權限驗證或複雜資料處理管線等不容許模糊地帶的系統，必須先定義清楚邊界條件與自動化測試標準。</li>
+Code、Cursor 或 GitHub Copilot 開發牽涉前端畫面、後端
+API、權限檢查與資料庫 Schema
+的功能時，需要一份清晰的介面契約對齊所有實作細節。</li>
+<li><strong>長期演進與多
+Session／多人協作專案</strong>：專案歷經多輪迭代、不同工程師接手或頻繁切換全新
+AI 對話視窗時，必須依靠與程式碼共存的規格文件完整保留設計決策。</li>
+<li><strong>高可靠性核心模組</strong>：涉及金流扣款、會員權限、促銷計價或複雜資料處理管線等不容許模糊地帶的系統，必須在動手寫碼前釘死邊界條件與自動化驗證標準。</li>
 </ul>
-<h3 id="為什麼不能只靠-vibe-coding四大常見痛點">為什麼不能只靠 Vibe
-Coding？四大常見痛點</h3>
+<h3 id="為什麼不能只靠-vibe-coding五大結構性痛點深度剖析">為什麼不能只靠
+Vibe Coding？五大結構性痛點深度剖析</h3>
 <ol type="1">
-<li><strong>上下文漂移（Context
-Drift）</strong>：隨著對話輪數增加或開啟新的工作階段，AI
-容易遺忘早期設定的架構原則，導致新舊程式碼風格與設計邏輯互相衝突。</li>
-<li><strong>需求模糊引發的「AI 過度腦補」</strong>：簡短的 Prompt 會迫使
-AI
-自行猜測異常處理、資料格式與安全邊界，產出「表面能跑、上線就出錯」的脆弱程式碼。</li>
-<li><strong>「拆東牆補西牆」的除錯迴圈</strong>：沒有書面規格作為基準線時，請
-AI 修正某個 Bug
-經常連帶破壞既有功能，使開發陷入反覆補破網的消耗戰。</li>
-<li><strong>驗收成本劇增</strong>：AI
-生成程式碼的速度極快，但若缺乏事先定義的驗收標準（Acceptance
-Criteria），審查者必須花費大量精力反向推敲 AI
-的邏輯是否符合業務需求。</li>
+<li><p><strong>上下文漂移與工作階段失憶（Context Drift）</strong><br>
+隨著對話輪數增加或開啟新的 AI
+工作階段，模型極易遺忘早期口頭交代的架構原則與錯誤處理慣例，導致同一個專案中同時存在多套互相衝突的設計風格。</p></li>
+<li><p><strong>需求模糊誘發的「AI 過度腦補」（Implicit
+Assumptions）</strong><br>
+過於簡短的 Prompt 會迫使 AI
+自行猜測未明講的異常處理、資料驗證格式與安全邊界，結果往往產出「主流程表面能跑、遇到邊界輸入就出錯」的脆弱程式碼。</p></li>
+<li><p><strong>缺乏基準線的「拆東牆補西牆」除錯迴圈</strong><br>
+當專案沒有書面規格與對應測試鎖定系統行為時，請 AI 修正某個 Bug
+經常順手改壞其他既有功能，使開發團隊陷入反覆補破網的消耗戰。</p></li>
+<li><p><strong>驗收與 Code Review 成本逆向飆升（Verification
+Bottleneck）</strong><br>
+AI 生成數百行程式碼只需數十秒，但如果缺乏事先定義的驗收標準（Acceptance
+Criteria），審查者得耗費數倍精力反向讀懂程式碼，才能推敲 AI
+的實作是否真的符合商業需求。</p></li>
+<li><p><strong>進階反思：文件脫節導致的「規格腐爛（Spec
+Drift）」</strong><br>
+即使團隊嘗試先寫文件，若仍沿用傳統「寫在外部
+Wiki、上線後再也不更新」的做法，幾週後規格就會與實際程式碼分道揚鑣；一旦後續
+AI 讀到過期規格，反而會製造更多錯誤實作。因此 SDD
+強調規格必須隨程式碼同庫版控、並與測試連動。</p></li>
 </ol>
 <hr>
-<h2 id="核心工作流程">核心工作流程</h2>
+<h2 id="一sdd-核心五階段工作流程與專案結構">一、SDD
+核心五階段工作流程與專案結構</h2>
 <p>以業界常見的 <strong>GitHub Spec Kit</strong> 或
 <strong>OpenSpec</strong> 工作流為例，SDD
-通常將開發拆解為以下五個階段：</p>
+將一個功能的完整開發拆解為可追蹤的五個階段：</p>
+<pre><code class="mermaid">flowchart LR
+    C[&quot;1. 原則 Constitution：架構底線、技術棧與測試標準&quot;] --&gt; S[&quot;2. 規格 Specify：聚焦 What 與 Why、邊界條件與驗收標準&quot;]
+    S --&gt; P[&quot;3. 技術規劃 Plan：聚焦 How、Schema 與 API 介面契約&quot;]
+    P --&gt; T[&quot;4. 任務拆解 Tasks：按依賴排序的可執行清單&quot;]
+    T --&gt; I[&quot;5. 實作與驗收 Implement：AI 執行並以自動化測試核對規格&quot;]
+    I -.-&gt;|&quot;驗收未通過或需求變更：先修規格再改程式&quot;| S</code></pre>
 <ol type="1">
-<li><strong>原則（Constitution）</strong>：定義專案不可違背的高層次規範，例如效能門檻、架構限制、資安底線或必備的測試標準。</li>
+<li><strong>原則（Constitution）</strong>：定義專案不可違背的高層次規範，例如效能門檻、技術棧限制、資安底線或必備的測試覆蓋要求。</li>
 <li><strong>規格（Specify）</strong>：聚焦於 <strong>What &amp;
 Why</strong>。詳細描述使用者故事（User
 Stories）、預期行為、邊界條件（Edge
-Cases）與驗收標準，刻意不涉及底層實作細節。</li>
+Cases）與量化驗收標準，刻意不涉及底層實作細節。</li>
 <li><strong>技術規劃（Plan / Design）</strong>：聚焦於
-<strong>How</strong>。決定技術選型、資料模型（Schema）、API
-介面契約與系統架構。</li>
-<li><strong>任務拆解（Tasks）</strong>：將規格與技術規劃拆分為顆粒度適中、按依賴與優先順序排列的具體執行清單。</li>
+<strong>How</strong>。決定具體技術方案、資料模型（Schema）、API
+介面契約與模組互動架構。</li>
+<li><strong>任務拆解（Tasks）</strong>：將規格與技術規劃拆分為顆粒度適中、按依賴與優先順序排列的具體執行步驟，避免單次上下文過載。</li>
 <li><strong>實作與驗收（Implement &amp; Verify）</strong>：由 AI Agent
-或工程師依序實作每個任務，最後回頭對照規格文件與自動化測試進行核對。</li>
+或工程師依序完成每個任務，最後強制回頭對照規格文件與自動化測試逐項驗收。</li>
 </ol>
 <h3 id="專案目錄結構示意">專案目錄結構示意</h3>
 <p>實務上，這份「單一事實來源」會直接存放在程式碼儲存庫（Repo）中，讓 AI
-開發工具在每次執行任務時自動讀取並追蹤版本變化：</p>
+開發工具在每次執行任務時自動讀取並隨 Git 追蹤版本演進：</p>
 <figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">my-project/</span><br><span class="line">├── .specify/                 # 或 openspec/，集中存放規格與架構決策</span><br><span class="line">│   ├── constitution.md       # 全域開發原則、技術棧限制與測試規範</span><br><span class="line">│   └── features/</span><br><span class="line">│       └── user-auth/</span><br><span class="line">│           ├── spec.md       # 功能需求、邊界條件與驗收標準（What &amp; Why）</span><br><span class="line">│           ├── plan.md       # API 設計、資料表結構與技術方案（How）</span><br><span class="line">│           └── tasks.md      # 可勾選的步驟拆解清單（Tasks）</span><br><span class="line">├── src/                      # 依據規格生成的應用程式原始碼</span><br><span class="line">└── tests/                    # 對應 spec.md 驗收標準的自動化測試</span><br></pre></td></tr></table></figure>
 <hr>
-<h2 id="三種實踐層級">三種實踐層級</h2>
-<p>根據 Martin Fowler 團隊的整理，SDD
-依團隊對規格的依賴與維護程度分為三個演進層級：</p>
+<h2 id="二三種實踐層級martin-fowler-團隊分類">二、三種實踐層級（Martin
+Fowler 團隊分類）</h2>
+<p>根據 Martin Fowler 部落格（Birgitta Böckeler）對當代 AI
+規格驅動工具的整理，SDD
+依團隊對規格的依賴與維護深度分為三個演進層級：</p>
 <table>
 <colgroup>
 <col style="width: 33%">
@@ -384,39 +404,41 @@ Cases）與驗收標準，刻意不涉及底層實作細節。</li>
 <tbody>
 <tr>
 <td style="text-align: left;"><strong>Spec-first（規格優先）</strong></td>
-<td style="text-align: left;">開發前先寫規格引導 AI
-產出程式碼，任務完成後不強制持續維護規格。</td>
+<td style="text-align: left;">開發前先撰寫規格引導 AI
+產出程式碼，任務完成後不強制持續維護該份規格檔。</td>
 <td style="text-align: left;">剛導入 SDD
-的團隊、一次性獨立功能開發。</td>
+的團隊、一次性獨立功能開發、短期專案驗證。</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Spec-anchored（規格錨定）</strong></td>
-<td style="text-align: left;">規格與程式碼同步演進；修改功能時先改規格，再調整程式，通常搭配自動化測試確保同步。</td>
-<td style="text-align: left;">多人協作專案、需要長期維護的中大型系統。</td>
+<td style="text-align: left;">規格與程式碼長期同步演進；修改功能時強制「先改規格，再調整程式」，並搭配自動化測試確保一致。</td>
+<td style="text-align: left;">多人協作專案、需要長期維護與高可靠度的中大型系統。</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Spec-as-source（規格即原始碼）</strong></td>
-<td style="text-align: left;">人類只編輯規格，程式碼完全由工具或 AI
-自動生成，不直接手動修改原始碼。</td>
+<td style="text-align: left;">人類只編輯高階規格，底層程式碼完全由工具或
+AI 自動編譯生成，不直接手動編輯原始碼。</td>
 <td style="text-align: left;">高度標準化、對 AI
-生成管線與驗證機制極具信心的團隊。</td>
+生成管線與自動化驗證網極具信心的團隊。</td>
 </tr>
 </tbody>
 </table>
 <hr>
-<h2 id="常見工具與實務權衡">常見工具與實務權衡</h2>
+<h2 id="三常見工具生態實務權衡與導入決策">三、常見工具生態、實務權衡與導入決策</h2>
 <p>目前常見的 SDD 工具與框架包括 <strong>GitHub Spec
-Kit</strong>、<strong>OpenSpec</strong> 與 <strong>BMAD</strong>
+Kit</strong>、<strong>OpenSpec</strong> 與 <strong>BMAD-METHOD</strong>
 等。它們的核心設計理念一致：<strong>將結構化的 Markdown 規格納入 Git
-版控</strong>，讓 AI 代理在規劃與寫碼前有明確的上下文邊界。</p>
+版控</strong>，並透過專屬指令與階段提示詞，讓 AI
+代理在動手寫碼前先對齊明確的上下文邊界。</p>
 <ul>
-<li><strong>主要優勢</strong>：大幅降低 AI
-因指令模糊而自行腦補的風險、抑制長期開發的上下文漂移與技術債，並讓前端、後端與測試人員對「完成（Done）」擁有一致且可量化的標準。</li>
-<li><strong>潛在成本</strong>：撰寫與審閱規格需要前期時間投入；若是極小的樣式微調或拋棄式原型驗證（PoC），硬套完整五階段流程反而會造成過度設計（Over-engineering）。</li>
+<li><strong>主要優勢</strong>：大幅壓低 AI
+因指令模糊而自行腦補的機率、抑制長期開發的上下文漂移與技術債，並讓前端、後端與測試角色對「完成（Definition
+of Done）」擁有一致且可量化的依據。</li>
+<li><strong>潛在成本</strong>：撰寫、審查與維持規格同步需要前期時間投入；若是極小的樣式微調或拋棄式原型驗證（PoC），硬套完整五階段流程反而會變成拖慢節奏的過度設計（Over-engineering）。</li>
 </ul>
 <h3 id="實務導入決策參考">實務導入決策參考</h3>
-<p>建議依照任務風險與生命周期彈性選擇開發模式，既有專案則可從「新功能模組」開始漸進式導入，或利用
-AI 搭配既有測試檔逆向補齊核心規格：</p>
+<p>建議依照任務風險與生命週期彈性選擇開發模式；既有舊專案則可從「新功能模組」開始漸進式導入，或先讓
+AI 搭配既有測試檔逆向補齊核心模組規格：</p>
 <table>
 <colgroup>
 <col style="width: 33%">
@@ -436,8 +458,8 @@ AI 搭配既有測試檔逆向補齊核心規格：</p>
 微調、單一函式重構、一次性腳本</strong></td>
 <td style="text-align: left;"><strong>輕量 Prompt / Vibe
 Coding</strong></td>
-<td style="text-align: left;">直接透過對話修改，搭配人工快速檢視 diff
-即可。</td>
+<td style="text-align: left;">直接透過對話修改，搭配人工快速檢視
+<code>git diff</code> 即可。</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>獨立新功能、跨檔案模組開發</strong></td>
@@ -453,6 +475,74 @@ CI 自動化測試。</td>
 </tr>
 </tbody>
 </table>
+<hr>
+<h2 id="四sdd-落地常見異常排查對照表">四、SDD
+落地常見異常排查對照表</h2>
+<p>導入 SDD
+並非只要裝好工具就一勞永逸，實務上若遇到以下狀況，可依對照表即時校正工作流：</p>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">常見異常症狀</th>
+<th style="text-align: left;">根因診斷</th>
+<th style="text-align: left;">改善與校正對策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">每個小改動都要走完五階段，覺得流程又慢又笨重</td>
+<td style="text-align: left;">未依任務規模分級，對微調需求過度套用完整流程</td>
+<td style="text-align: left;">建立分級門檻：小改動直接對話修改，僅對跨檔案或核心邏輯啟用
+SDD</td>
+</tr>
+<tr>
+<td style="text-align: left;">明明寫了 <code>constitution.md</code>，AI
+還是照樣違背規範</td>
+<td style="text-align: left;">規範檔過長塞爆上下文，或未在任務啟動時明確注入</td>
+<td style="text-align: left;">將全域原則精簡至核心紅線（控制在 1–2
+頁內），並以 Linter／CI 機器檢查取代純文字提醒</td>
+</tr>
+<tr>
+<td style="text-align: left;">規格寫得很詳細，但 AI
+一次實作整份需求還是漏洞百出</td>
+<td style="text-align: left;">跳過或粗略處理「任務拆解（Tasks）」，單次變更範圍過大</td>
+<td style="text-align: left;">嚴格將每個 Task
+拆小至單一可測試單元，完成一項就跑一次測試再進入下一項</td>
+</tr>
+<tr>
+<td style="text-align: left;">上線幾週後，規格檔內容與實際程式碼對不起來</td>
+<td style="text-align: left;">緊急修 Bug
+時直接改程式碼，事後未同步回寫規格</td>
+<td style="text-align: left;">在 Pull Request
+審查清單納入「規格同步檢查」，或於每次修完 Bug 後請 AI 依 diff 更新
+<code>spec.md</code></td>
+</tr>
+</tbody>
+</table>
+<p>規格驅動開發的核心精神，不是讓現代工程師倒退回笨重的瀑布式文件海，而是把「想清楚再動手」這件最昂貴也最具價值的思考工作結構化。當規格與自動化測試共同構成清晰的護欄，AI
+代理才能真正從充滿不確定性的靈感玩具，蛻變為可信賴的高速生產力引擎。</p>
+<hr>
+<h2 id="參考文獻">參考文獻</h2>
+<ol type="1">
+<li>Böckeler, B. / Martin Fowler’s Blog. <a target="_blank" rel="noopener" href="https://martinfowler.com/articles/exploring-gen-ai.html"><em>Exploring
+Generative AI — Spec-Driven Development Series</em></a>.</li>
+<li>GitHub. <a target="_blank" rel="noopener" href="https://github.com/github/spec-kit"><em>Spec Kit —
+Open-Source Toolkit for Spec-Driven Development</em></a>.</li>
+<li>Fission AI. <a target="_blank" rel="noopener" href="https://github.com/Fission-AI/OpenSpec"><em>OpenSpec — Spec-Driven
+Development for AI Coding Assistants</em></a>.</li>
+<li>BMAD-CODE-ORG. <a target="_blank" rel="noopener" href="https://github.com/bmad-code-org/BMAD-METHOD"><em>BMAD-METHOD —
+Breakthrough Method for Agile AI-Driven Development</em></a>.</li>
+<li>Beck, K. (2002). <a target="_blank" rel="noopener" href="https://openlibrary.org/isbn/9780321146533"><em>Test-Driven
+Development: By Example</em></a>. Addison-Wesley. (ISBN:
+978-0-321-14653-3)</li>
+<li>Meyer, B. (1992). <a target="_blank" rel="noopener" href="https://doi.org/10.1109/2.161279"><em>Applying “Design by
+Contract”</em></a>. <em>IEEE Computer</em>, 25(10), 40–51.</li>
+</ol>
 
     </div>
 
@@ -462,9 +552,9 @@ CI 自動化測試。</td>
 
     <footer class="post-footer">
           <div class="post-tags">
-              <a href="/tags/AI-Coding/" rel="tag"># AI Coding</a>
               <a href="/tags/Vibe-Coding/" rel="tag"># Vibe Coding</a>
               <a href="/tags/SDD/" rel="tag"># SDD</a>
+              <a href="/tags/AI-Coding/" rel="tag"># AI Coding</a>
               <a href="/tags/Agentic-AI/" rel="tag"># Agentic AI</a>
           </div>
 
@@ -510,13 +600,13 @@ CI 自動化測試。</td>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">546k</span>
+    <span title="總字數">607k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">16:32</span>
+    <span title="所需總閱讀時間">18:24</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

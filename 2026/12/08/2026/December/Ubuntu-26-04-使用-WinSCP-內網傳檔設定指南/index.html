@@ -21,18 +21,18 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="在日常開發或實驗室環境中，許多人習慣用 Windows 電腦寫文件、整理資料，再將程式碼、資料集或設定檔傳到同一個區域網路內的 Ubuntu 26.04 主機執行。這篇指南將帶你在 3 分鐘內完成 Ubuntu 端 OpenSSH Server 與 Windows 端 WinSCP 的設定，透過內網直接進行高速、加密的檔案傳輸。">
+    <meta name="description" content="在 Windows 與 Ubuntu 26.04 並行的日常開發、深度學習實驗或工作站維運環境中，跨系統傳輸程式碼、資料集與設定檔是最頻繁的基礎作業。相較於反覆插拔且易有檔案系統權限問題的隨身碟、受限於外網頻寬與容量配額的雲端硬碟，以及設定繁瑣且常遇跨版本驗證卡關的 Samba 網路芳鄰，採用 Ubuntu OpenSSH Server 搭配 Windows 端 WinSCP（SFTP 協定">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Ubuntu 26.04 使用 WinSCP 內網傳檔設定指南">
 <meta property="og:url" content="https://leonicehot.github.io/2026/12/08/2026/December/Ubuntu-26-04-%E4%BD%BF%E7%94%A8-WinSCP-%E5%85%A7%E7%B6%B2%E5%82%B3%E6%AA%94%E8%A8%AD%E5%AE%9A%E6%8C%87%E5%8D%97/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="在日常開發或實驗室環境中，許多人習慣用 Windows 電腦寫文件、整理資料，再將程式碼、資料集或設定檔傳到同一個區域網路內的 Ubuntu 26.04 主機執行。這篇指南將帶你在 3 分鐘內完成 Ubuntu 端 OpenSSH Server 與 Windows 端 WinSCP 的設定，透過內網直接進行高速、加密的檔案傳輸。">
+<meta property="og:description" content="在 Windows 與 Ubuntu 26.04 並行的日常開發、深度學習實驗或工作站維運環境中，跨系統傳輸程式碼、資料集與設定檔是最頻繁的基礎作業。相較於反覆插拔且易有檔案系統權限問題的隨身碟、受限於外網頻寬與容量配額的雲端硬碟，以及設定繁瑣且常遇跨版本驗證卡關的 Samba 網路芳鄰，採用 Ubuntu OpenSSH Server 搭配 Windows 端 WinSCP（SFTP 協定">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-08T05:41:34.000Z">
-<meta property="article:modified_time" content="2026-12-08T05:45:36.464Z">
+<meta property="article:modified_time" content="2026-12-19T05:07:00.098Z">
 <meta property="article:author" content="利醬">
-<meta property="article:tag" content="SFTP">
 <meta property="article:tag" content="Ubuntu 26.04">
+<meta property="article:tag" content="SFTP">
 <meta property="article:tag" content="WinSCP">
 <meta property="article:tag" content="OpenSSH">
 <meta property="article:tag" content="區網傳檔">
@@ -151,9 +151,9 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E7%82%BA%E4%BB%80%E9%BA%BC%E9%81%B8%E6%93%87-openssh-winscp"><span class="nav-number">1.</span> <span class="nav-text">痛點分析：為什麼選擇 OpenSSH
-+ WinSCP？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80ubuntu-26.04-%E7%AB%AF%E8%A8%AD%E5%AE%9A"><span class="nav-number">2.</span> <span class="nav-text">一、Ubuntu 26.04 端設定</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%89%E8%A3%9D%E4%B8%A6%E5%95%9F%E5%8B%95-openssh-server"><span class="nav-number">2.1.</span> <span class="nav-text">1. 安裝並啟動 OpenSSH Server</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AA%A2%E6%9F%A5%E4%B8%A6%E6%94%BE%E8%A1%8C%E9%98%B2%E7%81%AB%E7%89%86ufw"><span class="nav-number">2.2.</span> <span class="nav-text">2. 檢查並放行防火牆（UFW）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9F%A5%E8%A9%A2-ubuntu-%E7%9A%84%E5%85%A7%E7%B6%B2-ip"><span class="nav-number">2.3.</span> <span class="nav-text">3. 查詢 Ubuntu 的內網 IP</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8Cwindows-%E7%AB%AF-winscp-%E9%80%A3%E7%B7%9A%E8%A8%AD%E5%AE%9A"><span class="nav-number">3.</span> <span class="nav-text">二、Windows 端 WinSCP
-連線設定</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E5%B8%B8%E8%A6%8B%E5%95%8F%E9%A1%8C%E6%8E%92%E9%8C%AF"><span class="nav-number">4.</span> <span class="nav-text">三、常見問題排錯</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E5%AF%A6%E5%8B%99%E8%A3%9C%E5%85%85%E5%BB%BA%E8%AD%B0"><span class="nav-number">5.</span> <span class="nav-text">四、實務補充建議</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0%E8%88%87%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%B7%B1%E5%BA%A6%E6%8E%A2%E8%A8%8E"><span class="nav-number">1.</span> <span class="nav-text">情境問題描述與痛點分析（深度探討）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E5%AF%A6%E5%8B%99%E6%83%85%E5%A2%83"><span class="nav-number">1.1.</span> <span class="nav-text">常見實務情境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%82%BA%E4%BB%80%E9%BA%BC%E9%81%B8%E6%93%87-openssh-winscp%E5%9B%9B%E5%A4%A7%E6%96%B9%E6%A1%88%E7%97%9B%E9%BB%9E%E5%B0%8D%E7%85%A7"><span class="nav-number">1.2.</span> <span class="nav-text">為什麼選擇 OpenSSH ＋
+WinSCP？四大方案痛點對照</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80ubuntu-26.04-%E7%AB%AF%E8%A8%AD%E5%AE%9A"><span class="nav-number">2.</span> <span class="nav-text">一、Ubuntu 26.04 端設定</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%89%E8%A3%9D%E4%B8%A6%E5%95%9F%E5%8B%95-openssh-server"><span class="nav-number">2.1.</span> <span class="nav-text">1. 安裝並啟動 OpenSSH Server</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AA%A2%E6%9F%A5%E4%B8%A6%E6%94%BE%E8%A1%8C%E9%98%B2%E7%81%AB%E7%89%86ufw"><span class="nav-number">2.2.</span> <span class="nav-text">2. 檢查並放行防火牆（UFW）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9F%A5%E8%A9%A2-ubuntu-%E7%9A%84%E5%85%A7%E7%B6%B2-ip"><span class="nav-number">2.3.</span> <span class="nav-text">3. 查詢 Ubuntu 的內網 IP</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8Cwindows-%E7%AB%AF-winscp-%E9%80%A3%E7%B7%9A%E8%A8%AD%E5%AE%9A"><span class="nav-number">3.</span> <span class="nav-text">二、Windows 端 WinSCP
+連線設定</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E5%B8%B8%E8%A6%8B%E5%95%8F%E9%A1%8C%E5%BF%AB%E9%80%9F%E6%8E%92%E9%8C%AF%E5%B0%8D%E7%85%A7%E8%A1%A8"><span class="nav-number">4.</span> <span class="nav-text">三、常見問題快速排錯對照表</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E5%AF%A6%E5%8B%99%E9%80%B2%E9%9A%8E%E8%88%87%E5%AE%89%E5%85%A8%E5%BB%BA%E8%AD%B0"><span class="nav-number">5.</span> <span class="nav-text">四、實務進階與安全建議</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">6.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -166,18 +166,18 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">204</span>
+          <span class="site-state-item-count">208</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
           <a href="/categories/">
-        <span class="site-state-item-count">69</span>
+        <span class="site-state-item-count">70</span>
         <span class="site-state-item-name">分類</span></a>
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">706</span>
+        <span class="site-state-item-count">720</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -249,9 +249,15 @@
         <i class="far fa-calendar"></i>
       </span>
       <span class="post-meta-item-text">發表於</span>
-      
 
-      <time title="創建時間：2026-12-08 13:41:34 / 修改時間：13:45:36" itemprop="dateCreated datePublished" datetime="2026-12-08T13:41:34+08:00">2026-12-08</time>
+      <time title="創建時間：2026-12-08 13:41:34" itemprop="dateCreated datePublished" datetime="2026-12-08T13:41:34+08:00">2026-12-08</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新於</span>
+      <time title="修改時間：2026-12-19 13:07:00" itemprop="dateModified" datetime="2026-12-19T13:07:00+08:00">2026-12-19</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -274,14 +280,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>1.5k</span>
+      <span>3.8k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>3 分鐘</span>
+      <span>7 分鐘</span>
     </span>
 </div>
 
@@ -291,51 +297,113 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>在日常開發或實驗室環境中，許多人習慣用 Windows
-電腦寫文件、整理資料，再將程式碼、資料集或設定檔傳到同一個區域網路內的
-Ubuntu 26.04 主機執行。這篇指南將帶你在 3 分鐘內完成 Ubuntu 端 OpenSSH
-Server 與 Windows 端 WinSCP
-的設定，透過內網直接進行高速、加密的檔案傳輸。</p>
+    <div class="post-body" itemprop="articleBody"><p>在 Windows 與 Ubuntu 26.04
+並行的日常開發、深度學習實驗或工作站維運環境中，跨系統傳輸程式碼、資料集與設定檔是最頻繁的基礎作業。相較於反覆插拔且易有檔案系統權限問題的隨身碟、受限於外網頻寬與容量配額的雲端硬碟，以及設定繁瑣且常遇跨版本驗證卡關的
+Samba 網路芳鄰，採用 <strong>Ubuntu OpenSSH Server 搭配 Windows 端
+WinSCP（SFTP 協定）</strong>
+兼具單一套件快速啟用、全程加密、支援斷點續傳與純區網全速傳輸等優勢。本文完整提供
+Ubuntu 26.04 端服務啟用、UFW 防火牆最小權限放行、內網 IP 查詢與 WinSCP
+連線驗證步驟，並涵蓋常見連線錯誤排查、大量小檔案傳輸加速、SSH
+金鑰免密登入與避免直接啟用 <code>root</code>
+登入等實戰安全建議，協助使用者在 3
+分鐘內建立穩定高效的跨平台傳檔工作流。</p>
 <span id="more"></span>
-<h2 id="痛點分析為什麼選擇-openssh-winscp">痛點分析：為什麼選擇 OpenSSH
-+ WinSCP？</h2>
-<p>在 Windows 與 Linux 之間傳檔，常見的替代方案往往各有痛點：</p>
+<h2 id="情境問題描述與痛點分析深度探討">情境問題描述與痛點分析（深度探討）</h2>
+<h3 id="常見實務情境">常見實務情境</h3>
 <ul>
-<li><strong>實體隨身碟</strong>：檔案頻繁更新時反覆插拔極度耗時，還容易遇到
-NTFS / ext4 權限與檔案系統相容性問題。</li>
-<li><strong>雲端硬碟（Google Drive
-等）</strong>：大型檔案受限於對外上傳頻寬與免費空間配額，繞一圈外網既慢又浪費流量。</li>
-<li><strong>Samba（SMB
-網路芳鄰）</strong>：設定檔（<code>smb.conf</code>）相對繁瑣，跨版本
-Windows 常遇到驗證失敗或資料夾權限卡關。</li>
+<li><strong>雙系統工作站與實驗室開發</strong>：在 Windows
+電腦撰寫文件、整理程式碼或下載資料集，再傳送至同一區網內的 Ubuntu 26.04
+主機執行訓練、編譯或部署。</li>
+<li><strong>大型檔案內網高速傳輸</strong>：經常搬移數 GB
+以上的壓縮檔、模型權重或備份影像，希望跑滿區網頻寬而不浪費外網流量。</li>
+<li><strong>視覺化拖拉與斷點續傳</strong>：偏好雙視窗檔案管理介面，不想每次傳檔都手打冗長指令路徑。</li>
 </ul>
+<h3 id="為什麼選擇-openssh-winscp四大方案痛點對照">為什麼選擇 OpenSSH ＋
+WinSCP？四大方案痛點對照</h3>
+<p>在 Windows 與 Linux
+之間傳檔，其他常見替代方案往往各自伴隨明顯痛點：</p>
+<table>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">傳檔方案</th>
+<th style="text-align: left;">傳輸速度</th>
+<th style="text-align: left;">設定門檻</th>
+<th style="text-align: left;">主要痛點與限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>實體隨身碟</strong></td>
+<td style="text-align: left;">視介面而定</td>
+<td style="text-align: left;">極低</td>
+<td style="text-align: left;">檔案頻繁更新時反覆插拔極耗時；NTFS／exFAT
+與 Linux ext4 權限不相容，腳本易遺失執行權限</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>雲端硬碟（Google Drive
+等）</strong></td>
+<td style="text-align: left;">受外網上傳頻寬限制</td>
+<td style="text-align: left;">低</td>
+<td style="text-align: left;">兩台主機近在咫尺卻繞道外網，大檔慢又佔用免費容量與
+API 配額</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Samba（SMB
+網路芳鄰）</strong></td>
+<td style="text-align: left;">區網全速</td>
+<td style="text-align: left;">中偏高</td>
+<td style="text-align: left;"><code>smb.conf</code>
+與帳號權限映射繁瑣，跨版本 Windows 更新後常出現驗證失敗或連線卡關</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>OpenSSH ＋
+WinSCP（SFTP）</strong></td>
+<td style="text-align: left;"><strong>區網全速</strong></td>
+<td style="text-align: left;"><strong>低（單一套件）</strong></td>
+<td style="text-align: left;">需確認防火牆埠號、避免直接寫入系統目錄，並留意文字／二進位傳輸模式避免換行符異常</td>
+</tr>
+</tbody>
+</table>
 <p>相較之下，<strong>OpenSSH 搭配 WinSCP（走 SFTP 協定）</strong> 只需在
-Ubuntu
-安裝單一套件即可啟用，支援斷點續傳、圖形化拖拉與全程加密，走純內網速度只受限於區網頻寬，是跨平台傳檔最輕量穩定的方案。</p>
+Ubuntu 安裝單一套件即可啟用，全程走 SSH
+加密通道，支援斷點續傳與圖形化拖拉，是跨平台內網傳檔最輕量穩定的方案。</p>
+<pre><code class="mermaid">flowchart LR
+    Win[&quot;Windows 端：WinSCP (SFTP &#x2F; Port 22)&quot;] --&gt;|&quot;同區網加密通道 (192.168.x.x)&quot;| Router[&quot;區網路由器 &#x2F; 交換器 (建議設定靜態 DHCP)&quot;]
+    Router --&gt;|&quot;通過 UFW 防火牆 Port 22&quot;| SSH[&quot;Ubuntu 26.04：OpenSSH Server (sshd)&quot;]
+    SSH --&gt;|&quot;一般使用者身分寫入&quot;| Home[&quot;家目錄 &#x2F;home&#x2F;你的帳號 (安全起點)&quot;]
+    Home -.-&gt;|&quot;需異動系統檔時由終端機手動授權&quot;| Sys[&quot;系統目錄 (&#x2F;etc 或 &#x2F;var) 透過 sudo mv&quot;]</code></pre>
 <hr>
 <h2 id="一ubuntu-26.04-端設定">一、Ubuntu 26.04 端設定</h2>
 <h3 id="安裝並啟動-openssh-server">1. 安裝並啟動 OpenSSH Server</h3>
 <p>Ubuntu 桌面版預設未安裝 SSH 伺服器，請開啟終端機執行以下指令：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> apt update &amp;&amp; <span class="built_in">sudo</span> apt install -y openssh-server</span><br><span class="line"><span class="built_in">sudo</span> systemctl <span class="built_in">enable</span> --now ssh</span><br></pre></td></tr></table></figure>
 <blockquote>
-<p><strong>驗證方式：</strong> 執行
-<code>sudo systemctl status ssh</code>，確認狀態顯示為
-<code>active (running)</code>。</p>
+<p><strong>驗證方式：</strong> 執行以下指令確認 SSH
+服務處於運作狀態，且系統已開始監聽 TCP Port 22： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> systemctl status ssh --no-pager</span><br><span class="line">ss -tlnp | grep :22</span><br></pre></td></tr></table></figure>
+確認服務顯示 <code>active (running)</code>（或對應之
+<code>ssh.socket</code> 為 <code>active (listening)</code>），且
+<code>ss</code> 輸出看得到 <code>*:22</code> 或 <code>0.0.0.0:22</code>
+即代表啟動成功。</p>
 </blockquote>
 <h3 id="檢查並放行防火牆ufw">2. 檢查並放行防火牆（UFW）</h3>
 <p>先檢查系統防火牆是否有啟用：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> ufw status</span><br></pre></td></tr></table></figure>
 <ul>
 <li>若顯示
-<code>Status: inactive</code>，代表防火牆未開啟，可跳過此步驟。</li>
+<code>Status: inactive</code>，代表本機防火牆未開啟，可跳過此步驟。</li>
 <li>若顯示 <code>Status: active</code>，請放行 SSH 預設連接埠（Port
-22）：</li>
+22）： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 方式 A：一般家用可信區網，直接放行 SSH（Port 22）</span></span><br><span class="line"><span class="built_in">sudo</span> ufw allow ssh</span><br><span class="line"></span><br><span class="line"><span class="comment"># 方式 B（更安全推薦）：若位於辦公室或實驗室共用網路，僅允許指定區網子網段連線</span></span><br><span class="line"><span class="built_in">sudo</span> ufw allow proto tcp from 192.168.0.0/16 to any port 22</span><br></pre></td></tr></table></figure></li>
 </ul>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> ufw allow ssh</span><br></pre></td></tr></table></figure>
 <blockquote>
 <p><strong>驗證方式：</strong> 再次執行
 <code>sudo ufw status</code>，清單中應出現
-<code>22/tcp ALLOW</code>。</p>
+<code>22/tcp ALLOW</code>（或限定網段的放行規則）。</p>
 </blockquote>
 <h3 id="查詢-ubuntu-的內網-ip">3. 查詢 Ubuntu 的內網 IP</h3>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">hostname -I</span><br></pre></td></tr></table></figure>
@@ -347,8 +415,13 @@ Ubuntu 連接在同一個路由器／區域網路下。</p>
 <hr>
 <h2 id="二windows-端-winscp-連線設定">二、Windows 端 WinSCP
 連線設定</h2>
-<p>開啟 WinSCP，在「登入」視窗填入以下連線資訊：</p>
+<p>開啟 WinSCP，在「登入（Login）」視窗填入以下連線資訊：</p>
 <table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
 <thead>
 <tr>
 <th style="text-align: left;">欄位</th>
@@ -376,7 +449,8 @@ IP</td>
 <tr>
 <td style="text-align: left;"><strong>使用者名稱</strong></td>
 <td style="text-align: left;">Ubuntu 登入帳號</td>
-<td style="text-align: left;">一般使用者帳號即可</td>
+<td style="text-align: left;">一般使用者帳號即可（請勿用
+<code>root</code>）</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>密碼</strong></td>
@@ -385,13 +459,17 @@ IP</td>
 </tr>
 </tbody>
 </table>
+<p>建議點擊「儲存（Save）」將站台名稱存檔（高安全性環境建議留空密碼、每次登入輸入或改用
+SSH 金鑰），下次即可一鍵連線。</p>
 <blockquote>
 <p><strong>驗證方式：</strong>
-點擊「登入」，首次連線會跳出「未知伺服器主機金鑰」提示，點擊「接受」後，右側視窗成功載入
-Ubuntu 家目錄即代表設定完成。</p>
+點擊「登入」，首次連線會跳出「未知伺服器主機金鑰（Continue connecting to
+an unknown server）」提示，核對連線 IP
+無誤後點擊「是／接受」，右側視窗成功載入 Ubuntu
+家目錄即代表設定完成。</p>
 </blockquote>
 <hr>
-<h2 id="三常見問題排錯">三、常見問題排錯</h2>
+<h2 id="三常見問題快速排錯對照表">三、常見問題快速排錯對照表</h2>
 <table>
 <colgroup>
 <col style="width: 33%">
@@ -400,7 +478,7 @@ Ubuntu 家目錄即代表設定完成。</p>
 </colgroup>
 <thead>
 <tr>
-<th style="text-align: left;">錯誤訊息 / 狀況</th>
+<th style="text-align: left;">錯誤訊息 / 異常狀況</th>
 <th style="text-align: left;">可能原因</th>
 <th style="text-align: left;">解決方式</th>
 </tr>
@@ -408,40 +486,93 @@ Ubuntu 家目錄即代表設定完成。</p>
 <tbody>
 <tr>
 <td style="text-align: left;"><code>Connection refused</code></td>
-<td style="text-align: left;">Ubuntu 未啟動 SSH 服務</td>
-<td style="text-align: left;">確認
-<code>sudo systemctl status ssh</code> 是否為
-<code>active (running)</code></td>
+<td style="text-align: left;">Ubuntu 未啟動 SSH
+服務，或連到錯誤連接埠</td>
+<td style="text-align: left;">檢查
+<code>sudo systemctl status ssh</code> 與
+<code>ss -tlnp \| grep :22</code> 確認服務正在監聽 Port 22</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>Connection timed out</code></td>
-<td style="text-align: left;">IP 錯誤、不同網段或防火牆擋住</td>
-<td style="text-align: left;">重新確認
-<code>hostname -I</code>、兩台機器是否在同區網，以及 UFW 是否已放行 Port
-22</td>
+<td style="text-align: left;">IP 填錯、兩台電腦在不同網段、UFW
+阻擋，或路由器開啟「AP 隔離（Client Isolation）」</td>
+<td style="text-align: left;">重新確認 <code>hostname -I</code>、檢查
+UFW 是否已放行 22 埠，並在 Windows 命令提示字元測試
+<code>ping &lt;Ubuntu IP&gt;</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>Permission denied</code>（上傳時）</td>
-<td style="text-align: left;">目標路徑無寫入權限</td>
+<td style="text-align: left;">目標路徑屬於 <code>root</code>（如
+<code>/etc</code>、<code>/var</code>），一般帳號無寫入權限</td>
 <td style="text-align: left;">改傳至 <code>/home/你的帳號</code>
-底下，再透過終端機 <code>sudo mv</code> 移動</td>
+底下，再透過終端機以 <code>sudo mv</code> 移動至系統目錄</td>
+</tr>
+<tr>
+<td style="text-align: left;">上傳 <code>.sh</code> 腳本執行時出現
+<code>^M</code> 或 <code>\r: command not found</code></td>
+<td style="text-align: left;">Windows 檔案使用 <code>CRLF</code>
+換行符，或 WinSCP 傳輸模式設定不符預期</td>
+<td style="text-align: left;">傳送程式碼與壓縮檔建議固定使用
+<strong>二進位（Binary）模式</strong> 並在編輯器將腳本設為
+<code>LF</code>；既有檔案可在 Ubuntu 執行
+<code>sed -i 's/\r$//' 檔名.sh</code> 修正</td>
+</tr>
+<tr>
+<td style="text-align: left;">突然跳出紅色「主機金鑰不符（Host key
+mismatch）」警告</td>
+<td style="text-align: left;">Ubuntu 重裝系統／重產 SSH 金鑰，或路由器
+DHCP 換發了同一個 IP 給另一台設備</td>
+<td style="text-align: left;">先確認是否真的重裝過系統或 IP
+異動；確認安全無虞再點更新快取，否則應立即中止連線</td>
 </tr>
 </tbody>
 </table>
 <hr>
-<h2 id="四實務補充建議">四、實務補充建議</h2>
+<h2 id="四實務進階與安全建議">四、實務進階與安全建議</h2>
 <ul>
-<li><strong>綁定固定
-IP</strong>：若需要長期頻繁傳檔，建議至路由器後台設定靜態 IP 綁定（DHCP
-Reservation），避免 Ubuntu 重開機後內網 IP 變動而需重新修改 WinSCP
-設定。</li>
+<li><strong>綁定固定內網 IP（DHCP
+Reservation）</strong>：若需要長期頻繁傳檔，建議至路由器後台依 Ubuntu
+網卡 MAC 位址綁定固定內網 IP，避免主機重開機後 IP 變動而須反覆修改
+WinSCP 站台設定。</li>
+<li><strong>改用 SSH 金鑰驗證取代密碼登入</strong>：日常高頻連線建議改採
+<code>ed25519</code> 公私鑰驗證（於 Windows 透過 WinSCP「進階站台設定 →
+SSH → 驗證」啟動 PuTTYgen 產生金鑰，或將既有 OpenSSH 私鑰轉為
+<code>.ppk</code>，並將公鑰寫入 Ubuntu 的
+<code>~/.ssh/authorized_keys</code>，權限設為目錄 <code>700</code>、檔案
+<code>600</code>），兼顧免打密碼的便利與更高安全性。</li>
+<li><strong>大量小檔案先壓縮再傳</strong>：SFTP
+傳輸單一大檔能輕鬆跑滿區網速度，但面對數千個零碎小檔案（如資料集、<code>node_modules</code>）時，逐檔交握開銷會拖慢
+5–10 倍以上；建議先在來源端打包成 <code>.tar</code> 或 <code>.zip</code>
+單檔傳完後再於目標端解壓。</li>
 <li><strong>避免直接開啟 <code>root</code>
 登入</strong>：一般帳號登入預設僅能寫入家目錄（<code>/home/你的帳號</code>）。若需覆蓋系統目錄（如
-<code>/etc</code>、<code>/var</code>），不建議為了方便而開啟
-<code>root</code> 密碼登入；建議先將檔案傳到家目錄再用
-<code>sudo mv</code> 移入，或透過 <code>sudo visudo</code> 針對
-<code>/usr/lib/openssh/sftp-server</code> 設定免密碼權限。</li>
+<code>/etc</code>、<code>/var</code>），切勿為了方便而開啟
+<code>root</code>
+密碼登入；最安全的做法是先上傳至家目錄，再透過終端機執行
+<code>sudo mv</code> 移入。<em>(註：雖然技術上可透過
+<code>sudo visudo</code> 讓 <code>/usr/lib/openssh/sftp-server</code>
+免密以 root
+執行，但該設定等同賦予該帳號無密碼覆寫全系統檔案的最高權限，僅限單人可信內網審慎評估，一般開發環境不建議啟用。)</em></li>
 </ul>
+<hr>
+<h2 id="參考文獻">參考文獻</h2>
+<ol type="1">
+<li>Canonical Ubuntu. <a target="_blank" rel="noopener" href="https://ubuntu.com/server/docs/how-to/security/openssh-server/"><em>OpenSSH
+Server — Ubuntu Server Documentation</em></a>.</li>
+<li>Canonical Ubuntu. <a target="_blank" rel="noopener" href="https://ubuntu.com/server/docs/how-to/security/firewalls/"><em>Firewall
+(UFW) — Ubuntu Server Documentation</em></a>.</li>
+<li>WinSCP. <a target="_blank" rel="noopener" href="https://winscp.net/eng/docs/guide_connect"><em>Connect to FTP
+Server or SFTP Server — Official Guide</em></a>.</li>
+<li>WinSCP. <a target="_blank" rel="noopener" href="https://winscp.net/eng/docs/guide_public_key"><em>Set up SSH
+Public Key Authentication — Official Guide</em></a> 與 <a target="_blank" rel="noopener" href="https://winscp.net/eng/docs/public_key"><em>Using Public
+Keys</em></a>.</li>
+<li>WinSCP. <a target="_blank" rel="noopener" href="https://winscp.net/eng/docs/transfer_mode"><em>Transfer Modes
+(Automatic / Binary / Text)</em></a>.</li>
+<li>WinSCP. <a target="_blank" rel="noopener" href="https://winscp.net/eng/docs/faq_su"><em>FAQ: How do
+I change user after login (e.g. sudo with SFTP)?</em></a>.</li>
+<li>OpenBSD Project. <a target="_blank" rel="noopener" href="https://www.openssh.com/"><em>OpenSSH
+Official Documentation</em></a>.</li>
+</ol>
 
     </div>
 
@@ -451,8 +582,8 @@ Reservation），避免 Ubuntu 重開機後內網 IP 變動而需重新修改 Wi
 
     <footer class="post-footer">
           <div class="post-tags">
-              <a href="/tags/SFTP/" rel="tag"># SFTP</a>
               <a href="/tags/Ubuntu-26-04/" rel="tag"># Ubuntu 26.04</a>
+              <a href="/tags/SFTP/" rel="tag"># SFTP</a>
               <a href="/tags/WinSCP/" rel="tag"># WinSCP</a>
               <a href="/tags/OpenSSH/" rel="tag"># OpenSSH</a>
               <a href="/tags/%E5%8D%80%E7%B6%B2%E5%82%B3%E6%AA%94/" rel="tag"># 區網傳檔</a>
@@ -467,8 +598,8 @@ Reservation），避免 Ubuntu 重開機後內網 IP 變動而需重新修改 Wi
                 </a>
             </div>
             <div class="post-nav-item">
-                <a href="/2026/12/08/2026/December/%E5%AD%B8%E8%A1%93%E7%A0%94%E7%A9%B6%E5%B7%A5%E4%BD%9C%E6%B5%81/" rel="next" title="學術研究工作流 SOP：結合 AI 防幻覺檢索、Zotero、NotebookLM 與 Obsidian 的文獻探討實戰">
-                  學術研究工作流 SOP：結合 AI 防幻覺檢索、Zotero、NotebookLM 與 Obsidian 的文獻探討實戰 <i class="fa fa-angle-right"></i>
+                <a href="/2026/12/08/2026/December/%E5%AD%B8%E8%A1%93%E7%A0%94%E7%A9%B6%E5%B7%A5%E4%BD%9C%E6%B5%81/" rel="next" title="學術研究工作流 SOP：結合 AI 防幻覺檢索、Zotero、ThetaWave AI、NotebookLM 與 Obsidian 的文獻探討實戰">
+                  學術研究工作流 SOP：結合 AI 防幻覺檢索、Zotero、ThetaWave AI、NotebookLM 與 Obsidian 的文獻探討實戰 <i class="fa fa-angle-right"></i>
                 </a>
             </div>
           </div>
@@ -500,13 +631,13 @@ Reservation），避免 Ubuntu 重開機後內網 IP 變動而需重新修改 Wi
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">546k</span>
+    <span title="總字數">607k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">16:32</span>
+    <span title="所需總閱讀時間">18:24</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

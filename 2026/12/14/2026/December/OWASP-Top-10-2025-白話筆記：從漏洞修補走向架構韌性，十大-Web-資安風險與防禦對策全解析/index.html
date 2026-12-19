@@ -21,15 +21,15 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="完整解析 OWASP Top 10:2025 最新改版重點、2021 vs 2025 排名變動對照、三大核心趨勢（SSRF 併入 A01、軟體供應鏈衝上前三、新增 A10 異常狀況處理不當），並整理開發者可直接落地的白話案例與上線前防禦檢核清單。">
+    <meta name="description" content="面對雲端原生架構普及、開源相依套件高度複雜化、CI&#x2F;CD 自動化部署與 AI 輔助開發成為常態，傳統以修補單點程式碼漏洞（如 SQL Injection、XSS）為核心的資安思維已難以覆蓋現代 Web 系統的真實攻擊面。OWASP Top 10:2025 基於逾 280 萬個應用程式的實測資料（涵蓋 248 個 CWE 弱點類別）與全球資安社群調查正式發布，明確揭示 Web 安全治理正">
 <meta property="og:type" content="article">
 <meta property="og:title" content="OWASP Top 10:2025 白話筆記：從漏洞修補走向架構韌性，十大 Web 資安風險與防禦對策全解析">
 <meta property="og:url" content="https://leonicehot.github.io/2026/12/14/2026/December/OWASP-Top-10-2025-%E7%99%BD%E8%A9%B1%E7%AD%86%E8%A8%98%EF%BC%9A%E5%BE%9E%E6%BC%8F%E6%B4%9E%E4%BF%AE%E8%A3%9C%E8%B5%B0%E5%90%91%E6%9E%B6%E6%A7%8B%E9%9F%8C%E6%80%A7%EF%BC%8C%E5%8D%81%E5%A4%A7-Web-%E8%B3%87%E5%AE%89%E9%A2%A8%E9%9A%AA%E8%88%87%E9%98%B2%E7%A6%A6%E5%B0%8D%E7%AD%96%E5%85%A8%E8%A7%A3%E6%9E%90/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="完整解析 OWASP Top 10:2025 最新改版重點、2021 vs 2025 排名變動對照、三大核心趨勢（SSRF 併入 A01、軟體供應鏈衝上前三、新增 A10 異常狀況處理不當），並整理開發者可直接落地的白話案例與上線前防禦檢核清單。">
+<meta property="og:description" content="面對雲端原生架構普及、開源相依套件高度複雜化、CI&#x2F;CD 自動化部署與 AI 輔助開發成為常態，傳統以修補單點程式碼漏洞（如 SQL Injection、XSS）為核心的資安思維已難以覆蓋現代 Web 系統的真實攻擊面。OWASP Top 10:2025 基於逾 280 萬個應用程式的實測資料（涵蓋 248 個 CWE 弱點類別）與全球資安社群調查正式發布，明確揭示 Web 安全治理正">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-14T05:11:00.000Z">
-<meta property="article:modified_time" content="2026-12-14T05:38:10.524Z">
+<meta property="article:modified_time" content="2026-12-19T05:01:43.040Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="OWASP">
 <meta property="article:tag" content="Web Security">
@@ -151,25 +151,25 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E6%8F%8F%E8%BF%B0%E7%82%BA%E4%BB%80%E9%BA%BC%E7%8F%BE%E4%BB%A3%E5%85%A8%E7%AB%AF%E9%96%8B%E7%99%BC%E9%9C%80%E8%A6%81%E9%87%8D%E6%96%B0%E5%B0%8D%E9%BD%8A-owasp-top-102025"><span class="nav-number">1.</span> <span class="nav-text">情境描述：為什麼現代全端開發需要重新對齊
-OWASP Top 10:2025？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E5%82%B3%E7%B5%B1%E8%B3%87%E5%AE%89%E6%AA%A2%E6%9F%A5%E5%9C%A8%E7%8F%BE%E4%BB%A3%E6%9E%B6%E6%A7%8B%E4%B8%8B%E7%9A%84-4-%E5%A4%A7%E7%9B%B2%E5%8D%80"><span class="nav-number">2.</span> <span class="nav-text">痛點分析：傳統資安檢查在現代架構下的
-4 大盲區</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#owasp-top-102025-vs.-2021-%E8%AE%8A%E5%8B%95%E5%B0%8D%E7%85%A7%E7%B8%BD%E8%A6%BD"><span class="nav-number">3.</span> <span class="nav-text">OWASP Top 10:2025
-vs. 2021 變動對照總覽</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%9C%AC%E6%AC%A1%E6%94%B9%E7%89%88%E6%9C%80%E5%80%BC%E5%BE%97%E9%97%9C%E6%B3%A8%E7%9A%84-3-%E5%A4%A7%E8%AE%8A%E5%8C%96"><span class="nav-number">4.</span> <span class="nav-text">本次改版最值得關注的 3
-大變化</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#ssrf-%E4%BD%B5%E5%85%A5-a01%E5%BE%9E%E5%AD%97%E4%B8%B2%E9%81%8E%E6%BF%BE%E5%9B%9E%E6%AD%B8%E6%AC%8A%E9%99%90%E6%B2%BB%E7%90%86"><span class="nav-number">4.1.</span> <span class="nav-text">1. SSRF 併入
-A01：從「字串過濾」回歸「權限治理」</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#a03-%E8%BB%9F%E9%AB%94%E4%BE%9B%E6%87%89%E9%8F%88%E5%A4%B1%E6%95%88%E8%A1%9D%E4%B8%8A%E5%89%8D%E4%B8%89%E4%B8%8D%E5%8F%AA%E8%A3%9C%E5%A5%97%E4%BB%B6%E9%80%A3-cicd-%E9%83%BD%E8%A6%81%E7%AE%A1"><span class="nav-number">4.2.</span> <span class="nav-text">2. A03
-軟體供應鏈失效衝上前三：不只補套件，連 CI&#x2F;CD 都要管</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%85%A8%E6%96%B0%E9%A1%9E%E5%88%A5-a10%E7%95%B0%E5%B8%B8%E7%8B%80%E6%B3%81%E8%99%95%E7%90%86%E4%B8%8D%E7%95%B6"><span class="nav-number">4.3.</span> <span class="nav-text">3. 全新類別
-A10：異常狀況處理不當</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#owasp-top-102025-%E5%8D%81%E5%A4%A7%E9%A2%A8%E9%9A%AA%E7%99%BD%E8%A9%B1%E6%8B%86%E8%A7%A3%E8%88%87%E9%98%B2%E7%A6%A6%E5%B0%8D%E7%AD%96"><span class="nav-number">5.</span> <span class="nav-text">OWASP Top 10:2025
-十大風險白話拆解與防禦對策</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#a012025-%E5%AD%98%E5%8F%96%E6%8E%A7%E5%88%B6%E5%A4%B1%E6%95%88broken-access-control"><span class="nav-number">5.1.</span> <span class="nav-text">A01:2025 –
-存取控制失效（Broken Access Control）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#a022025-%E5%AE%89%E5%85%A8%E9%85%8D%E7%BD%AE%E9%8C%AF%E8%AA%A4security-misconfiguration"><span class="nav-number">5.2.</span> <span class="nav-text">A02:2025 –
-安全配置錯誤（Security Misconfiguration）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#a032025-%E8%BB%9F%E9%AB%94%E4%BE%9B%E6%87%89%E9%8F%88%E5%A4%B1%E6%95%88software-supply-chain-failures"><span class="nav-number">5.3.</span> <span class="nav-text">A03:2025 –
-軟體供應鏈失效（Software Supply Chain Failures）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#a042025-%E5%8A%A0%E5%AF%86%E6%A9%9F%E5%88%B6%E5%A4%B1%E6%95%88cryptographic-failures"><span class="nav-number">5.4.</span> <span class="nav-text">A04:2025 –
-加密機制失效（Cryptographic Failures）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#a052025-%E6%B3%A8%E5%85%A5%E6%94%BB%E6%93%8Ainjection"><span class="nav-number">5.5.</span> <span class="nav-text">A05:2025 – 注入攻擊（Injection）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#a062025-%E4%B8%8D%E5%AE%89%E5%85%A8%E8%A8%AD%E8%A8%88insecure-design"><span class="nav-number">5.6.</span> <span class="nav-text">A06:2025 –
-不安全設計（Insecure Design）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#a072025-%E8%BA%AB%E5%88%86%E9%A9%97%E8%AD%89%E5%A4%B1%E6%95%97authentication-failures"><span class="nav-number">5.7.</span> <span class="nav-text">A07:2025 –
-身分驗證失敗（Authentication Failures）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#a082025-%E8%BB%9F%E9%AB%94%E6%88%96%E8%B3%87%E6%96%99%E5%AE%8C%E6%95%B4%E6%80%A7%E5%A4%B1%E6%95%88software-or-data-integrity-failures"><span class="nav-number">5.8.</span> <span class="nav-text">A08:2025
-– 軟體或資料完整性失效（Software or Data Integrity Failures）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#a092025-%E5%AE%89%E5%85%A8%E6%97%A5%E8%AA%8C%E8%A8%98%E9%8C%84%E8%88%87%E5%91%8A%E8%AD%A6%E5%A4%B1%E6%95%88security-logging-alerting-failures"><span class="nav-number">5.9.</span> <span class="nav-text">A09:2025
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0%E8%88%87%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%B7%B1%E5%BA%A6%E6%8E%A2%E8%A8%8E"><span class="nav-number">1.</span> <span class="nav-text">情境問題描述與痛點分析（深度探討）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%89%E5%A4%A7%E5%B8%B8%E8%A6%8B%E5%AF%A6%E5%8B%99%E6%83%85%E5%A2%83"><span class="nav-number">1.1.</span> <span class="nav-text">三大常見實務情境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%82%B3%E7%B5%B1%E8%B3%87%E5%AE%89%E6%AA%A2%E6%9F%A5%E5%9C%A8%E7%8F%BE%E4%BB%A3%E6%9E%B6%E6%A7%8B%E4%B8%8B%E7%9A%84%E4%BA%94%E5%A4%A7%E7%B5%90%E6%A7%8B%E6%80%A7%E7%9B%B2%E5%8D%80"><span class="nav-number">1.2.</span> <span class="nav-text">傳統資安檢查在現代架構下的五大結構性盲區</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80owasp-top-102025-vs.-2021-%E8%AE%8A%E5%8B%95%E5%B0%8D%E7%85%A7%E7%B8%BD%E8%A6%BD"><span class="nav-number">2.</span> <span class="nav-text">一、OWASP Top 10:2025
+vs. 2021 變動對照總覽</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E6%9C%AC%E6%AC%A1%E6%94%B9%E7%89%88%E6%9C%80%E5%80%BC%E5%BE%97%E9%97%9C%E6%B3%A8%E7%9A%84-3-%E5%A4%A7%E6%A0%B8%E5%BF%83%E8%B6%A8%E5%8B%A2"><span class="nav-number">3.</span> <span class="nav-text">二、本次改版最值得關注的 3
+大核心趨勢</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#ssrf-%E4%BD%B5%E5%85%A5-a01%E5%BE%9E%E5%AD%97%E4%B8%B2%E9%81%8E%E6%BF%BE%E5%9B%9E%E6%AD%B8%E6%AC%8A%E9%99%90%E6%B2%BB%E7%90%86"><span class="nav-number">3.1.</span> <span class="nav-text">1. SSRF 併入
+A01：從「字串過濾」回歸「權限治理」</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#a03-%E8%BB%9F%E9%AB%94%E4%BE%9B%E6%87%89%E9%8F%88%E5%A4%B1%E6%95%88%E8%A1%9D%E4%B8%8A%E5%89%8D%E4%B8%89%E4%B8%8D%E5%8F%AA%E8%A3%9C%E5%A5%97%E4%BB%B6%E9%80%A3-cicd-%E9%83%BD%E8%A6%81%E7%AE%A1"><span class="nav-number">3.2.</span> <span class="nav-text">2. A03
+軟體供應鏈失效衝上前三：不只補套件，連 CI&#x2F;CD 都要管</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%85%A8%E6%96%B0%E9%A1%9E%E5%88%A5-a10%E7%95%B0%E5%B8%B8%E7%8B%80%E6%B3%81%E8%99%95%E7%90%86%E4%B8%8D%E7%95%B6"><span class="nav-number">3.3.</span> <span class="nav-text">3. 全新類別
+A10：異常狀況處理不當</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89owasp-top-102025-%E5%8D%81%E5%A4%A7%E9%A2%A8%E9%9A%AA%E7%99%BD%E8%A9%B1%E6%8B%86%E8%A7%A3%E8%88%87%E9%98%B2%E7%A6%A6%E5%B0%8D%E7%AD%96"><span class="nav-number">4.</span> <span class="nav-text">三、OWASP Top
+10:2025 十大風險白話拆解與防禦對策</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#a012025-%E5%AD%98%E5%8F%96%E6%8E%A7%E5%88%B6%E5%A4%B1%E6%95%88broken-access-control"><span class="nav-number">4.1.</span> <span class="nav-text">A01:2025 –
+存取控制失效（Broken Access Control）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#a022025-%E5%AE%89%E5%85%A8%E9%85%8D%E7%BD%AE%E9%8C%AF%E8%AA%A4security-misconfiguration"><span class="nav-number">4.2.</span> <span class="nav-text">A02:2025 –
+安全配置錯誤（Security Misconfiguration）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#a032025-%E8%BB%9F%E9%AB%94%E4%BE%9B%E6%87%89%E9%8F%88%E5%A4%B1%E6%95%88software-supply-chain-failures"><span class="nav-number">4.3.</span> <span class="nav-text">A03:2025 –
+軟體供應鏈失效（Software Supply Chain Failures）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#a042025-%E5%8A%A0%E5%AF%86%E6%A9%9F%E5%88%B6%E5%A4%B1%E6%95%88cryptographic-failures"><span class="nav-number">4.4.</span> <span class="nav-text">A04:2025 –
+加密機制失效（Cryptographic Failures）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#a052025-%E6%B3%A8%E5%85%A5%E6%94%BB%E6%93%8Ainjection"><span class="nav-number">4.5.</span> <span class="nav-text">A05:2025 – 注入攻擊（Injection）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#a062025-%E4%B8%8D%E5%AE%89%E5%85%A8%E8%A8%AD%E8%A8%88insecure-design"><span class="nav-number">4.6.</span> <span class="nav-text">A06:2025 –
+不安全設計（Insecure Design）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#a072025-%E8%BA%AB%E5%88%86%E9%A9%97%E8%AD%89%E5%A4%B1%E6%95%97authentication-failures"><span class="nav-number">4.7.</span> <span class="nav-text">A07:2025 –
+身分驗證失敗（Authentication Failures）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#a082025-%E8%BB%9F%E9%AB%94%E6%88%96%E8%B3%87%E6%96%99%E5%AE%8C%E6%95%B4%E6%80%A7%E5%A4%B1%E6%95%88software-or-data-integrity-failures"><span class="nav-number">4.8.</span> <span class="nav-text">A08:2025
+– 軟體或資料完整性失效（Software or Data Integrity Failures）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#a092025-%E5%AE%89%E5%85%A8%E6%97%A5%E8%AA%8C%E8%A8%98%E9%8C%84%E8%88%87%E5%91%8A%E8%AD%A6%E5%A4%B1%E6%95%88security-logging-alerting-failures"><span class="nav-number">4.9.</span> <span class="nav-text">A09:2025
 – 安全日誌記錄與告警失效（Security Logging &amp; Alerting
-Failures）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#a102025-%E7%95%B0%E5%B8%B8%E7%8B%80%E6%B3%81%E8%99%95%E7%90%86%E4%B8%8D%E7%95%B6mishandling-of-exceptional-conditions"><span class="nav-number">5.10.</span> <span class="nav-text">A10:2025
-– 異常狀況處理不當（Mishandling of Exceptional Conditions）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%96%8B%E7%99%BC%E5%9C%98%E9%9A%8A%E4%B8%8A%E7%B7%9A%E5%89%8D%E5%BF%AB%E9%80%9F%E8%87%AA%E6%AA%A2%E6%B8%85%E5%96%AE"><span class="nav-number">6.</span> <span class="nav-text">開發團隊上線前快速自檢清單</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E8%B3%87%E6%96%99"><span class="nav-number">7.</span> <span class="nav-text">參考資料</span></a></li></ol></div>
+Failures）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#a102025-%E7%95%B0%E5%B8%B8%E7%8B%80%E6%B3%81%E8%99%95%E7%90%86%E4%B8%8D%E7%95%B6mishandling-of-exceptional-conditions"><span class="nav-number">4.10.</span> <span class="nav-text">A10:2025
+– 異常狀況處理不當（Mishandling of Exceptional Conditions）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E8%90%BD%E5%9C%B0%E6%9E%B6%E6%A7%8Bsdlc-%E5%88%86%E5%B1%A4%E9%98%B2%E7%A6%A6%E8%88%87%E9%A9%97%E8%AD%89%E6%89%8B%E6%AE%B5%E5%B0%8D%E7%85%A7"><span class="nav-number">5.</span> <span class="nav-text">四、落地架構：SDLC
+分層防禦與驗證手段對照</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%84%E9%A2%A8%E9%9A%AA%E9%A1%9E%E5%88%A5%E5%B0%8D%E6%87%89%E4%B9%8B%E5%AF%A6%E5%8B%99%E9%A9%97%E8%AD%89%E6%89%8B%E6%AE%B5"><span class="nav-number">5.1.</span> <span class="nav-text">各風險類別對應之實務驗證手段</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E9%96%8B%E7%99%BC%E5%9C%98%E9%9A%8A%E4%B8%8A%E7%B7%9A%E5%89%8D%E5%BF%AB%E9%80%9F%E8%87%AA%E6%AA%A2%E6%B8%85%E5%96%AEa01a10-%E5%85%A8%E8%A6%86%E8%93%8B"><span class="nav-number">6.</span> <span class="nav-text">五、開發團隊上線前快速自檢清單（A01–A10
+全覆蓋）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">7.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -182,18 +182,18 @@ Failures）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" 
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">204</span>
+          <span class="site-state-item-count">208</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
       <div class="site-state-item site-state-categories">
           <a href="/categories/">
-        <span class="site-state-item-count">69</span>
+        <span class="site-state-item-count">70</span>
         <span class="site-state-item-name">分類</span></a>
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">706</span>
+        <span class="site-state-item-count">720</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -265,9 +265,15 @@ Failures）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" 
         <i class="far fa-calendar"></i>
       </span>
       <span class="post-meta-item-text">發表於</span>
-      
 
-      <time title="創建時間：2026-12-14 13:11:00 / 修改時間：13:38:10" itemprop="dateCreated datePublished" datetime="2026-12-14T13:11:00+08:00">2026-12-14</time>
+      <time title="創建時間：2026-12-14 13:11:00" itemprop="dateCreated datePublished" datetime="2026-12-14T13:11:00+08:00">2026-12-14</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新於</span>
+      <time title="修改時間：2026-12-19 13:01:43" itemprop="dateModified" datetime="2026-12-19T13:01:43+08:00">2026-12-19</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -290,14 +296,14 @@ Failures）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" 
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>5k</span>
+      <span>7.4k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>9 分鐘</span>
+      <span>13 分鐘</span>
     </span>
 </div>
 
@@ -307,43 +313,64 @@ Failures）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" 
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>完整解析 OWASP Top 10:2025 最新改版重點、2021 vs 2025
-排名變動對照、三大核心趨勢（SSRF 併入 A01、軟體供應鏈衝上前三、新增 A10
-異常狀況處理不當），並整理開發者可直接落地的白話案例與上線前防禦檢核清單。</p>
+    <div class="post-body" itemprop="articleBody"><p>面對雲端原生架構普及、開源相依套件高度複雜化、CI/CD 自動化部署與 AI
+輔助開發成為常態，傳統以修補單點程式碼漏洞（如 SQL
+Injection、XSS）為核心的資安思維已難以覆蓋現代 Web
+系統的真實攻擊面。<strong>OWASP Top 10:2025</strong> 基於逾 280
+萬個應用程式的實測資料（涵蓋 248 個 CWE
+弱點類別）與全球資安社群調查正式發布，明確揭示 Web
+安全治理正從「單點漏洞修補」轉向「系統配置、軟體供應鏈與架構韌性」。本文系統性對照
+2021 與 2025 年版的排名演進，深度解析三大核心變動——<strong>SSRF 併入 A01
+存取控制失效、A03 軟體供應鏈失效躍升前三，以及全新進榜的 A10
+異常狀況處理不當</strong>——並整理白話攻防案例、各類別檢測手段對照表與涵蓋
+A01–A10
+的上線前自檢清單，協助全端工程師與開發團隊建立可落地的現代資安基準。</p>
 <span id="more"></span>
-<h2 id="情境描述為什麼現代全端開發需要重新對齊-owasp-top-102025">情境描述：為什麼現代全端開發需要重新對齊
-OWASP Top 10:2025？</h2>
-<p>如果你正在開發或維護 Web 應用程式、API
-服務、電商平台或雲端部署的系統，過去團隊做資安檢核時，多半還是拿著 2021
-年版的 OWASP Top 10 清單，重點放在防堵 SQL Injection、XSS 或基本的 HTTPS
-加密。</p>
-<p>然而，在雲端原生架構、第三方開源套件滿天飛、CI/CD 自動化部署與 AI
-輔助開發成為日常的今天，真正的資安破口早已不再只是「某一行程式碼沒過濾字串」。OWASP
-基於超過 280 萬個應用程式的實測資料與全球資安從業人員問卷，正式推出了
-<strong>OWASP Top 10:2025</strong>（涵蓋 248 個 CWE 弱點類別）。</p>
-<p>無論你是準備進行系統上線前的安全健檢、撰寫開發規範，還是單純想快速掌握
-2025
-版到底改了什麼，這篇筆記會用白話方式帶你一次看懂新版變動與實戰對策。</p>
-<h2 id="痛點分析傳統資安檢查在現代架構下的-4-大盲區">痛點分析：傳統資安檢查在現代架構下的
-4 大盲區</h2>
-<p>多數開發團隊並不是「不做資安」，而是防禦重心停留在過去的思維，導致實務上常踩到以下痛點：</p>
+<h2 id="情境問題描述與痛點分析深度探討">情境問題描述與痛點分析（深度探討）</h2>
+<h3 id="三大常見實務情境">三大常見實務情境</h3>
+<ul>
+<li><strong>全端網站、API
+與電商平台上線前安全健檢</strong>：團隊準備將系統推向公開網路，若仍沿用
+2021 年版舊清單檢查，往往把重心停留在字串過濾與基本
+HTTPS，卻忽略雲端配置、供應鏈與系統異常回滾等近年高發破口。</li>
+<li><strong>AI 輔助開發（Vibe Coding）後的程式碼審查把關</strong>：導入
+AI
+寫程式大幅加快了交付速度，但模型預設以「先讓主流程跑起來」為優先，極易遺漏後端資源歸屬權檢查（A01）、誤設寬鬆權限（A02），或寫出把例外直接吞掉放行的脆弱
+<code>try-catch</code> 邏輯（A10）。</li>
+<li><strong>制定團隊安全開發規範（SSDLC）與測試策略</strong>：架構師與技術主管需要向研發、維運團隊對齊最新業界共識，明確劃分「哪些靠設計審查、哪些靠
+CI 自動化掃描、哪些必須靠實機測試與告警演練」。</li>
+</ul>
+<h3 id="傳統資安檢查在現代架構下的五大結構性盲區">傳統資安檢查在現代架構下的五大結構性盲區</h3>
+<p>多數開發團隊並非「不做資安」，而是防禦重心仍停留在過去的單體架構思維，導致實務上頻繁踩中以下痛點：</p>
 <ol type="1">
-<li><strong>框架擋住了注入攻擊，卻擋不住設定錯誤與權限越界</strong> 現代
-ORM 與前端框架已經大幅降低了傳統 SQLi 與 XSS
-的發生率，但雲端儲存桶（Bucket）開成公開、測試環境沒關、API
-忘記驗證資料所屬權（IDOR）等問題反而越來越氾濫。</li>
-<li><strong>只管「自己寫的 Code」，忽略整條軟體供應鏈</strong>
-專案動輒依賴數百個 npm、PyPI 套件與外部 CI/CD
-Action。就算你自己的程式碼寫得無懈可擊，只要上游套件被投毒或建置環境遭入侵，整包產品依然直接淪陷。</li>
-<li><strong>系統出錯時「門戶大開（Fail Open）」或洩漏底層細節</strong>
-很多系統在正常流程下很安全，但一旦遇到資料庫超時、參數缺漏或併發異常，要嘛直接印出完整的
+<li><p><strong>框架擋住了注入攻擊，卻擋不住設定錯誤與權限越界（A01 /
+A02）</strong><br>
+現代 ORM 與前端框架已大幅降低傳統 SQLi 與 XSS
+的發生率，但雲端儲存桶（Bucket）開成公開、測試環境未關閉、CORS
+過寬，以及 API
+忘記驗證資料所屬權（IDOR／BOLA）等配置與權限漏洞反而越來越氾濫。</p></li>
+<li><p><strong>只管「自己寫的
+Code」，忽略整條軟體供應鏈（A03）</strong><br>
+現代專案動輒依賴數百個 npm、PyPI 套件與外部 CI/CD
+Action。就算自研程式碼寫得滴水不漏，只要上游套件被投毒、維護者帳號遭劫持，或建置環境金鑰權限過大，整包產品依然會在上線前就被滲透。</p></li>
+<li><p><strong>系統出錯時「門戶大開（Fail
+Open）」或洩漏底層細節（A10）</strong><br>
+許多系統在正常流程（Happy
+Path）看似安全，但一旦遇到資料庫超時、參數缺漏或併發異常，要嘛直接把包含檔案路徑與資料表名稱的
 Stack Trace
-與環境資訊給使用者看，要嘛在驗證失敗時不小心跳過檢查直接放行。</li>
-<li><strong>日誌記了一大堆，真的出事卻沒人知道</strong> Log
-檔案塞滿了硬碟，但缺乏告警規則與異常偵測，等到發現管理員帳號被暴力破解或資料被爬光，往往已經是數週以後的事。</li>
+印給外部使用者，要嘛在驗證服務異常時不小心跳過檢查直接放行，甚至造成扣款或庫存交易中斷卻未回滾。</p></li>
+<li><p><strong>迷信單一弱點掃描工具，忽略「自動化測不到的風險」（A03 /
+A06 / A09）</strong><br>
+在 OWASP Top 10:2025 的編製方法論中，有 8 項來自逾 280
+萬應用程式的實測數據（自 589 個 CWE 篩選出 248 個），另外 <strong>2
+項（A03 供應鏈、A09
+日誌與告警）則由社群問卷票選入榜</strong>——主因正是傳統自動化掃描工具極難大規模測出供應鏈風險、商業邏輯設計缺陷（A06）與告警是否真實有效。</p></li>
+<li><p><strong>日誌記了一大堆，真的出事卻沒人知道（A09）</strong><br>
+Log
+檔案塞滿了硬碟卻缺乏結構化紀錄、集中保護與即時告警規則，等到發現管理員帳號被暴力破解或客戶資料遭大量爬取，往往已是數週以後的事。</p></li>
 </ol>
 <hr>
-<h2 id="owasp-top-102025-vs.-2021-變動對照總覽">OWASP Top 10:2025
+<h2 id="一owasp-top-102025-vs.-2021-變動對照總覽">一、OWASP Top 10:2025
 vs. 2021 變動對照總覽</h2>
 <p>2025 年版釋出了一個非常明確的訊號：<strong>Web
 資安治理正從「修補單一程式碼漏洞」，轉向「系統配置、供應鏈與架構韌性」</strong>。</p>
@@ -385,7 +412,7 @@ Misconfiguration</strong>（安全配置錯誤）</td>
 Failures</strong>（軟體供應鏈失效）</td>
 <td style="text-align: left;">A06:2021（擴張更名）</td>
 <td style="text-align: left;"><strong>上升 3 名並擴大範疇</strong>（#6 →
-#3）</td>
+#3，社群問卷票選第 1）</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>A04:2025</strong></td>
@@ -428,7 +455,7 @@ Failures</strong>（軟體或資料完整性失效）</td>
 Failures</strong>（安全日誌記錄與告警失效）</td>
 <td style="text-align: left;">A09:2021（微調更名）</td>
 <td style="text-align: left;">持平；<strong>Monitoring 改為
-Alerting</strong></td>
+Alerting</strong>（社群問卷票選）</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>A10:2025</strong></td>
@@ -441,59 +468,65 @@ CWE</td>
 </tbody>
 </table>
 <hr>
-<h2 id="本次改版最值得關注的-3-大變化">本次改版最值得關注的 3
-大變化</h2>
+<h2 id="二本次改版最值得關注的-3-大核心趨勢">二、本次改版最值得關注的 3
+大核心趨勢</h2>
 <h3 id="ssrf-併入-a01從字串過濾回歸權限治理">1. SSRF 併入
 A01：從「字串過濾」回歸「權限治理」</h3>
-<p>2021 版中獨立列為第 10 名的伺服器端請求偽造（SSRF），在 2025
+<p>2021 版中獨立列為第 10 名的伺服器端請求偽造（SSRF，CWE-918），在 2025
 版正式合併進 <strong>A01 存取控制失效</strong>。這不是因為 SSRF
-不重要，而是 OWASP 認為 SSRF
-的本質就是「伺服器被誘騙、在未授權的情況下存取了內部資源」，應該從零信任與網路/資源存取權限的角度根治。</p>
+不重要，而是 OWASP 認定 SSRF
+的本質就是「伺服器被誘騙、在未授權的情況下存取了內部資源」，應該從零信任與網路／資源存取權限的角度根治。</p>
 <h3 id="a03-軟體供應鏈失效衝上前三不只補套件連-cicd-都要管">2. A03
 軟體供應鏈失效衝上前三：不只補套件，連 CI/CD 都要管</h3>
 <p>舊版 A06（使用含有已知漏洞的元件）擴張並更名為 <strong>A03
-軟體供應鏈失效</strong>。它不只關注「套件版本太舊」，更涵蓋整個軟體的相依套件、建置工具、CI/CD
-管線與發佈基礎設施。這也是社群問卷中壓倒性票選出的頭號隱憂。</p>
+軟體供應鏈失效</strong>，在社群問卷中更獲得高達 50%
+受訪者列為頭號風險。它不只關注「套件版本過舊」，更涵蓋整個軟體的相依套件、維護者安全、建置工具、CI/CD
+管線與發佈基礎設施。</p>
 <blockquote>
 <p><strong>容易混淆的邊界：A03 vs. A08</strong> *
-<strong>A03（供應鏈失效）</strong>：宏觀層面，指第三方套件生態、建置系統或發佈鏈路被滲透或中斷。
+<strong>A03（軟體供應鏈失效）</strong>：宏觀層面，指第三方套件生態、建置系統或發佈鏈路被滲透、投毒或中斷。
 *
-<strong>A08（軟體或資料完整性失效）</strong>：微觀層面，指應用程式本身沒有驗證程式碼、更新檔、外部腳本（如
+<strong>A08（軟體或資料完整性失效）</strong>：微觀層面，指應用程式本身未驗證程式碼、更新檔、外部腳本（如
 CDN 未加 SRI）或反序列化資料的完整性與信任邊界。</p>
 </blockquote>
 <h3 id="全新類別-a10異常狀況處理不當">3. 全新類別
 A10：異常狀況處理不當</h3>
-<p>這項新類別聚焦在系統遇到非預期壓力、缺漏參數或錯誤時的表現。包含<strong>未捕獲的例外狀況、錯誤訊息洩漏內部架構、交易中斷未回滾（Partial
+<p>這項新類別聚焦在系統面對非預期壓力、缺漏參數或依賴故障時的韌性表現，涵蓋
+24 項
+CWE，包括<strong>未捕獲的例外狀況、錯誤訊息洩漏內部架構（CWE-209）、交易中斷未完整回滾（Partial
 Transaction），以及驗證邏輯發生錯誤時直接放行（Fail
-Open）</strong>。</p>
+Open，CWE-636）</strong>。</p>
 <hr>
-<h2 id="owasp-top-102025-十大風險白話拆解與防禦對策">OWASP Top 10:2025
-十大風險白話拆解與防禦對策</h2>
+<h2 id="三owasp-top-102025-十大風險白話拆解與防禦對策">三、OWASP Top
+10:2025 十大風險白話拆解與防禦對策</h2>
 <h3 id="a012025-存取控制失效broken-access-control">A01:2025 –
 存取控制失效（Broken Access Control）</h3>
 <ul>
 <li><strong>白話情境</strong>：使用者把網址上的訂單編號
 <code>order_id=1001</code> 改成
-<code>1002</code>，就直接看到別人的訂單；或是透過圖片匯入功能塞入內網
-IP（SSRF），讓伺服器幫忙存取雲端 Metadata 服務。</li>
+<code>1002</code>，就直接看到別人的訂單（IDOR／BOLA）；或是透過
+Webhook／圖片匯入功能塞入內網 IP（SSRF），讓伺服器幫忙存取雲端 Metadata
+服務（<code>169.254.169.254</code>）。</li>
 <li><strong>防禦重點</strong>：
 <ul>
 <li>預設拒絕（Deny by Default），所有敏感 API
-都必須在<strong>後端</strong>驗證身分與資料所屬權。</li>
-<li>針對會發出外部請求的功能，嚴格限制白名單網域並封鎖內網 IP 段。</li>
+都必須在<strong>後端</strong>驗證身分與該筆資料的歸屬權，不可依賴前端隱藏按鈕。</li>
+<li>針對會發出外部請求的功能，嚴格限制公開 <code>https://</code>
+白名單網域並封鎖 <code>localhost</code> 與私有 IP 網段。</li>
 </ul></li>
 </ul>
 <h3 id="a022025-安全配置錯誤security-misconfiguration">A02:2025 –
 安全配置錯誤（Security Misconfiguration）</h3>
 <ul>
-<li><strong>白話情境</strong>：正式環境忘了關掉 Debug
-模式、雲端儲存桶權限開成 Public、資料庫或後台保留預設帳號密碼、CORS
-直接寫成 <code>*</code> 還允許帶憑證。</li>
+<li><strong>白話情境</strong>：正式環境忘了關閉 Debug
+模式、雲端儲存桶開成 Public、資料庫或後台保留預設帳密、CORS 直接寫成
+<code>*</code>
+還允許帶憑證，或缺少基礎安全標頭（HSTS、CSP、<code>X-Content-Type-Options</code>）。</li>
 <li><strong>防禦重點</strong>：
 <ul>
-<li>將環境設定納入版本控制與自動化檢核（IaC），最小化開放的服務、Port
+<li>將環境設定與基礎設施納入版本控制與自動化檢核（IaC），最小化開放的服務、Port
 與權限。</li>
-<li>正式環境統一關閉詳細錯誤頁面與非必要功能端點。</li>
+<li>正式環境統一關閉詳細錯誤頁面、測試帳號與非必要端點。</li>
 </ul></li>
 </ul>
 <h3 id="a032025-軟體供應鏈失效software-supply-chain-failures">A03:2025 –
@@ -501,21 +534,22 @@ IP（SSRF），讓伺服器幫忙存取雲端 Metadata 服務。</li>
 <ul>
 <li><strong>白話情境</strong>：執行 <code>npm install</code> 或
 <code>pip install</code> 時抓到遭駭客劫持的惡意版本，或是 CI/CD
-流程引用了未鎖定版本的外部 Action 導致金鑰外洩。</li>
+流程引用了未鎖定 Commit SHA 的外部 Action 導致部署金鑰外洩。</li>
 <li><strong>防禦重點</strong>：
 <ul>
 <li>鎖定相依版本（Lockfile），建立
 SBOM（軟體物料清單）並搭配自動化工具（如
 Dependabot、Trivy、Snyk）持續掃描。</li>
-<li>CI/CD 遵循最小權限原則，外部工具與 Action 盡量鎖定 Commit SHA。</li>
+<li>CI/CD 遵循最小權限原則，外部工具與 GitHub Actions 盡量鎖定 Commit
+SHA 而非浮動標籤（如 <code>@v1</code>）。</li>
 </ul></li>
 </ul>
 <h3 id="a042025-加密機制失效cryptographic-failures">A04:2025 –
 加密機制失效（Cryptographic Failures）</h3>
 <ul>
 <li><strong>白話情境</strong>：敏感個資或 API Key
-明文存在資料庫或前端程式碼中、使用過時的 TLS 版本或弱雜湊演算法（如
-MD5、SHA-1）存密碼。</li>
+明文存在資料庫或前端程式碼中、使用過時的 TLS 版本，或以弱雜湊演算法（如
+MD5、SHA-1）儲存密碼。</li>
 <li><strong>防禦重點</strong>：
 <ul>
 <li>傳輸層全面強制 HTTPS（TLS 1.2+ / HSTS），密碼儲存一律使用 Argon2id
@@ -526,115 +560,210 @@ Scanning 防止誤推上 Git。</li>
 </ul>
 <h3 id="a052025-注入攻擊injection">A05:2025 – 注入攻擊（Injection）</h3>
 <ul>
-<li><strong>白話情境</strong>：把使用者輸入直接用字串拼接塞進 SQL
+<li><strong>白話情境</strong>：把使用者輸入直接以字串拼接塞進 SQL
 查詢（SQLi）、系統指令（Command Injection），或未經跳脫直接輸出成
-HTML（XSS）。</li>
+HTML（XSS）與 CSV 公式（CSV Formula Injection）。</li>
 <li><strong>防禦重點</strong>：
 <ul>
 <li>全面使用參數化查詢（Parameterized Queries / Prepared
 Statements）或安全 ORM。</li>
-<li>輸入做白名單驗證，輸出依情境做編碼（Context-aware Output
-Encoding）並設定 CSP（Content Security Policy）。</li>
+<li>輸入做白名單與結構化 Schema 驗證（如
+Zod），輸出依情境做編碼（Context-aware Output Encoding）並設定嚴格
+CSP。</li>
 </ul></li>
 </ul>
 <h3 id="a062025-不安全設計insecure-design">A06:2025 –
 不安全設計（Insecure Design）</h3>
 <ul>
-<li><strong>白話情境</strong>：程式寫得沒有
-Bug，但業務邏輯本身就有洞——例如限量折價券沒設計併發鎖定，導致攻擊者同時送出
-10 個請求就能重複折抵；或是忘記密碼流程僅靠容易猜測的安全提問驗證。</li>
+<li><strong>白話情境</strong>：程式碼本身沒有語法
+Bug，但業務邏輯設計有洞——例如限量折價券或 VIP
+點數折抵未設計併發鎖定，導致攻擊者同時送出 10
+個請求即可重複折抵；或忘記密碼流程僅靠容易猜測的安全提問驗證。</li>
 <li><strong>防禦重點</strong>：
 <ul>
 <li>在寫程式之前導入威脅建模（Threat
-Modeling），針對金流、權限、限流與併發操作設計防呆規則。</li>
-<li>把濫用情境（Abuse Cases）寫進自動化測試案例中。</li>
+Modeling），針對金流、權限、限流與併發操作預先定義安全防呆規則。</li>
+<li>將濫用情境（Abuse Cases）直接寫進自動化整合測試中。</li>
 </ul></li>
 </ul>
 <h3 id="a072025-身分驗證失敗authentication-failures">A07:2025 –
 身分驗證失敗（Authentication Failures）</h3>
 <ul>
-<li><strong>白話情境</strong>：登入頁面沒有頻率限制（Rate
-Limit）任由暴力破解、允許弱密碼、使用者登出後 Session Token
+<li><strong>白話情境</strong>：登入頁沒有頻率限制（Rate
+Limit）任由暴力破解或撞庫、允許弱密碼、使用者登出後 Session Token
 依然有效，或管理後台未強制啟用多因子驗證（MFA）。</li>
 <li><strong>防禦重點</strong>：
 <ul>
-<li>優先使用成熟的標準驗證框架或 OAuth 2.0 / OIDC
-服務，避免自己手刻複雜的驗證與 Session 機制。</li>
+<li>優先採用成熟標準的驗證框架或 OAuth 2.0 / OIDC
+服務，避免自行手刻複雜的驗證與 Session 機制。</li>
 <li>導入
-MFA、登入失敗鎖定/限流機制，並在登出與密碼變更時確實撤銷舊憑證。</li>
+MFA、登入失敗鎖定／限流機制，並在登出與密碼變更時確實撤銷舊憑證。</li>
 </ul></li>
 </ul>
 <h3 id="a082025-軟體或資料完整性失效software-or-data-integrity-failures">A08:2025
 – 軟體或資料完整性失效（Software or Data Integrity Failures）</h3>
 <ul>
 <li><strong>白話情境</strong>：網頁載入第三方 CDN 的 JavaScript
-卻沒檢查雜湊值；自動更新機制沒驗證數位簽章；後端直接反序列化來自不可信來源的資料物件。</li>
+卻未檢查雜湊值；自動更新機制未驗證數位簽章；後端直接反序列化來自不可信來源的資料物件。</li>
 <li><strong>防禦重點</strong>：
 <ul>
-<li>載入外部腳本時加上 SRI（Subresource Integrity）屬性。</li>
-<li>任何軟體更新、套件與關鍵資料交換都應驗證數位簽章或校驗碼，避免對不受信任的輸入執行不安全的反序列化。</li>
+<li>載入外部腳本與樣式時加上 SRI（Subresource Integrity）屬性。</li>
+<li>任何軟體更新、套件、金流回調（Webhook）與關鍵資料交換皆應驗證數位簽章或
+HMAC 校驗碼，避免對不受信任輸入執行不安全反序列化。</li>
 </ul></li>
 </ul>
 <h3 id="a092025-安全日誌記錄與告警失效security-logging-alerting-failures">A09:2025
 – 安全日誌記錄與告警失效（Security Logging &amp; Alerting
 Failures）</h3>
 <ul>
-<li><strong>白話情境</strong>：系統發生數百次失敗登入、異常權限存取或高頻
-API 掃描，但 Log
-裡沒記、記了沒集中管理，或者根本沒設定告警通知工程師。</li>
+<li><strong>白話情境</strong>：系統遭遇數百次失敗登入、異常權限存取或高頻路徑探針掃描，但
+Log 未記錄、未集中保護，或根本沒設定即時告警通知工程師。</li>
 <li><strong>防禦重點</strong>：
 <ul>
-<li>完整記錄關鍵安全事件（登入失敗、權限變更、敏感資料匯出），同時避免把密碼與
-Token 寫進 Log。</li>
-<li><strong>重點在
-Alerting</strong>：把日誌接入監控與告警系統，對異常流量與可疑行為建立即時通知與應變流程（SOP）。</li>
+<li>以結構化格式（如
+JSON）記錄關鍵安全事件（登入失敗、權限變更、敏感資料匯出），同時嚴格過濾密碼、Token
+與個資避免寫入 Log，並防範日誌注入（Log Injection）。</li>
+<li><strong>核心在
+Alerting</strong>：將日誌接入監控與告警通道，對異常流量與可疑行為建立即時通知與事件應變
+SOP。</li>
 </ul></li>
 </ul>
 <h3 id="a102025-異常狀況處理不當mishandling-of-exceptional-conditions">A10:2025
 – 異常狀況處理不當（Mishandling of Exceptional Conditions）</h3>
 <ul>
-<li><strong>白話情境</strong>：驗證服務超時時，程式走進
+<li><strong>白話情境</strong>：權限驗證服務超時時，程式走進
 <code>catch</code> 區塊後不小心回傳 <code>true</code> 直接放行（Fail
-Open）；或是結帳扣款失敗卻沒觸發資料庫
-Rollback，造成帳務錯亂與邏輯漏洞；又或是系統噴出包含資料庫結構與檔案路徑的原始錯誤訊息。</li>
+Open）；結帳扣款失敗卻未觸發資料庫 Rollback
+造成帳務錯亂；或系統將包含資料表結構與檔案路徑的原始 Stack Trace
+直接回傳前端。</li>
 <li><strong>防禦重點</strong>：
 <ul>
 <li>貫徹 <strong>Fail Closed（失敗即拒絕）</strong>
-原則：任何權限檢查或安全機制異常時，預設行為一律拒絕存取。</li>
+原則：任何權限檢查、驗簽或安全機制發生異常時，預設行為一律拒絕存取。</li>
 <li>建立全域例外處理器（Global Exception
-Handler），對外只回傳通用錯誤碼與友善訊息，詳細堆疊只寫入內部日誌。</li>
-<li>關鍵業務流程務必使用資料庫交易（Transaction）與冪等性（Idempotency）設計，確保異常時能乾淨回滾。</li>
+Handler），對外僅回傳通用錯誤碼與友善訊息，詳細堆疊只寫入內部受保護日誌。</li>
+<li>關鍵業務流程務必結合資料庫交易（Transaction）與冪等性（Idempotency）設計，確保異常時能乾淨回滾。</li>
 </ul></li>
 </ul>
 <hr>
-<h2 id="開發團隊上線前快速自檢清單">開發團隊上線前快速自檢清單</h2>
-<p>在專案部署到正式環境前，建議直接拿這份清單做一次最後確認：</p>
+<h2 id="四落地架構sdlc-分層防禦與驗證手段對照">四、落地架構：SDLC
+分層防禦與驗證手段對照</h2>
+<p>OWASP 明確指出，<strong>沒有任何單一掃描工具能完整偵測或防禦全部 Top
+10 風險</strong>，且 Top 10
+只是資安基準的「最低起點」（若需完整驗證規格可銜接 <strong>OWASP ASVS
+5.0</strong>）。實務上應將十大風險分層嵌入整個軟體開發生命週期（SDLC）：</p>
+<pre><code class="mermaid">flowchart LR
+    Design[&quot;1. 設計階段：威脅建模與權限模型 (A01 &#x2F; A06)&quot;] --&gt; Code[&quot;2. 開發與審查：安全寫碼、參數化與 Fail Closed (A04 &#x2F; A05 &#x2F; A10)&quot;]
+    Code --&gt; CI[&quot;3. CI&#x2F;CD 管線：Lockfile、SBOM、SCA 與 Secret 掃描 (A03 &#x2F; A08)&quot;]
+    CI --&gt; Deploy[&quot;4. 部署配置：IaC 最小權限、安全標頭與 WAF 限流 (A02 &#x2F; A07)&quot;]
+    Deploy --&gt; Ops[&quot;5. 維運與演練：結構化日誌、即時告警與定期滲透 (A09 &#x2F; 全項複測)&quot;]
+    Ops -.-&gt;|&quot;異常事件與滲透結果回饋修正&quot;| Design</code></pre>
+<h3 id="各風險類別對應之實務驗證手段">各風險類別對應之實務驗證手段</h3>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">風險類別</th>
+<th style="text-align: left;">最有效的驗證與檢測手段</th>
+<th style="text-align: left;">單純依賴自動掃描的盲區</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>A01 /
+A07</strong>（存取控制／驗證）</td>
+<td style="text-align: left;"><strong>多角色跨帳號實測</strong>（至少用兩個不同權限帳號互打
+API）＋ 手動滲透測試</td>
+<td style="text-align: left;">傳統掃描器無法理解「這筆訂單不該屬於帳號
+B」</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>A02 /
+A04</strong>（配置／加密）</td>
+<td style="text-align: left;">IaC 靜態檢核 ＋ 雲端權限稽核 ＋ 外部標頭與
+TLS 掃描（DAST）</td>
+<td style="text-align: left;">容易遺漏未公開於主文件的影子端點（Shadow
+API）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>A03 /
+A08</strong>（供應鏈／完整性）</td>
+<td style="text-align: left;">SCA 套件弱點掃描 ＋ SBOM 追蹤 ＋ CI/CD
+管線與簽章／SRI 審查</td>
+<td style="text-align: left;">無法僅靠執行期黑箱掃描發現建置管線風險</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>A05 /
+A10</strong>（注入／異常處理）</td>
+<td style="text-align: left;">SAST 程式碼掃描 ＋ 畸形輸入／斷線模擬測試
+＋ Code Review 檢查 <code>catch</code> 區塊</td>
+<td style="text-align: left;">自動化測試常只測正常路徑，易漏測超時與半成品交易回滾</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>A06</strong>（不安全設計）</td>
+<td style="text-align: left;"><strong>架構設計審查與威脅建模</strong> ＋
+併發／濫用案例整合測試</td>
+<td style="text-align: left;">靜態分析幾乎無法抓出合法語法下的商業邏輯漏洞</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>A09</strong>（日誌與告警）</td>
+<td style="text-align: left;"><strong>故障與攻擊模擬演練</strong>（實際觸發暴力破解或權限異常，驗證是否真有告警送達）</td>
+<td style="text-align: left;">有寫 Log
+不代表告警能正常觸發或有人即時處理</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="五開發團隊上線前快速自檢清單a01a10-全覆蓋">五、開發團隊上線前快速自檢清單（A01–A10
+全覆蓋）</h2>
+<p>在專案部署至正式環境前，建議直接拿這份涵蓋完整十大風險的清單做最後確認：</p>
 <ul class="task-list">
-<li><label><input type="checkbox"><strong>權限（A01）</strong>：修改
-API 請求中的 Resource ID，是否無法讀寫其他使用者的資料？外部 URL
-抓取功能是否封鎖內網 IP？</label></li>
-<li><label><input type="checkbox"><strong>設定（A02）</strong>：Debug
-模式、測試帳號、預設密碼與非必要公開端口是否全部關閉？</label></li>
-<li><label><input type="checkbox"><strong>供應鏈（A03）</strong>：Lockfile
-是否鎖定？是否跑過套件弱點掃描且沒有未修補的高危 CVE？</label></li>
+<li><label><input type="checkbox"><strong>存取控制（A01）</strong>：修改 API 請求中的
+Resource ID，是否無法讀寫他人資料？會存取外部 URL 的功能是否封鎖內網 IP
+與 Metadata 位址？</label></li>
+<li><label><input type="checkbox"><strong>安全配置（A02）</strong>：Debug
+模式、測試帳號、預設密碼、過寬 CORS
+與非必要公開儲存桶／端口是否全部關閉？安全標頭是否正確注入？</label></li>
+<li><label><input type="checkbox"><strong>軟體供應鏈（A03）</strong>：Lockfile 與外部
+CI/CD Actions 版本是否鎖定？是否跑過套件弱點掃描且沒有未修補的高危
+CVE？</label></li>
 <li><label><input type="checkbox"><strong>加密與注入（A04 /
-A05）</strong>：是否全站強制
-HTTPS、無明文金鑰外洩，且所有資料庫查詢皆已參數化？</label></li>
-<li><label><input type="checkbox"><strong>驗證與設計（A06 /
+A05）</strong>：是否全站強制 HTTPS、密碼採
+Argon2id／bcrypt、無明文金鑰外洩，且所有查詢皆已參數化並做好輸出編碼？</label></li>
+<li><label><input type="checkbox"><strong>設計與驗證（A06 /
 A07）</strong>：登入與敏感操作是否有 Rate Limit 與
-MFA？關鍵業務（如折抵、扣款）是否防併發重放？</label></li>
+MFA？限量折扣、扣款等關鍵業務是否具備併發鎖定與防重放機制？</label></li>
+<li><label><input type="checkbox"><strong>完整性驗證（A08）</strong>：外部 CDN
+腳本是否加上 SRI？金流／物流 Webhook
+與軟體更新是否驗證簽章，且未反序列化不可信資料？</label></li>
 <li><label><input type="checkbox"><strong>告警與異常（A09 /
-A10）</strong>：系統出錯時是否採 Fail Closed、不回傳 Stack
-Trace，且異常登入或 5xx 暴增時會觸發即時告警？</label></li>
+A10）</strong>：系統出錯時是否貫徹 Fail Closed、不對外回傳 Stack
+Trace、關鍵交易可乾淨回滾，且異常登入或 5xx
+暴增時會觸發即時告警？</label></li>
 </ul>
 <hr>
-<h2 id="參考資料">參考資料</h2>
-<ul>
-<li><a target="_blank" rel="noopener" href="https://top10.owasp.org/2025/">OWASP Top 10:2025
-官方文件</a></li>
-<li><a target="_blank" rel="noopener" href="https://www.twcert.org.tw/tw/cp-104-10548-03edd-1.html">TWCERT/CC
-- OWASP 2025 年 Web 應用安全十大威脅揭曉</a></li>
-</ul>
+<h2 id="參考文獻">參考文獻</h2>
+<ol type="1">
+<li>OWASP Foundation. <a target="_blank" rel="noopener" href="https://top10.owasp.org/2025/"><em>OWASP
+Top 10:2025 — Official Release</em></a>（繁體中文版：<a target="_blank" rel="noopener" href="https://top10.owasp.org/2025/zh-Hant/">zh-Hant</a>）.</li>
+<li>OWASP Foundation. <a target="_blank" rel="noopener" href="https://top10.owasp.org/2025/0x00_2025-Introduction/"><em>OWASP
+Top 10:2025 — Introduction &amp; Methodology</em></a>.</li>
+<li>OWASP Foundation. <a target="_blank" rel="noopener" href="https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/"><em>A01:2025
+Broken Access Control</em></a>、<a target="_blank" rel="noopener" href="https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures/"><em>A03:2025
+Software Supply Chain Failures</em></a>、<a target="_blank" rel="noopener" href="https://top10.owasp.org/2025/A10_2025-Mishandling_of_Exceptional_Conditions/"><em>A10:2025
+Mishandling of Exceptional Conditions</em></a>.</li>
+<li>TWCERT/CC 台灣電腦網路危機處理暨協調中心. <a target="_blank" rel="noopener" href="https://www.twcert.org.tw/tw/cp-104-10548-03edd-1.html"><em>OWASP
+2025 年 Web
+應用安全十大威脅揭曉，存取控制漏洞位居榜首</em></a>（2025-12-11）.</li>
+<li>OWASP Foundation. <a target="_blank" rel="noopener" href="https://asvs.owasp.org/"><em>OWASP
+Application Security Verification Standard (ASVS 5.0)</em></a>.</li>
+<li>OWASP Foundation. <a target="_blank" rel="noopener" href="https://cheatsheetseries.owasp.org/"><em>OWASP Cheat Sheet Series
+— Practical Application Security Guidance</em></a>.</li>
+</ol>
 
     </div>
 
@@ -693,13 +822,13 @@ Trace，且異常登入或 5xx 暴增時會觸發即時告警？</label></li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">546k</span>
+    <span title="總字數">607k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">16:32</span>
+    <span title="所需總閱讀時間">18:24</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動
