@@ -21,13 +21,14 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="在安裝 MS SQL Server 時，若當初僅勾選預設的 Windows 驗證模式而未開啟 SQL Server 驗證，後續在串接 Web API 或新增資料庫帳號時，往往會遭遇無法登入的窘境。本篇圖文記錄如何透過 SSMS 開啟混合驗證模式並正確新增 SQL Server 登入使用者，順利排除登入錯誤 18456。">
+    <meta name="description" content="在安裝 MS SQL Server 時，若僅沿用預設的 Windows 驗證模式而未啟用混合驗證，後續在串接 Web API 或新增專屬資料庫帳號時，往往會遭遇「SQL Server 登入錯誤：18456」的阻礙。本文透過圖文步驟完整說明如何在 SSMS 中切換至「SQL Server 及 Windows 驗證模式」、重新啟動服務並正確建立具備適當權限的登入使用者，徹底排除連線失敗問題。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="SQL Server 新增使用者登入與解決錯誤 18456 教學">
 <meta property="og:url" content="https://leonicehot.github.io/2023/04/11/2023/April/SQL-Server-%E6%96%B0%E5%A2%9E%E4%BD%BF%E7%94%A8%E8%80%85%E7%99%BB%E5%85%A5/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="在安裝 MS SQL Server 時，若當初僅勾選預設的 Windows 驗證模式而未開啟 SQL Server 驗證，後續在串接 Web API 或新增資料庫帳號時，往往會遭遇無法登入的窘境。本篇圖文記錄如何透過 SSMS 開啟混合驗證模式並正確新增 SQL Server 登入使用者，順利排除登入錯誤 18456。">
+<meta property="og:description" content="在安裝 MS SQL Server 時，若僅沿用預設的 Windows 驗證模式而未啟用混合驗證，後續在串接 Web API 或新增專屬資料庫帳號時，往往會遭遇「SQL Server 登入錯誤：18456」的阻礙。本文透過圖文步驟完整說明如何在 SSMS 中切換至「SQL Server 及 Windows 驗證模式」、重新啟動服務並正確建立具備適當權限的登入使用者，徹底排除連線失敗問題。">
 <meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/April/sql-server-mixed-auth-login.svg">
 <meta property="og:image" content="https://leonicehot.github.io/images/2023/SQL-Server-Login/1.png">
 <meta property="og:image" content="https://leonicehot.github.io/images/2023/SQL-Server-Login/2.png">
 <meta property="og:image" content="https://leonicehot.github.io/images/2023/SQL-Server-Login/3.png">
@@ -37,7 +38,7 @@
 <meta property="og:image" content="https://leonicehot.github.io/images/2023/SQL-Server-Login/7.png">
 <meta property="og:image" content="https://leonicehot.github.io/images/2023/SQL-Server-Login/8.png">
 <meta property="article:published_time" content="2023-04-11T00:13:45.000Z">
-<meta property="article:modified_time" content="2026-12-19T05:51:48.085Z">
+<meta property="article:modified_time" content="2026-12-21T05:42:44.111Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="Authentication">
 <meta property="article:tag" content="SQL Server">
@@ -45,7 +46,7 @@
 <meta property="article:tag" content="Database">
 <meta property="article:tag" content="Error 18456">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://leonicehot.github.io/images/2023/SQL-Server-Login/1.png">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2023/April/sql-server-mixed-auth-login.svg">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2023/04/11/2023/April/SQL-Server-%E6%96%B0%E5%A2%9E%E4%BD%BF%E7%94%A8%E8%80%85%E7%99%BB%E5%85%A5/">
@@ -160,10 +161,9 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%96%B0%E5%A2%9E-sql-server-%E7%99%BB%E5%85%A5%E5%B8%B3%E8%99%9F%E7%82%BA%E4%BD%95%E5%B8%B8%E9%81%87%E5%88%B0%E9%8C%AF%E8%AA%A4-18456"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：新增
-SQL Server 登入帳號為何常遇到錯誤 18456？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E8%A8%AD%E5%AE%9A%E6%AD%A5%E9%A9%9F%E5%95%9F%E7%94%A8%E6%B7%B7%E5%90%88%E9%A9%97%E8%AD%89%E6%A8%A1%E5%BC%8F%E8%88%87%E6%96%B0%E5%A2%9E%E4%BD%BF%E7%94%A8%E8%80%85%E7%99%BB%E5%85%A5"><span class="nav-number">2.</span> <span class="nav-text">二、設定步驟：啟用混合驗證模式與新增使用者登入</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-14%E9%96%8B%E5%95%9F-sql-server-%E5%8F%8A-windows-%E9%A9%97%E8%AD%89%E6%A8%A1%E5%BC%8F"><span class="nav-number">2.1.</span> <span class="nav-text">步驟 1–4：開啟 SQL
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0%E8%88%87%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%B7%B1%E5%BA%A6%E6%8E%A2%E8%A8%8E"><span class="nav-number">1.</span> <span class="nav-text">情境問題描述與痛點分析（深度探討）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E5%AF%A6%E5%8B%99%E6%83%85%E5%A2%83"><span class="nav-number">1.1.</span> <span class="nav-text">常見實務情境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%89%E5%A4%A7%E7%B5%90%E6%A7%8B%E6%80%A7%E7%97%9B%E9%BB%9E%E6%B7%B1%E5%BA%A6%E5%89%96%E6%9E%90"><span class="nav-number">1.2.</span> <span class="nav-text">三大結構性痛點深度剖析</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E8%A8%AD%E5%AE%9A%E6%AD%A5%E9%A9%9F%E5%95%9F%E7%94%A8%E6%B7%B7%E5%90%88%E9%A9%97%E8%AD%89%E6%A8%A1%E5%BC%8F%E8%88%87%E6%96%B0%E5%A2%9E%E4%BD%BF%E7%94%A8%E8%80%85%E7%99%BB%E5%85%A5"><span class="nav-number">2.</span> <span class="nav-text">一、設定步驟：啟用混合驗證模式與新增使用者登入</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-14%E9%96%8B%E5%95%9F-sql-server-%E5%8F%8A-windows-%E9%A9%97%E8%AD%89%E6%A8%A1%E5%BC%8F"><span class="nav-number">2.1.</span> <span class="nav-text">步驟 1–4：開啟 SQL
 Server 及 Windows 驗證模式</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-58%E6%96%B0%E5%A2%9E%E7%99%BB%E5%85%A5%E4%BD%BF%E7%94%A8%E8%80%85%E4%B8%A6%E9%A9%97%E8%AD%89%E9%80%A3%E7%B7%9A"><span class="nav-number">2.2.</span> <span class="nav-text">步驟
-5–8：新增登入使用者並驗證連線</span></a></li></ol></li></ol></div>
+5–8：新增登入使用者並驗證連線</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">3.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -187,7 +187,7 @@ Server 及 Windows 驗證模式</span></a></li><li class="nav-item nav-level-3">
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">720</span>
+        <span class="site-state-item-count">722</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -267,7 +267,7 @@ Server 及 Windows 驗證模式</span></a></li><li class="nav-item nav-level-3">
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-19 13:51:48" itemprop="dateModified" datetime="2026-12-19T13:51:48+08:00">2026-12-19</time>
+      <time title="修改時間：2026-12-21 13:42:44" itemprop="dateModified" datetime="2026-12-21T13:42:44+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -290,14 +290,14 @@ Server 及 Windows 驗證模式</span></a></li><li class="nav-item nav-level-3">
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>753</span>
+      <span>1.1k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>1 分鐘</span>
+      <span>2 分鐘</span>
     </span>
 </div>
 
@@ -307,27 +307,44 @@ Server 及 Windows 驗證模式</span></a></li><li class="nav-item nav-level-3">
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>在安裝 MS SQL Server 時，若當初僅勾選預設的 Windows 驗證模式而未開啟
-SQL Server 驗證，後續在串接 Web API
-或新增資料庫帳號時，往往會遭遇無法登入的窘境。本篇圖文記錄如何透過 SSMS
-開啟混合驗證模式並正確新增 SQL Server 登入使用者，順利排除登入錯誤
-<strong>18456</strong>。</p>
+    <div class="post-body" itemprop="articleBody"><p>在安裝 MS SQL Server 時，若僅沿用預設的 Windows
+驗證模式而未啟用混合驗證，後續在串接 Web API
+或新增專屬資料庫帳號時，往往會遭遇「SQL Server
+登入錯誤：18456」的阻礙。本文透過圖文步驟完整說明如何在 SSMS
+中切換至「SQL Server 及 Windows
+驗證模式」、重新啟動服務並正確建立具備適當權限的登入使用者，徹底排除連線失敗問題。</p>
 <span id="more"></span>
-<h2 id="一痛點分析新增-sql-server-登入帳號為何常遇到錯誤-18456">一、痛點分析：新增
-SQL Server 登入帳號為何常遇到錯誤 18456？</h2>
-<p>在設定本機或伺服器端 SQL Server
-連線帳號時，開發者最常踩到以下三個坑：</p>
+<h2 id="情境問題描述與痛點分析深度探討">情境問題描述與痛點分析（深度探討）</h2>
+<h3 id="常見實務情境">常見實務情境</h3>
 <ol type="1">
-<li><strong>未啟用混合驗證模式</strong>：SQL Server 預設僅啟用「Windows
-驗證模式」，若未切換為「SQL Server 及 Windows 驗證模式」，即使成功建立
-SQL 登入帳號，連線時仍會直接報錯 <strong>SQL Server
-登入錯誤：18456</strong>。</li>
-<li><strong>變更設定後忘記重新啟動服務</strong>：在 SSMS
-修改伺服器安全性屬性後，必須重新啟動 SQL Server 服務才會真正生效。</li>
-<li><strong>未賦予對應伺服器角色或資料庫權限</strong>：帳號建立完成後，若未設定適當的角色權限與資料庫對應（User
-Mapping），登入後仍無法查詢或異動目標資料表。</li>
+<li><strong>後端應用程式改用帳號密碼連線失敗</strong>：專案在開發機原本使用整合式
+Windows 驗證順利運作，但為了配合跨平台連線字串或獨立服務帳號，在 SSMS
+新增 SQL 登入帳號後卻立即出現
+<code>Login failed for user (Error 18456)</code>。</li>
+<li><strong>修改安全性屬性後設定未生效</strong>：開發者已在伺服器屬性勾選混合驗證模式，卻因忽略重啟
+SQL Server 服務或未指派目標資料庫的 User
+Mapping，導致連線測試持續被拒。</li>
 </ol>
-<h2 id="二設定步驟啟用混合驗證模式與新增使用者登入">二、設定步驟：啟用混合驗證模式與新增使用者登入</h2>
+<h3 id="三大結構性痛點深度剖析">三大結構性痛點深度剖析</h3>
+<ol type="1">
+<li><strong>未啟用混合驗證模式</strong>：SQL Server
+安裝時預設僅開啟「Windows
+驗證模式」，若未於伺服器安全性屬性中切換為「SQL Server 及 Windows
+驗證模式」，所有使用 SQL 帳號密碼的連線請求皆會直接回傳 <strong>錯誤
+18456</strong>。</li>
+<li><strong>變更設定後忘記重新啟動服務</strong>：驗證模式的切換屬於伺服器層級核心組態，在
+SSMS 套用變更後必須重新啟動 SQL Server
+服務執行個體，新模式才會真正載入生效。</li>
+<li><strong>未賦予對應伺服器角色或資料庫權限</strong>：即使 SQL
+帳號成功建立並通過身分認證，若未配置適當的伺服器角色或目標資料庫的使用者對應（User
+Mapping），連線後依然無法查詢或異動資料表。</li>
+</ol>
+<h2 id="一設定步驟啟用混合驗證模式與新增使用者登入">一、設定步驟：啟用混合驗證模式與新增使用者登入</h2>
+<figure>
+<img src="/images/2023/April/sql-server-mixed-auth-login.svg" alt="SQL Server 混合驗證與新增登入排錯流程">
+<figcaption aria-hidden="true">SQL Server
+混合驗證與新增登入排錯流程</figcaption>
+</figure>
 <p>若忘了開啟 <strong>SQL Server 及 Windows
 驗證模式</strong>，建立使用者後將會造成登入失敗（<code>SQL Server 登入錯誤: 18456</code>）。請依下列截圖步驟完成安全性模式切換與使用者新增：</p>
 <h3 id="步驟-14開啟-sql-server-及-windows-驗證模式">步驟 1–4：開啟 SQL
@@ -342,6 +359,15 @@ SSMS，於伺服器節點按右鍵開啟「屬性」→「安全性」，將伺�
 驗證帳號、設定密碼與對應權限，重新啟動 SQL Server
 服務後即可使用新帳號成功登入：</p>
 <p><img src="/images/2023/SQL-Server-Login/5.png" alt="5"> <img src="/images/2023/SQL-Server-Login/6.png" alt="6"> <img src="/images/2023/SQL-Server-Login/7.png" alt="7"> <img src="/images/2023/SQL-Server-Login/8.png" alt="8"></p>
+<h2 id="參考文獻">參考文獻</h2>
+<ol type="1">
+<li><a target="_blank" rel="noopener" href="https://learn.microsoft.com/zh-tw/sql/database-engine/configure-windows/change-server-authentication-mode">變更伺服器驗證模式
+- Microsoft Learn</a></li>
+<li><a target="_blank" rel="noopener" href="https://learn.microsoft.com/zh-tw/sql/relational-databases/security/authentication-access/create-a-login">建立登入（Create
+a Login）- Microsoft Learn</a></li>
+<li><a target="_blank" rel="noopener" href="https://learn.microsoft.com/zh-tw/sql/relational-databases/errors-events/mssqlserver-18456-database-engine-error">MSSQLSERVER_18456
+錯誤說明與排解 - Microsoft Learn</a></li>
+</ol>
 
     </div>
 
@@ -400,13 +426,13 @@ SSMS，於伺服器節點按右鍵開啟「屬性」→「安全性」，將伺�
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">607k</span>
+    <span title="總字數">695k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">18:24</span>
+    <span title="所需總閱讀時間">21:04</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

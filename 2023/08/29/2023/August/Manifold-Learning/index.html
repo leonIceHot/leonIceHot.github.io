@@ -21,23 +21,25 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="在影像辨識、基因表現分析或自然語言處理等實務場景中，我們手上的資料往往動輒數百甚至上萬個維度。然而，高維空間中的資料點其實很少均勻散佈在整個空間裡，反而大多集中在某個低維的彎曲子空間——也就是所謂的「流形（Manifold）」上。 流形學習（Manifold Learning）正是為了揭開這層高維面紗而生的機器學習技術。它能將隱藏在高維空間中的低維幾何結構攤平並映射出來，讓資料更容易被視覺化、">
+    <meta name="description" content="面對影像辨識、基因表現分析與自然語言處理等數百至上萬維的高維資料，資料點通常並非均勻散佈，而是集中於低維的彎曲子空間「流形（Manifold）」上。本文深入剖析流形學習（Manifold Learning）的核心思維與非線性降維機制，系統性比較主成分分析（PCA）、局部線性嵌入（LLE）、等度量映射（Isomap）與 t-SNE 四大代表技術的幾何假設與應用定位，協助資料科學家突破維度災難，">
 <meta property="og:type" content="article">
 <meta property="og:title" content="流形學習（Manifold Learning）：高維資料的非線性降維與結構探索">
 <meta property="og:url" content="https://leonicehot.github.io/2023/08/29/2023/August/Manifold-Learning/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="在影像辨識、基因表現分析或自然語言處理等實務場景中，我們手上的資料往往動輒數百甚至上萬個維度。然而，高維空間中的資料點其實很少均勻散佈在整個空間裡，反而大多集中在某個低維的彎曲子空間——也就是所謂的「流形（Manifold）」上。 流形學習（Manifold Learning）正是為了揭開這層高維面紗而生的機器學習技術。它能將隱藏在高維空間中的低維幾何結構攤平並映射出來，讓資料更容易被視覺化、">
+<meta property="og:description" content="面對影像辨識、基因表現分析與自然語言處理等數百至上萬維的高維資料，資料點通常並非均勻散佈，而是集中於低維的彎曲子空間「流形（Manifold）」上。本文深入剖析流形學習（Manifold Learning）的核心思維與非線性降維機制，系統性比較主成分分析（PCA）、局部線性嵌入（LLE）、等度量映射（Isomap）與 t-SNE 四大代表技術的幾何假設與應用定位，協助資料科學家突破維度災難，">
 <meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/August/manifold-learning.svg">
 <meta property="article:published_time" content="2023-08-29T11:50:03.000Z">
-<meta property="article:modified_time" content="2026-12-14T04:42:02.272Z">
+<meta property="article:modified_time" content="2026-12-21T05:39:21.307Z">
 <meta property="article:author" content="利醬">
-<meta property="article:tag" content="PCA">
-<meta property="article:tag" content="Dimensionality Reduction">
-<meta property="article:tag" content="t-SNE">
 <meta property="article:tag" content="Manifold Learning">
+<meta property="article:tag" content="Dimensionality Reduction">
+<meta property="article:tag" content="PCA">
+<meta property="article:tag" content="t-SNE">
 <meta property="article:tag" content="Isomap">
 <meta property="article:tag" content="LLE">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2023/August/manifold-learning.svg">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2023/08/29/2023/August/Manifold-Learning/">
@@ -152,7 +154,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E9%AB%98%E7%B6%AD%E8%B3%87%E6%96%99%E5%88%86%E6%9E%90%E7%82%BA%E4%BD%95%E5%9B%B0%E9%9B%A3%E9%87%8D%E9%87%8D"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：高維資料分析為何困難重重？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E6%B5%81%E5%BD%A2%E5%AD%B8%E7%BF%92%E7%9A%84%E6%A0%B8%E5%BF%83%E6%80%9D%E7%B6%AD"><span class="nav-number">2.</span> <span class="nav-text">二、流形學習的核心思維</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E5%B8%B8%E8%A6%8B%E9%99%8D%E7%B6%AD%E8%88%87%E6%B5%81%E5%BD%A2%E5%AD%B8%E7%BF%92%E4%BB%A3%E8%A1%A8%E6%8A%80%E8%A1%93"><span class="nav-number">3.</span> <span class="nav-text">三、常見降維與流形學習代表技術</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E7%B8%BD%E7%B5%90"><span class="nav-number">4.</span> <span class="nav-text">四、總結</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0%E8%88%87%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%B7%B1%E5%BA%A6%E6%8E%A2%E8%A8%8E"><span class="nav-number">1.</span> <span class="nav-text">情境問題描述與痛點分析（深度探討）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E5%AF%A6%E5%8B%99%E6%83%85%E5%A2%83"><span class="nav-number">1.1.</span> <span class="nav-text">常見實務情境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9B%9B%E5%A4%A7%E7%B5%90%E6%A7%8B%E6%80%A7%E7%97%9B%E9%BB%9E%E6%B7%B1%E5%BA%A6%E5%89%96%E6%9E%90"><span class="nav-number">1.2.</span> <span class="nav-text">四大結構性痛點深度剖析</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E6%B5%81%E5%BD%A2%E5%AD%B8%E7%BF%92%E7%9A%84%E6%A0%B8%E5%BF%83%E6%80%9D%E7%B6%AD"><span class="nav-number">2.</span> <span class="nav-text">一、流形學習的核心思維</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E5%B8%B8%E8%A6%8B%E9%99%8D%E7%B6%AD%E8%88%87%E6%B5%81%E5%BD%A2%E5%AD%B8%E7%BF%92%E4%BB%A3%E8%A1%A8%E6%8A%80%E8%A1%93"><span class="nav-number">3.</span> <span class="nav-text">二、常見降維與流形學習代表技術</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E7%B8%BD%E7%B5%90"><span class="nav-number">4.</span> <span class="nav-text">三、總結</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">5.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -176,7 +178,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">720</span>
+        <span class="site-state-item-count">722</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -256,7 +258,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 12:42:02" itemprop="dateModified" datetime="2026-12-14T12:42:02+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:39:21" itemprop="dateModified" datetime="2026-12-21T13:39:21+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -283,14 +285,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>1.4k</span>
+      <span>1.9k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>3 分鐘</span>
+      <span>4 分鐘</span>
     </span>
 </div>
 
@@ -300,30 +302,44 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>在影像辨識、基因表現分析或自然語言處理等實務場景中，我們手上的資料往往動輒數百甚至上萬個維度。然而，高維空間中的資料點其實很少均勻散佈在整個空間裡，反而大多集中在某個低維的彎曲子空間——也就是所謂的「<strong>流形（Manifold）</strong>」上。</p>
-<p><strong>流形學習（Manifold
-Learning）</strong>正是為了揭開這層高維面紗而生的機器學習技術。它能將隱藏在高維空間中的低維幾何結構攤平並映射出來，讓資料更容易被視覺化、分析與建模，幫助我們真正看懂資料背後的內在關聯。</p>
+    <div class="post-body" itemprop="articleBody"><p>面對影像辨識、基因表現分析與自然語言處理等數百至上萬維的高維資料，資料點通常並非均勻散佈，而是集中於低維的彎曲子空間「流形（Manifold）」上。本文深入剖析流形學習（Manifold
+Learning）的核心思維與非線性降維機制，系統性比較主成分分析（PCA）、局部線性嵌入（LLE）、等度量映射（Isomap）與
+t-SNE
+四大代表技術的幾何假設與應用定位，協助資料科學家突破維度災難，有效還原資料的內在拓撲結構與視覺化群聚特徵。</p>
 <span id="more"></span>
-<h2 id="一痛點分析高維資料分析為何困難重重">一、痛點分析：高維資料分析為何困難重重？</h2>
-<p>當資料維度不斷攀升時，傳統資料分析與線性建模方法會遭遇以下關鍵挑戰：</p>
+<h2 id="情境問題描述與痛點分析深度探討">情境問題描述與痛點分析（深度探討）</h2>
+<h3 id="常見實務情境">常見實務情境</h3>
+<ol type="1">
+<li><strong>單細胞基因表現資料視覺化</strong>：生醫團隊取得數萬個細胞、橫跨兩萬個基因維度的表現矩陣，直接套用
+PCA
+投影至二維平面時，多個不同類型的免疫細胞群嚴重重疊，無法分辨細微的細胞分化軌跡。</li>
+<li><strong>高維影像特徵空間與異常偵測分析</strong>：電腦視覺工程師想檢視深度網路輸出的
+2048
+維嵌入向量（Embeddings）是否具備清晰語意分群，卻因維度過高而無法直覺觀察樣本分佈與邊界異常值。</li>
+</ol>
+<h3 id="四大結構性痛點深度剖析">四大結構性痛點深度剖析</h3>
 <ol type="1">
 <li><strong>維度災難（Curse of
-Dimensionality）</strong>：在高維空間中，資料點變得極度稀疏，傳統距離量測容易失真，導致聚類、分類與模型估計的效度大幅下降。</li>
-<li><strong>無法直覺視覺化</strong>：人類視覺只能直接理解二維與三維空間，面對數十維以上的特徵向量，分析師難以直接觀察資料群聚模式與異常值。</li>
-<li><strong>非線性結構難以被線性方法捕捉</strong>：若資料分佈在彎曲的流形（如著名的瑞士捲
-Swiss Roll
-結構）上，單純的線性投影會把原本在流形上相距甚遠的點壓疊在一起，破壞資料原本的拓撲結構。</li>
-<li><strong>運算與儲存成本過高</strong>：保留大量冗餘或高度相關的維度，會大幅拖慢後續機器學習模型的訓練與推論速度。</li>
+Dimensionality）導致距離失真</strong>：當特徵維度急遽上升，資料點在空間中變得極度稀疏，任意兩點之間的歐氏距離逐漸趨同，使傳統基於距離的聚類、近鄰搜尋與統計估計效度大幅下降。</li>
+<li><strong>人類視覺維度限制阻礙探索性分析</strong>：分析師僅能直覺判讀二維或三維圖表，面對數十至數萬維的特徵向量，若缺乏能忠實反映群聚結構的降維工具，將難以檢視資料分佈與潛在異常模式。</li>
+<li><strong>非線性彎曲結構無法被線性投影保留</strong>：真實資料常分佈於類似「瑞士捲（Swiss
+Roll）」的非線性流形上；單純的線性投影（如
+PCA）只看全域最大變異方向，容易將原本在流形測地距離上相距甚遠的資料點強行壓疊，嚴重破壞原始拓撲關係。</li>
+<li><strong>冗餘維度拖累下游建模與儲存效能</strong>：大量高度相關或夾雜雜訊的特徵不僅徒增記憶體與磁碟開銷，更會顯著拉長後續分類與迴歸模型的訓練時間並加劇過擬合風險。</li>
 </ol>
 <hr>
-<h2 id="二流形學習的核心思維">二、流形學習的核心思維</h2>
+<h2 id="一流形學習的核心思維">一、流形學習的核心思維</h2>
+<figure>
+<img src="/images/2023/August/manifold-learning.svg" alt="流形學習非線性降維與嵌入流程">
+<figcaption aria-hidden="true">流形學習非線性降維與嵌入流程</figcaption>
+</figure>
 <p>流形學習的核心目標，是尋找一個從高維輸入空間到低維嵌入空間的映射函數，並且在降維過程中<strong>盡可能保留資料點之間的局部幾何結構或相對距離關係</strong>。</p>
 <p>相較於傳統直接丟棄變數或只做全域線性投影的做法，流形學習更重視資料的「內在維度（Intrinsic
 Dimensionality）」與鄰域關係： -
 若兩個資料點在高維流形上是相鄰的，降維後在低維空間中也應保持接近。 -
 透過還原資料的真實幾何形狀，不僅能產出清晰的視覺化圖表，也能為後續的分類、分群與特徵提取提供更高品質的輸入表示。</p>
 <hr>
-<h2 id="三常見降維與流形學習代表技術">三、常見降維與流形學習代表技術</h2>
+<h2 id="二常見降維與流形學習代表技術">二、常見降維與流形學習代表技術</h2>
 <p>在實務與研究中，常見的降維與流形學習方法各有側重，下表整理四種最經典的技術：</p>
 <table>
 <colgroup>
@@ -371,8 +387,22 @@ t 分佈最小化兩者分佈差異。</td>
 </tbody>
 </table>
 <hr>
-<h2 id="四總結">四、總結</h2>
+<h2 id="三總結">三、總結</h2>
 <p>流形學習提供了一套理解高維複雜資料的強大工具，透過將資料轉換為更緊湊的低維表示，同時兼顧其內在幾何特徵，能有效克服高維空間帶來的分析瓶頸。無論是在探索性資料分析（EDA）的視覺化呈現，或是作為分類、聚類與深度學習模型的前置特徵工程，流形學習都扮演著不可或缺的角色。</p>
+<hr>
+<h2 id="參考文獻">參考文獻</h2>
+<ol type="1">
+<li><a target="_blank" rel="noopener" href="https://www.science.org/doi/10.1126/science.290.5500.2319">A
+Global Geometric Framework for Nonlinear Dimensionality Reduction —
+Isomap (Tenenbaum et al., Science 2000)</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.science.org/doi/10.1126/science.290.5500.2323">Nonlinear
+Dimensionality Reduction by Locally Linear Embedding — LLE (Roweis &amp;
+Saul, Science 2000)</a></li>
+<li><a target="_blank" rel="noopener" href="https://jmlr.org/papers/v9/vandermaaten08a.html">Visualizing Data
+using t-SNE (van der Maaten &amp; Hinton, JMLR 2008)</a></li>
+<li><a target="_blank" rel="noopener" href="https://scikit-learn.org/stable/modules/manifold.html">scikit-learn
+Official Documentation: Manifold Learning</a></li>
+</ol>
 
     </div>
 
@@ -382,10 +412,10 @@ t 分佈最小化兩者分佈差異。</td>
 
     <footer class="post-footer">
           <div class="post-tags">
-              <a href="/tags/PCA/" rel="tag"># PCA</a>
-              <a href="/tags/Dimensionality-Reduction/" rel="tag"># Dimensionality Reduction</a>
-              <a href="/tags/t-SNE/" rel="tag"># t-SNE</a>
               <a href="/tags/Manifold-Learning/" rel="tag"># Manifold Learning</a>
+              <a href="/tags/Dimensionality-Reduction/" rel="tag"># Dimensionality Reduction</a>
+              <a href="/tags/PCA/" rel="tag"># PCA</a>
+              <a href="/tags/t-SNE/" rel="tag"># t-SNE</a>
               <a href="/tags/Isomap/" rel="tag"># Isomap</a>
               <a href="/tags/LLE/" rel="tag"># LLE</a>
           </div>
@@ -432,13 +462,13 @@ t 分佈最小化兩者分佈差異。</td>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">607k</span>
+    <span title="總字數">695k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">18:24</span>
+    <span title="所需總閱讀時間">21:04</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

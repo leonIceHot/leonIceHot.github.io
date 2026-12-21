@@ -28,8 +28,9 @@
 <meta property="og:site_name" content="利醬の休憩房">
 <meta property="og:description" content="透過 Lovable 等 AI 開發平台快速建置網站原型只是第一步，當專案準備綁定品牌網域並正式對外營運時，開發者隨即面臨「繼續支付平台訂閱費」或「獨立搬遷至免費靜態託管」的關鍵抉擇。本文以 Lovable（Vite SPA）＋ Supabase 後端 ＋ 綠界金流 的實戰架構為例，深入剖析專案上線最常遭遇的五大結構性痛點——包含訂閱成本鎖定、SPA 路由重整 404、更換網址引發的驗證">
 <meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://leonicehot.github.io/images/2026/December/frontend-hosting-deployment.svg">
 <meta property="article:published_time" content="2026-12-03T06:40:57.000Z">
-<meta property="article:modified_time" content="2026-12-19T04:44:24.879Z">
+<meta property="article:modified_time" content="2026-12-21T05:22:30.100Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="Frontend">
 <meta property="article:tag" content="Lovable">
@@ -38,6 +39,7 @@
 <meta property="article:tag" content="Firebase Hosting">
 <meta property="article:tag" content="綠界金流">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2026/December/frontend-hosting-deployment.svg">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2026/12/03/2026/December/%E4%B8%89%E5%A4%A7%E5%89%8D%E7%AB%AF%E9%83%A8%E7%BD%B2%E6%96%B9%E6%B3%95%E7%B8%BD%E8%A6%BD/">
@@ -180,7 +182,7 @@ Hosting（Google 機房託管）</span></a></li></ol></li><li class="nav-item na
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">720</span>
+        <span class="site-state-item-count">722</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -260,7 +262,7 @@ Hosting（Google 機房託管）</span></a></li></ol></li><li class="nav-item na
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-19 12:44:24" itemprop="dateModified" datetime="2026-12-19T12:44:24+08:00">2026-12-19</time>
+      <time title="修改時間：2026-12-21 13:22:30" itemprop="dateModified" datetime="2026-12-21T13:22:30+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -283,14 +285,14 @@ Hosting（Google 機房託管）</span></a></li></ol></li><li class="nav-item na
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>5.8k</span>
+      <span>5.3k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>11 分鐘</span>
+      <span>10 分鐘</span>
     </span>
 </div>
 
@@ -355,14 +357,11 @@ CLI 部署若忘記將 <code>.env.*</code> 加入
 </ol>
 <h3 id="部署架構與跨站回跳關聯圖">部署架構與跨站回跳關聯圖</h3>
 <p>在動手選擇方案前，先看懂程式碼同步、靜態託管與後端／金流回跳之間的連動關係：</p>
-<pre><code class="mermaid">flowchart LR
-    Lovable[&quot;Lovable 編輯器&quot;] --&gt;|&quot;同步原始碼&quot;| GitHub[&quot;GitHub 倉庫&quot;]
-    GitHub --&gt;|&quot;自動建置或 CLI 打包 (注入 VITE_* 變數)&quot;| Host[&quot;前端託管站：Cloudflare Pages &#x2F; Firebase&quot;]
-    User[&quot;使用者瀏覽器&quot;] --&gt;|&quot;存取頁面 (SPA Rewrite 導回 index.html)&quot;| Host
-    User --&gt;|&quot;會員登入與 OAuth&quot;| SupaAuth[&quot;Supabase Auth：檢查 Site URL 與 Redirect URLs&quot;]
-    User --&gt;|&quot;下單結帳&quot;| SupaFn[&quot;Supabase Edge Functions：讀取 FRONTEND_URL&quot;]
-    SupaFn --&gt;|&quot;導向刷卡或超商選門市&quot;| ECPay[&quot;綠界金流 &#x2F; 物流&quot;]
-    ECPay --&gt;|&quot;交易完成依 FRONTEND_URL 導回&quot;| Host</code></pre>
+<figure>
+<img src="/images/2026/December/frontend-hosting-deployment.svg" alt="Lovable、GitHub、前端靜態託管與 Supabase 及綠界金流跨站回跳架構圖">
+<figcaption aria-hidden="true">Lovable、GitHub、前端靜態託管與 Supabase
+及綠界金流跨站回跳架構圖</figcaption>
+</figure>
 <hr>
 <h2 id="一三大前端部署方法總覽比較">一、三大前端部署方法總覽比較</h2>
 <table>
@@ -675,13 +674,13 @@ Variables and Modes</em></a>.</li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">607k</span>
+    <span title="總字數">695k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">18:24</span>
+    <span title="所需總閱讀時間">21:04</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

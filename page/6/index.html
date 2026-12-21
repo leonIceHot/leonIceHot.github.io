@@ -279,7 +279,7 @@ mjx-container[display="true"] + br {
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">720</span>
+        <span class="site-state-item-count">722</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -358,7 +358,7 @@ mjx-container[display="true"] + br {
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 12:24:28" itemprop="dateModified" datetime="2026-12-14T12:24:28+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:28:22" itemprop="dateModified" datetime="2026-12-21T13:28:22+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -389,14 +389,14 @@ mjx-container[display="true"] + br {
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>1.8k</span>
+      <span>2.3k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>3 分鐘</span>
+      <span>4 分鐘</span>
     </span>
 </div>
 
@@ -407,16 +407,15 @@ mjx-container[display="true"] + br {
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>在做機器視覺零件量測、AOI
-瑕疵檢測或顯微鏡細胞觀察時，程式量出「目標長度為 100
-pixels」往往無法直接使用——工程與實驗需要的是真實世界的
+          <p>在機器視覺量測、AOI
+瑕疵檢測與顯微鏡分析中，像素（pixel）本身不具物理單位，必須透過已知規格的校正物建立
+Pixel-to-Physical Size Conversion 換算係數，才能將像素距離轉為真實的
 <code>µm</code>、<code>mm</code> 或
-<code>cm</code>。因為像素（pixel）只是影像上的取樣點，本身沒有物理單位，必須透過已知尺寸的校正物進行
-<strong>Pixel-to-Physical Size
-Conversion（像素與實際物理尺寸換算）</strong>。</p>
-<p>本文將以一張實際拍攝的方格紙影像（<code>4000 px × 2700 px</code>）為例，完整示範從
-<code>pixels/cm</code> 換算到 <code>µm/pixel</code>
-的計算流程與校正注意事項。</p>
+<code>cm</code>。本文深度剖析影像量測在跨裝置尺度失效、X/Y
+軸比例偏移與鏡頭畸變上的三大結構性痛點，並以
+<code>4000 px × 2700 px</code> 方格紙影像完整示範從
+<code>pixels/cm</code> 到 <code>µm/pixel</code>
+的換算步驟與校正實務。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2025/08/08/2025/August/Image-Pixel-to-Physical-Size-Conversion/#more" rel="contents">
@@ -486,7 +485,7 @@ Conversion（像素與實際物理尺寸換算）</strong>。</p>
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 16:56:52" itemprop="dateModified" datetime="2026-12-14T16:56:52+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:28:21" itemprop="dateModified" datetime="2026-12-21T13:28:21+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -513,14 +512,14 @@ Conversion（像素與實際物理尺寸換算）</strong>。</p>
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>4.8k</span>
+      <span>5.3k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>9 分鐘</span>
+      <span>10 分鐘</span>
     </span>
 </div>
 
@@ -531,10 +530,10 @@ Conversion（像素與實際物理尺寸換算）</strong>。</p>
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>在線性代數、數值分析、控制理論與分散式運算中，當面對維度極大或具有特定結構（例如大量零區塊）的矩陣時，直接對整個矩陣進行乘法、求逆或計算行列式，往往既耗時又容易超出記憶體上限。</p>
-<p><strong>Partitioned Matrices（分割矩陣，亦稱 Block
-Matrices／分塊矩陣）</strong>
-的核心想法，就是將一個大矩陣切割成若干子矩陣（Blocks），改以子矩陣為基本單位進行運算與分析。本文整理分塊矩陣的常見運算規則，並透過實際數值範例完整走過一次分塊矩陣乘法。</p>
+          <p>分塊矩陣（Partitioned / Block
+Matrices）是處理超大規模與結構化矩陣的核心數學工具，透過將巨型矩陣切割為子區塊，使加法、乘法、轉置與求逆能以區塊為單位高效運算。本文深入剖析傳統逐元素運算在快取瓶頸、稀疏浪費與維度對齊上的結構性痛點，完整梳理分塊矩陣四大運算規則與分塊對角矩陣性質，並以
+<span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.05ex;" xmlns="http://www.w3.org/2000/svg" width="5.028ex" height="1.557ex" role="img" focusable="false" viewbox="0 -666 2222.4 688"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mn"><path data-c="33" d="M127 463Q100 463 85 480T69 524Q69 579 117 622T233 665Q268 665 277 664Q351 652 390 611T430 522Q430 470 396 421T302 350L299 348Q299 347 308 345T337 336T375 315Q457 262 457 175Q457 96 395 37T238 -22Q158 -22 100 21T42 130Q42 158 60 175T105 193Q133 193 151 175T169 130Q169 119 166 110T159 94T148 82T136 74T126 70T118 67L114 66Q165 21 238 21Q293 21 321 74Q338 107 338 175V195Q338 290 274 322Q259 328 213 329L171 330L168 332Q166 335 166 348Q166 366 174 366Q202 366 232 371Q266 376 294 413T322 525V533Q322 590 287 612Q265 626 240 626Q208 626 181 615T143 592T132 580H135Q138 579 143 578T153 573T165 566T175 555T183 540T186 520Q186 498 172 481T127 463Z"/></g><g data-mml-node="mo" transform="translate(722.2,0)"><path data-c="D7" d="M630 29Q630 9 609 9Q604 9 587 25T493 118L389 222L284 117Q178 13 175 11Q171 9 168 9Q160 9 154 15T147 29Q147 36 161 51T255 146L359 250L255 354Q174 435 161 449T147 471Q147 480 153 485T168 490Q173 490 175 489Q178 487 284 383L389 278L493 382Q570 459 587 475T609 491Q630 491 630 471Q630 464 620 453T522 355L418 250L522 145Q606 61 618 48T630 29Z"/></g><g data-mml-node="mn" transform="translate(1722.4,0)"><path data-c="35" d="M164 157Q164 133 148 117T109 101H102Q148 22 224 22Q294 22 326 82Q345 115 345 210Q345 313 318 349Q292 382 260 382H254Q176 382 136 314Q132 307 129 306T114 304Q97 304 95 310Q93 314 93 485V614Q93 664 98 664Q100 666 102 666Q103 666 123 658T178 642T253 634Q324 634 389 662Q397 666 402 666Q410 666 410 648V635Q328 538 205 538Q174 538 149 544L139 546V374Q158 388 169 396T205 412T256 420Q337 420 393 355T449 201Q449 109 385 44T229 -22Q148 -22 99 32T50 154Q50 178 61 192T84 210T107 214Q132 214 148 197T164 157Z"/></g></g></g></svg></mjx-container></span> 乘 <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.05ex;" xmlns="http://www.w3.org/2000/svg" width="5.028ex" height="1.557ex" role="img" focusable="false" viewbox="0 -666 2222.4 688"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mn"><path data-c="35" d="M164 157Q164 133 148 117T109 101H102Q148 22 224 22Q294 22 326 82Q345 115 345 210Q345 313 318 349Q292 382 260 382H254Q176 382 136 314Q132 307 129 306T114 304Q97 304 95 310Q93 314 93 485V614Q93 664 98 664Q100 666 102 666Q103 666 123 658T178 642T253 634Q324 634 389 662Q397 666 402 666Q410 666 410 648V635Q328 538 205 538Q174 538 149 544L139 546V374Q158 388 169 396T205 412T256 420Q337 420 393 355T449 201Q449 109 385 44T229 -22Q148 -22 99 32T50 154Q50 178 61 192T84 210T107 214Q132 214 148 197T164 157Z"/></g><g data-mml-node="mo" transform="translate(722.2,0)"><path data-c="D7" d="M630 29Q630 9 609 9Q604 9 587 25T493 118L389 222L284 117Q178 13 175 11Q171 9 168 9Q160 9 154 15T147 29Q147 36 161 51T255 146L359 250L255 354Q174 435 161 449T147 471Q147 480 153 485T168 490Q173 490 175 489Q178 487 284 383L389 278L493 382Q570 459 587 475T609 491Q630 491 630 471Q630 464 620 453T522 355L418 250L522 145Q606 61 618 48T630 29Z"/></g><g data-mml-node="mn" transform="translate(1722.4,0)"><path data-c="32" d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z"/></g></g></g></svg></mjx-container></span>
+的實戰數值範例逐步示範切分、維度檢核、子乘積運算與結果合併流程。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2025/08/03/2025/August/Block-Matrix/#more" rel="contents">
@@ -604,7 +603,7 @@ Matrices／分塊矩陣）</strong>
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 12:24:28" itemprop="dateModified" datetime="2026-12-14T12:24:28+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:28:22" itemprop="dateModified" datetime="2026-12-21T13:28:22+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -627,14 +626,14 @@ Matrices／分塊矩陣）</strong>
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>1.3k</span>
+      <span>1.9k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>2 分鐘</span>
+      <span>4 分鐘</span>
     </span>
 </div>
 
@@ -645,10 +644,9 @@ Matrices／分塊矩陣）</strong>
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>在處理高解析度影像（如 4K 攝影、3D
-醫學影像）或大範圍目標搜尋任務時，工程師常面臨兩難：直接用最高解析度做全圖運算，計算量與記憶體消耗往往難以承受；但若為了速度而直接降低解析度，細小物件與邊界資訊又會嚴重失真。</p>
-<p><strong>Coarse-to-Fine（由粗到細）</strong>
-正是電腦視覺、影像處理與機器學習中用來平衡「速度」與「精度」的核心策略——先用低解析度快速鎖定大致範圍，再逐步提高解析度精細修正。</p>
+          <p>Coarse-to-Fine（由粗到細）是電腦視覺、影像處理與最佳化任務中平衡「運算速度」與「定位精度」的核心多尺度策略，先以低解析度快速鎖定全域範圍，再逐層提升解析度精細修正。本文深入剖析單一尺度運算在算力爆炸、感受野兩難與局部最佳解上的三大痛點，拆解
+Coarse、Intermediate 至 Fine
+的三階段實作流程，整理五大典型應用代表技術，並說明如何透過候選框留白防範誤差累積。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2025/08/03/2025/August/Coarse-to-Fine/#more" rel="contents">
@@ -718,7 +716,7 @@ Matrices／分塊矩陣）</strong>
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 12:26:17" itemprop="dateModified" datetime="2026-12-14T12:26:17+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:32:22" itemprop="dateModified" datetime="2026-12-21T13:32:22+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -741,14 +739,14 @@ Matrices／分塊矩陣）</strong>
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>2.8k</span>
+      <span>3.1k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>5 分鐘</span>
+      <span>6 分鐘</span>
     </span>
 </div>
 
@@ -759,11 +757,12 @@ Matrices／分塊矩陣）</strong>
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>隨著大型語言模型與多模態模型不斷擴大規模，傳統的「稠密（Dense）」神經網路在每次前向傳播時，都必須讓每一個
-Token 經過全部參數——這意味著模型越大、推論與訓練成本就越驚人。</p>
-<p><strong>Mixture-of-Experts（MoE，混合專家架構）</strong>
-透過「模組化」與「條件稀疏激活（Conditional
-Computation）」打破這個限制：將模型拆成多個子網路（稱為專家），每次處理輸入時只動態挑選其中少數幾位專家參與運算，從而在維持低推論成本的同時大幅擴展模型容量。</p>
+          <p>Mixture-of-Experts（MoE，混合專家架構）透過條件稀疏激活打破傳統稠密（Dense）神經網路參數量與推論
+FLOPs 強綁定的算力牆，讓每個 Token
+僅動態路由至少數子專家網路運算，兼具兆級參數容量與高效推論速度。本文深入剖析
+Dense 瓶頸與 MoE 落地的四大結構性痛點，解析稀疏 Top-<span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.025ex;" xmlns="http://www.w3.org/2000/svg" width="1.179ex" height="1.595ex" role="img" focusable="false" viewbox="0 -694 521 705"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D458" d="M121 647Q121 657 125 670T137 683Q138 683 209 688T282 694Q294 694 294 686Q294 679 244 477Q194 279 194 272Q213 282 223 291Q247 309 292 354T362 415Q402 442 438 442Q468 442 485 423T503 369Q503 344 496 327T477 302T456 291T438 288Q418 288 406 299T394 328Q394 353 410 369T442 390L458 393Q446 405 434 405H430Q398 402 367 380T294 316T228 255Q230 254 243 252T267 246T293 238T320 224T342 206T359 180T365 147Q365 130 360 106T354 66Q354 26 381 26Q429 26 459 145Q461 153 479 153H483Q499 153 499 144Q499 139 496 130Q455 -11 378 -11Q333 -11 305 15T277 90Q277 108 280 121T283 145Q283 167 269 183T234 206T200 217T182 220H180Q168 178 159 139T145 81T136 44T129 20T122 7T111 -2Q98 -11 83 -11Q66 -11 57 -1T48 16Q48 26 85 176T158 471L195 616Q196 629 188 632T149 637H144Q134 637 131 637T124 640T121 647Z"/></g></g></g></svg></mjx-container></span> 數學公式、Transformer FFN
+替換架構、四大 Routing 策略，並完整梳理從 GShard、Switch Transformer 到
+Mixtral 8x7B 的演進脈絡。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2025/05/24/2025/May/Mixture-of-Experts/#more" rel="contents">
@@ -833,7 +832,7 @@ Computation）」打破這個限制：將模型拆成多個子網路（稱為專
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 12:26:17" itemprop="dateModified" datetime="2026-12-14T12:26:17+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:32:22" itemprop="dateModified" datetime="2026-12-21T13:32:22+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -856,14 +855,14 @@ Computation）」打破這個限制：將模型拆成多個子網路（稱為專
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>2.4k</span>
+      <span>2.7k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>4 分鐘</span>
+      <span>5 分鐘</span>
     </span>
 </div>
 
@@ -874,11 +873,10 @@ Computation）」打破這個限制：將模型拆成多個子網路（稱為專
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>在規劃 AI
-專案時，工程師常會面臨一個基本卻關鍵的選型問題：任務明明只需要「判斷這張影像是貓還是狗」或「辨識產品有沒有瑕疵」，到底該用輕量的分類模型，還是直接套用當紅的生成式模型？</p>
-<p>這背後對應的正是機器學習最經典的兩大典範——<strong>Discriminative
-AI（判別式 AI）</strong> 與 <strong>Generative AI（生成式
-AI）</strong>。本文將從機率建模目標、核心特點、代表模型與適用場景切入，帶你快速釐清兩者的本質差異。</p>
+          <p>判別式 AI（Discriminative AI）與生成式 AI（Generative
+AI）代表機器學習兩大核心機率建模典範：前者直接學習條件機率 <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.566ex;" xmlns="http://www.w3.org/2000/svg" width="7.748ex" height="2.262ex" role="img" focusable="false" viewbox="0 -750 3424.6 1000"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D443" d="M287 628Q287 635 230 637Q206 637 199 638T192 648Q192 649 194 659Q200 679 203 681T397 683Q587 682 600 680Q664 669 707 631T751 530Q751 453 685 389Q616 321 507 303Q500 302 402 301H307L277 182Q247 66 247 59Q247 55 248 54T255 50T272 48T305 46H336Q342 37 342 35Q342 19 335 5Q330 0 319 0Q316 0 282 1T182 2Q120 2 87 2T51 1Q33 1 33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM645 554Q645 567 643 575T634 597T609 619T560 635Q553 636 480 637Q463 637 445 637T416 636T404 636Q391 635 386 627Q384 621 367 550T332 412T314 344Q314 342 395 342H407H430Q542 342 590 392Q617 419 631 471T645 554Z"/></g><g data-mml-node="mo" transform="translate(751,0)"><path data-c="28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"/></g><g data-mml-node="mi" transform="translate(1140,0)"><path data-c="1D466" d="M21 287Q21 301 36 335T84 406T158 442Q199 442 224 419T250 355Q248 336 247 334Q247 331 231 288T198 191T182 105Q182 62 196 45T238 27Q261 27 281 38T312 61T339 94Q339 95 344 114T358 173T377 247Q415 397 419 404Q432 431 462 431Q475 431 483 424T494 412T496 403Q496 390 447 193T391 -23Q363 -106 294 -155T156 -205Q111 -205 77 -183T43 -117Q43 -95 50 -80T69 -58T89 -48T106 -45Q150 -45 150 -87Q150 -107 138 -122T115 -142T102 -147L99 -148Q101 -153 118 -160T152 -167H160Q177 -167 186 -165Q219 -156 247 -127T290 -65T313 -9T321 21L315 17Q309 13 296 6T270 -6Q250 -11 231 -11Q185 -11 150 11T104 82Q103 89 103 113Q103 170 138 262T173 379Q173 380 173 381Q173 390 173 393T169 400T158 404H154Q131 404 112 385T82 344T65 302T57 280Q55 278 41 278H27Q21 284 21 287Z"/></g><g data-mml-node="mo" transform="translate(1907.8,0)"><path data-c="2223" d="M139 -249H137Q125 -249 119 -235V251L120 737Q130 750 139 750Q152 750 159 735V-235Q151 -249 141 -249H139Z"/></g><g data-mml-node="mi" transform="translate(2463.6,0)"><path data-c="1D465" d="M52 289Q59 331 106 386T222 442Q257 442 286 424T329 379Q371 442 430 442Q467 442 494 420T522 361Q522 332 508 314T481 292T458 288Q439 288 427 299T415 328Q415 374 465 391Q454 404 425 404Q412 404 406 402Q368 386 350 336Q290 115 290 78Q290 50 306 38T341 26Q378 26 414 59T463 140Q466 150 469 151T485 153H489Q504 153 504 145Q504 144 502 134Q486 77 440 33T333 -11Q263 -11 227 52Q186 -10 133 -10H127Q78 -10 57 16T35 71Q35 103 54 123T99 143Q142 143 142 101Q142 81 130 66T107 46T94 41L91 40Q91 39 97 36T113 29T132 26Q168 26 194 71Q203 87 217 139T245 247T261 313Q266 340 266 352Q266 380 251 392T217 404Q177 404 142 372T93 290Q91 281 88 280T72 278H58Q52 284 52 289Z"/></g><g data-mml-node="mo" transform="translate(3035.6,0)"><path data-c="29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"/></g></g></g></svg></mjx-container></span>
+與類別決策邊界，後者建模聯合分布 <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.566ex;" xmlns="http://www.w3.org/2000/svg" width="6.868ex" height="2.262ex" role="img" focusable="false" viewbox="0 -750 3035.7 1000"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D443" d="M287 628Q287 635 230 637Q206 637 199 638T192 648Q192 649 194 659Q200 679 203 681T397 683Q587 682 600 680Q664 669 707 631T751 530Q751 453 685 389Q616 321 507 303Q500 302 402 301H307L277 182Q247 66 247 59Q247 55 248 54T255 50T272 48T305 46H336Q342 37 342 35Q342 19 335 5Q330 0 319 0Q316 0 282 1T182 2Q120 2 87 2T51 1Q33 1 33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM645 554Q645 567 643 575T634 597T609 619T560 635Q553 636 480 637Q463 637 445 637T416 636T404 636Q391 635 386 627Q384 621 367 550T332 412T314 344Q314 342 395 342H407H430Q542 342 590 392Q617 419 631 471T645 554Z"/></g><g data-mml-node="mo" transform="translate(751,0)"><path data-c="28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"/></g><g data-mml-node="mi" transform="translate(1140,0)"><path data-c="1D465" d="M52 289Q59 331 106 386T222 442Q257 442 286 424T329 379Q371 442 430 442Q467 442 494 420T522 361Q522 332 508 314T481 292T458 288Q439 288 427 299T415 328Q415 374 465 391Q454 404 425 404Q412 404 406 402Q368 386 350 336Q290 115 290 78Q290 50 306 38T341 26Q378 26 414 59T463 140Q466 150 469 151T485 153H489Q504 153 504 145Q504 144 502 134Q486 77 440 33T333 -11Q263 -11 227 52Q186 -10 133 -10H127Q78 -10 57 16T35 71Q35 103 54 123T99 143Q142 143 142 101Q142 81 130 66T107 46T94 41L91 40Q91 39 97 36T113 29T132 26Q168 26 194 71Q203 87 217 139T245 247T261 313Q266 340 266 352Q266 380 251 392T217 404Q177 404 142 372T93 290Q91 281 88 280T72 278H58Q52 284 52 289Z"/></g><g data-mml-node="mo" transform="translate(1712,0)"><path data-c="2C" d="M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z"/></g><g data-mml-node="mi" transform="translate(2156.7,0)"><path data-c="1D466" d="M21 287Q21 301 36 335T84 406T158 442Q199 442 224 419T250 355Q248 336 247 334Q247 331 231 288T198 191T182 105Q182 62 196 45T238 27Q261 27 281 38T312 61T339 94Q339 95 344 114T358 173T377 247Q415 397 419 404Q432 431 462 431Q475 431 483 424T494 412T496 403Q496 390 447 193T391 -23Q363 -106 294 -155T156 -205Q111 -205 77 -183T43 -117Q43 -95 50 -80T69 -58T89 -48T106 -45Q150 -45 150 -87Q150 -107 138 -122T115 -142T102 -147L99 -148Q101 -153 118 -160T152 -167H160Q177 -167 186 -165Q219 -156 247 -127T290 -65T313 -9T321 21L315 17Q309 13 296 6T270 -6Q250 -11 231 -11Q185 -11 150 11T104 82Q103 89 103 113Q103 170 138 262T173 379Q173 380 173 381Q173 390 173 393T169 400T158 404H154Q131 404 112 385T82 344T65 302T57 280Q55 278 41 278H27Q21 284 21 287Z"/></g><g data-mml-node="mo" transform="translate(2646.7,0)"><path data-c="29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"/></g></g></g></svg></mjx-container></span> 或 <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.566ex;" xmlns="http://www.w3.org/2000/svg" width="4.753ex" height="2.262ex" role="img" focusable="false" viewbox="0 -750 2101 1000"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D443" d="M287 628Q287 635 230 637Q206 637 199 638T192 648Q192 649 194 659Q200 679 203 681T397 683Q587 682 600 680Q664 669 707 631T751 530Q751 453 685 389Q616 321 507 303Q500 302 402 301H307L277 182Q247 66 247 59Q247 55 248 54T255 50T272 48T305 46H336Q342 37 342 35Q342 19 335 5Q330 0 319 0Q316 0 282 1T182 2Q120 2 87 2T51 1Q33 1 33 11Q33 13 36 25Q40 41 44 43T67 46Q94 46 127 49Q141 52 146 61Q149 65 218 339T287 628ZM645 554Q645 567 643 575T634 597T609 619T560 635Q553 636 480 637Q463 637 445 637T416 636T404 636Q391 635 386 627Q384 621 367 550T332 412T314 344Q314 342 395 342H407H430Q542 342 590 392Q617 419 631 471T645 554Z"/></g><g data-mml-node="mo" transform="translate(751,0)"><path data-c="28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"/></g><g data-mml-node="mi" transform="translate(1140,0)"><path data-c="1D465" d="M52 289Q59 331 106 386T222 442Q257 442 286 424T329 379Q371 442 430 442Q467 442 494 420T522 361Q522 332 508 314T481 292T458 288Q439 288 427 299T415 328Q415 374 465 391Q454 404 425 404Q412 404 406 402Q368 386 350 336Q290 115 290 78Q290 50 306 38T341 26Q378 26 414 59T463 140Q466 150 469 151T485 153H489Q504 153 504 145Q504 144 502 134Q486 77 440 33T333 -11Q263 -11 227 52Q186 -10 133 -10H127Q78 -10 57 16T35 71Q35 103 54 123T99 143Q142 143 142 101Q142 81 130 66T107 46T94 41L91 40Q91 39 97 36T113 29T132 26Q168 26 194 71Q203 87 217 139T245 247T261 313Q266 340 266 352Q266 380 251 392T217 404Q177 404 142 372T93 290Q91 281 88 280T72 278H58Q52 284 52 289Z"/></g><g data-mml-node="mo" transform="translate(1712,0)"><path data-c="29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"/></g></g></g></svg></mjx-container></span>
+以理解並創造資料。本文深入剖析專案導入時容易選錯模型典範的三大結構性痛點，完整對比兩者的機率目標、代表模型、訓練成本與適用場景，並提供經典教材與多模態延伸文獻索引。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2025/05/24/2025/May/Discriminative-AI-vs-Generative-AI/#more" rel="contents">
@@ -948,7 +946,7 @@ AI）</strong>。本文將從機率建模目標、核心特點、代表模型與
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 12:26:17" itemprop="dateModified" datetime="2026-12-14T12:26:17+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:30:22" itemprop="dateModified" datetime="2026-12-21T13:30:22+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -971,14 +969,14 @@ AI）</strong>。本文將從機率建模目標、核心特點、代表模型與
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>2.3k</span>
+      <span>2.5k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>4 分鐘</span>
+      <span>5 分鐘</span>
     </span>
 </div>
 
@@ -989,13 +987,10 @@ AI）</strong>。本文將從機率建模目標、核心特點、代表模型與
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>當我們對機器人下達指令「請幫我拿桌上最右邊那本紅色的書」，或在影像檢索中輸入「穿藍色牛仔褲的模特兒」時，傳統物件偵測模型（如
-YOLO）只能把畫面中所有的「書」或「人」全部框出來，卻無法根據語意修飾鎖定「唯一目標」。</p>
-<p><strong>視覺定位（Visual Grounding）</strong>
-正是結合電腦視覺與自然語言處理的關鍵任務：給定一張影像與一段文字描述，自動在影像中定位出對應的區域，並以邊界框（Bounding
-Box）或分割遮罩（Mask）標註出來。本文將一次釐清 Visual Grounding
-與其兩大子任務 <strong>REC</strong>、<strong>Phrase Grounding</strong>
-的差異，並整理核心技術演進、常用資料集與應用趨勢。</p>
+          <p>視覺定位（Visual
+Grounding）連結了電腦視覺與自然語言理解，目標是依據任意文字描述在影像中精準標註對應物件的邊界框或遮罩。本文深度剖析自然語言指代在複合語意、同類干擾、跨模態對齊與標註成本上的四大結構性痛點，明確釐清
+Visual Grounding、REC 與 Phrase Grounding
+的任務邊界，並系統整理從雙流架構到視覺語言大模型（VLM）的技術演進、基準資料集與應用趨勢。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2025/02/15/2025/February/Visual%20Grounding/#more" rel="contents">
@@ -1065,7 +1060,7 @@ Box）或分割遮罩（Mask）標註出來。本文將一次釐清 Visual Groun
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 12:28:41" itemprop="dateModified" datetime="2026-12-14T12:28:41+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:32:22" itemprop="dateModified" datetime="2026-12-21T13:32:22+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -1088,14 +1083,14 @@ Box）或分割遮罩（Mask）標註出來。本文將一次釐清 Visual Groun
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>2.4k</span>
+      <span>2.8k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>4 分鐘</span>
+      <span>5 分鐘</span>
     </span>
 </div>
 
@@ -1106,9 +1101,9 @@ Box）或分割遮罩（Mask）標註出來。本文將一次釐清 Visual Groun
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>專案初期功能單純，把介面、商業邏輯和資料庫查詢寫在一起往往開發最快；但當系統成長為多人協作、跨部門串接的企業級應用後，程式碼很快就會變得牽一髮動全身。</p>
-<p><strong>企業模式（Enterprise Patterns）</strong>
-是針對大型企業軟體常見難題所歸納出的可重用設計解方。本文從<strong>表現層、商業邏輯層、資料存取層、系統整合與分散式系統</strong>五個層次，整理最核心的經典企業模式。</p>
+          <p>企業模式（Enterprise
+Patterns）是針對大型企業軟體在多人協作、跨系統整合與高併發容錯上歸納出的可重用設計藍圖，能避免系統隨業務擴張而陷入牽一髮動全身的維護泥沼。本文深度剖析企業系統在介面耦合、資料存取散落、跨系統依賴與分散式雪崩上的四大結構性痛點，並依表現層、商業邏輯層、資料存取層、系統整合層與分散式層五大維度，完整梳理
+20 項經典模式與快速選型對照表。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2025/01/26/2025/January/Enterprise-Pattern/#more" rel="contents">
@@ -1178,7 +1173,7 @@ Box）或分割遮罩（Mask）標註出來。本文將一次釐清 Visual Groun
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 12:28:41" itemprop="dateModified" datetime="2026-12-14T12:28:41+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:30:22" itemprop="dateModified" datetime="2026-12-21T13:30:22+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -1201,14 +1196,14 @@ Box）或分割遮罩（Mask）標註出來。本文將一次釐清 Visual Groun
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>2.7k</span>
+      <span>3.1k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>5 分鐘</span>
+      <span>6 分鐘</span>
     </span>
 </div>
 
@@ -1219,10 +1214,9 @@ Box）或分割遮罩（Mask）標註出來。本文將一次釐清 Visual Groun
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>每當新專案啟動或舊系統面臨重構時，團隊往往會陷入架構選型拉鋸戰：該用最穩妥的階層式單體架構，還是直接上微服務、事件驅動架構？選錯架構，輕則開發效率低落，重則上線後無法擴展或維運成本失控。</p>
-<p><strong>軟體架構風格（Software Architecture Style）</strong>
-描述了系統中各元件的組織方式與互動規範。本文整理 8
-種最常見的架構風格，並提供一套從需求、團隊到取捨分析的實務選型指南。</p>
+          <p>軟體架構風格（Software Architecture
+Style）決定了系統元件的組織方式、通訊拓撲與長期演進彈性，一旦選型失當，輕則拖累迭代速度，重則造成擴展瓶頸與維運成本失控。本文深度剖析團隊架構選型失敗的三大結構性痛點，系統介紹階層式、事件驅動、微服務、SOA、管道－過濾器、發布－訂閱、客戶端－伺服器與
+REST 等 8 大經典架構風格，並提供速查對照表與 5 步驟實務決策框架。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2025/01/19/2025/January/Architecture-Style/#more" rel="contents">
@@ -1292,7 +1286,7 @@ Box）或分割遮罩（Mask）標註出來。本文將一次釐清 Visual Groun
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 16:56:52" itemprop="dateModified" datetime="2026-12-14T16:56:52+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:30:22" itemprop="dateModified" datetime="2026-12-21T13:30:22+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -1319,14 +1313,14 @@ Box）或分割遮罩（Mask）標註出來。本文將一次釐清 Visual Groun
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>6.5k</span>
+      <span>7.1k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>12 分鐘</span>
+      <span>13 分鐘</span>
     </span>
 </div>
 
@@ -1337,15 +1331,13 @@ Box）或分割遮罩（Mask）標註出來。本文將一次釐清 Visual Groun
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>在蒐集大規模機器學習資料集（例如群眾外包標註、自動爬蟲或醫療影像標註）時，<strong>標籤雜訊（Label
-Noise）</strong>幾乎無法避免。深度神經網路因為參數容量極大，訓練後期會把錯誤標籤完全「死記硬背」下來，造成嚴重的過擬合與泛化崩壞。</p>
-<p>過去許多實務上表現優異的抗雜訊方法（如
-Co-teaching、MentorNet）都採用一個看似矛盾的啟發式想法：<strong>用「在雜訊資料上訓練出來的分類器」去偵測哪些標籤是錯的</strong>。ICML
-2020 論文 <strong><em>Error-Bounded Correction of Noisy
-Labels</em></strong> 首度為這類「資料重校準（Data
-Re-calibrating）」方法提供嚴謹的統計理論解釋，並提出基於似然比檢定的
-<strong>LRT-Correction</strong> 與 <strong>AdaCorr</strong>
-深度網路訓練框架。</p>
+          <p>大規模機器學習資料集幾乎無可避免地存在標籤雜訊（Label
+Noise），導致高容量深度網路後期死背錯誤標籤而崩壞泛化能力。ICML 2020
+論文 <em>Error-Bounded Correction of Noisy Labels</em>
+首度為「以雜訊分類器偵測錯誤標籤」建立嚴謹統計誤差上界，並提出基於似然比檢定的
+LRT-Correction 與 AdaCorr
+訓練框架。本文深入剖析標籤雜訊治理的三大結構性痛點，拆解 Theorem 1/3
+理論核心與演算法流程，並彙整 Clothing 1M 等基準實證結果。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2025/01/05/2025/January/adacorr/#more" rel="contents">
@@ -1415,7 +1407,7 @@ Re-calibrating）」方法提供嚴謹的統計理論解釋，並提出基於似
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 12:28:41" itemprop="dateModified" datetime="2026-12-14T12:28:41+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:32:22" itemprop="dateModified" datetime="2026-12-21T13:32:22+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -1434,7 +1426,7 @@ Re-calibrating）」方法提供嚴謹的統計理論解釋，並提出基於似
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>3.9k</span>
+      <span>3.8k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
@@ -1452,10 +1444,10 @@ Re-calibrating）」方法提供嚴謹的統計理論解釋，並提出基於似
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>軟體工程是一門專注於設計、開發、測試、部署與維護高品質軟體的工程學科。然而在實務上，許多開發者常面臨兩個困惑：面對龐大的技術生態，軟體工程完整的知識版圖究竟包含哪些領域？而在大型語言模型（LLM）能快速生成程式碼的今日，工程師的核心價值又該如何轉型？</p>
-<p>本文結合 <strong>IEEE SWEBOK v4 知識體系指南</strong>、<strong>SDLC
-軟體開發生命週期實務</strong>，以及 <strong>AI
-對開發流程的衝擊與工程師心態調適</strong>，整理出一份現代軟體工程的全景筆記。</p>
+          <p>在技術框架快速更迭與大型語言模型（LLM）重塑寫碼流程的當下，工程師必須從單純的程式碼撰寫者升級為全局系統決策者。本文深入剖析現代工程師在技術焦慮、工程認知窄化與
+AI 輔助雙面刃上的三大結構性痛點，系統彙整 IEEE SWEBOK v4 的 18
+項知識構面與六大 SDLC 開發生命週期工具鏈，並探討 AI
+時代下工程師的角色進化方向與長期成長心態調適原則。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2025/01/04/2025/January/Modern-Software-Engineering/#more" rel="contents">
@@ -1504,13 +1496,13 @@ Re-calibrating）」方法提供嚴謹的統計理論解釋，並提出基於似
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">607k</span>
+    <span title="總字數">695k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">18:24</span>
+    <span title="所需總閱讀時間">21:04</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

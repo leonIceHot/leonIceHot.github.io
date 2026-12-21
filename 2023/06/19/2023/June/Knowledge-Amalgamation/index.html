@@ -21,15 +21,16 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="在現代人工智慧與資料分析專案中，單一資料集或單一領域的模型往往難以應對複雜的真實場景。舉例來說，醫療診斷可能需要同時結合影像資料、電子病歷與臨床醫師的專業經驗；企業決策系統則需要整合來自資料庫、API 與即時串流的多元資訊。 知識融合（Knowledge Amalgamation）正是為了打破資料與領域孤島而生的概念，它致力於將來自多個來源、不同學科或多個預訓練模型的見解整合為統一且全面的理">
+    <meta name="description" content="在醫療診斷與企業決策等複雜場景中，單一資料集或單一領域的模型往往受限於視角狹隘與資料孤島，難以應對多變的真實需求。知識融合（Knowledge Amalgamation）透過系統化整合多源異質資料、跨領域分析與專家先驗知識，將分散的見解與預訓練模型能力匯聚為統一且具整體性的知識表示。本文深入剖析跨領域整合的結構性痛點，並系統介紹知識融合的核心概念、三大實作面向與實際應用價值，協助開發團隊打造更具">
 <meta property="og:type" content="article">
 <meta property="og:title" content="知識融合（Knowledge Amalgamation）：整合多源資料與跨領域知識的核心概念">
 <meta property="og:url" content="https://leonicehot.github.io/2023/06/19/2023/June/Knowledge-Amalgamation/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="在現代人工智慧與資料分析專案中，單一資料集或單一領域的模型往往難以應對複雜的真實場景。舉例來說，醫療診斷可能需要同時結合影像資料、電子病歷與臨床醫師的專業經驗；企業決策系統則需要整合來自資料庫、API 與即時串流的多元資訊。 知識融合（Knowledge Amalgamation）正是為了打破資料與領域孤島而生的概念，它致力於將來自多個來源、不同學科或多個預訓練模型的見解整合為統一且全面的理">
+<meta property="og:description" content="在醫療診斷與企業決策等複雜場景中，單一資料集或單一領域的模型往往受限於視角狹隘與資料孤島，難以應對多變的真實需求。知識融合（Knowledge Amalgamation）透過系統化整合多源異質資料、跨領域分析與專家先驗知識，將分散的見解與預訓練模型能力匯聚為統一且具整體性的知識表示。本文深入剖析跨領域整合的結構性痛點，並系統介紹知識融合的核心概念、三大實作面向與實際應用價值，協助開發團隊打造更具">
 <meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/June/knowledge-amalgamation.svg">
 <meta property="article:published_time" content="2023-06-19T02:28:24.000Z">
-<meta property="article:modified_time" content="2026-12-14T04:45:53.835Z">
+<meta property="article:modified_time" content="2026-12-21T05:44:48.623Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="Transfer Learning">
 <meta property="article:tag" content="Machine Learning">
@@ -37,6 +38,7 @@
 <meta property="article:tag" content="Knowledge Amalgamation">
 <meta property="article:tag" content="Data Integration">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2023/June/knowledge-amalgamation.svg">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2023/06/19/2023/June/Knowledge-Amalgamation/">
@@ -151,10 +153,10 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E5%96%AE%E4%B8%80%E4%BE%86%E6%BA%90%E7%9F%A5%E8%AD%98%E7%9A%84%E4%BE%B7%E9%99%90%E8%88%87%E6%95%B4%E5%90%88%E6%8C%91%E6%88%B0"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：單一來源知識的侷限與整合挑戰</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E4%BB%80%E9%BA%BC%E6%98%AF%E7%9F%A5%E8%AD%98%E8%9E%8D%E5%90%88knowledge-amalgamation"><span class="nav-number">2.</span> <span class="nav-text">二、什麼是知識融合（Knowledge
-Amalgamation）？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E7%9F%A5%E8%AD%98%E8%9E%8D%E5%90%88%E7%9A%84%E6%A0%B8%E5%BF%83%E9%9D%A2%E5%90%91"><span class="nav-number">3.</span> <span class="nav-text">三、知識融合的核心面向</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B3%87%E6%96%99%E6%95%B4%E5%90%88data-integration"><span class="nav-number">3.1.</span> <span class="nav-text">1. 資料整合（Data Integration）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B7%A8%E9%A0%98%E5%9F%9F%E5%88%86%E6%9E%90cross-domain-analysis"><span class="nav-number">3.2.</span> <span class="nav-text">2. 跨領域分析（Cross-Domain
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0%E8%88%87%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%B7%B1%E5%BA%A6%E6%8E%A2%E8%A8%8E"><span class="nav-number">1.</span> <span class="nav-text">情境問題描述與痛點分析（深度探討）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E5%AF%A6%E5%8B%99%E6%83%85%E5%A2%83"><span class="nav-number">1.1.</span> <span class="nav-text">常見實務情境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9B%9B%E5%A4%A7%E7%B5%90%E6%A7%8B%E6%80%A7%E7%97%9B%E9%BB%9E%E6%B7%B1%E5%BA%A6%E5%89%96%E6%9E%90"><span class="nav-number">1.2.</span> <span class="nav-text">四大結構性痛點深度剖析</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E4%BB%80%E9%BA%BC%E6%98%AF%E7%9F%A5%E8%AD%98%E8%9E%8D%E5%90%88knowledge-amalgamation"><span class="nav-number">2.</span> <span class="nav-text">一、什麼是知識融合（Knowledge
+Amalgamation）？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E7%9F%A5%E8%AD%98%E8%9E%8D%E5%90%88%E7%9A%84%E6%A0%B8%E5%BF%83%E9%9D%A2%E5%90%91"><span class="nav-number">3.</span> <span class="nav-text">二、知識融合的核心面向</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B3%87%E6%96%99%E6%95%B4%E5%90%88data-integration"><span class="nav-number">3.1.</span> <span class="nav-text">1. 資料整合（Data Integration）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B7%A8%E9%A0%98%E5%9F%9F%E5%88%86%E6%9E%90cross-domain-analysis"><span class="nav-number">3.2.</span> <span class="nav-text">2. 跨領域分析（Cross-Domain
 Analysis）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B0%88%E6%A5%AD%E7%9F%A5%E8%AD%98%E6%95%B4%E5%90%88domain-expertise-integration"><span class="nav-number">3.3.</span> <span class="nav-text">3.
-專業知識整合（Domain Expertise Integration）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E6%87%89%E7%94%A8%E5%83%B9%E5%80%BC%E8%88%87%E7%B8%BD%E7%B5%90"><span class="nav-number">4.</span> <span class="nav-text">四、應用價值與總結</span></a></li></ol></div>
+專業知識整合（Domain Expertise Integration）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E6%87%89%E7%94%A8%E5%83%B9%E5%80%BC%E8%88%87%E7%B8%BD%E7%B5%90"><span class="nav-number">4.</span> <span class="nav-text">三、應用價值與總結</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">5.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -178,7 +180,7 @@ Analysis）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" 
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">720</span>
+        <span class="site-state-item-count">722</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -258,7 +260,7 @@ Analysis）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" 
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 12:45:53" itemprop="dateModified" datetime="2026-12-14T12:45:53+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:44:48" itemprop="dateModified" datetime="2026-12-21T13:44:48+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -289,14 +291,14 @@ Analysis）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" 
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>1.7k</span>
+      <span>2.4k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>3 分鐘</span>
+      <span>4 分鐘</span>
     </span>
 </div>
 
@@ -306,23 +308,33 @@ Analysis）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" 
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>在現代人工智慧與資料分析專案中，單一資料集或單一領域的模型往往難以應對複雜的真實場景。舉例來說，醫療診斷可能需要同時結合影像資料、電子病歷與臨床醫師的專業經驗；企業決策系統則需要整合來自資料庫、API
-與即時串流的多元資訊。</p>
-<p>知識融合（Knowledge
-Amalgamation）正是為了打破資料與領域孤島而生的概念，它致力於將來自多個來源、不同學科或多個預訓練模型的見解整合為統一且全面的理解，進而提升系統的準確性、完整性與可靠性。</p>
+    <div class="post-body" itemprop="articleBody"><p>在醫療診斷與企業決策等複雜場景中，單一資料集或單一領域的模型往往受限於視角狹隘與資料孤島，難以應對多變的真實需求。知識融合（Knowledge
+Amalgamation）透過系統化整合多源異質資料、跨領域分析與專家先驗知識，將分散的見解與預訓練模型能力匯聚為統一且具整體性的知識表示。本文深入剖析跨領域整合的結構性痛點，並系統介紹知識融合的核心概念、三大實作面向與實際應用價值，協助開發團隊打造更具準確性、可解釋性與泛化韌性的智慧決策系統。</p>
 <span id="more"></span>
-<h2 id="一痛點分析單一來源知識的侷限與整合挑戰">一、痛點分析：單一來源知識的侷限與整合挑戰</h2>
-<p>在建構跨領域智慧系統或進階機器學習模型時，開發團隊常面臨以下四項核心痛點：</p>
+<h2 id="情境問題描述與痛點分析深度探討">情境問題描述與痛點分析（深度探討）</h2>
+<h3 id="常見實務情境">常見實務情境</h3>
 <ol type="1">
-<li><strong>資料來源異質且分散</strong>：企業與研究機構的資料往往散落在關聯式資料庫、外部
-API、非結構化文件與即時串流中，格式與語意各不相同，難以直接共同訓練或分析。</li>
-<li><strong>單一視角易產生盲點</strong>：僅依賴單一學科或單一資料集所建立的模型，往往只能捕捉局部特徵，容易忽略跨領域之間潛在的關聯性與因果模式。</li>
-<li><strong>領域專家知識難以量化與納入</strong>：許多關鍵判斷依據存在於專家的實務經驗中，若無法將領域知識（Domain
-Knowledge）有效融入資料分析流程，模型預測容易偏離實際業務邏輯。</li>
-<li><strong>重複訓練成本高昂</strong>：當已有針對不同子任務訓練完成的模型或知識庫時，若每次面對綜合任務都必須從頭收集全量標註資料並重新訓練，將消耗大量算力與人力成本。</li>
+<li><strong>多模態臨床輔助診斷</strong>：醫院資訊系統中同時存有放射科 3D
+影像、結構化檢驗數值與醫師撰寫的非結構化電子病歷，單獨針對任一來源訓練模型都無法涵蓋完整病況，團隊需要將多源資料與臨床指南融合成統一的輔助判斷模型。</li>
+<li><strong>企業跨部門預測與決策支援</strong>：零售或金融企業的資料分散於交易資料庫、外部市場
+API、客服文字紀錄與即時交易串流，各部門原本各自維護獨立模型，導致風險評估與行銷預測結果互相矛盾。</li>
+<li><strong>多任務預訓練模型的知識整合</strong>：研究或工程團隊手上已有多個分別專精於不同子任務（如分類、偵測或不同領域標籤）的預訓練教師模型，卻面臨缺乏全量聯合標註資料、無法從頭重訓統一模型的困境。</li>
 </ol>
-<h2 id="二什麼是知識融合knowledge-amalgamation">二、什麼是知識融合（Knowledge
+<h3 id="四大結構性痛點深度剖析">四大結構性痛點深度剖析</h3>
+<ol type="1">
+<li><strong>資料來源異質且語意分散</strong>：企業與研究機構的資料往往散落在關聯式資料庫、外部
+API、非結構化文件與即時串流中，不僅格式與時間尺度各異，欄位定義與語意對齊也缺乏統一標準，難以直接共同訓練或分析。</li>
+<li><strong>單一視角易產生特徵盲點</strong>：僅依賴單一學科或單一資料集所建立的模型，往往只能捕捉局部關聯，容易忽略跨領域之間潛在的交互作用與因果模式，在面對分佈偏移時表現迅速惡化。</li>
+<li><strong>領域專家知識難以量化與納入</strong>：許多關鍵判斷依據存在於專家的實務經驗與領域規則中，若建模流程僅採純資料驅動、未能將領域知識（Domain
+Knowledge）有效轉化為先驗約束或特徵工程，模型輸出容易違背實際業務邏輯。</li>
+<li><strong>重複訓練與全量標註成本高昂</strong>：當已有針對不同子任務訓練完成的模型或知識庫時，若每次面對綜合任務都必須重新收集全量標註資料並從頭訓練，不僅算力與人力成本驚人，也造成既有模型資產的嚴重浪費。</li>
+</ol>
+<h2 id="一什麼是知識融合knowledge-amalgamation">一、什麼是知識融合（Knowledge
 Amalgamation）？</h2>
+<figure>
+<img src="/images/2023/June/knowledge-amalgamation.svg" alt="知識融合核心架構圖">
+<figcaption aria-hidden="true">知識融合核心架構圖</figcaption>
+</figure>
 <p><strong>知識融合（Knowledge Amalgamation）</strong>
 指的是將來自多個來源、領域或模型的資訊與見解加以結合與合併，藉此建立統一且具整體性的知識表示。在人工智慧與遷移學習（Transfer
 Learning）的語境下，它涵蓋了從異質資料整合到多模型知識匯聚的廣義流程。</p>
@@ -332,7 +344,7 @@ Learning）的語境下，它涵蓋了從異質資料整合到多模型知識匯
 <li><strong>更完整的問題視角</strong>：打破單一資料集的限制，呈現更貼近真實世界的全局觀點。</li>
 <li><strong>更強的泛化與推理能力</strong>：結合跨領域特徵後，系統在面對未知或複雜情境時更具適應力。</li>
 </ul>
-<h2 id="三知識融合的核心面向">三、知識融合的核心面向</h2>
+<h2 id="二知識融合的核心面向">二、知識融合的核心面向</h2>
 <p>實務上，推動知識融合通常圍繞以下三大關鍵面向展開：</p>
 <table>
 <colgroup>
@@ -379,7 +391,7 @@ Analysis）</h3>
 <h3 id="專業知識整合domain-expertise-integration">3.
 專業知識整合（Domain Expertise Integration）</h3>
 <p>除了純資料驅動的分析之外，將領域專家的經驗、先驗知識與業務規則納入建模與分析流程，能有效校正資料偏差，讓系統產出更具實務價值的判斷。</p>
-<h2 id="四應用價值與總結">四、應用價值與總結</h2>
+<h2 id="三應用價值與總結">三、應用價值與總結</h2>
 <p>知識融合為解決高度複雜的現實問題提供了更全面的視角，目前在以下領域展現出極高價值：</p>
 <ul>
 <li><strong>決策支援系統（Decision
@@ -389,6 +401,21 @@ Analytics）</strong>：結合外部環境資料與內部歷史紀錄，提升�
 <li><strong>跨學科創新研究</strong>：在生醫資訊、智慧製造與金融科技等領域，串聯不同學科的知識庫以加速新發現。</li>
 </ul>
 <p>總結而言，知識融合不只是單純的資料拼接，而是透過有系統地整合多源資料、跨領域關聯與專家智慧，打造出更具韌性與洞察力的智慧系統。</p>
+<h2 id="參考文獻">參考文獻</h2>
+<ol type="1">
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/1811.02796">Shen, C., Wang, X., Song,
+J., Sun, L., &amp; Song, M. (2019). Amalgamating Knowledge towards
+Comprehensive Classification. <em>AAAI Conference on Artificial
+Intelligence</em></a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/1906.10546">Luo, S., Wang, X., Fang,
+G., Hu, Y., Tao, D., &amp; Song, M. (2019). Knowledge Amalgamation from
+Heterogeneous Networks by Common Feature Learning.
+<em>IJCAI</em></a></li>
+<li><a target="_blank" rel="noopener" href="https://ieeexplore.ieee.org/document/5288526">Pan, S. J.,
+&amp; Yang, Q. (2010). A Survey on Transfer Learning. <em>IEEE
+Transactions on Knowledge and Data Engineering</em>, 22(10),
+1345-1359</a></li>
+</ol>
 
     </div>
 
@@ -447,13 +474,13 @@ Analytics）</strong>：結合外部環境資料與內部歷史紀錄，提升�
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">607k</span>
+    <span title="總字數">695k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">18:24</span>
+    <span title="所需總閱讀時間">21:04</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

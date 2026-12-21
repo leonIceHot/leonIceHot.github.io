@@ -21,13 +21,14 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="ORB-SLAM3（從 beta 0.4 演進至 v1.0 release）是目前機器人與電腦視覺領域最具代表性的開源視覺 SLAM 框架之一，支援慣性測量單元（IMU, Inertial Measurement Unit）以及單眼、立體、RGB-D 深度、針孔與魚眼等多種相機模型。然而，在較新的 Ubuntu 與 ROS2 Humble 環境中從原始碼編譯整套系統、解決套件衝突並串接">
+    <meta name="description" content="ORB-SLAM3（v1.0）是目前機器人與電腦視覺領域最具代表性的開源視覺慣性 SLAM 框架，支援單眼、立體、RGB-D 與魚眼相機模型。然而在 Ubuntu 22 與 ROS2 Humble 環境中從原始碼建置整套系統，極易遭遇編譯器標頭檔缺失與 cv_bridge 函式庫衝突。本文完整記錄 Eigen3、Pangolin、OpenCV 4.5、Thirdparty（g2o／DBoW">
 <meta property="og:type" content="article">
 <meta property="og:title" content="ORB-SLAM3 與 ROS2 Humble 完整安裝與實作指南">
 <meta property="og:url" content="https://leonicehot.github.io/2022/05/15/2022/May/ORB-SLAM3-%E5%AE%89%E8%A3%9D%E6%8C%87%E5%8D%97/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="ORB-SLAM3（從 beta 0.4 演進至 v1.0 release）是目前機器人與電腦視覺領域最具代表性的開源視覺 SLAM 框架之一，支援慣性測量單元（IMU, Inertial Measurement Unit）以及單眼、立體、RGB-D 深度、針孔與魚眼等多種相機模型。然而，在較新的 Ubuntu 與 ROS2 Humble 環境中從原始碼編譯整套系統、解決套件衝突並串接">
+<meta property="og:description" content="ORB-SLAM3（v1.0）是目前機器人與電腦視覺領域最具代表性的開源視覺慣性 SLAM 框架，支援單眼、立體、RGB-D 與魚眼相機模型。然而在 Ubuntu 22 與 ROS2 Humble 環境中從原始碼建置整套系統，極易遭遇編譯器標頭檔缺失與 cv_bridge 函式庫衝突。本文完整記錄 Eigen3、Pangolin、OpenCV 4.5、Thirdparty（g2o／DBoW">
 <meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/May/orb-slam3-ros2-pipeline.svg">
 <meta property="og:image" content="https://leonicehot.github.io/images/2022/ORB-SLAM3/opencv3.2-1.png">
 <meta property="og:image" content="https://leonicehot.github.io/images/2022/ORB-SLAM3/opencv3.2-2.png">
 <meta property="og:image" content="https://leonicehot.github.io/images/2022/ORB-SLAM3/opencv3.2-3.png">
@@ -36,16 +37,16 @@
 <meta property="og:image" content="https://leonicehot.github.io/images/2022/ORB-SLAM3/DSO1.png">
 <meta property="og:image" content="https://leonicehot.github.io/images/2022/ORB-SLAM3/DSO2.png">
 <meta property="article:published_time" content="2022-05-15T03:00:37.000Z">
-<meta property="article:modified_time" content="2026-12-14T04:53:01.425Z">
+<meta property="article:modified_time" content="2026-12-21T05:29:49.650Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="Ubuntu">
 <meta property="article:tag" content="OpenCV">
 <meta property="article:tag" content="ORB-SLAM3">
 <meta property="article:tag" content="SLAM">
 <meta property="article:tag" content="ROS2">
 <meta property="article:tag" content="RealSense">
-<meta property="article:tag" content="Ubuntu">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://leonicehot.github.io/images/2022/ORB-SLAM3/opencv3.2-1.png">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2022/May/orb-slam3-ros2-pipeline.svg">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2022/05/15/2022/May/ORB-SLAM3-%E5%AE%89%E8%A3%9D%E6%8C%87%E5%8D%97/">
@@ -160,22 +161,21 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E5%BB%BA%E7%BD%AE-orb-slam3-%E8%88%87-ros2-%E7%92%B0%E5%A2%83%E7%9A%84%E5%B8%B8%E8%A6%8B%E6%8C%91%E6%88%B0"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：建置
-ORB-SLAM3 與 ROS2 環境的常見挑戰</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E7%B3%BB%E7%B5%B1%E7%92%B0%E5%A2%83%E8%88%87%E5%B0%88%E6%A1%88%E7%B5%90%E6%A7%8B"><span class="nav-number">2.</span> <span class="nav-text">二、系統環境與專案結構</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%83%8C%E6%99%AF%E4%BB%8B%E7%B4%B9%E8%88%87%E5%AD%B8%E7%BF%92%E8%B3%87%E6%BA%90"><span class="nav-number">2.1.</span> <span class="nav-text">1. 背景介紹與學習資源</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%96%8B%E7%99%BC%E7%92%B0%E5%A2%83%E8%88%87%E5%8E%9F%E5%A7%8B%E7%A2%BC%E5%BA%AB"><span class="nav-number">2.2.</span> <span class="nav-text">2. 開發環境與原始碼庫</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#orb-slam3-%E7%9B%AE%E9%8C%84%E7%B5%90%E6%A7%8B"><span class="nav-number">2.3.</span> <span class="nav-text">3. ORB-SLAM3 目錄結構</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E6%A0%B8%E5%BF%83%E7%9B%B8%E4%BE%9D%E5%A5%97%E4%BB%B6%E5%AE%89%E8%A3%9Deigen3pangolinopencv"><span class="nav-number">3.</span> <span class="nav-text">三、核心相依套件安裝（Eigen3、Pangolin、OpenCV）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%A0%90%E5%85%88%E5%AE%89%E8%A3%9D%E5%9F%BA%E7%A4%8E%E5%B7%A5%E5%85%B7"><span class="nav-number">3.1.</span> <span class="nav-text">1. 預先安裝基礎工具</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%89%E8%A3%9D-eigen3"><span class="nav-number">3.2.</span> <span class="nav-text">2. 安裝 Eigen3</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%89%E8%A3%9D-pangolinv0.6"><span class="nav-number">3.3.</span> <span class="nav-text">3. 安裝 Pangolin（v0.6）</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#pangolin-%E7%B7%A8%E8%AD%AF%E9%8C%AF%E8%AA%A4%E6%8E%92%E9%99%A4"><span class="nav-number">3.3.1.</span> <span class="nav-text">Pangolin 編譯錯誤排除</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%89%E8%A3%9D-opencv%E5%BB%BA%E8%AD%B0%E6%8E%A1%E7%94%A8-4.5-%E7%89%88%E6%9C%AC"><span class="nav-number">3.4.</span> <span class="nav-text">4. 安裝 OpenCV（建議採用 4.5
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0%E8%88%87%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%B7%B1%E5%BA%A6%E6%8E%A2%E8%A8%8E"><span class="nav-number">1.</span> <span class="nav-text">情境問題描述與痛點分析（深度探討）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E5%AF%A6%E5%8B%99%E6%83%85%E5%A2%83"><span class="nav-number">1.1.</span> <span class="nav-text">常見實務情境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9B%9B%E5%A4%A7%E7%B5%90%E6%A7%8B%E6%80%A7%E7%97%9B%E9%BB%9E%E6%B7%B1%E5%BA%A6%E5%89%96%E6%9E%90"><span class="nav-number">1.2.</span> <span class="nav-text">四大結構性痛點深度剖析</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%B3%BB%E7%B5%B1%E7%92%B0%E5%A2%83%E8%88%87%E5%B0%88%E6%A1%88%E7%B5%90%E6%A7%8B"><span class="nav-number">2.</span> <span class="nav-text">一、系統環境與專案結構</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%83%8C%E6%99%AF%E4%BB%8B%E7%B4%B9%E8%88%87%E5%AD%B8%E7%BF%92%E8%B3%87%E6%BA%90"><span class="nav-number">2.1.</span> <span class="nav-text">1. 背景介紹與學習資源</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%96%8B%E7%99%BC%E7%92%B0%E5%A2%83%E8%88%87%E5%8E%9F%E5%A7%8B%E7%A2%BC%E5%BA%AB"><span class="nav-number">2.2.</span> <span class="nav-text">2. 開發環境與原始碼庫</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#orb-slam3-%E7%9B%AE%E9%8C%84%E7%B5%90%E6%A7%8B"><span class="nav-number">2.3.</span> <span class="nav-text">3. ORB-SLAM3 目錄結構</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E6%A0%B8%E5%BF%83%E7%9B%B8%E4%BE%9D%E5%A5%97%E4%BB%B6%E5%AE%89%E8%A3%9Deigen3pangolinopencv"><span class="nav-number">3.</span> <span class="nav-text">二、核心相依套件安裝（Eigen3、Pangolin、OpenCV）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%A0%90%E5%85%88%E5%AE%89%E8%A3%9D%E5%9F%BA%E7%A4%8E%E5%B7%A5%E5%85%B7"><span class="nav-number">3.1.</span> <span class="nav-text">1. 預先安裝基礎工具</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%89%E8%A3%9D-eigen3"><span class="nav-number">3.2.</span> <span class="nav-text">2. 安裝 Eigen3</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%89%E8%A3%9D-pangolinv0.6"><span class="nav-number">3.3.</span> <span class="nav-text">3. 安裝 Pangolin（v0.6）</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#pangolin-%E7%B7%A8%E8%AD%AF%E9%8C%AF%E8%AA%A4%E6%8E%92%E9%99%A4"><span class="nav-number">3.3.1.</span> <span class="nav-text">Pangolin 編譯錯誤排除</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%89%E8%A3%9D-opencv%E5%BB%BA%E8%AD%B0%E6%8E%A1%E7%94%A8-4.5-%E7%89%88%E6%9C%AC"><span class="nav-number">3.4.</span> <span class="nav-text">4. 安裝 OpenCV（建議採用 4.5
 版本）</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#opencv-4.5%E6%9C%AC%E6%8C%87%E5%8D%97%E6%8E%A1%E7%94%A8%E7%89%88%E6%9C%AC"><span class="nav-number">3.4.1.</span> <span class="nav-text">OpenCV 4.5（本指南採用版本）</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%85%B6%E4%BB%96-opencv-%E7%89%88%E6%9C%AC%E7%B7%A8%E8%AD%AF%E7%AD%86%E8%A8%98%E4%BE%9B%E5%82%99%E6%9F%A5"><span class="nav-number">3.4.2.</span> <span class="nav-text">其他 OpenCV
-版本編譯筆記（供備查）</span></a></li></ol></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9Bthirdparty-%E5%A5%97%E4%BB%B6%E8%88%87-orb-slam3-%E7%B7%A8%E8%AD%AF"><span class="nav-number">4.</span> <span class="nav-text">四、Thirdparty 套件與
-ORB-SLAM3 編譯</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%89%E8%A3%9D-g2o"><span class="nav-number">4.1.</span> <span class="nav-text">1. 安裝 g2o</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%89%E8%A3%9D-dbow2"><span class="nav-number">4.2.</span> <span class="nav-text">2. 安裝 DBoW2</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%89%E8%A3%9D-sophus"><span class="nav-number">4.3.</span> <span class="nav-text">3. 安裝 Sophus</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%B7%A8%E8%AD%AF-orb-slam3"><span class="nav-number">4.4.</span> <span class="nav-text">4. 編譯 ORB-SLAM3</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E8%BB%8C%E8%B7%A1%E8%A9%95%E4%BC%B0%E5%B7%A5%E5%85%B7evo%E8%88%87%E8%B3%87%E6%96%99%E9%9B%86%E5%9F%B7%E8%A1%8C%E7%AF%84%E4%BE%8B"><span class="nav-number">5.</span> <span class="nav-text">五、軌跡評估工具（evo）與資料集執行範例</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%89%E8%A3%9D%E8%BB%8C%E8%B7%A1%E8%A9%95%E4%BC%B0%E6%8C%87%E6%A8%99%E5%B7%A5%E5%85%B7evo"><span class="nav-number">5.1.</span> <span class="nav-text">1. 安裝軌跡評估指標工具（evo）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9F%B7%E8%A1%8C%E6%96%B0%E7%89%88-examples-%E7%AF%84%E4%BE%8B%E5%AF%A6%E6%B8%AC%E9%80%9A%E9%81%8E"><span class="nav-number">5.2.</span> <span class="nav-text">2. 執行新版
+版本編譯筆記（供備查）</span></a></li></ol></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89thirdparty-%E5%A5%97%E4%BB%B6%E8%88%87-orb-slam3-%E7%B7%A8%E8%AD%AF"><span class="nav-number">4.</span> <span class="nav-text">三、Thirdparty 套件與
+ORB-SLAM3 編譯</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%89%E8%A3%9D-g2o"><span class="nav-number">4.1.</span> <span class="nav-text">1. 安裝 g2o</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%89%E8%A3%9D-dbow2"><span class="nav-number">4.2.</span> <span class="nav-text">2. 安裝 DBoW2</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%89%E8%A3%9D-sophus"><span class="nav-number">4.3.</span> <span class="nav-text">3. 安裝 Sophus</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%B7%A8%E8%AD%AF-orb-slam3"><span class="nav-number">4.4.</span> <span class="nav-text">4. 編譯 ORB-SLAM3</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E8%BB%8C%E8%B7%A1%E8%A9%95%E4%BC%B0%E5%B7%A5%E5%85%B7evo%E8%88%87%E8%B3%87%E6%96%99%E9%9B%86%E5%9F%B7%E8%A1%8C%E7%AF%84%E4%BE%8B"><span class="nav-number">5.</span> <span class="nav-text">四、軌跡評估工具（evo）與資料集執行範例</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%89%E8%A3%9D%E8%BB%8C%E8%B7%A1%E8%A9%95%E4%BC%B0%E6%8C%87%E6%A8%99%E5%B7%A5%E5%85%B7evo"><span class="nav-number">5.1.</span> <span class="nav-text">1. 安裝軌跡評估指標工具（evo）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9F%B7%E8%A1%8C%E6%96%B0%E7%89%88-examples-%E7%AF%84%E4%BE%8B%E5%AF%A6%E6%B8%AC%E9%80%9A%E9%81%8E"><span class="nav-number">5.2.</span> <span class="nav-text">2. 執行新版
 Examples 範例（實測通過）</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#bug-%E7%B4%80%E9%8C%84%E8%88%87%E6%8F%90%E9%86%92"><span class="nav-number">5.2.1.</span> <span class="nav-text">Bug 紀錄與提醒</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#monocular-monocular-inertial"><span class="nav-number">5.2.2.</span> <span class="nav-text">Monocular &#x2F;
 Monocular-Inertial</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#stereo-stereo-inertial"><span class="nav-number">5.2.3.</span> <span class="nav-text">Stereo &#x2F; Stereo-Inertial</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#rgb-d"><span class="nav-number">5.2.4.</span> <span class="nav-text">RGB-D</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%88%8A%E7%89%88-examples_old-%E5%9F%B7%E8%A1%8C%E5%8F%83%E8%80%83"><span class="nav-number">5.3.</span> <span class="nav-text">3. 舊版 Examples_old
-執行參考</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%ADros2-humble-%E5%AE%89%E8%A3%9D%E8%88%87-orb_slam3_ros2-%E6%95%B4%E5%90%88"><span class="nav-number">6.</span> <span class="nav-text">六、ROS2 Humble 安裝與
+執行參考</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94ros2-humble-%E5%AE%89%E8%A3%9D%E8%88%87-orb_slam3_ros2-%E6%95%B4%E5%90%88"><span class="nav-number">6.</span> <span class="nav-text">五、ROS2 Humble 安裝與
 ORB_SLAM3_ROS2 整合</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#ros2-%E5%AD%B8%E7%BF%92%E8%B3%87%E6%BA%90"><span class="nav-number">6.1.</span> <span class="nav-text">1. ROS2 學習資源</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%89%E8%A3%9D-ros2-humble%E5%B0%8D%E6%87%89-ubuntu-22"><span class="nav-number">6.2.</span> <span class="nav-text">2. 安裝 ROS2 Humble（對應 Ubuntu
 22）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%8B%E8%BC%89%E4%B8%A6%E9%85%8D%E7%BD%AE-orb_slam3_ros2"><span class="nav-number">6.3.</span> <span class="nav-text">3. 下載並配置
 ORB_SLAM3_ROS2</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%A7%A3%E6%B1%BA-cv_bridge-%E8%88%87-opencv-4.5-%E7%89%88%E6%9C%AC%E8%A1%9D%E7%AA%81"><span class="nav-number">6.4.</span> <span class="nav-text">4. 解決
 cv_bridge 與 OpenCV 4.5 版本衝突</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%A7%A3%E6%B1%BA-dso-missing-from-command-line-%E9%80%A3%E7%B5%90%E9%8C%AF%E8%AA%A4"><span class="nav-number">6.5.</span> <span class="nav-text">5. 解決
-DSO missing from command line 連結錯誤</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83intel-realsense-d435i-%E6%95%B4%E5%90%88%E8%88%87%E5%8D%B3%E6%99%82%E7%9B%B8%E6%A9%9F%E5%9F%B7%E8%A1%8C"><span class="nav-number">7.</span> <span class="nav-text">七、Intel RealSense
+DSO missing from command line 連結錯誤</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%ADintel-realsense-d435i-%E6%95%B4%E5%90%88%E8%88%87%E5%8D%B3%E6%99%82%E7%9B%B8%E6%A9%9F%E5%9F%B7%E8%A1%8C"><span class="nav-number">7.</span> <span class="nav-text">六、Intel RealSense
 D435i 整合與即時相機執行</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%89%E8%A3%9D-intel-realsense-sdk-%E8%88%87-ros2-wrapper"><span class="nav-number">7.1.</span> <span class="nav-text">1. 安裝 Intel
 RealSense SDK 與 ROS2 Wrapper</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8F%96%E5%BE%97%E7%9B%B8%E6%A9%9F%E5%85%A7%E5%8F%83%E8%88%87-imu-%E6%A0%A1%E6%AD%A3"><span class="nav-number">7.2.</span> <span class="nav-text">2. 取得相機內參與 IMU 校正</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%95%9F%E5%8B%95-usb-%E7%9B%B8%E6%A9%9F%E8%88%87%E5%90%84%E6%A8%A1%E5%BC%8F%E7%AF%80%E9%BB%9E"><span class="nav-number">7.3.</span> <span class="nav-text">3. 啟動 USB 相機與各模式節點</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%BB%B6%E4%BC%B8%E6%87%89%E7%94%A8%E5%BB%BA%E7%AB%8B%E7%A8%A0%E5%AF%86%E9%BB%9E%E9%9B%B2%E5%9C%B0%E5%9C%96%E5%BE%85%E9%A9%97%E8%AD%89"><span class="nav-number">7.4.</span> <span class="nav-text">4.
-延伸應用：建立稠密點雲地圖（待驗證）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AB%E5%8F%83%E8%80%83%E4%BE%86%E6%BA%90"><span class="nav-number">8.</span> <span class="nav-text">八、參考來源</span></a></li></ol></div>
+延伸應用：建立稠密點雲地圖（待驗證）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">8.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -199,7 +199,7 @@ RealSense SDK 與 ROS2 Wrapper</span></a></li><li class="nav-item nav-level-3"><
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">720</span>
+        <span class="site-state-item-count">722</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -279,7 +279,7 @@ RealSense SDK 與 ROS2 Wrapper</span></a></li><li class="nav-item nav-level-3"><
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 12:53:01" itemprop="dateModified" datetime="2026-12-14T12:53:01+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:29:49" itemprop="dateModified" datetime="2026-12-21T13:29:49+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -306,14 +306,14 @@ RealSense SDK 與 ROS2 Wrapper</span></a></li><li class="nav-item nav-level-3"><
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>4.2k</span>
+      <span>5k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>8 分鐘</span>
+      <span>9 分鐘</span>
     </span>
 </div>
 
@@ -323,39 +323,64 @@ RealSense SDK 與 ROS2 Wrapper</span></a></li><li class="nav-item nav-level-3"><
     
     
     
-    <div class="post-body" itemprop="articleBody"><p><strong>ORB-SLAM3</strong>（從 beta 0.4 演進至 v1.0
-release）是目前機器人與電腦視覺領域最具代表性的開源視覺 SLAM
-框架之一，支援慣性測量單元（IMU, Inertial Measurement
-Unit）以及單眼、立體、RGB-D
-深度、針孔與魚眼等多種相機模型。然而，在較新的 Ubuntu 與 ROS2 Humble
-環境中從原始碼編譯整套系統、解決套件衝突並串接 Intel RealSense D435i
-相機，往往會遇到大量編譯錯誤。本文完整記錄從基礎相依套件、OpenCV
-多版本編譯、資料集軌跡評估（evo）到 ROS2
-整合與實體相機執行的實戰流程。</p>
+    <div class="post-body" itemprop="articleBody"><p><strong>ORB-SLAM3</strong>（v1.0）是目前機器人與電腦視覺領域最具代表性的開源視覺慣性
+SLAM 框架，支援單眼、立體、RGB-D 與魚眼相機模型。然而在 Ubuntu 22 與
+ROS2 Humble 環境中從原始碼建置整套系統，極易遭遇編譯器標頭檔缺失與
+<code>cv_bridge</code> 函式庫衝突。本文完整記錄 Eigen3、Pangolin、OpenCV
+4.5、Thirdparty（g2o／DBoW2／Sophus）編譯排錯、<code>evo</code>
+軌跡評估、ROS2 <code>ORB_SLAM3_ROS2</code> 整合，以及 Intel RealSense
+D435i 即時相機串接與校正實戰流程。</p>
 <span id="more"></span>
-<h2 id="一痛點分析建置-orb-slam3-與-ros2-環境的常見挑戰">一、痛點分析：建置
-ORB-SLAM3 與 ROS2 環境的常見挑戰</h2>
+<h2 id="情境問題描述與痛點分析深度探討">情境問題描述與痛點分析（深度探討）</h2>
+<h3 id="常見實務情境">常見實務情境</h3>
 <ol type="1">
-<li><strong>相依套件與編譯器版本相容性差</strong>：在 Ubuntu 22 搭配新版
-GCC / G++ 的環境下，編譯 Pangolin v0.6 或各版本 OpenCV（3.2 ～
-4.5）經常出現標頭檔缺失（如
-<code>&lt;limits&gt;</code>、<code>&lt;thread&gt;</code>、<code>&lt;chrono&gt;</code>）或舊版
-FFmpeg 巨集未定義等錯誤。</li>
-<li><strong>ROS2 <code>cv_bridge</code> 與自編譯 OpenCV
+<li><strong>新版 Ubuntu 與 GCC 環境下建置舊版 SLAM 專案失敗</strong>：在
+Ubuntu 22 搭配新版 GCC 編譯 Pangolin v0.6 或 OpenCV 3.2～4.5
+時，頻繁出現
+<code>&lt;limits&gt;</code>、<code>&lt;thread&gt;</code>、<code>&lt;chrono&gt;</code>
+未引入或舊版 FFmpeg 巨集未定義等編譯中斷。</li>
+<li><strong>ROS2 <code>colcon build</code> 連結階段爆發 OpenCV
 版本衝突</strong>：透過 <code>apt</code> 安裝的
-<code>ros-humble-cv-bridge</code> 預設連結系統 OpenCV，與 ORB-SLAM3
-所使用的自編譯 OpenCV 4.5 產生函式庫衝突，甚至觸發
+<code>ros-humble-cv-bridge</code> 預設綁定系統內建 OpenCV，與 ORB-SLAM3
+依賴的自編譯 OpenCV 4.5 產生共享函式庫衝突，甚至引發
 <code>DSO missing from command line</code> 連結錯誤。</li>
-<li><strong>資料集參數與指令格式繁多</strong>：ORB-SLAM3 涵蓋
-EuRoC、TUM、KITTI、TUM-VI 等多種資料集，且新版 <code>Examples</code>
-與舊版 <code>Examples_old</code>
-的設定檔與時間戳記參數略有不同，容易因路徑或時間戳格式不符而執行失敗。</li>
-<li><strong>實體感測器（RealSense D435i）與相機校正門檻</strong>：若要讓
-ORB-SLAM3 在 ROS2 下即時接收實體相機影像與 IMU 資料，需額外建置
-<code>librealsense</code>、<code>realsense-ros</code>，並正確取得相機內參（<code>camera_info</code>）與完成
-IMU 校正。</li>
+<li><strong>從公開資料集轉往實體深度相機的落地落差</strong>：好不容易跑通
+EuRoC、TUM 或 KITTI 離線資料集後，串接實體 Intel RealSense D435i 或 USB
+攝影機時，仍面臨 <code>librealsense</code> 驅動編譯、Topic
+名稱不符、相機內參擷取與 IMU 校正等重重關卡。</li>
 </ol>
-<h2 id="二系統環境與專案結構">二、系統環境與專案結構</h2>
+<h3 id="四大結構性痛點深度剖析">四大結構性痛點深度剖析</h3>
+<ol type="1">
+<li><strong>底層 C++ 相依鏈版本高度敏感</strong>：ORB-SLAM3 同時橫跨
+Eigen3、Pangolin、OpenCV、g2o、DBoW2 與 Sophus 等六大 C++
+函式庫，任一元件的 C++
+標準（C++14）或系統標頭檔變更皆會引發連鎖編譯失敗，必須針對特定原始碼檔案手動修補。</li>
+<li><strong>系統套件管理與原始碼自編譯的 ABI 衝突</strong>：ROS2 Humble
+的預編譯二進位套件（如 <code>cv_bridge</code>）與自編譯 OpenCV 4.5
+在動態連結時期會同時載入不同版本的
+<code>libopencv_*.so</code>，若不移除官方
+<code>ros-humble-cv-bridge</code> 並重新指定
+<code>find_package(OpenCV 4.5 REQUIRED)</code>
+編譯，節點執行時極易崩潰。</li>
+<li><strong>多資料集格式與時間戳記對齊複雜度高</strong>：EuRoC、TUM、KITTI
+與 TUM-VI 各自的校正 YAML、時間戳記檔與 IMU 資料路徑規範各異，且
+<code>Examples</code> 與 <code>Examples_old</code>
+參數介面略有差異，使用 <code>evo_ape</code> 評估 ATE
+時若時間戳格式不匹配將直接報錯。</li>
+<li><strong>感測器硬體校正與 ROS2 Topic
+拓樸配置門檻</strong>：實體視覺慣性 SLAM
+對鏡頭內參（<code>fx, fy, cx, cy</code>）、畸變係數與 IMU
+噪聲參數極為敏感，需同時掌握 ROS2 <code>/camera/color/camera_info</code>
+查詢、RealSense SDK 校正工具與 <code>monocular-slam-node.cpp</code>
+訂閱設定。</li>
+</ol>
+<hr>
+<h2 id="一系統環境與專案結構">一、系統環境與專案結構</h2>
+<figure>
+<img src="/images/2022/May/orb-slam3-ros2-pipeline.svg" alt="ORB-SLAM3 與 ROS2 Humble 系統整合架構圖">
+<figcaption aria-hidden="true">ORB-SLAM3 與 ROS2 Humble
+系統整合架構圖</figcaption>
+</figure>
 <h3 id="背景介紹與學習資源">1. 背景介紹與學習資源</h3>
 <ul>
 <li><strong>視覺 SLAM 原理與 ORB-SLAM3 系列演算法</strong>：<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?app=desktop&amp;v=LZ-gKdUDwos&amp;ab_channel=%EB%B0%94%EC%B9%B4%EB%9D%BC%ED%99%A9%EC%A0%9C14">YouTube
@@ -371,7 +396,8 @@ Humble</li>
 </ul>
 <h3 id="orb-slam3-目錄結構">3. ORB-SLAM3 目錄結構</h3>
 <figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br></pre></td><td class="code"><pre><span class="line">(base) wang@wang-GL552VW:~/ORB_SLAM3-master$ tree -L 2</span><br><span class="line">.</span><br><span class="line">├── build</span><br><span class="line">│   ├── CMakeCache.txt</span><br><span class="line">│   ├── CMakeFiles</span><br><span class="line">│   ├── cmake_install.cmake</span><br><span class="line">│   ├── Makefile</span><br><span class="line">│   └── Thirdparty</span><br><span class="line">├── build_ros.sh</span><br><span class="line">├── build.sh</span><br><span class="line">├── Calibration_Tutorial.pdf</span><br><span class="line">├── Changelog.md</span><br><span class="line">├── CMakeLists.txt</span><br><span class="line">├── Dataset</span><br><span class="line">│   ├── EuRoC</span><br><span class="line">│   ├── KITTI</span><br><span class="line">│   ├── TUM</span><br><span class="line">│   └── TUMVI</span><br><span class="line">├── Dependencies.md</span><br><span class="line">├── evaluation</span><br><span class="line">│   ├── associate.py</span><br><span class="line">│   ├── evaluate_ate_scale.py</span><br><span class="line">│   └── Ground_truth</span><br><span class="line">├── Examples</span><br><span class="line">│   ├── Calibration</span><br><span class="line">│   ├── Monocular</span><br><span class="line">│   ├── Monocular-Inertial</span><br><span class="line">│   ├── REAMDME.md</span><br><span class="line">│   ├── RGB-D</span><br><span class="line">│   ├── RGB-D-Inertial</span><br><span class="line">│   ├── Stereo</span><br><span class="line">│   └── Stereo-Inertial</span><br><span class="line">├── Examples_old</span><br><span class="line">│   ├── Monocular</span><br><span class="line">│   ├── Monocular-Inertial</span><br><span class="line">│   ├── REAMDME.md</span><br><span class="line">│   ├── RGB-D</span><br><span class="line">│   ├── RGB-D-Inertial</span><br><span class="line">│   ├── ROS</span><br><span class="line">│   ├── Stereo</span><br><span class="line">│   └── Stereo-Inertial</span><br><span class="line">├── include</span><br><span class="line">│   ├── Atlas.h</span><br><span class="line">│   ├── CameraModels</span><br><span class="line">│   ├── Config.h</span><br><span class="line">│   ├── Converter.h</span><br><span class="line">│   ├── FrameDrawer.h</span><br><span class="line">│   ├── Frame.h</span><br><span class="line">│   ├── G2oTypes.h</span><br><span class="line">│   ├── GeometricTools.h</span><br><span class="line">│   ├── ImuTypes.h</span><br><span class="line">│   ├── KeyFrameDatabase.h</span><br><span class="line">│   ├── KeyFrame.h</span><br><span class="line">│   ├── LocalMapping.h</span><br><span class="line">│   ├── LoopClosing.h</span><br><span class="line">│   ├── MapDrawer.h</span><br><span class="line">│   ├── Map.h</span><br><span class="line">│   ├── MapPoint.h</span><br><span class="line">│   ├── MLPnPsolver.h</span><br><span class="line">│   ├── OptimizableTypes.h</span><br><span class="line">│   ├── Optimizer.h</span><br><span class="line">│   ├── ORBextractor.h</span><br><span class="line">│   ├── ORBmatcher.h</span><br><span class="line">│   ├── ORBVocabulary.h</span><br><span class="line">│   ├── SerializationUtils.h</span><br><span class="line">│   ├── Settings.h</span><br><span class="line">│   ├── Sim3Solver.h</span><br><span class="line">│   ├── System.h</span><br><span class="line">│   ├── Tracking.h</span><br><span class="line">│   ├── TwoViewReconstruction.h</span><br><span class="line">│   └── Viewer.h</span><br><span class="line">├── KeyFrameTrajectory.txt</span><br><span class="line">├── lib</span><br><span class="line">│   └── libORB_SLAM3.so</span><br><span class="line">├── LICENSE</span><br><span class="line">├── README.md</span><br><span class="line">├── src</span><br><span class="line">│   ├── Atlas.cc</span><br><span class="line">│   ├── CameraModels</span><br><span class="line">│   ├── Config.cc</span><br><span class="line">│   ├── Converter.cc</span><br><span class="line">│   ├── Frame.cc</span><br><span class="line">│   ├── FrameDrawer.cc</span><br><span class="line">│   ├── G2oTypes.cc</span><br><span class="line">│   ├── GeometricTools.cc</span><br><span class="line">│   ├── ImuTypes.cc</span><br><span class="line">│   ├── KeyFrame.cc</span><br><span class="line">│   ├── KeyFrameDatabase.cc</span><br><span class="line">│   ├── LocalMapping.cc</span><br><span class="line">│   ├── LoopClosing.cc</span><br><span class="line">│   ├── Map.cc</span><br><span class="line">│   ├── MapDrawer.cc</span><br><span class="line">│   ├── MapPoint.cc</span><br><span class="line">│   ├── MLPnPsolver.cpp</span><br><span class="line">│   ├── OptimizableTypes.cpp</span><br><span class="line">│   ├── Optimizer.cc</span><br><span class="line">│   ├── ORBextractor.cc</span><br><span class="line">│   ├── ORBmatcher.cc</span><br><span class="line">│   ├── Settings.cc</span><br><span class="line">│   ├── Sim3Solver.cc</span><br><span class="line">│   ├── System.cc</span><br><span class="line">│   ├── Tracking.cc</span><br><span class="line">│   ├── TwoViewReconstruction.cc</span><br><span class="line">│   └── Viewer.cc</span><br><span class="line">├── Thirdparty</span><br><span class="line">│   ├── DBoW2</span><br><span class="line">│   ├── g2o</span><br><span class="line">│   ├── opencv</span><br><span class="line">│   ├── Pangolin</span><br><span class="line">│   └── Sophus</span><br><span class="line">└── Vocabulary</span><br><span class="line">    ├── ORBvoc.txt</span><br><span class="line">    └── ORBvoc.txt.tar.gz</span><br></pre></td></tr></table></figure>
-<h2 id="三核心相依套件安裝eigen3pangolinopencv">三、核心相依套件安裝（Eigen3、Pangolin、OpenCV）</h2>
+<hr>
+<h2 id="二核心相依套件安裝eigen3pangolinopencv">二、核心相依套件安裝（Eigen3、Pangolin、OpenCV）</h2>
 <h3 id="預先安裝基礎工具">1. 預先安裝基礎工具</h3>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> apt-get install git vim g++ gcc cmake libssl-dev zip <span class="built_in">sudo</span></span><br></pre></td></tr></table></figure>
 <h3 id="安裝-eigen3">2. 安裝 Eigen3</h3>
@@ -433,7 +459,8 @@ Humble</li>
 <li>編譯安裝： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> opencv &amp;&amp; <span class="built_in">mkdir</span> build &amp;&amp; <span class="built_in">cd</span> build</span><br><span class="line">cmake -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=/usr/local -D OPENCV_EXTRA_MODULES_PATH=/opencv-3.2.0/opencv_contrib-3.2.0/modules ..</span><br><span class="line">make -j 8</span><br><span class="line"><span class="built_in">sudo</span> make install</span><br></pre></td></tr></table></figure></li>
 </ol></li>
 </ul>
-<h2 id="四thirdparty-套件與-orb-slam3-編譯">四、Thirdparty 套件與
+<hr>
+<h2 id="三thirdparty-套件與-orb-slam3-編譯">三、Thirdparty 套件與
 ORB-SLAM3 編譯</h2>
 <h3 id="安裝-g2o">1. 安裝 g2o</h3>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> apt-get install libeigen3-dev libsuitesparse-dev qtdeclarative5-dev qt5-qmake</span><br><span class="line"></span><br><span class="line"><span class="built_in">cd</span> Thirdparty/g2o</span><br><span class="line"><span class="built_in">mkdir</span> build &amp;&amp; <span class="built_in">cd</span> build</span><br><span class="line">cmake .. -DCMAKE_BUILD_TYPE=Release</span><br><span class="line">make -j 8</span><br></pre></td></tr></table></figure>
@@ -443,7 +470,8 @@ ORB-SLAM3 編譯</h2>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> Thirdparty/Sophus</span><br><span class="line"><span class="built_in">mkdir</span> build &amp;&amp; <span class="built_in">cd</span> build</span><br><span class="line">cmake .. -DCMAKE_BUILD_TYPE=Release</span><br><span class="line">make -j 8</span><br><span class="line"><span class="built_in">sudo</span> make install</span><br></pre></td></tr></table></figure>
 <h3 id="編譯-orb-slam3">4. 編譯 ORB-SLAM3</h3>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> ORB_SLAM3</span><br><span class="line"><span class="built_in">chmod</span> +x build.sh</span><br><span class="line">./build.sh</span><br></pre></td></tr></table></figure>
-<h2 id="五軌跡評估工具evo與資料集執行範例">五、軌跡評估工具（evo）與資料集執行範例</h2>
+<hr>
+<h2 id="四軌跡評估工具evo與資料集執行範例">四、軌跡評估工具（evo）與資料集執行範例</h2>
 <h3 id="安裝軌跡評估指標工具evo">1. 安裝軌跡評估指標工具（evo）</h3>
 <p>ORB-SLAM3 儲存的軌跡為 TUM 格式，可直接利用 <a target="_blank" rel="noopener" href="https://github.com/MichaelGrupp/evo">evo</a>
 進行視覺化與誤差評估：</p>
@@ -472,7 +500,8 @@ Monocular-Inertial</h4>
 <p>若使用舊版設定檔（如 <code>KITTI00-02.yaml</code> 或
 <code>TUM_512.yaml</code>），指令結構與新版相近：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># Monocular KITTI (old)</span></span><br><span class="line">./Examples/Monocular/mono_kitti ./Vocabulary/ORBvoc.txt ./Examples/Monocular/KITTI00-02.yaml ./Dataset/KITTI/dataset/sequences/00</span><br><span class="line"></span><br><span class="line"><span class="comment"># Monocular TUM-VI (old)</span></span><br><span class="line">./Examples/Monocular/mono_tum_vi ./Vocabulary/ORBvoc.txt ./Examples/Monocular/TUM_512.yaml ./Dataset/TUMVI/dataset-room1_512_16/mav0/cam0/data ./Examples/Monocular/TUM_TimeStamps/dataset-room1_512.txt dataset-room1_512_mono</span><br><span class="line"></span><br><span class="line"><span class="comment"># Stereo KITTI (old)</span></span><br><span class="line">./Examples/Stereo/stereo_kitti ./Vocabulary/ORBvoc.txt ./Examples/Stereo/KITTI00-02.yaml ./Dataset/KITTI/dataset/sequences/00</span><br></pre></td></tr></table></figure>
-<h2 id="六ros2-humble-安裝與-orb_slam3_ros2-整合">六、ROS2 Humble 安裝與
+<hr>
+<h2 id="五ros2-humble-安裝與-orb_slam3_ros2-整合">五、ROS2 Humble 安裝與
 <code>ORB_SLAM3_ROS2</code> 整合</h2>
 <h3 id="ros2-學習資源">1. ROS2 學習資源</h3>
 <ol type="1">
@@ -528,7 +557,8 @@ Monocular-Inertial</h4>
 <figure class="highlight cmake"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">cmake_minimum_required</span>(VERSION <span class="number">3.5</span>)</span><br><span class="line"><span class="keyword">project</span>(orbslam3)</span><br><span class="line"></span><br><span class="line"><span class="comment"># You should set the PYTHONPATH to your own python site-packages path</span></span><br><span class="line"><span class="keyword">set</span>(ENV&#123;PYTHONPATH&#125; <span class="string">&quot;/opt/ros/humble/lib/python3.10/site-packages/&quot;</span>)</span><br><span class="line"><span class="keyword">set</span>(CMAKE_MODULE_PATH <span class="variable">$&#123;CMAKE_MODULE_PATH&#125;</span> <span class="variable">$&#123;CMAKE_CURRENT_SOURCE_DIR&#125;</span>/CMakeModules)</span><br><span class="line"></span><br><span class="line"><span class="comment"># Default to C++14</span></span><br><span class="line"><span class="keyword">if</span>(<span class="keyword">NOT</span> CMAKE_CXX_STANDARD)</span><br><span class="line">  <span class="keyword">set</span>(CMAKE_CXX_STANDARD <span class="number">14</span>)</span><br><span class="line"><span class="keyword">endif</span>()</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span>(CMAKE_COMPILER_IS_GNUCXX <span class="keyword">OR</span> CMAKE_CXX_COMPILER_ID <span class="keyword">MATCHES</span> <span class="string">&quot;Clang&quot;</span>)</span><br><span class="line">  <span class="keyword">add_compile_options</span>(-Wall -Wextra -Wpedantic)</span><br><span class="line"><span class="keyword">endif</span>()</span><br><span class="line"></span><br><span class="line"><span class="keyword">set</span>(cv_bridge_DIR /usr/local/share/cv_bridge/cmake)</span><br><span class="line"></span><br><span class="line"><span class="keyword">set</span>(LIB_OPENCV_CALIB3D_DIR /usr/local/lib)</span><br><span class="line"><span class="keyword">add_library</span>(libopencv_calib3d SHARED IMPORTED)</span><br><span class="line"><span class="keyword">set_target_properties</span>(libopencv_calib3d PROPERTIES IMPORTED_LOCATION <span class="variable">$&#123;LIB_OPENCV_CALIB3D_DIR&#125;</span>/libopencv_calib3d.so.<span class="number">4.5</span>)</span><br><span class="line"></span><br><span class="line"><span class="keyword">find_package</span>(ament_cmake REQUIRED)</span><br><span class="line"><span class="keyword">find_package</span>(rclcpp REQUIRED)</span><br><span class="line"><span class="keyword">find_package</span>(sensor_msgs REQUIRED)</span><br><span class="line"><span class="keyword">find_package</span>(cv_bridge REQUIRED)</span><br><span class="line"><span class="keyword">find_package</span>(message_filters REQUIRED)</span><br><span class="line"><span class="keyword">find_package</span>(Sophus REQUIRED)</span><br><span class="line"><span class="keyword">find_package</span>(Pangolin REQUIRED)</span><br><span class="line"><span class="keyword">find_package</span>(ORB_SLAM3 REQUIRED)</span><br><span class="line"></span><br><span class="line"><span class="keyword">include_directories</span>(</span><br><span class="line">  <span class="keyword">include</span></span><br><span class="line">  <span class="variable">$&#123;ORB_SLAM3_ROOT_DIR&#125;</span>/<span class="keyword">include</span></span><br><span class="line">  <span class="variable">$&#123;ORB_SLAM3_ROOT_DIR&#125;</span>/<span class="keyword">include</span>/CameraModels</span><br><span class="line">)</span><br><span class="line"></span><br><span class="line"><span class="keyword">link_directories</span>(</span><br><span class="line">  <span class="keyword">include</span></span><br><span class="line">)</span><br><span class="line"></span><br><span class="line"><span class="keyword">add_executable</span>(mono</span><br><span class="line">  src/monocular/mono.cpp</span><br><span class="line">  src/monocular/monocular-slam-node.cpp</span><br><span class="line">)</span><br><span class="line">ament_target_dependencies(mono rclcpp sensor_msgs cv_bridge ORB_SLAM3 Pangolin)</span><br><span class="line"></span><br><span class="line"><span class="keyword">add_executable</span>(stereo</span><br><span class="line">  src/stereo/stereo.cpp</span><br><span class="line">  src/stereo/stereo-slam-node.cpp</span><br><span class="line">)</span><br><span class="line"><span class="keyword">target_link_libraries</span>(stereo libopencv_calib3d)</span><br><span class="line">ament_target_dependencies(stereo rclcpp sensor_msgs cv_bridge message_filters ORB_SLAM3 Pangolin)</span><br><span class="line"></span><br><span class="line"><span class="keyword">add_executable</span>(stereo-inertial</span><br><span class="line">  src/stereo-inertial/stereo-inertial.cpp</span><br><span class="line">  src/stereo-inertial/stereo-inertial-node.cpp</span><br><span class="line">)</span><br><span class="line"><span class="keyword">target_link_libraries</span>(stereo-inertial libopencv_calib3d)</span><br><span class="line">ament_target_dependencies(stereo-inertial rclcpp sensor_msgs cv_bridge ORB_SLAM3 Pangolin)</span><br><span class="line"></span><br><span class="line"><span class="keyword">add_executable</span>(rgbd</span><br><span class="line">  src/rgbd/rgbd.cpp</span><br><span class="line">  src/rgbd/rgbd-slam-node.cpp</span><br><span class="line">)</span><br><span class="line">ament_target_dependencies(rgbd rclcpp sensor_msgs cv_bridge message_filters ORB_SLAM3 Pangolin)</span><br><span class="line"></span><br><span class="line"><span class="keyword">install</span>(TARGETS mono rgbd stereo stereo-inertial</span><br><span class="line">  DESTINATION lib/<span class="variable">$&#123;PROJECT_NAME&#125;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># Install launch files.</span></span><br><span class="line"><span class="comment">#install(DIRECTORY launch config vocabulary</span></span><br><span class="line"><span class="comment">#  DESTINATION share/$&#123;PROJECT_NAME&#125;/)</span></span><br><span class="line"></span><br><span class="line">ament_package()</span><br></pre></td></tr></table></figure>
 <p>完成後編譯並載入工作空間：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> ~/colcon_ws</span><br><span class="line">colcon build --symlink-install</span><br><span class="line"><span class="built_in">source</span> ~/colcon_ws/install/local_setup.sh</span><br></pre></td></tr></table></figure>
-<h2 id="七intel-realsense-d435i-整合與即時相機執行">七、Intel RealSense
+<hr>
+<h2 id="六intel-realsense-d435i-整合與即時相機執行">六、Intel RealSense
 D435i 整合與即時相機執行</h2>
 <h3 id="安裝-intel-realsense-sdk-與-ros2-wrapper">1. 安裝 Intel
 RealSense SDK 與 ROS2 Wrapper</h3>
@@ -573,8 +603,22 @@ Tool</a>（<code>rs-imu-calibration.py</code>），詳細步驟請參考<a targe
 <p>若需進一步建立稠密點雲地圖，可參考高翔開源專案與復現文章： - <a target="_blank" rel="noopener" href="https://github.com/gaoxiang12/ORBSLAM2_with_pointcloud_map">ORBSLAM2_with_pointcloud_map（GitHub）</a>
 - <a target="_blank" rel="noopener" href="https://www.jianshu.com/p/5e7b8358893f">ORB SLAM 2 +
 建構點雲地圖復現（簡書）</a></p>
-<h2 id="八參考來源">八、參考來源</h2>
+<hr>
+<h2 id="參考文獻">參考文獻</h2>
 <ol type="1">
+<li><a target="_blank" rel="noopener" href="https://github.com/UZ-SLAMLab/ORB_SLAM3">ORB-SLAM3
+官方程式碼庫（UZ-SLAMLab, GitHub）</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2007.11898">ORB-SLAM3: An Accurate
+Open-Source Library for Visual, Visual-Inertial and Multi-Map SLAM (IEEE
+T-RO 2021, arXiv:2007.11898)</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/zang09/ORB_SLAM3_ROS2">ORB_SLAM3_ROS2（zang09,
+GitHub）</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.ros.org/en/humble/index.html">ROS2 Humble
+官方文件</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/IntelRealSense/librealsense">Intel
+RealSense SDK 2.0（librealsense, GitHub）</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/MichaelGrupp/evo">evo: Python package
+for the evaluation of odometry and SLAM（GitHub）</a></li>
 <li><a target="_blank" rel="noopener" href="https://book.guyuehome.com/ROS2/1.%E7%B3%BB%E7%BB%9F%E6%9E%B6%E6%9E%84/1.3_ROS2%E5%AE%89%E8%A3%85%E6%96%B9%E6%B3%95/">ROS2
 安装方法 - 古月居</a></li>
 <li><a target="_blank" rel="noopener" href="https://fishros.org.cn/forum/topic/1149/ros2%E6%9C%BA%E5%99%A8%E4%BA%BAfoxy%E7%89%88%E7%94%A8%E7%AC%94%E8%AE%B0%E6%9C%AC%E6%91%84%E5%83%8F%E5%A4%B4%E8%B7%91%E5%8D%95%E7%9B%AEorb_slam3">ros2
@@ -600,12 +644,12 @@ Camera: 相機校正（Camera Calibration）</a></li>
 
     <footer class="post-footer">
           <div class="post-tags">
+              <a href="/tags/Ubuntu/" rel="tag"># Ubuntu</a>
               <a href="/tags/OpenCV/" rel="tag"># OpenCV</a>
               <a href="/tags/ORB-SLAM3/" rel="tag"># ORB-SLAM3</a>
               <a href="/tags/SLAM/" rel="tag"># SLAM</a>
               <a href="/tags/ROS2/" rel="tag"># ROS2</a>
               <a href="/tags/RealSense/" rel="tag"># RealSense</a>
-              <a href="/tags/Ubuntu/" rel="tag"># Ubuntu</a>
           </div>
 
         
@@ -650,13 +694,13 @@ Camera: 相機校正（Camera Calibration）</a></li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">607k</span>
+    <span title="總字數">695k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">18:24</span>
+    <span title="所需總閱讀時間">21:04</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

@@ -21,15 +21,16 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="在高速運轉的印刷電路板（PCB）與半導體產線上，每分鐘都有數百片元件經過檢測站。傳統仰賴品管人員肉眼目視檢查的方式，面對微米等級的焊點瑕疵或元件偏移，不僅容易因長時間專注而產生視覺疲勞與漏檢，更難以跟上現代智慧製造的產能節奏。 自動化光學檢測（Automated Optical Inspection，簡稱 AOI）正是為了解決這類高頻率、高精度的品質把關需求而生。透過高解析度工業相機、光學感測">
+    <meta name="description" content="自動化光學檢測（Automated Optical Inspection, AOI）透過高解析度工業相機、穩定光學取像與機器視覺演算法，在非接觸條件下於毫秒內完成定位、識別、辨識、瑕疵檢測、驗證與量測六大核心任務。本文深入剖析傳統人工目檢與高速產線品管的結構性痛點，系統性整理 AOI 的技術優勢、六大功能運作流程與實務應用場景，協助製造業與視覺工程團隊建立高精度、可追溯的零缺陷品質防線。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="自動化光學檢測（Automated Optical Inspection, AOI）核心功能與工業應用解析">
 <meta property="og:url" content="https://leonicehot.github.io/2023/06/22/2023/June/Automated%20Optical%20Inspection/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="在高速運轉的印刷電路板（PCB）與半導體產線上，每分鐘都有數百片元件經過檢測站。傳統仰賴品管人員肉眼目視檢查的方式，面對微米等級的焊點瑕疵或元件偏移，不僅容易因長時間專注而產生視覺疲勞與漏檢，更難以跟上現代智慧製造的產能節奏。 自動化光學檢測（Automated Optical Inspection，簡稱 AOI）正是為了解決這類高頻率、高精度的品質把關需求而生。透過高解析度工業相機、光學感測">
+<meta property="og:description" content="自動化光學檢測（Automated Optical Inspection, AOI）透過高解析度工業相機、穩定光學取像與機器視覺演算法，在非接觸條件下於毫秒內完成定位、識別、辨識、瑕疵檢測、驗證與量測六大核心任務。本文深入剖析傳統人工目檢與高速產線品管的結構性痛點，系統性整理 AOI 的技術優勢、六大功能運作流程與實務應用場景，協助製造業與視覺工程團隊建立高精度、可追溯的零缺陷品質防線。">
 <meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/June/automated-optical-inspection.svg">
 <meta property="article:published_time" content="2023-06-22T08:50:23.000Z">
-<meta property="article:modified_time" content="2026-12-14T04:46:04.606Z">
+<meta property="article:modified_time" content="2026-12-21T05:42:55.068Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="Computer Vision">
 <meta property="article:tag" content="AOI">
@@ -37,6 +38,7 @@
 <meta property="article:tag" content="Defect Detection">
 <meta property="article:tag" content="Smart Manufacturing">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2023/June/automated-optical-inspection.svg">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2023/06/22/2023/June/Automated%20Optical%20Inspection/">
@@ -151,7 +153,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E5%82%B3%E7%B5%B1%E4%BA%BA%E5%B7%A5%E6%AA%A2%E6%B8%AC%E8%88%87%E7%94%A2%E7%B7%9A%E5%93%81%E7%AE%A1%E9%9D%A2%E8%87%A8%E7%9A%84%E6%8C%91%E6%88%B0"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：傳統人工檢測與產線品管面臨的挑戰</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8Caoi-%E7%B3%BB%E7%B5%B1%E7%9A%84%E6%A0%B8%E5%BF%83%E5%84%AA%E5%8B%A2"><span class="nav-number">2.</span> <span class="nav-text">二、AOI 系統的核心優勢</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89aoi-%E7%9A%84%E5%85%AD%E5%A4%A7%E6%A0%B8%E5%BF%83%E5%8A%9F%E8%83%BD"><span class="nav-number">3.</span> <span class="nav-text">三、AOI 的六大核心功能</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%9A%E4%BD%8Dpositioning"><span class="nav-number">3.1.</span> <span class="nav-text">1. 定位（Positioning）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AD%98%E5%88%A5recognition"><span class="nav-number">3.2.</span> <span class="nav-text">2. 識別（Recognition）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%BE%A8%E8%AD%98identification"><span class="nav-number">3.3.</span> <span class="nav-text">3. 辨識（Identification）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%91%95%E7%96%B5%E6%AA%A2%E6%B8%ACdefect-detection"><span class="nav-number">3.4.</span> <span class="nav-text">4. 瑕疵檢測（Defect Detection）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%A9%97%E8%AD%89verification"><span class="nav-number">3.5.</span> <span class="nav-text">5. 驗證（Verification）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%87%8F%E6%B8%ACmeasurement"><span class="nav-number">3.6.</span> <span class="nav-text">6. 量測（Measurement）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E7%B8%BD%E7%B5%90"><span class="nav-number">4.</span> <span class="nav-text">四、總結</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0%E8%88%87%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%B7%B1%E5%BA%A6%E6%8E%A2%E8%A8%8E"><span class="nav-number">1.</span> <span class="nav-text">情境問題描述與痛點分析（深度探討）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E5%AF%A6%E5%8B%99%E6%83%85%E5%A2%83"><span class="nav-number">1.1.</span> <span class="nav-text">常見實務情境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9B%9B%E5%A4%A7%E7%B5%90%E6%A7%8B%E6%80%A7%E7%97%9B%E9%BB%9E%E6%B7%B1%E5%BA%A6%E5%89%96%E6%9E%90"><span class="nav-number">1.2.</span> <span class="nav-text">四大結構性痛點深度剖析</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80aoi-%E7%B3%BB%E7%B5%B1%E7%9A%84%E6%A0%B8%E5%BF%83%E5%84%AA%E5%8B%A2"><span class="nav-number">2.</span> <span class="nav-text">一、AOI 系統的核心優勢</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8Caoi-%E7%9A%84%E5%85%AD%E5%A4%A7%E6%A0%B8%E5%BF%83%E5%8A%9F%E8%83%BD"><span class="nav-number">3.</span> <span class="nav-text">二、AOI 的六大核心功能</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%9A%E4%BD%8Dpositioning"><span class="nav-number">3.1.</span> <span class="nav-text">1. 定位（Positioning）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AD%98%E5%88%A5recognition"><span class="nav-number">3.2.</span> <span class="nav-text">2. 識別（Recognition）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%BE%A8%E8%AD%98identification"><span class="nav-number">3.3.</span> <span class="nav-text">3. 辨識（Identification）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%91%95%E7%96%B5%E6%AA%A2%E6%B8%ACdefect-detection"><span class="nav-number">3.4.</span> <span class="nav-text">4. 瑕疵檢測（Defect Detection）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%A9%97%E8%AD%89verification"><span class="nav-number">3.5.</span> <span class="nav-text">5. 驗證（Verification）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%87%8F%E6%B8%ACmeasurement"><span class="nav-number">3.6.</span> <span class="nav-text">6. 量測（Measurement）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E7%B8%BD%E7%B5%90"><span class="nav-number">4.</span> <span class="nav-text">三、總結</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">5.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -175,7 +177,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">720</span>
+        <span class="site-state-item-count">722</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -255,7 +257,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 12:46:04" itemprop="dateModified" datetime="2026-12-14T12:46:04+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:42:55" itemprop="dateModified" datetime="2026-12-21T13:42:55+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -286,14 +288,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>2.7k</span>
+      <span>3.1k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>5 分鐘</span>
+      <span>6 分鐘</span>
     </span>
 </div>
 
@@ -303,23 +305,35 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>在高速運轉的印刷電路板（PCB）與半導體產線上，每分鐘都有數百片元件經過檢測站。傳統仰賴品管人員肉眼目視檢查的方式，面對微米等級的焊點瑕疵或元件偏移，不僅容易因長時間專注而產生視覺疲勞與漏檢，更難以跟上現代智慧製造的產能節奏。</p>
-<p>自動化光學檢測（Automated Optical Inspection，簡稱
-AOI）正是為了解決這類高頻率、高精度的品質把關需求而生。透過高解析度工業相機、光學感測器與機器視覺演算法，AOI
-系統能在不接觸待測物的情況下，於毫秒內完成定位、辨識、量測與瑕疵檢測，廣泛應用於電子零件、半導體元件、PCB、車用零組件、玻璃、塑膠與金屬製品的製程品管。</p>
+    <div class="post-body" itemprop="articleBody"><p>自動化光學檢測（Automated Optical Inspection,
+AOI）透過高解析度工業相機、穩定光學取像與機器視覺演算法，在非接觸條件下於毫秒內完成定位、識別、辨識、瑕疵檢測、驗證與量測六大核心任務。本文深入剖析傳統人工目檢與高速產線品管的結構性痛點，系統性整理
+AOI
+的技術優勢、六大功能運作流程與實務應用場景，協助製造業與視覺工程團隊建立高精度、可追溯的零缺陷品質防線。</p>
 <span id="more"></span>
-<h2 id="一痛點分析傳統人工檢測與產線品管面臨的挑戰">一、痛點分析：傳統人工檢測與產線品管面臨的挑戰</h2>
-<p>在導入 AOI
-系統之前，製造業產線在品質檢測環節通常面臨以下四項核心痛點：</p>
+<h2 id="情境問題描述與痛點分析深度探討">情境問題描述與痛點分析（深度探討）</h2>
+<h3 id="常見實務情境">常見實務情境</h3>
 <ol type="1">
-<li><strong>人眼疲勞與判斷標準不一</strong>：人工目視檢查高度依賴作業員經驗與精神狀態，長時間高強度作業容易造成漏檢（漏殺）或誤判（過殺），且不同人員之間的判定標準難以完全一致。</li>
-<li><strong>微細瑕疵與高速產能的雙重壓力</strong>：隨著電子元件日趨微小化與高密度封裝（如細間距焊點、微裂紋），人眼已難以辨識微米級缺陷；同時，產線高速運轉使得人工抽檢無法兼顧
-100% 全檢需求。</li>
-<li><strong>缺乏可追溯的量化數據</strong>：人工檢測往往僅記錄「良品／不良品」結果，難以完整留存影像證據與精確尺寸數值，導致後續製程異常分析與良率優化缺乏客觀依據。</li>
-<li><strong>人力成本高昂與無人化轉型瓶頸</strong>：招募與培訓熟練的品管人員耗時費力，在少子化與智慧工廠轉型趨勢下，產線亟需能穩定執行
-24 小時連續作業的自動化檢測方案。</li>
+<li><strong>高速 SMT 與 PCB
+產線全檢壓力</strong>：在每分鐘處理數十至數百片電路板的表面黏著技術（SMT）產線上，微米級的錫橋、空焊、立碑或極性反置隨時可能發生；若僅靠人工抽檢或離線複檢，往往在發現良率異常時，整批在製品已流向後段封裝，造成高昂報廢成本。</li>
+<li><strong>高反光與異質表面瑕疵判讀</strong>：在半導體晶圓、車用金屬零件與光學玻璃檢測中，待測物表面常伴隨強烈鏡面反光、細微髮絲紋與微小公差要求，傳統單一光源與人工目視極難在高速節拍下維持穩定的檢出表現。</li>
+<li><strong>跨班別品質標準一致與製程追溯</strong>：當客戶稽核要求提出每片產品的檢測影像與尺寸公差紀錄時，缺乏數位化取像與統計製程管制（SPC）串接的產線，無法釐清異常發生的機台區段與製程飄移趨勢。</li>
 </ol>
-<h2 id="二aoi-系統的核心優勢">二、AOI 系統的核心優勢</h2>
+<h3 id="四大結構性痛點深度剖析">四大結構性痛點深度剖析</h3>
+<ol type="1">
+<li><strong>人眼生理極限與主觀判讀飄移</strong>：人工目視檢查高度依賴作業員經驗與精神狀態，長時間專注於微小特徵極易產生視覺疲勞，導致漏檢（漏殺，Escape）或誤判（過殺，False
+Call），且跨人員、跨班別的判定尺度難以收斂。</li>
+<li><strong>元件微縮與高速產能的雙重擠壓</strong>：隨著電子封裝朝高密度與細間距演進，微米級裂紋與焊點偏移已超出人眼辨識極限；同時產線節拍不斷壓縮，傳統人工檢測根本無法滿足
+100% 線上全檢的吞吐量需求。</li>
+<li><strong>缺乏可量化的製程閉環數據</strong>：人工目檢大多僅輸出二元的「良品／不良品」標記，未能留存高解析度瑕疵影像與精確幾何量測數值，使良率工程師缺乏客觀證據進行根因分析與上游製程參數調校。</li>
+<li><strong>人力招募瓶頸與無人化轉型門檻</strong>：熟練品管人員的培訓週期長且流動率高，在少子化與智慧工廠
+24
+小時連續稼動的需求下，產線亟需具備高重複性與自動校驗機制的機器視覺檢測基礎設施。</li>
+</ol>
+<h2 id="一aoi-系統的核心優勢">一、AOI 系統的核心優勢</h2>
+<figure>
+<img src="/images/2023/June/automated-optical-inspection.svg" alt="自動化光學檢測核心流程圖">
+<figcaption aria-hidden="true">自動化光學檢測核心流程圖</figcaption>
+</figure>
 <p>相較於傳統人工檢測，AOI
 結合光學取像與機器視覺演算法，為現代製造業帶來以下關鍵效益：</p>
 <ul>
@@ -329,7 +343,7 @@ AOI）正是為了解決這類高頻率、高精度的品質把關需求而生�
 <li><strong>即時反饋與製程閉環</strong>：系統能在檢測到異常時即時發出警報並標記不良品，讓產線人員立即介入調整製程，避免大量不良品持續產出。</li>
 <li><strong>完整數據記錄與可追溯性</strong>：自動保存檢測影像、瑕疵類型與量測數值，便於建立統計製程管制（SPC）報表，作為後續良率改善與模型優化的基礎。</li>
 </ul>
-<h2 id="三aoi-的六大核心功能">三、AOI 的六大核心功能</h2>
+<h2 id="二aoi-的六大核心功能">二、AOI 的六大核心功能</h2>
 <p>實務上，一套完整的 AOI
 系統通常涵蓋六項核心視覺任務，各自對應不同的產線需求：</p>
 <table>
@@ -427,10 +441,21 @@ Sample）</strong>：準備已知規格的良品與涵蓋各類典型瑕疵的�
 <p>量測是透過光學成像與亞像素（Sub-pixel）邊緣偵測技術，對待測物進行非接觸式的幾何尺寸量測。系統從影像中擷取邊緣、輪廓與角點後，進行距離計算、幾何擬合與角度量測，並即時輸出數值報告。</p>
 <p>在電子與 PCB 製造中，AOI
 量測廣泛應用於檢查元件長寬與貼裝偏移量、印刷線路的線寬／線距與鑽孔孔徑，確保每一件產品皆嚴格符合設計公差。</p>
-<h2 id="四總結">四、總結</h2>
+<h2 id="三總結">三、總結</h2>
 <p>自動化光學檢測（AOI）整合了光學取像、機器視覺與自動化控制技術，透過定位、識別、辨識、瑕疵檢測、驗證與量測六大核心功能，為製造業建立起高速、高精度且可追溯的品質防線。隨著深度學習演算法與光學感測器的持續演進，AOI
 不僅能取代重複性高的人工目檢，更是實現智慧製造與零缺陷（Zero
 Defect）產線不可或缺的關鍵基石。</p>
+<h2 id="參考文獻">參考文獻</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Automated_optical_inspection">Wikipedia
+- Automated Optical Inspection</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.opencv.org/">OpenCV Official
+Documentation</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.mvtec.com/technologies">MVTec Software -
+Machine Vision &amp; HALCON Documentation</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.ipc.org/ipc-a-610">IPC-A-610 Acceptability of
+Electronic Assemblies</a></li>
+</ul>
 
     </div>
 
@@ -489,13 +514,13 @@ Defect）產線不可或缺的關鍵基石。</p>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">607k</span>
+    <span title="總字數">695k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">18:24</span>
+    <span title="所需總閱讀時間">21:04</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

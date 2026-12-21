@@ -21,22 +21,24 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="在處理影像特徵、基因表現資料或自然語言嵌入向量時，資料集往往包含數百甚至數萬個維度。直接將這些高維資料送入模型訓練或進行探索性分析，不僅會讓運算時間大幅拉長，也難以直觀觀察資料背後的分群結構。 降維（Dimensionality Reduction）能在保留關鍵資訊與拓撲結構的前提下，將高維資料壓縮至低維空間。本文將探討高維資料帶來的實務痛點，並深入比較三種最常見的降維技術——PCA、t-SN">
+    <meta name="description" content="在影像特徵提取、基因表現分析與自然語言嵌入向量等應用中，資料集動輒包含數百至數萬個維度，直接建模往往導致運算瓶頸、雜訊干擾與過度擬合。降維（Dimensionality Reduction）能在保留關鍵資訊與拓撲結構的前提下將高維空間壓縮至低維表徵。本文深度剖析高維資料面臨的結構性痛點，並系統化比較 PCA、t-SNE 與 UMAP 三大主流降維技術的數學特性、適用限制與實務選型策略。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="常見降維方法解析：PCA、t-SNE 與 UMAP 比較（Common Dimensionality Reduction Methods）">
 <meta property="og:url" content="https://leonicehot.github.io/2024/09/22/2024/September/Common%20Dimensionality%20Reduction%20Methods/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="在處理影像特徵、基因表現資料或自然語言嵌入向量時，資料集往往包含數百甚至數萬個維度。直接將這些高維資料送入模型訓練或進行探索性分析，不僅會讓運算時間大幅拉長，也難以直觀觀察資料背後的分群結構。 降維（Dimensionality Reduction）能在保留關鍵資訊與拓撲結構的前提下，將高維資料壓縮至低維空間。本文將探討高維資料帶來的實務痛點，並深入比較三種最常見的降維技術——PCA、t-SN">
+<meta property="og:description" content="在影像特徵提取、基因表現分析與自然語言嵌入向量等應用中，資料集動輒包含數百至數萬個維度，直接建模往往導致運算瓶頸、雜訊干擾與過度擬合。降維（Dimensionality Reduction）能在保留關鍵資訊與拓撲結構的前提下將高維空間壓縮至低維表徵。本文深度剖析高維資料面臨的結構性痛點，並系統化比較 PCA、t-SNE 與 UMAP 三大主流降維技術的數學特性、適用限制與實務選型策略。">
 <meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://leonicehot.github.io/images/2024/September/common-dimensionality-reduction-methods.svg">
 <meta property="article:published_time" content="2024-09-22T02:08:08.000Z">
-<meta property="article:modified_time" content="2026-12-14T04:36:50.769Z">
+<meta property="article:modified_time" content="2026-12-21T05:35:42.892Z">
 <meta property="article:author" content="利醬">
-<meta property="article:tag" content="Machine Learning">
-<meta property="article:tag" content="PCA">
 <meta property="article:tag" content="Dimensionality Reduction">
+<meta property="article:tag" content="PCA">
 <meta property="article:tag" content="t-SNE">
+<meta property="article:tag" content="Machine Learning">
 <meta property="article:tag" content="UMAP">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2024/September/common-dimensionality-reduction-methods.svg">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2024/09/22/2024/September/Common%20Dimensionality%20Reduction%20Methods/">
@@ -263,11 +265,11 @@ mjx-container[display="true"] + br {
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E7%82%BA%E4%BB%80%E9%BA%BC%E9%AB%98%E7%B6%AD%E8%B3%87%E6%96%99%E9%9C%80%E8%A6%81%E9%99%8D%E7%B6%AD"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：為什麼高維資料需要降維？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E4%B8%89%E5%A4%A7%E5%B8%B8%E8%A6%8B%E9%99%8D%E7%B6%AD%E6%96%B9%E6%B3%95%E8%A9%B3%E8%A7%A3"><span class="nav-number">2.</span> <span class="nav-text">二、三大常見降維方法詳解</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#pca%E4%B8%BB%E6%88%90%E5%88%86%E5%88%86%E6%9E%90principal-component-analysis"><span class="nav-number">2.1.</span> <span class="nav-text">1.
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0%E8%88%87%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%B7%B1%E5%BA%A6%E6%8E%A2%E8%A8%8E"><span class="nav-number">1.</span> <span class="nav-text">情境問題描述與痛點分析（深度探討）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E5%AF%A6%E5%8B%99%E6%83%85%E5%A2%83"><span class="nav-number">1.1.</span> <span class="nav-text">常見實務情境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9B%9B%E5%A4%A7%E7%B5%90%E6%A7%8B%E6%80%A7%E7%97%9B%E9%BB%9E%E6%B7%B1%E5%BA%A6%E5%89%96%E6%9E%90"><span class="nav-number">1.2.</span> <span class="nav-text">四大結構性痛點深度剖析</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E4%B8%89%E5%A4%A7%E5%B8%B8%E8%A6%8B%E9%99%8D%E7%B6%AD%E6%96%B9%E6%B3%95%E8%A9%B3%E8%A7%A3"><span class="nav-number">2.</span> <span class="nav-text">一、三大常見降維方法詳解</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#pca%E4%B8%BB%E6%88%90%E5%88%86%E5%88%86%E6%9E%90principal-component-analysis"><span class="nav-number">2.1.</span> <span class="nav-text">1.
 PCA（主成分分析，Principal Component Analysis）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#t-snet-distributed-stochastic-neighbor-embedding"><span class="nav-number">2.2.</span> <span class="nav-text">2.
 t-SNE（t-Distributed Stochastic Neighbor Embedding）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#umapuniform-manifold-approximation-and-projection"><span class="nav-number">2.3.</span> <span class="nav-text">3.
-UMAP（Uniform Manifold Approximation and Projection）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89pcat-sne-%E8%88%87-umap-%E7%B6%9C%E5%90%88%E6%AF%94%E8%BC%83%E8%88%87%E9%81%B8%E5%9E%8B%E5%BB%BA%E8%AD%B0"><span class="nav-number">3.</span> <span class="nav-text">三、PCA、t-SNE 與 UMAP
-綜合比較與選型建議</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E5%8F%83%E8%80%83%E8%B3%87%E6%96%99"><span class="nav-number">4.</span> <span class="nav-text">四、參考資料</span></a></li></ol></div>
+UMAP（Uniform Manifold Approximation and Projection）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8Cpcat-sne-%E8%88%87-umap-%E7%B6%9C%E5%90%88%E6%AF%94%E8%BC%83%E8%88%87%E9%81%B8%E5%9E%8B%E5%BB%BA%E8%AD%B0"><span class="nav-number">3.</span> <span class="nav-text">二、PCA、t-SNE 與 UMAP
+綜合比較與選型建議</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">4.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -291,7 +293,7 @@ UMAP（Uniform Manifold Approximation and Projection）</span></a></li></ol></li
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">720</span>
+        <span class="site-state-item-count">722</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -371,7 +373,7 @@ UMAP（Uniform Manifold Approximation and Projection）</span></a></li></ol></li
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 12:36:50" itemprop="dateModified" datetime="2026-12-14T12:36:50+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:35:42" itemprop="dateModified" datetime="2026-12-21T13:35:42+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -398,7 +400,7 @@ UMAP（Uniform Manifold Approximation and Projection）</span></a></li></ol></li
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>2.6k</span>
+      <span>3k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
@@ -415,21 +417,33 @@ UMAP（Uniform Manifold Approximation and Projection）</span></a></li></ol></li
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>在處理影像特徵、基因表現資料或自然語言嵌入向量時，資料集往往包含數百甚至數萬個維度。直接將這些高維資料送入模型訓練或進行探索性分析，不僅會讓運算時間大幅拉長，也難以直觀觀察資料背後的分群結構。</p>
-<p>降維（Dimensionality
-Reduction）能在保留關鍵資訊與拓撲結構的前提下，將高維資料壓縮至低維空間。本文將探討高維資料帶來的實務痛點，並深入比較三種最常見的降維技術——PCA、t-SNE
-與 UMAP 的核心特性、局限與選型建議。</p>
+    <div class="post-body" itemprop="articleBody"><p>在影像特徵提取、基因表現分析與自然語言嵌入向量等應用中，資料集動輒包含數百至數萬個維度，直接建模往往導致運算瓶頸、雜訊干擾與過度擬合。降維（Dimensionality
+Reduction）能在保留關鍵資訊與拓撲結構的前提下將高維空間壓縮至低維表徵。本文深度剖析高維資料面臨的結構性痛點，並系統化比較
+PCA、t-SNE 與 UMAP
+三大主流降維技術的數學特性、適用限制與實務選型策略。</p>
 <span id="more"></span>
-<h2 id="一痛點分析為什麼高維資料需要降維">一、痛點分析：為什麼高維資料需要降維？</h2>
-<p>在機器學習與資料科學實務中，直接處理高維資料通常會面臨以下四個核心挑戰：</p>
+<h2 id="情境問題描述與痛點分析深度探討">情境問題描述與痛點分析（深度探討）</h2>
+<h3 id="常見實務情境">常見實務情境</h3>
+<ol type="1">
+<li><strong>單細胞 RNA
+定序與基因表現探索</strong>：生物資訊研究者面對數萬個基因維度的細胞樣本，需要將高維矩陣投影至二維空間以辨識細胞亞群與發育軌跡，但同時又要兼顧大規模樣本的運算速度。</li>
+<li><strong>大型語言模型嵌入向量的語意分群除錯</strong>：NLP
+工程師在檢視數千維文本 Embedding
+的檢索品質時，常希望透過散佈圖觀察不同主題是否清晰分離，卻容易因選錯降維演算法而誤判群集間的全域距離。</li>
+</ol>
+<h3 id="四大結構性痛點深度剖析">四大結構性痛點深度剖析</h3>
 <ol type="1">
 <li><strong>維度災難（Curse of
-Dimensionality）</strong>：隨著特徵維度增加，資料空間體積呈指數級膨脹，樣本在空間中變得極度稀疏。為了維持相同的資料密度，所需樣本量與運算、儲存成本都會急劇上升。</li>
+Dimensionality）</strong>：隨著特徵維度增加，資料空間體積呈指數級膨脹，樣本在空間中變得極度稀疏。為了維持相同的資料密度，所需樣本量與運算、儲存成本都會急劇上升，歐氏距離亦逐漸失去區辨力。</li>
 <li><strong>雜訊與冗餘特徵干擾</strong>：高維資料常夾雜大量高度相關的冗餘欄位與測量雜訊，這些無關資訊不僅無助於預測，還會稀釋真正關鍵的特徵訊號。</li>
 <li><strong>難以進行直觀視覺化</strong>：人類視覺系統僅能直接理解二維（2D）或三維（3D）空間。若缺乏有效的降維投影，工程師與研究者很難透過圖表檢視資料的分佈與分群現象。</li>
 <li><strong>模型效能下降與過度擬合（Overfitting）</strong>：過多的雜訊與無效維度會讓模型記住訓練集的局部波動而非真實規律，進而降低泛化能力。透過降維精簡特徵，有助於提升模型穩定度與訓練效率。</li>
 </ol>
-<h2 id="二三大常見降維方法詳解">二、三大常見降維方法詳解</h2>
+<h2 id="一三大常見降維方法詳解">一、三大常見降維方法詳解</h2>
+<figure>
+<img src="/images/2024/September/common-dimensionality-reduction-methods.svg" alt="高維資料降維方法（PCA、t-SNE、UMAP）技術比較架構">
+<figcaption aria-hidden="true">高維資料降維方法（PCA、t-SNE、UMAP）技術比較架構</figcaption>
+</figure>
 <p>PCA、t-SNE 與 UMAP
 是目前資料科學領域最常使用的三種降維方法，各自在線性假設、結構保留與運算速度上有明顯差異。</p>
 <h3 id="pca主成分分析principal-component-analysis">1.
@@ -522,7 +536,7 @@ t-SNE，適合處理大規模資料集。</li>
 <li>分群分析、異常偵測等下游任務的特徵前處理。</li>
 </ul></li>
 </ul>
-<h2 id="三pcat-sne-與-umap-綜合比較與選型建議">三、PCA、t-SNE 與 UMAP
+<h2 id="二pcat-sne-與-umap-綜合比較與選型建議">二、PCA、t-SNE 與 UMAP
 綜合比較與選型建議</h2>
 <table>
 <colgroup>
@@ -586,12 +600,18 @@ t-SNE，適合處理大規模資料集。</li>
 依然是可靠的經典工具。 -
 若面對<strong>大規模非線性資料</strong>，且希望在更快的速度下同時保留全域拓撲結構，<strong>UMAP</strong>
 通常是更佳選擇。</p>
-<h2 id="四參考資料">四、參考資料</h2>
+<h2 id="參考文獻">參考文獻</h2>
 <ol type="1">
 <li><a target="_blank" rel="noopener" href="https://blog.csdn.net/qq_43337249/article/details/116612811">常見的
 PCA、t-SNE、UMAP 降維及聚類基本原理及程式碼實例（CSDN）</a></li>
 <li><a target="_blank" rel="noopener" href="https://pair-code.github.io/understanding-umap/">Understanding
 UMAP（Google PAIR）</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.jmlr.org/papers/volume9/vandermaaten08a/vandermaaten08a.pdf">van
+der Maaten, L., &amp; Hinton, G. (2008). Visualizing Data using t-SNE
+(JMLR)</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/1802.03426">McInnes, L., Healy, J.,
+&amp; Melville, J. (2018). UMAP: Uniform Manifold Approximation and
+Projection for Dimension Reduction (arXiv)</a></li>
 </ol>
 
     </div>
@@ -602,10 +622,10 @@ UMAP（Google PAIR）</a></li>
 
     <footer class="post-footer">
           <div class="post-tags">
-              <a href="/tags/Machine-Learning/" rel="tag"># Machine Learning</a>
-              <a href="/tags/PCA/" rel="tag"># PCA</a>
               <a href="/tags/Dimensionality-Reduction/" rel="tag"># Dimensionality Reduction</a>
+              <a href="/tags/PCA/" rel="tag"># PCA</a>
               <a href="/tags/t-SNE/" rel="tag"># t-SNE</a>
+              <a href="/tags/Machine-Learning/" rel="tag"># Machine Learning</a>
               <a href="/tags/UMAP/" rel="tag"># UMAP</a>
           </div>
 
@@ -651,13 +671,13 @@ UMAP（Google PAIR）</a></li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">607k</span>
+    <span title="總字數">695k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">18:24</span>
+    <span title="所需總閱讀時間">21:04</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

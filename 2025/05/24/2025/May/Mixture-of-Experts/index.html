@@ -21,22 +21,24 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="隨著大型語言模型與多模態模型不斷擴大規模，傳統的「稠密（Dense）」神經網路在每次前向傳播時，都必須讓每一個 Token 經過全部參數——這意味著模型越大、推論與訓練成本就越驚人。 Mixture-of-Experts（MoE，混合專家架構） 透過「模組化」與「條件稀疏激活（Conditional Computation）」打破這個限制：將模型拆成多個子網路（稱為專家），每次處理輸入時只">
+    <meta name="description" content="Mixture-of-Experts（MoE，混合專家架構）透過條件稀疏激活打破傳統稠密（Dense）神經網路參數量與推論 FLOPs 強綁定的算力牆，讓每個 Token 僅動態路由至少數子專家網路運算，兼具兆級參數容量與高效推論速度。本文深入剖析 Dense 瓶頸與 MoE 落地的四大結構性痛點，解析稀疏 Top- 數學公式、Transformer FFN 替換架構、四大 Routing">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Mixture-of-Experts (MoE) 混合專家架構原理、路由機制與挑戰">
 <meta property="og:url" content="https://leonicehot.github.io/2025/05/24/2025/May/Mixture-of-Experts/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="隨著大型語言模型與多模態模型不斷擴大規模，傳統的「稠密（Dense）」神經網路在每次前向傳播時，都必須讓每一個 Token 經過全部參數——這意味著模型越大、推論與訓練成本就越驚人。 Mixture-of-Experts（MoE，混合專家架構） 透過「模組化」與「條件稀疏激活（Conditional Computation）」打破這個限制：將模型拆成多個子網路（稱為專家），每次處理輸入時只">
+<meta property="og:description" content="Mixture-of-Experts（MoE，混合專家架構）透過條件稀疏激活打破傳統稠密（Dense）神經網路參數量與推論 FLOPs 強綁定的算力牆，讓每個 Token 僅動態路由至少數子專家網路運算，兼具兆級參數容量與高效推論速度。本文深入剖析 Dense 瓶頸與 MoE 落地的四大結構性痛點，解析稀疏 Top- 數學公式、Transformer FFN 替換架構、四大 Routing">
 <meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://leonicehot.github.io/images/2025/May/mixture-of-experts-routing.svg">
 <meta property="article:published_time" content="2025-05-24T03:19:20.000Z">
-<meta property="article:modified_time" content="2026-12-14T04:26:17.805Z">
+<meta property="article:modified_time" content="2026-12-21T05:32:22.734Z">
 <meta property="article:author" content="利醬">
-<meta property="article:tag" content="Transformer">
 <meta property="article:tag" content="LLM">
+<meta property="article:tag" content="Transformer">
 <meta property="article:tag" content="Mixture-of-Experts">
 <meta property="article:tag" content="MoE">
 <meta property="article:tag" content="Sparse Activation">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2025/May/mixture-of-experts-routing.svg">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2025/05/24/2025/May/Mixture-of-Experts/">
@@ -263,11 +265,8 @@ mjx-container[display="true"] + br {
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90dense-%E6%A8%A1%E5%9E%8B%E7%9A%84%E7%AE%97%E5%8A%9B%E7%89%86%E8%88%87-moe-%E7%9A%84%E5%B7%A5%E7%A8%8B%E6%8C%91%E6%88%B0"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：Dense
-模型的算力牆與 MoE 的工程挑戰</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%82%BA%E4%BB%80%E9%BA%BC%E5%82%B3%E7%B5%B1-dense-%E6%A8%A1%E5%9E%8B%E9%81%87%E5%88%B0%E7%93%B6%E9%A0%B8"><span class="nav-number">1.1.</span> <span class="nav-text">1. 為什麼傳統 Dense
-模型遇到瓶頸？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B0%8E%E5%85%A5-moe-%E5%BE%8C%E4%BB%8D%E9%A0%88%E9%9D%A2%E5%B0%8D%E7%9A%84-4-%E5%A4%A7%E7%97%9B%E9%BB%9E"><span class="nav-number">1.2.</span> <span class="nav-text">2. 導入 MoE 後仍須面對的 4
-大痛點</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8Cmoe-%E6%A0%B8%E5%BF%83%E6%9E%B6%E6%A7%8B%E8%88%87%E6%95%B8%E5%AD%B8%E8%A1%A8%E7%A4%BA"><span class="nav-number">2.</span> <span class="nav-text">二、MoE 核心架構與數學表示</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%89%E5%A4%A7%E6%A7%8B%E6%88%90%E5%85%83%E4%BB%B6"><span class="nav-number">2.1.</span> <span class="nav-text">1. 三大構成元件</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%95%B8%E5%AD%B8%E5%85%AC%E5%BC%8F%E7%A8%80%E7%96%8F-top-k-%E6%BF%80%E6%B4%BB"><span class="nav-number">2.2.</span> <span class="nav-text">2. 數學公式（稀疏 Top- 激活）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E5%9C%A8-transformer-%E4%B8%AD%E7%9A%84%E5%A5%97%E7%94%A8%E6%96%B9%E5%BC%8F"><span class="nav-number">3.</span> <span class="nav-text">三、在 Transformer
-中的套用方式</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E5%B8%B8%E8%A6%8B-routing%E8%B7%AF%E7%94%B1%E7%AD%96%E7%95%A5"><span class="nav-number">4.</span> <span class="nav-text">四、常見 Routing（路由）策略</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94moe-%E7%9A%84%E6%A0%B8%E5%BF%83%E5%84%AA%E5%8B%A2"><span class="nav-number">5.</span> <span class="nav-text">五、MoE 的核心優勢</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E4%BB%A3%E8%A1%A8%E6%80%A7-moe-%E6%A8%A1%E5%9E%8B%E6%BC%94%E9%80%B2"><span class="nav-number">6.</span> <span class="nav-text">六、代表性 MoE 模型演進</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E6%9C%AA%E4%BE%86%E7%A0%94%E7%A9%B6%E6%96%B9%E5%90%91"><span class="nav-number">7.</span> <span class="nav-text">七、未來研究方向</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#reference"><span class="nav-number">8.</span> <span class="nav-text">Reference</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0%E8%88%87%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%B7%B1%E5%BA%A6%E6%8E%A2%E8%A8%8E"><span class="nav-number">1.</span> <span class="nav-text">情境問題描述與痛點分析（深度探討）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E5%AF%A6%E5%8B%99%E6%83%85%E5%A2%83"><span class="nav-number">1.1.</span> <span class="nav-text">常見實務情境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9B%9B%E5%A4%A7%E7%B5%90%E6%A7%8B%E6%80%A7%E7%97%9B%E9%BB%9E%E6%B7%B1%E5%BA%A6%E5%89%96%E6%9E%90"><span class="nav-number">1.2.</span> <span class="nav-text">四大結構性痛點深度剖析</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80moe-%E6%A0%B8%E5%BF%83%E6%9E%B6%E6%A7%8B%E8%88%87%E6%95%B8%E5%AD%B8%E8%A1%A8%E7%A4%BA"><span class="nav-number">2.</span> <span class="nav-text">一、MoE 核心架構與數學表示</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%89%E5%A4%A7%E6%A7%8B%E6%88%90%E5%85%83%E4%BB%B6"><span class="nav-number">2.1.</span> <span class="nav-text">1. 三大構成元件</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%95%B8%E5%AD%B8%E5%85%AC%E5%BC%8F%E7%A8%80%E7%96%8F-top-k-%E6%BF%80%E6%B4%BB"><span class="nav-number">2.2.</span> <span class="nav-text">2. 數學公式（稀疏 Top- 激活）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E5%9C%A8-transformer-%E4%B8%AD%E7%9A%84%E5%A5%97%E7%94%A8%E6%96%B9%E5%BC%8F"><span class="nav-number">3.</span> <span class="nav-text">二、在 Transformer
+中的套用方式</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E5%B8%B8%E8%A6%8B-routing%E8%B7%AF%E7%94%B1%E7%AD%96%E7%95%A5"><span class="nav-number">4.</span> <span class="nav-text">三、常見 Routing（路由）策略</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9Bmoe-%E7%9A%84%E6%A0%B8%E5%BF%83%E5%84%AA%E5%8B%A2"><span class="nav-number">5.</span> <span class="nav-text">四、MoE 的核心優勢</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E4%BB%A3%E8%A1%A8%E6%80%A7-moe-%E6%A8%A1%E5%9E%8B%E6%BC%94%E9%80%B2"><span class="nav-number">6.</span> <span class="nav-text">五、代表性 MoE 模型演進</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E6%9C%AA%E4%BE%86%E7%A0%94%E7%A9%B6%E6%96%B9%E5%90%91"><span class="nav-number">7.</span> <span class="nav-text">六、未來研究方向</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">8.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -291,7 +290,7 @@ mjx-container[display="true"] + br {
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">720</span>
+        <span class="site-state-item-count">722</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -371,7 +370,7 @@ mjx-container[display="true"] + br {
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 12:26:17" itemprop="dateModified" datetime="2026-12-14T12:26:17+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:32:22" itemprop="dateModified" datetime="2026-12-21T13:32:22+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -394,14 +393,14 @@ mjx-container[display="true"] + br {
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>2.8k</span>
+      <span>3.1k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>5 分鐘</span>
+      <span>6 分鐘</span>
     </span>
 </div>
 
@@ -411,58 +410,46 @@ mjx-container[display="true"] + br {
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>隨著大型語言模型與多模態模型不斷擴大規模，傳統的「稠密（Dense）」神經網路在每次前向傳播時，都必須讓每一個
-Token 經過全部參數——這意味著模型越大、推論與訓練成本就越驚人。</p>
-<p><strong>Mixture-of-Experts（MoE，混合專家架構）</strong>
-透過「模組化」與「條件稀疏激活（Conditional
-Computation）」打破這個限制：將模型拆成多個子網路（稱為專家），每次處理輸入時只動態挑選其中少數幾位專家參與運算，從而在維持低推論成本的同時大幅擴展模型容量。</p>
+    <div class="post-body" itemprop="articleBody"><p>Mixture-of-Experts（MoE，混合專家架構）透過條件稀疏激活打破傳統稠密（Dense）神經網路參數量與推論
+FLOPs 強綁定的算力牆，讓每個 Token
+僅動態路由至少數子專家網路運算，兼具兆級參數容量與高效推論速度。本文深入剖析
+Dense 瓶頸與 MoE 落地的四大結構性痛點，解析稀疏 Top-<span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.025ex;" xmlns="http://www.w3.org/2000/svg" width="1.179ex" height="1.595ex" role="img" focusable="false" viewbox="0 -694 521 705"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D458" d="M121 647Q121 657 125 670T137 683Q138 683 209 688T282 694Q294 694 294 686Q294 679 244 477Q194 279 194 272Q213 282 223 291Q247 309 292 354T362 415Q402 442 438 442Q468 442 485 423T503 369Q503 344 496 327T477 302T456 291T438 288Q418 288 406 299T394 328Q394 353 410 369T442 390L458 393Q446 405 434 405H430Q398 402 367 380T294 316T228 255Q230 254 243 252T267 246T293 238T320 224T342 206T359 180T365 147Q365 130 360 106T354 66Q354 26 381 26Q429 26 459 145Q461 153 479 153H483Q499 153 499 144Q499 139 496 130Q455 -11 378 -11Q333 -11 305 15T277 90Q277 108 280 121T283 145Q283 167 269 183T234 206T200 217T182 220H180Q168 178 159 139T145 81T136 44T129 20T122 7T111 -2Q98 -11 83 -11Q66 -11 57 -1T48 16Q48 26 85 176T158 471L195 616Q196 629 188 632T149 637H144Q134 637 131 637T124 640T121 647Z"/></g></g></g></svg></mjx-container></span> 數學公式、Transformer FFN
+替換架構、四大 Routing 策略，並完整梳理從 GShard、Switch Transformer 到
+Mixtral 8x7B 的演進脈絡。</p>
 <span id="more"></span>
-<h2 id="一痛點分析dense-模型的算力牆與-moe-的工程挑戰">一、痛點分析：Dense
-模型的算力牆與 MoE 的工程挑戰</h2>
-<h3 id="為什麼傳統-dense-模型遇到瓶頸">1. 為什麼傳統 Dense
-模型遇到瓶頸？</h3>
-<ul>
-<li><strong>參數量與 FLOPs
-強綁定</strong>：想提升模型知識容量就得堆大參數，但每一次推論都必須把所有權重搬進算力單元計算，造成極高的延遲與硬體成本。</li>
-<li><strong>多任務干擾</strong>：單一巨大的前饋網路（FFN）被迫同時記憶所有語言、程式碼與領域知識，容易產生任務間的干擾。</li>
-</ul>
-<h3 id="導入-moe-後仍須面對的-4-大痛點">2. 導入 MoE 後仍須面對的 4
-大痛點</h3>
-<table>
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr>
-<th style="text-align: left;">挑戰</th>
-<th style="text-align: left;">核心原因與影響</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>專家負載不均衡（Load
-Imbalance）</strong></td>
-<td style="text-align: left;">熱門專家被過度選中、冷門專家幾乎沒訓練到，導致過擬合與算力閒置。</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>路由困難與模式崩壞（Routing
-Collapse）</strong></td>
-<td style="text-align: left;">門控網路學習不佳時，可能把所有輸入都導向同一批專家，失去多專家意義。</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>分散式通訊成本高</strong></td>
-<td style="text-align: left;">不同專家分散在多張 GPU
-或節點上，All-to-All 張量交換容易成為訓練瓶頸。</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>梯度傳播不穩定</strong></td>
-<td style="text-align: left;">稀疏激活使未被選中的專家無法取得梯度更新，增加微調與收斂難度。</td>
-</tr>
-</tbody>
-</table>
+<h2 id="情境問題描述與痛點分析深度探討">情境問題描述與痛點分析（深度探討）</h2>
+<h3 id="常見實務情境">常見實務情境</h3>
+<ol type="1">
+<li><strong>百億至兆級參數 LLM
+的推論延遲與成本失控</strong>：企業想透過擴大模型參數提升多語言與程式碼生成能力，但在
+Dense 架構下，每生成一個 Token 都必須將全部權重載入 GPU
+運算，導致推論延遲與雲端算力帳單成倍暴增。</li>
+<li><strong>多領域混合微調引發任務干擾</strong>：單一巨型 FFN
+被迫同時記憶法律、醫學、程式碼與多語系知識，訓練時不同領域的梯度彼此拉扯，造成某些專項能力退化。</li>
+<li><strong>自建 MoE 訓練時出現路由崩壞與 GPU
+負載極度不均</strong>：實作稀疏專家層後，發現 80% 的 Token
+全被門控網路送往同兩位熱門專家，其餘 GPU 長期閒置，且跨節點 All-to-All
+張量通訊吃掉大量訓練吞吐量。</li>
+</ol>
+<h3 id="四大結構性痛點深度剖析">四大結構性痛點深度剖析</h3>
+<ol type="1">
+<li><strong>專家負載不均衡（Load
+Imbalance）</strong>：熱門專家被過度指派而冷門專家幾乎無法獲得梯度更新，不僅造成過擬合與算力浪費，更會拖慢分散式訓練的同步步調。</li>
+<li><strong>路由困難與模式崩壞（Routing
+Collapse）</strong>：若門控網路（Router）缺乏適當探索雜訊與輔助平衡損失，極易陷入贏者全拿的惡性循環，把所有輸入都導向同一批專家，徹底失去多專家分工意義。</li>
+<li><strong>分散式跨節點 All-to-All
+通訊瓶頸</strong>：專家模組分散部署於多張 GPU 或多台節點上，每個 Token
+路由前後皆須執行高頻寬 All-to-All
+張量交換，通訊延遲常成為大規模訓練的主要瓶頸。</li>
+<li><strong>稀疏激活導致梯度傳播不穩定</strong>：未被選中的專家在該批次無法取得梯度回傳，使模型在下游任務微調（Fine-tuning）時較容易出現過擬合與收斂震盪。</li>
+</ol>
 <hr>
-<h2 id="二moe-核心架構與數學表示">二、MoE 核心架構與數學表示</h2>
+<h2 id="一moe-核心架構與數學表示">一、MoE 核心架構與數學表示</h2>
+<figure>
+<img src="/images/2025/May/mixture-of-experts-routing.svg" alt="Mixture-of-Experts 稀疏路由與 Transformer 整合架構">
+<figcaption aria-hidden="true">Mixture-of-Experts 稀疏路由與 Transformer
+整合架構</figcaption>
+</figure>
 <h3 id="三大構成元件">1. 三大構成元件</h3>
 <ol type="1">
 <li><strong>多個專家（Experts）</strong>：每位專家 <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.357ex;" xmlns="http://www.w3.org/2000/svg" width="2.409ex" height="1.895ex" role="img" focusable="false" viewbox="0 -680 1065 837.8"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msub"><g data-mml-node="mi"><path data-c="1D438" d="M492 213Q472 213 472 226Q472 230 477 250T482 285Q482 316 461 323T364 330H312Q311 328 277 192T243 52Q243 48 254 48T334 46Q428 46 458 48T518 61Q567 77 599 117T670 248Q680 270 683 272Q690 274 698 274Q718 274 718 261Q613 7 608 2Q605 0 322 0H133Q31 0 31 11Q31 13 34 25Q38 41 42 43T65 46Q92 46 125 49Q139 52 144 61Q146 66 215 342T285 622Q285 629 281 629Q273 632 228 634H197Q191 640 191 642T193 659Q197 676 203 680H757Q764 676 764 669Q764 664 751 557T737 447Q735 440 717 440H705Q698 445 698 453L701 476Q704 500 704 528Q704 558 697 578T678 609T643 625T596 632T532 634H485Q397 633 392 631Q388 629 386 622Q385 619 355 499T324 377Q347 376 372 376H398Q464 376 489 391T534 472Q538 488 540 490T557 493Q562 493 565 493T570 492T572 491T574 487T577 483L544 351Q511 218 508 216Q505 213 492 213Z"/></g><g data-mml-node="mi" transform="translate(771,-150) scale(0.707)"><path data-c="1D456" d="M184 600Q184 624 203 642T247 661Q265 661 277 649T290 619Q290 596 270 577T226 557Q211 557 198 567T184 600ZM21 287Q21 295 30 318T54 369T98 420T158 442Q197 442 223 419T250 357Q250 340 236 301T196 196T154 83Q149 61 149 51Q149 26 166 26Q175 26 185 29T208 43T235 78T260 137Q263 149 265 151T282 153Q302 153 302 143Q302 135 293 112T268 61T223 11T161 -11Q129 -11 102 10T74 74Q74 91 79 106T122 220Q160 321 166 341T173 380Q173 404 156 404H154Q124 404 99 371T61 287Q60 286 59 284T58 281T56 279T53 278T49 278T41 278H27Q21 284 21 287Z"/></g></g></g></g></svg></mjx-container></span> 都是一個獨立的神經網路子模組（在
@@ -481,7 +468,7 @@ Aggregation）</strong>：選出得分最高的前 <span class="math inline"><mj
 <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.566ex;" xmlns="http://www.w3.org/2000/svg" width="5.572ex" height="2.262ex" role="img" focusable="false" viewbox="0 -750 2463 1000"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msub"><g data-mml-node="mi"><path data-c="1D43A" d="M50 252Q50 367 117 473T286 641T490 704Q580 704 633 653Q642 643 648 636T656 626L657 623Q660 623 684 649Q691 655 699 663T715 679T725 690L740 705H746Q760 705 760 698Q760 694 728 561Q692 422 692 421Q690 416 687 415T669 413H653Q647 419 647 422Q647 423 648 429T650 449T651 481Q651 552 619 605T510 659Q492 659 471 656T418 643T357 615T294 567T236 496T189 394T158 260Q156 242 156 221Q156 173 170 136T206 79T256 45T308 28T353 24Q407 24 452 47T514 106Q517 114 529 161T541 214Q541 222 528 224T468 227H431Q425 233 425 235T427 254Q431 267 437 273H454Q494 271 594 271Q634 271 659 271T695 272T707 272Q721 272 721 263Q721 261 719 249Q714 230 709 228Q706 227 694 227Q674 227 653 224Q646 221 643 215T629 164Q620 131 614 108Q589 6 586 3Q584 1 581 1Q571 1 553 21T530 52Q530 53 528 52T522 47Q448 -22 322 -22Q201 -22 126 55T50 252Z"/></g><g data-mml-node="mi" transform="translate(819,-150) scale(0.707)"><path data-c="1D456" d="M184 600Q184 624 203 642T247 661Q265 661 277 649T290 619Q290 596 270 577T226 557Q211 557 198 567T184 600ZM21 287Q21 295 30 318T54 369T98 420T158 442Q197 442 223 419T250 357Q250 340 236 301T196 196T154 83Q149 61 149 51Q149 26 166 26Q175 26 185 29T208 43T235 78T260 137Q263 149 265 151T282 153Q302 153 302 143Q302 135 293 112T268 61T223 11T161 -11Q129 -11 102 10T74 74Q74 91 79 106T122 220Q160 321 166 341T173 380Q173 404 156 404H154Q124 404 99 371T61 287Q60 286 59 284T58 281T56 279T53 278T49 278T41 278H27Q21 284 21 287Z"/></g></g><g data-mml-node="mo" transform="translate(1113,0)"><path data-c="28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"/></g><g data-mml-node="mi" transform="translate(1502,0)"><path data-c="1D465" d="M52 289Q59 331 106 386T222 442Q257 442 286 424T329 379Q371 442 430 442Q467 442 494 420T522 361Q522 332 508 314T481 292T458 288Q439 288 427 299T415 328Q415 374 465 391Q454 404 425 404Q412 404 406 402Q368 386 350 336Q290 115 290 78Q290 50 306 38T341 26Q378 26 414 59T463 140Q466 150 469 151T485 153H489Q504 153 504 145Q504 144 502 134Q486 77 440 33T333 -11Q263 -11 227 52Q186 -10 133 -10H127Q78 -10 57 16T35 71Q35 103 54 123T99 143Q142 143 142 101Q142 81 130 66T107 46T94 41L91 40Q91 39 97 36T113 29T132 26Q168 26 194 71Q203 87 217 139T245 247T261 313Q266 340 266 352Q266 380 251 392T217 404Q177 404 142 372T93 290Q91 281 88 280T72 278H58Q52 284 52 289Z"/></g><g data-mml-node="mo" transform="translate(2074,0)"><path data-c="29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"/></g></g></g></svg></mjx-container></span>：門控網路對第 <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.025ex;" xmlns="http://www.w3.org/2000/svg" width="0.781ex" height="1.52ex" role="img" focusable="false" viewbox="0 -661 345 672"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D456" d="M184 600Q184 624 203 642T247 661Q265 661 277 649T290 619Q290 596 270 577T226 557Q211 557 198 567T184 600ZM21 287Q21 295 30 318T54 369T98 420T158 442Q197 442 223 419T250 357Q250 340 236 301T196 196T154 83Q149 61 149 51Q149 26 166 26Q175 26 185 29T208 43T235 78T260 137Q263 149 265 151T282 153Q302 153 302 143Q302 135 293 112T268 61T223 11T161 -11Q129 -11 102 10T74 74Q74 91 79 106T122 220Q160 321 166 341T173 380Q173 404 156 404H154Q124 404 99 371T61 287Q60 286 59 284T58 281T56 279T53 278T49 278T41 278H27Q21 284 21 287Z"/></g></g></g></svg></mjx-container></span> 位專家的權重（通常經 Softmax 正規化） *
 <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.566ex;" xmlns="http://www.w3.org/2000/svg" width="5.464ex" height="2.262ex" role="img" focusable="false" viewbox="0 -750 2415 1000"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msub"><g data-mml-node="mi"><path data-c="1D438" d="M492 213Q472 213 472 226Q472 230 477 250T482 285Q482 316 461 323T364 330H312Q311 328 277 192T243 52Q243 48 254 48T334 46Q428 46 458 48T518 61Q567 77 599 117T670 248Q680 270 683 272Q690 274 698 274Q718 274 718 261Q613 7 608 2Q605 0 322 0H133Q31 0 31 11Q31 13 34 25Q38 41 42 43T65 46Q92 46 125 49Q139 52 144 61Q146 66 215 342T285 622Q285 629 281 629Q273 632 228 634H197Q191 640 191 642T193 659Q197 676 203 680H757Q764 676 764 669Q764 664 751 557T737 447Q735 440 717 440H705Q698 445 698 453L701 476Q704 500 704 528Q704 558 697 578T678 609T643 625T596 632T532 634H485Q397 633 392 631Q388 629 386 622Q385 619 355 499T324 377Q347 376 372 376H398Q464 376 489 391T534 472Q538 488 540 490T557 493Q562 493 565 493T570 492T572 491T574 487T577 483L544 351Q511 218 508 216Q505 213 492 213Z"/></g><g data-mml-node="mi" transform="translate(771,-150) scale(0.707)"><path data-c="1D456" d="M184 600Q184 624 203 642T247 661Q265 661 277 649T290 619Q290 596 270 577T226 557Q211 557 198 567T184 600ZM21 287Q21 295 30 318T54 369T98 420T158 442Q197 442 223 419T250 357Q250 340 236 301T196 196T154 83Q149 61 149 51Q149 26 166 26Q175 26 185 29T208 43T235 78T260 137Q263 149 265 151T282 153Q302 153 302 143Q302 135 293 112T268 61T223 11T161 -11Q129 -11 102 10T74 74Q74 91 79 106T122 220Q160 321 166 341T173 380Q173 404 156 404H154Q124 404 99 371T61 287Q60 286 59 284T58 281T56 279T53 278T49 278T41 278H27Q21 284 21 287Z"/></g></g><g data-mml-node="mo" transform="translate(1065,0)"><path data-c="28" d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z"/></g><g data-mml-node="mi" transform="translate(1454,0)"><path data-c="1D465" d="M52 289Q59 331 106 386T222 442Q257 442 286 424T329 379Q371 442 430 442Q467 442 494 420T522 361Q522 332 508 314T481 292T458 288Q439 288 427 299T415 328Q415 374 465 391Q454 404 425 404Q412 404 406 402Q368 386 350 336Q290 115 290 78Q290 50 306 38T341 26Q378 26 414 59T463 140Q466 150 469 151T485 153H489Q504 153 504 145Q504 144 502 134Q486 77 440 33T333 -11Q263 -11 227 52Q186 -10 133 -10H127Q78 -10 57 16T35 71Q35 103 54 123T99 143Q142 143 142 101Q142 81 130 66T107 46T94 41L91 40Q91 39 97 36T113 29T132 26Q168 26 194 71Q203 87 217 139T245 247T261 313Q266 340 266 352Q266 380 251 392T217 404Q177 404 142 372T93 290Q91 281 88 280T72 278H58Q52 284 52 289Z"/></g><g data-mml-node="mo" transform="translate(2026,0)"><path data-c="29" d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z"/></g></g></g></svg></mjx-container></span>：第 <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.025ex;" xmlns="http://www.w3.org/2000/svg" width="0.781ex" height="1.52ex" role="img" focusable="false" viewbox="0 -661 345 672"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D456" d="M184 600Q184 624 203 642T247 661Q265 661 277 649T290 619Q290 596 270 577T226 557Q211 557 198 567T184 600ZM21 287Q21 295 30 318T54 369T98 420T158 442Q197 442 223 419T250 357Q250 340 236 301T196 196T154 83Q149 61 149 51Q149 26 166 26Q175 26 185 29T208 43T235 78T260 137Q263 149 265 151T282 153Q302 153 302 143Q302 135 293 112T268 61T223 11T161 -11Q129 -11 102 10T74 74Q74 91 79 106T122 220Q160 321 166 341T173 380Q173 404 156 404H154Q124 404 99 371T61 287Q60 286 59 284T58 281T56 279T53 278T49 278T41 278H27Q21 284 21 287Z"/></g></g></g></svg></mjx-container></span> 位專家的輸出</p>
 <hr>
-<h2 id="三在-transformer-中的套用方式">三、在 Transformer
+<h2 id="二在-transformer-中的套用方式">二、在 Transformer
 中的套用方式</h2>
 <p>在大型語言模型中，MoE 通常是將傳統 Transformer 區塊裡的
 <strong>Feedforward Layer（FFN）</strong> 替換為 <strong>MoE
@@ -490,7 +477,7 @@ Layer</strong>：</p>
 <p>Self-Attention 層維持共享，而參數量佔比最大的 FFN
 層改由多個專家分工處理，讓每個 Token 只觸發其中 1～2 個 FFN。</p>
 <hr>
-<h2 id="四常見-routing路由策略">四、常見 Routing（路由）策略</h2>
+<h2 id="三常見-routing路由策略">三、常見 Routing（路由）策略</h2>
 <table>
 <colgroup>
 <col style="width: 50%">
@@ -525,7 +512,7 @@ Loss），強迫各專家使用率趨於平均。</td>
 </tbody>
 </table>
 <hr>
-<h2 id="五moe-的核心優勢">五、MoE 的核心優勢</h2>
+<h2 id="四moe-的核心優勢">四、MoE 的核心優勢</h2>
 <ul>
 <li><strong>計算效率高</strong>：每次只激活少數專家，大幅降低單次推論的
 FLOPs。</li>
@@ -534,7 +521,7 @@ FLOPs。</li>
 GLaM 同時支援 27 種語言）。</li>
 </ul>
 <hr>
-<h2 id="六代表性-moe-模型演進">六、代表性 MoE 模型演進</h2>
+<h2 id="五代表性-moe-模型演進">五、代表性 MoE 模型演進</h2>
 <table>
 <colgroup>
 <col style="width: 25%">
@@ -604,7 +591,7 @@ Routing 與自動分片。</td>
 </tbody>
 </table>
 <hr>
-<h2 id="七未來研究方向">七、未來研究方向</h2>
+<h2 id="六未來研究方向">六、未來研究方向</h2>
 <ul>
 <li><strong>多模態
 MoE</strong>：讓不同專家分別承載影像、語音、文字等跨模態特徵。</li>
@@ -616,16 +603,22 @@ Offloading 降低分散式訓練與單機部署門檻。</li>
 模型蒸餾壓縮為輕量 Dense 模型，方便邊緣裝置部署。</li>
 </ul>
 <hr>
-<h2 id="reference">Reference</h2>
+<h2 id="參考文獻">參考文獻</h2>
 <ol type="1">
-<li>Shazeer et al. (2017). <em>Outrageously Large Neural Networks: The
-Sparsely-Gated Mixture-of-Experts Layer</em>. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/1701.06538">arXiv:1701.06538</a></li>
-<li>Lepikhin et al. (2020). <em>GShard: Scaling Giant Models with
-Conditional Computation</em>. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2006.16668">arXiv:2006.16668</a></li>
-<li>Fedus et al. (2021). <em>Switch Transformers: Scaling to Trillion
-Parameter Models with Simple and Efficient Sparsity</em>. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2101.03961">arXiv:2101.03961</a></li>
-<li>Du et al. (2021). <em>GLaM: Efficient Scaling of Language Models
-with Mixture-of-Experts</em>. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2112.06905">arXiv:2112.06905</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/1701.06538">Outrageously Large Neural
+Networks: The Sparsely-Gated Mixture-of-Experts Layer (arXiv:1701.06538)
+— Shazeer et al.</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2006.16668">GShard: Scaling Giant
+Models with Conditional Computation (arXiv:2006.16668) — Lepikhin et
+al.</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2101.03961">Switch Transformers:
+Scaling to Trillion Parameter Models with Simple and Efficient Sparsity
+(arXiv:2101.03961) — Fedus et al.</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2112.06905">GLaM: Efficient Scaling
+of Language Models with Mixture-of-Experts (arXiv:2112.06905) — Du et
+al.</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2401.04088">Mixtral of Experts
+(arXiv:2401.04088) — Mistral AI</a></li>
 </ol>
 
     </div>
@@ -636,8 +629,8 @@ with Mixture-of-Experts</em>. <a target="_blank" rel="noopener" href="https://ar
 
     <footer class="post-footer">
           <div class="post-tags">
-              <a href="/tags/Transformer/" rel="tag"># Transformer</a>
               <a href="/tags/LLM/" rel="tag"># LLM</a>
+              <a href="/tags/Transformer/" rel="tag"># Transformer</a>
               <a href="/tags/Mixture-of-Experts/" rel="tag"># Mixture-of-Experts</a>
               <a href="/tags/MoE/" rel="tag"># MoE</a>
               <a href="/tags/Sparse-Activation/" rel="tag"># Sparse Activation</a>
@@ -685,13 +678,13 @@ with Mixture-of-Experts</em>. <a target="_blank" rel="noopener" href="https://ar
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">607k</span>
+    <span title="總字數">695k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">18:24</span>
+    <span title="所需總閱讀時間">21:04</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

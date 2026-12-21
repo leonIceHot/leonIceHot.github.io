@@ -21,27 +21,28 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="在神經外科與放射診斷科的日常診療中，核磁共振造影（MRI）是偵測與評估腦部腫瘤最核心的非侵入性工具。然而，一位腦瘤患者往往需要同時拍攝 T1、T1c、T2 與 FLAIR 等多種 3D 序列影像，每一組序列包含上百張切片；醫師若要單純以人工逐張勾勒出腫瘤核心、增強區域與周邊水腫的精確邊界，不僅耗時費力，也容易受到主觀判讀差異影響。 透過深度學習進行自動化腦瘤 MRI 分割（Brain Tum">
+    <meta name="description" content="自動化腦部腫瘤 MRI 分割（Brain Tumor Segmentation）運用深度學習處理多模態 3D 核磁共振影像（T1、T1c、T2、FLAIR），精確切分增強腫瘤、腫瘤核心與全腫瘤子區域，輔助神經外科手術切除與放射治療規劃。本文深度剖析多模態融合、類別不平衡與跨院所泛化等結構性痛點，完整梳理腦部解剖、MRI 序列特性、BraTS 基準資料集、WHO 分級標準及 3D U-Net、">
 <meta property="og:type" content="article">
 <meta property="og:title" content="腦部腫瘤 MRI 分割技術（Brain Tumor Segmentation Techniques）完整指南">
 <meta property="og:url" content="https://leonicehot.github.io/2023/06/14/2023/June/Brain%20Tumor%20Segmentation%20Techniques/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="在神經外科與放射診斷科的日常診療中，核磁共振造影（MRI）是偵測與評估腦部腫瘤最核心的非侵入性工具。然而，一位腦瘤患者往往需要同時拍攝 T1、T1c、T2 與 FLAIR 等多種 3D 序列影像，每一組序列包含上百張切片；醫師若要單純以人工逐張勾勒出腫瘤核心、增強區域與周邊水腫的精確邊界，不僅耗時費力，也容易受到主觀判讀差異影響。 透過深度學習進行自動化腦瘤 MRI 分割（Brain Tum">
+<meta property="og:description" content="自動化腦部腫瘤 MRI 分割（Brain Tumor Segmentation）運用深度學習處理多模態 3D 核磁共振影像（T1、T1c、T2、FLAIR），精確切分增強腫瘤、腫瘤核心與全腫瘤子區域，輔助神經外科手術切除與放射治療規劃。本文深度剖析多模態融合、類別不平衡與跨院所泛化等結構性痛點，完整梳理腦部解剖、MRI 序列特性、BraTS 基準資料集、WHO 分級標準及 3D U-Net、">
 <meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/June/brain-tumor-segmentation.svg">
 <meta property="og:image" content="https://leonicehot.github.io/images/2023/Brain-MRI-Segmentation-Techniques/gray-matter-vs-white-matter.webp">
 <meta property="og:image" content="https://leonicehot.github.io/images/2023/Brain-MRI-Segmentation-Techniques/segresnet.png">
 <meta property="og:image" content="https://leonicehot.github.io/images/2023/Brain-MRI-Segmentation-Techniques/Evaluation.png">
 <meta property="article:published_time" content="2023-06-14T09:01:57.000Z">
-<meta property="article:modified_time" content="2026-12-14T04:46:04.651Z">
+<meta property="article:modified_time" content="2026-12-21T05:42:55.454Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="Deep Learning">
-<meta property="article:tag" content="Medical Image Processing">
 <meta property="article:tag" content="MRI">
-<meta property="article:tag" content="Brain Tumor Segmentation">
+<meta property="article:tag" content="Medical Image Processing">
 <meta property="article:tag" content="BraTS">
+<meta property="article:tag" content="Brain Tumor Segmentation">
 <meta property="article:tag" content="U-Net">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://leonicehot.github.io/images/2023/Brain-MRI-Segmentation-Techniques/gray-matter-vs-white-matter.webp">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2023/June/brain-tumor-segmentation.svg">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2023/06/14/2023/June/Brain%20Tumor%20Segmentation%20Techniques/">
@@ -156,13 +157,12 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E8%85%A6%E9%83%A8%E8%85%AB%E7%98%A4-mri-%E5%88%86%E5%89%B2%E9%9D%A2%E8%87%A8%E7%9A%84%E6%A0%B8%E5%BF%83%E6%8C%91%E6%88%B0"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：腦部腫瘤
-MRI 分割面臨的核心挑戰</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E9%86%AB%E5%AD%B8%E5%BD%B1%E5%83%8F%E5%9F%BA%E7%A4%8E%E8%88%87%E5%B8%B8%E8%A6%8B-mri-%E5%BA%8F%E5%88%97"><span class="nav-number">2.</span> <span class="nav-text">二、醫學影像基礎與常見 MRI
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0%E8%88%87%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%B7%B1%E5%BA%A6%E6%8E%A2%E8%A8%8E"><span class="nav-number">1.</span> <span class="nav-text">情境問題描述與痛點分析（深度探討）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E5%AF%A6%E5%8B%99%E6%83%85%E5%A2%83"><span class="nav-number">1.1.</span> <span class="nav-text">常見實務情境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9B%9B%E5%A4%A7%E7%B5%90%E6%A7%8B%E6%80%A7%E7%97%9B%E9%BB%9E%E6%B7%B1%E5%BA%A6%E5%89%96%E6%9E%90"><span class="nav-number">1.2.</span> <span class="nav-text">四大結構性痛點深度剖析</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E9%86%AB%E5%AD%B8%E5%BD%B1%E5%83%8F%E5%9F%BA%E7%A4%8E%E8%88%87%E5%B8%B8%E8%A6%8B-mri-%E5%BA%8F%E5%88%97"><span class="nav-number">2.</span> <span class="nav-text">一、醫學影像基礎與常見 MRI
 序列</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%85%A6%E9%83%A8%E5%9F%BA%E7%A4%8E%E7%B5%90%E6%A7%8B"><span class="nav-number">2.1.</span> <span class="nav-text">1. 腦部基礎結構</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A0%B8%E7%A3%81%E5%85%B1%E6%8C%AF%E9%80%A0%E5%BD%B1mri%E8%88%87%E5%B8%B8%E8%A6%8B%E5%BD%B1%E5%83%8F%E9%A1%9E%E5%9E%8B"><span class="nav-number">2.2.</span> <span class="nav-text">2.
-核磁共振造影（MRI）與常見影像類型</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E6%B7%B1%E5%BA%A6%E5%AD%B8%E7%BF%92%E8%B3%87%E6%96%99%E9%9B%86%E8%88%87%E5%88%86%E7%B4%9A%E6%A8%99%E6%BA%96"><span class="nav-number">3.</span> <span class="nav-text">三、深度學習資料集與分級標準</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#brats-%E5%85%AC%E9%96%8B%E5%9F%BA%E6%BA%96%E8%B3%87%E6%96%99%E9%9B%86"><span class="nav-number">3.1.</span> <span class="nav-text">1. BraTS 公開基準資料集</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#who-%E8%85%A6%E7%98%A4%E5%88%86%E7%B4%9A%E6%A8%99%E6%BA%96"><span class="nav-number">3.2.</span> <span class="nav-text">2. WHO 腦瘤分級標準</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E4%B8%BB%E6%B5%81%E8%85%A6%E7%98%A4-mri-%E5%88%86%E5%89%B2%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%E6%9E%B6%E6%A7%8B"><span class="nav-number">4.</span> <span class="nav-text">四、主流腦瘤 MRI
+核磁共振造影（MRI）與常見影像類型</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E6%B7%B1%E5%BA%A6%E5%AD%B8%E7%BF%92%E8%B3%87%E6%96%99%E9%9B%86%E8%88%87%E5%88%86%E7%B4%9A%E6%A8%99%E6%BA%96"><span class="nav-number">3.</span> <span class="nav-text">二、深度學習資料集與分級標準</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#brats-%E5%85%AC%E9%96%8B%E5%9F%BA%E6%BA%96%E8%B3%87%E6%96%99%E9%9B%86"><span class="nav-number">3.1.</span> <span class="nav-text">1. BraTS 公開基準資料集</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#who-%E8%85%A6%E7%98%A4%E5%88%86%E7%B4%9A%E6%A8%99%E6%BA%96"><span class="nav-number">3.2.</span> <span class="nav-text">2. WHO 腦瘤分級標準</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E4%B8%BB%E6%B5%81%E8%85%A6%E7%98%A4-mri-%E5%88%86%E5%89%B2%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%E6%9E%B6%E6%A7%8B"><span class="nav-number">4.</span> <span class="nav-text">三、主流腦瘤 MRI
 分割神經網路架構</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#d-%E9%AB%94%E7%A9%8D%E5%88%86%E5%89%B2%E8%BC%B8%E5%85%A5%E8%88%87%E8%BC%B8%E5%87%BA%E8%A6%8F%E6%A0%BC%E4%BB%A5-brats-%E7%82%BA%E4%BE%8B"><span class="nav-number">4.1.</span> <span class="nav-text">3D
-體積分割輸入與輸出規格（以 BraTS 為例）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E8%A9%95%E4%BC%B0%E6%8C%87%E6%A8%99evaluation-metric"><span class="nav-number">5.</span> <span class="nav-text">五、評估指標（Evaluation
-Metric）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E9%87%8D%E8%A6%81%E5%8F%83%E8%80%83%E8%AB%96%E6%96%87"><span class="nav-number">6.</span> <span class="nav-text">六、重要參考論文</span></a></li></ol></div>
+體積分割輸入與輸出規格（以 BraTS 為例）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E8%A9%95%E4%BC%B0%E6%8C%87%E6%A8%99evaluation-metric"><span class="nav-number">5.</span> <span class="nav-text">四、評估指標（Evaluation
+Metric）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">6.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -186,7 +186,7 @@ Metric）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" hr
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">720</span>
+        <span class="site-state-item-count">722</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -266,7 +266,7 @@ Metric）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" hr
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 12:46:04" itemprop="dateModified" datetime="2026-12-14T12:46:04+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:42:55" itemprop="dateModified" datetime="2026-12-21T13:42:55+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -297,14 +297,14 @@ Metric）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" hr
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>7.7k</span>
+      <span>6.1k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>14 分鐘</span>
+      <span>11 分鐘</span>
     </span>
 </div>
 
@@ -314,32 +314,49 @@ Metric）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" hr
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>在神經外科與放射診斷科的日常診療中，核磁共振造影（MRI）是偵測與評估腦部腫瘤最核心的非侵入性工具。然而，一位腦瘤患者往往需要同時拍攝
-T1、T1c、T2 與 FLAIR 等多種 3D
-序列影像，每一組序列包含上百張切片；醫師若要單純以人工逐張勾勒出腫瘤核心、增強區域與周邊水腫的精確邊界，不僅耗時費力，也容易受到主觀判讀差異影響。</p>
-<p>透過深度學習進行自動化腦瘤 MRI 分割（Brain Tumor
-Segmentation），能將多模態 3D
-影像快速轉換為精確的腫瘤子區域遮罩，輔助醫師制定手術切除計畫、放射治療靶區規劃與後續療效追蹤。本文將從腦部解剖結構與常見
-MRI 序列切入，完整介紹 BraTS 資料集定義、主流 3D
-分割神經網路架構及重要參考文獻。</p>
+    <div class="post-body" itemprop="articleBody"><p>自動化腦部腫瘤 MRI 分割（Brain Tumor
+Segmentation）運用深度學習處理多模態 3D
+核磁共振影像（T1、T1c、T2、FLAIR），精確切分增強腫瘤、腫瘤核心與全腫瘤子區域，輔助神經外科手術切除與放射治療規劃。本文深度剖析多模態融合、類別不平衡與跨院所泛化等結構性痛點，完整梳理腦部解剖、MRI
+序列特性、BraTS 基準資料集、WHO 分級標準及 3D U-Net、SegResNet、Swin
+UNETR、nnU-Net 等主流模型架構。</p>
 <span id="more"></span>
-<h2 id="一痛點分析腦部腫瘤-mri-分割面臨的核心挑戰">一、痛點分析：腦部腫瘤
-MRI 分割面臨的核心挑戰</h2>
-<p>將深度學習應用於腦部 MRI
-腫瘤分割時，研究與臨床團隊必須克服以下四項技術痛點：</p>
+<h2 id="情境問題描述與痛點分析深度探討">情境問題描述與痛點分析（深度探討）</h2>
+<h3 id="常見實務情境">常見實務情境</h3>
+<ol type="1">
+<li><strong>神經外科術前切除與放療靶區勾畫</strong>：每位腦膠質瘤患者皆需同時拍攝
+T1、T1c、T2 與 FLAIR 四組 3D
+序列，每組含上百張切片；放射科與放療醫師若以人工逐層標註腫瘤核心與周邊水腫，不僅每例耗時數十分鐘，更會因閱片疲勞與經驗差異造成勾畫邊界不一致。</li>
+<li><strong>多中心臨床追蹤與療效量化</strong>：在追蹤化放療後的腫瘤體積變化時，不同時間點或不同院所
+MRI 機台（1.5T 與
+3T）所產出的訊號強度分佈差異顯著，若未經標準化前處理與穩健的 3D
+分割模型，極易誤判腫瘤進展或假性惡化。</li>
+<li><strong>有限 GPU 資源下的高解析 3D
+體積推論</strong>：醫療院所的邊緣推論伺服器 VRAM 往往受限，直接在高解析
+3D
+體積上進行全圖前向傳播容易引發記憶體溢位（OOM），迫使團隊在滑動視窗（Sliding
+Window）切塊大小與全域上下文視野之間反覆權衡。</li>
+</ol>
+<h3 id="四大結構性痛點深度剖析">四大結構性痛點深度剖析</h3>
 <ol type="1">
 <li><strong>多模態影像對齊與資訊融合困難</strong>：不同 MRI
-序列（T1、T1c、T2、FLAIR）對腫瘤各子區域的顯影敏感度各異，模型必須有效整合四種模態的互補資訊，才能準確區分腫瘤核心、壞死區與水腫組織。</li>
-<li><strong>腫瘤形態高度異質性與邊界模糊</strong>：腦瘤（尤其是膠質瘤）的大小、形狀、生長位置在不同患者間差異極大，且高惡性度腫瘤常呈現浸潤性生長，與周邊正常腦組織缺乏清晰邊界。</li>
-<li><strong>3D 體積資料的運算資源與類別不平衡問題</strong>：3D MRI
-體積資料維度龐大，對 GPU
-記憶體消耗極高；同時，腫瘤體素（Voxel）在整顆大腦中所佔比例極小，容易導致模型訓練偏向背景類別。</li>
-<li><strong>人工標註成本高昂與跨院所設備差異</strong>：高品質的 3D
-體素級標註需由資深神經放射科醫師花費大量時間完成，且不同廠牌 MRI
-儀器的磁場強度與成像參數差異，容易造成模型泛化能力下降。</li>
+序列（T1、T1c、T2、FLAIR）對腫瘤各子區域的顯影敏感度各異，且實務上常出現缺漏模態（Missing
+Modality）；模型必須在空間精準對齊的前提下有效融合跨模態互補資訊，才能準確區分腫瘤核心、壞死區與水腫組織。</li>
+<li><strong>腫瘤形態高度異質性與浸潤邊界模糊</strong>：膠質瘤的大小、形狀與生長位置在不同患者間差異極大，且高惡性度腫瘤常呈浸潤性擴散，與周邊正常灰白質之間缺乏明確物理邊界，極易導致邊界過分割或漏分割。</li>
+<li><strong>3D 體積運算開銷與極端類別不平衡</strong>：3D MRI
+體素量龐大，對 GPU
+記憶體與訓練時間造成沉重負擔；同時，腫瘤體素（特別是小型增強腫瘤
+ET）在整顆大腦中佔比極低，傳統交叉熵損失容易使模型偏向預測背景類別。</li>
+<li><strong>專家標註成本高昂與跨設備域偏移（Domain
+Shift）</strong>：高品質 3D 體素級 Ground Truth
+必須由資深神經放射科醫師反覆審核，資料擴充困難；加上不同廠牌掃描儀的磁場強度、脈衝參數與偽影差異，容易使模型在未見過的醫院資料上效能驟降。</li>
 </ol>
-<h2 id="二醫學影像基礎與常見-mri-序列">二、醫學影像基礎與常見 MRI
+<h2 id="一醫學影像基礎與常見-mri-序列">一、醫學影像基礎與常見 MRI
 序列</h2>
+<figure>
+<img src="/images/2023/June/brain-tumor-segmentation.svg" alt="多模態 3D 腦瘤 MRI 分割流程圖">
+<figcaption aria-hidden="true">多模態 3D 腦瘤 MRI
+分割流程圖</figcaption>
+</figure>
 <h3 id="腦部基礎結構">1. 腦部基礎結構</h3>
 <p>MRI
 掃描能清晰區分腦部的不同軟組織結構，包括大腦皮質的<strong>灰質（Gray
@@ -415,7 +432,7 @@ MRI（DCE-MRI）</strong></td>
 <p>提醒：雖然多模態 MRI
 能提供極為豐富的空間與組織對比資訊，但在確定腫瘤的確切病理型態與最終治療策略前，臨床上仍常需結合組織切片（Biopsy）或基因檢測進行綜合評估。</p>
 </blockquote>
-<h2 id="三深度學習資料集與分級標準">三、深度學習資料集與分級標準</h2>
+<h2 id="二深度學習資料集與分級標準">二、深度學習資料集與分級標準</h2>
 <h3 id="brats-公開基準資料集">1. BraTS 公開基準資料集</h3>
 <p><strong>BraTS（Brain Tumor Segmentation Challenge）</strong>
 是腦部腫瘤分割領域最具代表性的國際公開基準資料集。模型通常接收已對齊的 4
@@ -444,7 +461,7 @@ III</strong>：細胞呈現高度異常且生長迅速，通常會明顯浸潤�
 <li><strong>等級
 IV</strong>：惡性度最高、生長速度最快且細胞異質性極大，會大量侵略周圍腦組織並引發顯著臨床症狀。</li>
 </ol>
-<h2 id="四主流腦瘤-mri-分割神經網路架構">四、主流腦瘤 MRI
+<h2 id="三主流腦瘤-mri-分割神經網路架構">三、主流腦瘤 MRI
 分割神經網路架構</h2>
 <p>近代應用於醫學影像分割的深度學習架構以 <strong>U-Net</strong>
 為核心基石，並衍生出多種針對 3D 醫療影像強化的代表模型：</p>
@@ -489,7 +506,7 @@ MONAI BraTS MRI Segmentation</a></li>
 <li><code>Label 2</code>：ET（Enhancing Tumor）</li>
 </ul></li>
 </ul>
-<h2 id="五評估指標evaluation-metric">五、評估指標（Evaluation
+<h2 id="四評估指標evaluation-metric">四、評估指標（Evaluation
 Metric）</h2>
 <p>在評估腦瘤分割模型效能時，通常會綜合考量體素重疊度（如 Dice
 Similarity Coefficient）與邊界距離誤差（如 Hausdorff Distance）：</p>
@@ -497,99 +514,73 @@ Similarity Coefficient）與邊界距離誤差（如 Hausdorff Distance）：</p
 <img src="/images/2023/Brain-MRI-Segmentation-Techniques/Evaluation.png" alt="Evaluationmetric">
 <figcaption aria-hidden="true">Evaluationmetric</figcaption>
 </figure>
-<h2 id="六重要參考論文">六、重要參考論文</h2>
+<h2 id="參考文獻">參考文獻</h2>
 <p>以下整理腦部 MRI
-重建、資料集基準與深度學習分割領域的關鍵文獻（依年份排序）：</p>
+重建、資料集基準與深度學習分割領域的關鍵文獻與官方資源：</p>
 <ul>
+<li><a target="_blank" rel="noopener" href="https://ieeexplore.ieee.org/document/6975210">Menze, B. H.
+et al. (2015). The Multimodal Brain Tumor Image Segmentation Benchmark
+(BRATS). IEEE Transactions on Medical Imaging</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/1505.04597">Ronneberger, O., Fischer,
+P., &amp; Brox, T. (2015). U-Net: Convolutional Networks for Biomedical
+Image Segmentation. MICCAI</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/1606.06650">Çiçek, Ö. et al. (2016).
+3D U-Net: Learning Dense Volumetric Segmentation from Sparse Annotation.
+MICCAI</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/1810.11654">Myronenko, A. (2019). 3D
+MRI Brain Tumor Segmentation Using Autoencoder Regularization. MICCAI
+BrainLes</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.nature.com/articles/s41592-020-01008-z">Isensee, F. et
+al. (2021). nnU-Net: a self-configuring method for deep learning-based
+biomedical image segmentation. Nature Methods</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2201.01266">Hatamizadeh, A. et
+al. (2022). Swin UNETR: Swin Transformers for Semantic Segmentation of
+Brain Tumors in MRI Images. MICCAI BrainLes</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2107.02314">Baid, U. et al. (2021).
+The RSNA-ASNR-MICCAI BraTS 2021 Benchmark on Brain Tumor Segmentation
+and Radiogenomic Classification</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/1811.08839">Zbontar, J. et
+al. (2018). fastMRI: An Open Dataset and Benchmarks for Accelerated
+MRI</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2304.02643">Kirillov, A. et
+al. (2023). Segment Anything (SAM)</a></li>
+<li><a target="_blank" rel="noopener" href="https://monai.io/">Project MONAI - Medical Open Network for
+AI</a></li>
 <li>Liu, J., Li, M., Wang, J., Wu, F., Liu, T., &amp; Pan, Y. (2014). A
 survey of MRI-based brain tumor segmentation methods. <em>Tsinghua
 Science and Technology</em>, 19(6), 578-595.</li>
-<li>Menze, B. H., Jakab, A., Bauer, S., Kalpathy-Cramer, J., Farahani,
-K., Kirby, J., … &amp; Van Leemput, K. (2014). The multimodal brain
-tumor image segmentation benchmark (BRATS). <em>IEEE Transactions on
-Medical Imaging</em>, 34(10), 1993-2024.</li>
-<li>Ronneberger, O., Fischer, P., &amp; Brox, T. (2015). U-net:
-Convolutional networks for biomedical image segmentation. In <em>MICCAI
-2015</em> (pp. 234-241). Springer.</li>
-<li>Çiçek, Ö., Abdulkadir, A., Lienkamp, S. S., Brox, T., &amp;
-Ronneberger, O. (2016). 3D U-Net: learning dense volumetric segmentation
-from sparse annotation. In <em>MICCAI 2016</em> (pp. 424-432).
-Springer.</li>
-<li>Shin, H. C., Roth, H. R., Gao, M., Lu, L., Xu, Z., Nogues, I., …
-&amp; Summers, R. M. (2016). Deep convolutional neural networks for
+<li>Shin, H. C. et al. (2016). Deep convolutional neural networks for
 computer-aided detection: CNN architectures, dataset characteristics and
 transfer learning. <em>IEEE Transactions on Medical Imaging</em>, 35(5),
 1285-1298.</li>
 <li>Pereira, S., Pinto, A., Alves, V., &amp; Silva, C. A. (2016). Brain
 tumor segmentation using convolutional neural networks in MRI images.
 <em>IEEE Transactions on Medical Imaging</em>, 35(5), 1240-1251.</li>
-<li>Yang, G., Yu, S., Dong, H., Slabaugh, G., Dragotti, P. L., Ye, X., …
-&amp; Firmin, D. (2017). DAGAN: deep de-aliasing generative adversarial
-networks for fast compressed sensing MRI reconstruction. <em>IEEE
-Transactions on Medical Imaging</em>, 37(6), 1310-1321.</li>
-<li>Bakas, S., Akbari, H., Sotiras, A., Bilello, M., Rozycki, M., Kirby,
-J. S., … &amp; Davatzikos, C. (2017). Advancing the cancer genome atlas
-glioma MRI collections with expert segmentation labels and radiomic
-features. <em>Scientific Data</em>, 4(1), 1-13.</li>
-<li>Bakas, S., Akbari, H., Sotiras, A., Bilello, M., Rozycki, M., Kirby,
-J., … &amp; Davatzikos, C. (2017). Segmentation labels and radiomic
-features for the pre-operative scans of the TCGA-LGG collection. <em>The
-Cancer Imaging Archive</em>, 286.</li>
-<li>Zbontar, J., Knoll, F., Sriram, A., Murrell, T., Huang, Z., Muckley,
-M. J., … &amp; Lui, Y. W. (2018). fastMRI: An open dataset and
-benchmarks for accelerated MRI. <em>arXiv preprint
-arXiv:1811.08839</em>.</li>
-<li>Wang, G., Li, W., Zuluaga, M. A., Pratt, R., Patel, P. A., Aertsen,
-M., … &amp; Vercauteren, T. (2018). Interactive medical image
-segmentation using deep learning with image-specific fine tuning.
-<em>IEEE Transactions on Medical Imaging</em>, 37(7), 1562-1573.</li>
-<li>Myronenko, A. (2019). 3D MRI brain tumor segmentation using
-autoencoder regularization. In <em>BrainLes 2018, MICCAI Workshop</em>
-(pp. 311-320). Springer.</li>
-<li>Tamilselvi, R., Nagaraj, A., Beham, M. P., &amp; Sandhiya, M. B.
-(2020, February). BRAMSIT: A Database for Brain Tumor Diagnosis and
-Detection. In <em>2020 Sixth International Conference on Bio Signals,
-Images, and Instrumentation (ICBSII)</em> (pp. 1-5). IEEE.</li>
-<li>Sriram, A., Zbontar, J., Murrell, T., Defazio, A., Zitnick, C. L.,
-Yakubova, N., … &amp; Johnson, P. (2020). End-to-end variational
-networks for accelerated MRI reconstruction. In <em>MICCAI 2020</em>
-(pp. 64-73). Springer.</li>
-<li>Baid, U., Ghodasara, S., Mohan, S., Bilello, M., Calabrese, E.,
-Colak, E., … &amp; Bakas, S. (2021). The RSNA-ASNR-MICCAI BraTS 2021
-benchmark on brain tumor segmentation and radiogenomic classification.
-<em>arXiv preprint arXiv:2107.02314</em>.</li>
-<li>Hatamizadeh, A., Nath, V., Tang, Y., Yang, D., Roth, H. R., &amp;
-Xu, D. (2021, September). Swin unetr: Swin transformers for semantic
-segmentation of brain tumors in mri images. In <em>International MICCAI
-Brainlesion Workshop</em> (pp. 272-284). Springer.</li>
-<li>Tang, Y., Yang, D., Li, W., Roth, H. R., Landman, B., Xu, D., …
-&amp; Hatamizadeh, A. (2022). Self-supervised pre-training of swin
-transformers for 3d medical image analysis. In <em>Proceedings of the
-IEEE/CVF Conference on Computer Vision and Pattern Recognition
-(CVPR)</em> (pp. 20730-20740).</li>
+<li>Yang, G. et al. (2017). DAGAN: deep de-aliasing generative
+adversarial networks for fast compressed sensing MRI reconstruction.
+<em>IEEE Transactions on Medical Imaging</em>, 37(6), 1310-1321.</li>
+<li>Bakas, S. et al. (2017). Advancing the cancer genome atlas glioma
+MRI collections with expert segmentation labels and radiomic features.
+<em>Scientific Data</em>, 4(1), 1-13.</li>
+<li>Wang, G. et al. (2018). Interactive medical image segmentation using
+deep learning with image-specific fine tuning. <em>IEEE Transactions on
+Medical Imaging</em>, 37(7), 1562-1573.</li>
+<li>Sriram, A. et al. (2020). End-to-end variational networks for
+accelerated MRI reconstruction. In <em>MICCAI 2020</em> (pp. 64-73).
+Springer.</li>
+<li>Tang, Y. et al. (2022). Self-supervised pre-training of swin
+transformers for 3d medical image analysis. In <em>CVPR 2022</em>
+(pp. 20730-20740).</li>
 <li>Zhou, T., Ruan, S., &amp; Hu, H. (2022). A literature survey of
 MR-based brain tumor segmentation with missing modalities.
 <em>Computerized Medical Imaging and Graphics</em>, 102167.</li>
-<li>Jun, W., &amp; Liyuan, Z. (2022). Brain Tumor Classification Based
-on Attention Guided Deep Learning Model. <em>International Journal of
-Computational Intelligence Systems</em>, 15(1), 35.</li>
-<li>Soomro, T. A., Zheng, L., Afifi, A. J., Ali, A., Soomro, S., Yin,
-M., &amp; Gao, J. (2022). Image segmentation for MR brain tumor
-detection using machine learning: A Review. <em>IEEE Reviews in
-Biomedical Engineering</em>.</li>
 <li>Mohammed, Y. M., El Garouani, S., &amp; Jellouli, I. (2023). A
 survey of methods for brain tumor segmentation-based MRI images.
 <em>Journal of Computational Design and Engineering</em>, 10(1),
 266-293.</li>
-<li>Solanki, S., Singh, U. P., Chouhan, S. S., &amp; Jain, S. (2023).
-Brain Tumor Detection and Classification using Intelligence Techniques:
-An Overview. <em>IEEE Access</em>.</li>
-<li>Gupta, A., Dixit, M., Mishra, V. K., Singh, A., &amp; Dayal, A.
-(2023). Brain Tumor Segmentation from MRI Images using Deep Learning
-Techniques. <em>arXiv preprint arXiv:2305.00257</em>.</li>
-<li>Kirillov, A., Mintun, E., Ravi, N., Mao, H., Rolland, C., Gustafson,
-L., … &amp; Girshick, R. (2023). Segment anything. <em>arXiv preprint
-arXiv:2304.02643</em>.</li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2305.00257">Gupta, A. et al. (2023).
+Brain Tumor Segmentation from MRI Images using Deep Learning
+Techniques</a></li>
 </ul>
 
     </div>
@@ -601,10 +592,10 @@ arXiv:2304.02643</em>.</li>
     <footer class="post-footer">
           <div class="post-tags">
               <a href="/tags/Deep-Learning/" rel="tag"># Deep Learning</a>
-              <a href="/tags/Medical-Image-Processing/" rel="tag"># Medical Image Processing</a>
               <a href="/tags/MRI/" rel="tag"># MRI</a>
-              <a href="/tags/Brain-Tumor-Segmentation/" rel="tag"># Brain Tumor Segmentation</a>
+              <a href="/tags/Medical-Image-Processing/" rel="tag"># Medical Image Processing</a>
               <a href="/tags/BraTS/" rel="tag"># BraTS</a>
+              <a href="/tags/Brain-Tumor-Segmentation/" rel="tag"># Brain Tumor Segmentation</a>
               <a href="/tags/U-Net/" rel="tag"># U-Net</a>
           </div>
 
@@ -650,13 +641,13 @@ arXiv:2304.02643</em>.</li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">607k</span>
+    <span title="總字數">695k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">18:24</span>
+    <span title="所需總閱讀時間">21:04</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

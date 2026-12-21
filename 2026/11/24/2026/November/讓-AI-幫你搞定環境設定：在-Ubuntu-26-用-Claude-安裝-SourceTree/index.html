@@ -21,13 +21,14 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="在 Linux 上透過 Wine 安裝 Windows 軟體，往往充滿各種環境相依性與設定的坑。本文記錄如何透過 Claude Code 協助排查與自動化整理，在 Ubuntu 26.04 LTS 上安裝並運行 Sourcetree Enterprise 3.4.33 的完整流程，並補充後續升級至 Wine 11.23 (Staging) 解決對話框閃退、黑畫面、內建 Git 缺失、">
+    <meta name="description" content="在 Linux 桌面透過 Wine 部署老舊 Windows GUI 工具向來充滿架構衝突與執行期陷阱。本文完整記錄如何借助 Claude Code 協助定位錯誤與自動化收斂步驟，在 Ubuntu 26.04 LTS 上安裝並穩定運行 Sourcetree Enterprise 3.4.33，涵蓋隔離 64 位元 WINEPREFIX 與 .NET Framework 4.8 基礎建置，以">
 <meta property="og:type" content="article">
 <meta property="og:title" content="讓 AI 幫你搞定環境設定：在 Ubuntu 26.04 用 Claude Code 安裝 Sourcetree">
 <meta property="og:url" content="https://leonicehot.github.io/2026/11/24/2026/November/%E8%AE%93-AI-%E5%B9%AB%E4%BD%A0%E6%90%9E%E5%AE%9A%E7%92%B0%E5%A2%83%E8%A8%AD%E5%AE%9A%EF%BC%9A%E5%9C%A8-Ubuntu-26-%E7%94%A8-Claude-%E5%AE%89%E8%A3%9D-SourceTree/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="在 Linux 上透過 Wine 安裝 Windows 軟體，往往充滿各種環境相依性與設定的坑。本文記錄如何透過 Claude Code 協助排查與自動化整理，在 Ubuntu 26.04 LTS 上安裝並運行 Sourcetree Enterprise 3.4.33 的完整流程，並補充後續升級至 Wine 11.23 (Staging) 解決對話框閃退、黑畫面、內建 Git 缺失、">
+<meta property="og:description" content="在 Linux 桌面透過 Wine 部署老舊 Windows GUI 工具向來充滿架構衝突與執行期陷阱。本文完整記錄如何借助 Claude Code 協助定位錯誤與自動化收斂步驟，在 Ubuntu 26.04 LTS 上安裝並穩定運行 Sourcetree Enterprise 3.4.33，涵蓋隔離 64 位元 WINEPREFIX 與 .NET Framework 4.8 基礎建置，以">
 <meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://leonicehot.github.io/images/2026/November/ubuntu-claude-sourcetree-wine.svg">
 <meta property="article:published_time" content="2026-11-24T12:43:50.000Z">
 <meta property="article:modified_time" content="2026-12-11T07:30:00.000Z">
 <meta property="article:author" content="利醬">
@@ -37,6 +38,7 @@
 <meta property="article:tag" content="Ubuntu 26.04 LTS">
 <meta property="article:tag" content="Wine">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2026/November/ubuntu-claude-sourcetree-wine.svg">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2026/11/24/2026/November/%E8%AE%93-AI-%E5%B9%AB%E4%BD%A0%E6%90%9E%E5%AE%9A%E7%92%B0%E5%A2%83%E8%A8%AD%E5%AE%9A%EF%BC%9A%E5%9C%A8-Ubuntu-26-%E7%94%A8-Claude-%E5%AE%89%E8%A3%9D-SourceTree/">
@@ -151,19 +153,18 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%81%A9%E7%94%A8%E6%83%85%E5%A2%83"><span class="nav-number">1.</span> <span class="nav-text">適用情境</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%82%BA%E4%BB%80%E9%BA%BC%E5%9C%A8-linux-%E8%A3%9D-sourcetree-%E9%80%99%E9%BA%BC%E7%97%9B%E8%8B%A6%E5%B8%B8%E8%A6%8B%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90"><span class="nav-number">2.</span> <span class="nav-text">為什麼在
-Linux 裝 Sourcetree 這麼痛苦？（常見痛點分析）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AC%AC%E4%B8%80%E9%9A%8E%E6%AE%B5%E5%9F%BA%E7%A4%8E%E5%AE%89%E8%A3%9Dubuntu-%E5%85%A7%E5%BB%BA-wine-10.0"><span class="nav-number">3.</span> <span class="nav-text">第一階段：基礎安裝（Ubuntu
-內建 Wine 10.0）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-1%E5%AE%89%E8%A3%9D-wine32-%E4%BD%8D%E5%85%83%E8%88%87-64-%E4%BD%8D%E5%85%83"><span class="nav-number">3.1.</span> <span class="nav-text">步驟 1：安裝 Wine（32 位元與
-64 位元）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-2%E7%82%BA-sourcetree-%E5%BB%BA%E7%AB%8B%E7%8D%A8%E7%AB%8B%E7%9A%84-wine-%E7%92%B0%E5%A2%83"><span class="nav-number">3.2.</span> <span class="nav-text">步驟 2：為 Sourcetree
-建立獨立的 Wine 環境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-3%E5%AE%89%E8%A3%9D-.net-framework-4.8-%E8%88%87-windows-%E5%AD%97%E5%9E%8B"><span class="nav-number">3.3.</span> <span class="nav-text">步驟 3：安裝 .NET
-Framework 4.8 與 Windows 字型</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-4%E4%B8%8B%E8%BC%89-sourcetree-%E5%AE%89%E8%A3%9D%E6%AA%94"><span class="nav-number">3.4.</span> <span class="nav-text">步驟 4：下載 Sourcetree
-安裝檔</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-5%E5%AE%89%E8%A3%9D-sourcetree"><span class="nav-number">3.5.</span> <span class="nav-text">步驟 5：安裝 Sourcetree</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-6%E5%95%9F%E5%8B%95%E8%88%87%E5%88%9D%E6%AC%A1%E8%A8%AD%E5%AE%9A"><span class="nav-number">3.6.</span> <span class="nav-text">步驟 6：啟動與初次設定</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AC%AC%E4%BA%8C%E9%9A%8E%E6%AE%B5%E9%80%B2%E9%9A%8E%E5%8D%87%E7%B4%9A%E8%88%87%E5%AF%A6%E6%88%B0%E6%8E%92%E9%8C%AFwine-11.23-staging"><span class="nav-number">4.</span> <span class="nav-text">第二階段：進階升級與實戰排錯（Wine
-11.23 Staging）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%8B%E8%BC%89%E5%85%8D%E5%AE%89%E8%A3%9D%E7%89%88-wine-11.23-staging"><span class="nav-number">4.1.</span> <span class="nav-text">1. 下載免安裝版 Wine 11.23
-(Staging)</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%A4%87%E8%A3%BD%E7%8F%BE%E6%9C%89-prefix-%E4%B8%A6%E5%8D%87%E7%B4%9A%E5%85%8D%E9%87%8D%E8%A3%9D-.net-4.8"><span class="nav-number">4.2.</span> <span class="nav-text">2. 複製現有 Prefix
-並升級（免重裝 .NET 4.8）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BF%AE%E5%BE%A9-wayland-nvidia-%E7%92%B0%E5%A2%83%E4%B8%8B%E7%9A%84%E8%A6%96%E7%AA%97%E5%85%A8%E9%BB%91"><span class="nav-number">4.3.</span> <span class="nav-text">3. 修復 Wayland &#x2F; NVIDIA
-環境下的視窗全黑</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BF%AE%E5%BE%A9-detail-%E9%9D%A2%E6%9D%BF%E7%A9%BA%E7%99%BD%E6%89%8B%E5%8B%95%E9%83%A8%E7%BD%B2-portablegit"><span class="nav-number">4.4.</span> <span class="nav-text">4. 修復 Detail
-面板空白（手動部署 PortableGit）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BF%AE%E5%BE%A9-push-%E5%8D%A1%E6%AD%BB%E8%88%87%E8%B7%A8%E7%B3%BB%E7%B5%B1-crlf-%E6%8F%9B%E8%A1%8C%E7%AC%A6%E8%99%9F%E8%A1%9D%E7%AA%81%E9%87%8D%E8%A6%81"><span class="nav-number">4.5.</span> <span class="nav-text">5. 修復 Push
-卡死與跨系統 CRLF 換行符號衝突（重要）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B7%B2%E7%9F%A5%E9%99%90%E5%88%B6%E8%88%87%E7%B9%9E%E9%81%8E%E6%8A%80%E5%B7%A7"><span class="nav-number">4.6.</span> <span class="nav-text">6. 已知限制與繞過技巧</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%97%A5%E5%B8%B8%E4%BD%BF%E7%94%A8%E5%B0%8F%E6%8A%80%E5%B7%A7"><span class="nav-number">5.</span> <span class="nav-text">日常使用小技巧</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%8C%E6%95%B4%E7%A7%BB%E9%99%A4%E6%88%96%E5%9B%9E%E5%BE%A9%E8%88%8A%E7%92%B0%E5%A2%83"><span class="nav-number">6.</span> <span class="nav-text">完整移除或回復舊環境</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%96%91%E9%9B%A3%E6%8E%92%E8%A7%A3%E9%80%9F%E6%9F%A5%E8%A1%A8"><span class="nav-number">7.</span> <span class="nav-text">疑難排解速查表</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0%E8%88%87%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%B7%B1%E5%BA%A6%E6%8E%A2%E8%A8%8E"><span class="nav-number">1.</span> <span class="nav-text">情境問題描述與痛點分析（深度探討）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E5%AF%A6%E5%8B%99%E6%83%85%E5%A2%83"><span class="nav-number">1.1.</span> <span class="nav-text">常見實務情境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9B%9B%E5%A4%A7%E7%B5%90%E6%A7%8B%E6%80%A7%E7%97%9B%E9%BB%9E%E6%B7%B1%E5%BA%A6%E5%89%96%E6%9E%90"><span class="nav-number">1.2.</span> <span class="nav-text">四大結構性痛點深度剖析</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%AC%AC%E4%B8%80%E9%9A%8E%E6%AE%B5%E5%9F%BA%E7%A4%8E%E5%AE%89%E8%A3%9Dubuntu-%E5%85%A7%E5%BB%BA-wine-10.0"><span class="nav-number">2.</span> <span class="nav-text">一、第一階段：基礎安裝（Ubuntu
+內建 Wine 10.0）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-1%E5%AE%89%E8%A3%9D-wine32-%E4%BD%8D%E5%85%83%E8%88%87-64-%E4%BD%8D%E5%85%83"><span class="nav-number">2.1.</span> <span class="nav-text">步驟 1：安裝 Wine（32 位元與
+64 位元）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-2%E7%82%BA-sourcetree-%E5%BB%BA%E7%AB%8B%E7%8D%A8%E7%AB%8B%E7%9A%84-wine-%E7%92%B0%E5%A2%83"><span class="nav-number">2.2.</span> <span class="nav-text">步驟 2：為 Sourcetree
+建立獨立的 Wine 環境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-3%E5%AE%89%E8%A3%9D-.net-framework-4.8-%E8%88%87-windows-%E5%AD%97%E5%9E%8B"><span class="nav-number">2.3.</span> <span class="nav-text">步驟 3：安裝 .NET
+Framework 4.8 與 Windows 字型</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-4%E4%B8%8B%E8%BC%89-sourcetree-%E5%AE%89%E8%A3%9D%E6%AA%94"><span class="nav-number">2.4.</span> <span class="nav-text">步驟 4：下載 Sourcetree
+安裝檔</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-5%E5%AE%89%E8%A3%9D-sourcetree"><span class="nav-number">2.5.</span> <span class="nav-text">步驟 5：安裝 Sourcetree</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%A9%9F-6%E5%95%9F%E5%8B%95%E8%88%87%E5%88%9D%E6%AC%A1%E8%A8%AD%E5%AE%9A"><span class="nav-number">2.6.</span> <span class="nav-text">步驟 6：啟動與初次設定</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E7%AC%AC%E4%BA%8C%E9%9A%8E%E6%AE%B5%E9%80%B2%E9%9A%8E%E5%8D%87%E7%B4%9A%E8%88%87%E5%AF%A6%E6%88%B0%E6%8E%92%E9%8C%AFwine-11.23-staging"><span class="nav-number">3.</span> <span class="nav-text">二、第二階段：進階升級與實戰排錯（Wine
+11.23 Staging）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%8B%E8%BC%89%E5%85%8D%E5%AE%89%E8%A3%9D%E7%89%88-wine-11.23-staging"><span class="nav-number">3.1.</span> <span class="nav-text">1. 下載免安裝版 Wine 11.23
+(Staging)</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%A4%87%E8%A3%BD%E7%8F%BE%E6%9C%89-prefix-%E4%B8%A6%E5%8D%87%E7%B4%9A%E5%85%8D%E9%87%8D%E8%A3%9D-.net-4.8"><span class="nav-number">3.2.</span> <span class="nav-text">2. 複製現有 Prefix
+並升級（免重裝 .NET 4.8）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BF%AE%E5%BE%A9-wayland-nvidia-%E7%92%B0%E5%A2%83%E4%B8%8B%E7%9A%84%E8%A6%96%E7%AA%97%E5%85%A8%E9%BB%91"><span class="nav-number">3.3.</span> <span class="nav-text">3. 修復 Wayland &#x2F; NVIDIA
+環境下的視窗全黑</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BF%AE%E5%BE%A9-detail-%E9%9D%A2%E6%9D%BF%E7%A9%BA%E7%99%BD%E6%89%8B%E5%8B%95%E9%83%A8%E7%BD%B2-portablegit"><span class="nav-number">3.4.</span> <span class="nav-text">4. 修復 Detail
+面板空白（手動部署 PortableGit）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BF%AE%E5%BE%A9-push-%E5%8D%A1%E6%AD%BB%E8%88%87%E8%B7%A8%E7%B3%BB%E7%B5%B1-crlf-%E6%8F%9B%E8%A1%8C%E7%AC%A6%E8%99%9F%E8%A1%9D%E7%AA%81%E9%87%8D%E8%A6%81"><span class="nav-number">3.5.</span> <span class="nav-text">5. 修復 Push
+卡死與跨系統 CRLF 換行符號衝突（重要）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B7%B2%E7%9F%A5%E9%99%90%E5%88%B6%E8%88%87%E7%B9%9E%E9%81%8E%E6%8A%80%E5%B7%A7"><span class="nav-number">3.6.</span> <span class="nav-text">6. 已知限制與繞過技巧</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E6%97%A5%E5%B8%B8%E4%BD%BF%E7%94%A8%E5%B0%8F%E6%8A%80%E5%B7%A7"><span class="nav-number">4.</span> <span class="nav-text">三、日常使用小技巧</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E5%AE%8C%E6%95%B4%E7%A7%BB%E9%99%A4%E6%88%96%E5%9B%9E%E5%BE%A9%E8%88%8A%E7%92%B0%E5%A2%83"><span class="nav-number">5.</span> <span class="nav-text">四、完整移除或回復舊環境</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E7%96%91%E9%9B%A3%E6%8E%92%E8%A7%A3%E9%80%9F%E6%9F%A5%E8%A1%A8"><span class="nav-number">6.</span> <span class="nav-text">五、疑難排解速查表</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">7.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -187,7 +188,7 @@ Framework 4.8 與 Windows 字型</span></a></li><li class="nav-item nav-level-3"
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">720</span>
+        <span class="site-state-item-count">722</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -294,14 +295,14 @@ Framework 4.8 與 Windows 字型</span></a></li><li class="nav-item nav-level-3"
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>5.1k</span>
+      <span>5.7k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>9 分鐘</span>
+      <span>10 分鐘</span>
     </span>
 </div>
 
@@ -311,55 +312,59 @@ Framework 4.8 與 Windows 字型</span></a></li><li class="nav-item nav-level-3"
     
     
     
-    <div class="post-body" itemprop="articleBody"><blockquote>
-<p>在 Linux 上透過 Wine 安裝 Windows
-軟體，往往充滿各種環境相依性與設定的坑。本文記錄如何透過 <strong>Claude
-Code</strong> 協助排查與自動化整理，在 <strong>Ubuntu 26.04 LTS</strong>
-上安裝並運行 <strong>Sourcetree Enterprise 3.4.33</strong>
-的完整流程，並補充後續升級至 <strong>Wine 11.23 (Staging)</strong>
-解決對話框閃退、黑畫面、內建 Git 缺失、Push
-卡死與換行符號污染的實戰紀錄。整個基礎安裝預計需要 <strong>30–40
-分鐘</strong>（大部分時間花在安裝 .NET Framework 上）。</p>
-</blockquote>
-<h2 id="適用情境">適用情境</h2>
-<p>這篇指南特別適合以下幾種開發者：</p>
-<ul>
-<li><strong>從 Windows / macOS 轉戰 Linux 的開發者</strong>：習慣
-Sourcetree 直覺的分支圖（Branch Graph）與視覺化操作，不想重新適應
-GitKraken、GitAhead 或純指令操作。</li>
-<li><strong>需要雙系統一致工作流的工程師</strong>：在公司用
-Windows、個人工作站用 Ubuntu，希望兩邊維持完全相同的 Git GUI 工具。</li>
-<li><strong>想嘗試 Agentic AI 協助環境建置的玩家</strong>：面對老舊
-Windows 軟體在 Linux 上的相依性地獄，想看 Claude Code
-如何協助定位錯誤並收斂出可重現的標準步驟。</li>
-</ul>
+    <div class="post-body" itemprop="articleBody"><p>在 Linux 桌面透過 Wine 部署老舊 Windows GUI
+工具向來充滿架構衝突與執行期陷阱。本文完整記錄如何借助 Claude Code
+協助定位錯誤與自動化收斂步驟，在 Ubuntu 26.04 LTS 上安裝並穩定運行
+Sourcetree Enterprise 3.4.33，涵蓋隔離 64 位元 <code>WINEPREFIX</code>
+與 <code>.NET Framework 4.8</code> 基礎建置，以及進階升級至免安裝 Wine
+11.23（Staging）以徹底解決對話框閃退、Wayland/NVIDIA 黑畫面、內建 Git
+缺失、Push 卡死與 CRLF 換行符號污染等實戰難題。</p>
 <span id="more"></span>
-<h2 id="為什麼在-linux-裝-sourcetree-這麼痛苦常見痛點分析">為什麼在
-Linux 裝 Sourcetree 這麼痛苦？（常見痛點分析）</h2>
-<p>在沒有 AI 協助的情況下，手動用 Wine 安裝 Sourcetree
-通常會卡在以下五個痛點：</p>
+<h2 id="情境問題描述與痛點分析深度探討">情境問題描述與痛點分析（深度探討）</h2>
+<h3 id="常見實務情境">常見實務情境</h3>
+<ul>
+<li><strong>從 Windows / macOS 轉戰 Linux 的開發者</strong>：長期習慣
+Sourcetree 直覺的分支圖（Branch Graph）、區塊暫存（Hunk
+Staging）與視覺化操作，希望在 Ubuntu 26.04
+工作站延續原有手感，不想重新適應 GitKraken、GitAhead 或純指令操作。</li>
+<li><strong>跨平台雙系統一致工作流的工程師</strong>：工作上於 Windows 與
+Ubuntu 之間頻繁切換，需要兩邊維持完全相同的 Git GUI
+介面與書籤管理習慣。</li>
+<li><strong>以 Agentic AI 驅動複雜環境排錯的實踐者</strong>：面對
+Windows 專有軟體在 Linux 上層層疊加的相依性地獄，希望驗證如何與 Claude
+Code 協作，快速判讀 <code>sourcetree.log</code> 與
+<code>system.reg</code> 並沉澱出可重現的標準安裝流程。</li>
+</ul>
+<h3 id="四大結構性痛點深度剖析">四大結構性痛點深度剖析</h3>
 <ol type="1">
-<li><strong>安裝檔選錯直接閃退</strong>：官網預設下載的
-<code>SourcetreeSetup.exe</code> 在 Wine
-環境下極易因安裝器架構問題而失敗，必須改用 <strong>Enterprise
-<code>.msi</code></strong> 版本。</li>
-<li><strong>32 位元與 64 位元環境錯亂</strong>：如果漏裝
-<code>wine64</code>，Wine 會預設建立 32 位元 prefix，導致後續安裝 .NET
-4.8 與 Sourcetree 時全盤報錯。</li>
-<li><strong>.NET Framework 4.8
-安裝像當機</strong>：<code>winetricks</code> 必須依序堆疊安裝 .NET 4.0 →
-4.5 → 4.8，過程動輒 15
-分鐘以上且畫面毫無進度條，新手常誤以為卡死而強制中斷，導致環境損毀。</li>
-<li><strong>AI Agent 執行 <code>sudo</code> 與 GUI
-互動的限制</strong>：使用 Claude Code 這類終端機 AI
-工具協助安裝時，常會遇到非互動式終端機無法輸入密碼（<code>sudo: A terminal is required</code>），或是為了自動化加上
-<code>/qn</code>
-靜默安裝參數，結果跳過授權條款導致「看似安裝成功、其實什麼都沒裝」的幽靈狀況。</li>
-<li><strong>執行期相容性與 Git 整合陷阱</strong>：Ubuntu 內建的 Wine
-10.0 在觸發系統對話框時容易發生 <code>.NET</code>
-例外閃退（<code>0xe0434352</code>）；升級至新版 Wine 後，又可能遇到
-Wayland / NVIDIA 環境下的 WPF 黑畫面、Push 時認證視窗卡死，以及與 Linux
-原生 Git 混用時的 CRLF 換行符號衝突。</li>
+<li><strong>安裝檔架構選錯與 32/64 位元 Wine
+環境錯亂</strong>：官網預設提供的 <code>SourcetreeSetup.exe</code> 屬於
+Squirrel 封裝安裝器，在 Wine
+環境下極易因安裝器架構與系統呼叫差異直接閃退，必須改採
+<strong>Enterprise <code>.msi</code></strong> 版本。另一方面，若在
+Ubuntu 端漏裝 <code>wine64</code>，Wine 會預設初始化 32 位元
+prefix，導致後續堆疊 <code>.NET Framework 4.8</code> 與執行 64
+位元元件時全盤報錯。</li>
+<li><strong><code>.NET Framework 4.8</code>
+堆疊安裝的黑箱等待與環境損毀風險</strong>：透過 <code>winetricks</code>
+安裝 <code>dotnet48</code> 時，系統必須依序串接安裝 .NET 4.0 → 4.5 → 4.8
+並進行原生映像編譯，全程耗時 10–20
+分鐘且終端機與畫面經常完全靜止、沒有任何進度條。開發者若誤判為當機而強制中斷，極易留下殘破的登錄檔狀態，只能刪除整個
+prefix 重來。</li>
+<li><strong>終端機 AI 代理執行 <code>sudo</code> 與 GUI
+互動的邊界摩擦</strong>：使用 Claude Code
+協助自動化環境建置時，非互動式終端機無法直接回應密碼輸入提示（觸發
+<code>sudo: A terminal is required</code>）；此外，若 AI
+為了追求全自動執行而替 <code>msiexec</code> 加上 <code>/qn</code>
+靜默參數，反而會跳過必選的授權條款勾選畫面，造成「安裝指令回傳成功、目標目錄卻空無一物」的幽靈安裝現象。</li>
+<li><strong>執行期對話框閃退、顯示後端異常與雙系統 Git
+整合衝突</strong>：Ubuntu 內建的 Wine 10.0
+在觸發系統確認對話框時容易因圖示控制碼失效（<code>Win32 handle that was passed to Icon is not valid</code>）引發
+<code>.NET</code> 例外閃退（<code>0xe0434352</code>）。升級至 Wine
+11.23（Staging）後，又須同步處理 Wayland 搭配 NVIDIA 驅動引發的 WPF
+硬體加速黑畫面、內建 PortableGit 缺失、Credential Manager 彈窗導致 Push
+無限卡死，以及 Windows 版 Git 預設 <code>core.autocrlf = true</code>
+造成 Linux 原生 Git 滿屏 <code>^M</code> 假修改等連鎖陷阱。</li>
 </ol>
 <blockquote>
 <p><strong>Claude Code 協作小撇步：</strong>
@@ -370,8 +375,15 @@ Wayland / NVIDIA 環境下的 WPF 黑畫面、Push 時認證視窗卡死，以�
 點選同意條款）明確拆開執行。</p>
 </blockquote>
 <hr>
-<h2 id="第一階段基礎安裝ubuntu-內建-wine-10.0">第一階段：基礎安裝（Ubuntu
+<h2 id="一第一階段基礎安裝ubuntu-內建-wine-10.0">一、第一階段：基礎安裝（Ubuntu
 內建 Wine 10.0）</h2>
+<figure>
+<img src="/images/2026/November/ubuntu-claude-sourcetree-wine.svg" alt="Ubuntu 26 透過 Wine 與 Claude Code 建置 Sourcetree 兩階段流程圖">
+<figcaption aria-hidden="true">Ubuntu 26 透過 Wine 與 Claude Code 建置
+Sourcetree 兩階段流程圖</figcaption>
+</figure>
+<p>整個基礎安裝預計需要 <strong>30–40 分鐘</strong>（大部分時間花在安裝
+<code>.NET Framework 4.8</code> 上）。</p>
 <h3 id="步驟-1安裝-wine32-位元與-64-位元">步驟 1：安裝 Wine（32 位元與
 64 位元）</h3>
 <p>開啟終端機（<code>Ctrl+Alt+T</code>）並執行以下指令（同時安裝後續下載與解壓所需的
@@ -407,7 +419,7 @@ Framework 4.8 與 Windows 字型</h3>
 安裝檔</h3>
 <p>請務必使用 <strong>Enterprise <code>.msi</code></strong>
 安裝檔，避免使用一般的 <code>.exe</code> 安裝程式：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">mkdir</span> -p ~/Downloads/Sourcetree-installer</span><br><span class="line"><span class="built_in">cd</span> ~/Downloads/Sourcetree-installer</span><br><span class="line">curl -fLO [https://product-downloads.atlassian.com/software/sourcetree/windows/ga/SourcetreeEnterpriseSetup_3.4.33.msi](https://product-downloads.atlassian.com/software/sourcetree/windows/ga/SourcetreeEnterpriseSetup_3.4.33.msi)</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">mkdir</span> -p ~/Downloads/Sourcetree-installer</span><br><span class="line"><span class="built_in">cd</span> ~/Downloads/Sourcetree-installer</span><br><span class="line">curl -fLO https://product-downloads.atlassian.com/software/sourcetree/windows/ga/SourcetreeEnterpriseSetup_3.4.33.msi</span><br></pre></td></tr></table></figure>
 <p><em>(最新版本可至 <a target="_blank" rel="noopener" href="https://www.sourcetreeapp.com/download-archives">Sourcetree
 官方封存下載頁</a> 查詢。)</em></p>
 <h3 id="步驟-5安裝-sourcetree">步驟 5：安裝 Sourcetree</h3>
@@ -467,7 +479,7 @@ Mercurial）</strong></td>
 稍慢一些，屬於正常現象。</p>
 </blockquote>
 <hr>
-<h2 id="第二階段進階升級與實戰排錯wine-11.23-staging">第二階段：進階升級與實戰排錯（Wine
+<h2 id="二第二階段進階升級與實戰排錯wine-11.23-staging">二、第二階段：進階升級與實戰排錯（Wine
 11.23 Staging）</h2>
 <p>在實際使用 Ubuntu 內建的 Wine 10.0
 一段時間後，若遇到<strong>只要彈出確認／警告／錯誤對話框就閃退</strong>（錯誤碼
@@ -546,7 +558,7 @@ Diff 分頁未偵測到 Diff/Merge 工具，點擊 OK 會觸發
 會將該書籤視為資料夾，導致雙擊沒有反應。</li>
 </ul>
 <hr>
-<h2 id="日常使用小技巧">日常使用小技巧</h2>
+<h2 id="三日常使用小技巧">三、日常使用小技巧</h2>
 <ul>
 <li><strong>開啟 Linux 本機專案</strong>：你的 Linux 檔案系統對應在
 <strong><code>Z:</code> 磁碟機</strong>。例如
@@ -564,14 +576,16 @@ Options → Authentication</strong> 新增帳號，並使用
 <code>~/.wine-sourcetree-wine11</code>，避免點擊系統選單的舊捷徑而開回
 Wine 10.0。</li>
 </ul>
-<h2 id="完整移除或回復舊環境">完整移除或回復舊環境</h2>
+<hr>
+<h2 id="四完整移除或回復舊環境">四、完整移除或回復舊環境</h2>
 <ul>
 <li><strong>回復舊環境（Wine 10.0）</strong>：由於升級過程採用複製
 prefix 的方式，原本的 <code>~/.wine-sourcetree</code>
 完全未被修改，隨時可切回舊環境。</li>
 <li><strong>徹底清除所有安裝</strong>： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">rm</span> -rf ~/.wine-sourcetree ~/.wine-sourcetree-wine11 ~/wine-builds</span><br><span class="line">find ~/.local/share/applications/wine -iname <span class="string">&quot;*Sourcetree*&quot;</span> -delete</span><br><span class="line"><span class="built_in">rm</span> -rf ~/Downloads/Sourcetree-installer</span><br></pre></td></tr></table></figure></li>
 </ul>
-<h2 id="疑難排解速查表">疑難排解速查表</h2>
+<hr>
+<h2 id="五疑難排解速查表">五、疑難排解速查表</h2>
 <table>
 <colgroup>
 <col style="width: 50%">
@@ -631,6 +645,22 @@ prefix 的方式，原本的 <code>~/.wine-sourcetree</code>
 </tr>
 </tbody>
 </table>
+<hr>
+<h2 id="參考文獻">參考文獻</h2>
+<ol type="1">
+<li><a target="_blank" rel="noopener" href="https://www.sourcetreeapp.com/download-archives">Sourcetree
+Download Archives — Atlassian</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.winehq.org/">WineHQ Official Website &amp;
+Documentation</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/Kron4ek/Wine-Builds">Kron4ek/Wine-Builds
+— Precompiled Wine Builds for Linux</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/git-for-windows/git/releases">Git for
+Windows Releases (PortableGit)</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/Winetricks/winetricks">Winetricks
+Official Repository</a></li>
+<li><a target="_blank" rel="noopener" href="https://code.claude.com/docs/zh-TW/quickstart">Claude Code
+快速入門文件（繁體中文）</a></li>
+</ol>
 
     </div>
 
@@ -689,13 +719,13 @@ prefix 的方式，原本的 <code>~/.wine-sourcetree</code>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">607k</span>
+    <span title="總字數">695k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">18:24</span>
+    <span title="所需總閱讀時間">21:04</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

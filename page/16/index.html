@@ -279,7 +279,7 @@ mjx-container[display="true"] + br {
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">720</span>
+        <span class="site-state-item-count">722</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -358,7 +358,7 @@ mjx-container[display="true"] + br {
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 12:47:50" itemprop="dateModified" datetime="2026-12-14T12:47:50+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:45:22" itemprop="dateModified" datetime="2026-12-21T13:45:22+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -389,14 +389,14 @@ mjx-container[display="true"] + br {
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>1.7k</span>
+      <span>2k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>3 分鐘</span>
+      <span>4 分鐘</span>
     </span>
 </div>
 
@@ -407,14 +407,13 @@ mjx-container[display="true"] + br {
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>在科學計算與深度學習研究領域，工程師常常面臨兩難：使用純 NumPy
-撰寫數學演算法雖然直覺好讀，卻無法直接跑在 GPU/TPU
-上，也不支援自動微分；若改用傳統深度學習框架，雖然具備硬體加速與反向傳播，卻常受限於物件導向的狀態管理與框架封裝，在實現高階微分、客製化物理模擬或大規模並行運算時顯得綁手綁腳。</p>
-<p><strong>JAX</strong> 正是 Google 團隊為了兼顧「NumPy
-般的簡潔語法」與「極致硬體加速效能」所打造的開源 Python
-數值計算函式庫。它將經典的自動微分（Autograd）與 XLA（Accelerated Linear
-Algebra）即時編譯技術合而為一，以高度可組合的函數轉換（Function
-Transformations）設計，成為當代 AI 研究與高效能科學計算的重要利器。</p>
+          <p>JAX 是由 Google 打造的開源高效能數值計算函式庫，將類 NumPy
+的簡潔語法、高階自動微分（Autograd）與 XLA
+即時編譯加速器融為一體。本文深度剖析科學計算與深度學習生態脫節、Python
+執行開銷及複雜並行難以組合等結構性痛點，系統性解析 JAX
+的純函數設計哲學，並詳解
+<code>grad</code>、<code>jit</code>、<code>vmap</code>、<code>pmap</code>
+等可組合函數轉換如何無縫釋放 CPU、GPU 與 TPU 叢集的極致算力。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2023/05/04/2023/June/JAX/#more" rel="contents">
@@ -484,7 +483,7 @@ Transformations）設計，成為當代 AI 研究與高效能科學計算的重�
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 12:43:15" itemprop="dateModified" datetime="2026-12-14T12:43:15+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:41:25" itemprop="dateModified" datetime="2026-12-21T13:41:25+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -515,14 +514,14 @@ Transformations）設計，成為當代 AI 研究與高效能科學計算的重�
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>2.1k</span>
+      <span>2.8k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>4 分鐘</span>
+      <span>5 分鐘</span>
     </span>
 </div>
 
@@ -533,11 +532,11 @@ Transformations）設計，成為當代 AI 研究與高效能科學計算的重�
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>過去設計一個頂尖的深度神經網路（例如 VGG、ResNet 或
-Transformer），往往需要頂尖研究團隊憑藉多年經驗與直覺，歷經數個月的反覆試錯與調參，才能摸索出理想的層數、卷積核大小與跳躍連接方式。</p>
-<p>隨著應用任務日益多元、邊緣硬體限制百花齊放，純靠人工手動設計架構已難以跟上需求。神經網路架構搜尋（Network
+          <p>手動設計頂尖深度神經網路高度仰賴專家直覺與漫長試錯，且難以兼顧不同任務與邊緣硬體的算力限制。本文系統化解析自動化機器學習（AutoML）核心技術——神經網路架構搜尋（Network
 Architecture Search,
-NAS）正是自動化機器學習（AutoML）的核心分支，它透過最佳化與搜尋演算法，自動在龐大的候選空間中探索出針對特定任務表現最佳的神經網路結構。</p>
+NAS），拆解從搜尋空間定義、搜尋策略、性能評估到迭代收斂的五大步驟，深入比較最佳化演算法型、強化學習型、演化型與元學習型四大
+NAS 分類，並說明其在影像分類、物體偵測、語音辨識與 NLP
+的突破性應用。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2023/05/04/2023/May/Network-Architecture-Search-NAS/#more" rel="contents">
@@ -607,7 +606,7 @@ NAS）正是自動化機器學習（AutoML）的核心分支，它透過最佳�
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 12:45:53" itemprop="dateModified" datetime="2026-12-14T12:45:53+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:48:17" itemprop="dateModified" datetime="2026-12-21T13:48:17+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -634,7 +633,7 @@ NAS）正是自動化機器學習（AutoML）的核心分支，它透過最佳�
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>4.8k</span>
+      <span>5.2k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
@@ -652,8 +651,10 @@ NAS）正是自動化機器學習（AutoML）的核心分支，它透過最佳�
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>隨著深度學習模型規模不斷膨脹，從電腦視覺到大型語言模型，動輒數千萬甚至數十億個參數，使得模型雖然在基準測試中表現亮眼，卻難以直接部署到手機、穿戴式裝置、無人機或嵌入式系統等邊緣裝置上。</p>
-<p>神經網路壓縮與加速技術正是為了彌合「模型準確度」與「硬體資源限制」之間的鴻溝。透過演算法層面的結構精簡與硬體層面的推論最佳化，我們得以在維持合理精度的前提下，大幅降低模型的儲存體積、記憶體佔用與運算延遲。</p>
+          <p>隨著深度學習模型規模邁向數千萬乃至數十億參數，如何在算力、記憶體與電池續航受限的邊緣裝置上實現低延遲推論，已成為
+AI
+產品落地的核心挑戰。模型壓縮與加速技術從演算法精簡與硬體最佳化雙管齊下，在不顯著犧牲準確度的前提下大幅縮減模型體積與運算量。本文系統梳理剪枝、量化、網路結構壓縮、知識蒸餾、低秩分解與輕量化設計等六大壓縮方法，並詳解標準實施流程、訓練與推論差異及
+GPU/TPU/FPGA 等硬體加速生態，提供完整的 Edge AI 最佳化實戰指南。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2023/05/03/2023/June/Model%20Compression%20and%20Acceleration%20for%20Deep%20Learning/#more" rel="contents">
@@ -723,7 +724,7 @@ NAS）正是自動化機器學習（AutoML）的核心分支，它透過最佳�
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 12:44:19" itemprop="dateModified" datetime="2026-12-14T12:44:19+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:40:14" itemprop="dateModified" datetime="2026-12-21T13:40:14+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -754,14 +755,14 @@ NAS）正是自動化機器學習（AutoML）的核心分支，它透過最佳�
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>2.3k</span>
+      <span>3.2k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>4 分鐘</span>
+      <span>6 分鐘</span>
     </span>
 </div>
 
@@ -772,11 +773,10 @@ NAS）正是自動化機器學習（AutoML）的核心分支，它透過最佳�
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>在真實世界的 AI
-應用中，我們往往沒有奢侈到可以為每一個類別蒐集數萬筆標註資料。例如在醫療影像診斷中，罕見疾病的病例可能只有個位數；在電商平台或工業瑕疵檢測中，每天都可能出現從未見過的新商品或新型態缺陷。</p>
-<p>為了讓機器學習模型在資料極度稀缺、甚至完全沒有訓練樣本的情況下依然具備辨識與推論能力，研究人員發展出了零樣本學習（Zero-shot
+          <p>真實世界的 AI
+應用經常面臨樣本極度稀缺的挑戰，從罕見疾病影像診斷到工業產線新型態瑕疵檢測，往往無法為每個類別蒐集數萬筆標註資料。本文系統化對比零樣本學習（Zero-shot
 Learning）、單樣本學習（One-shot Learning）與少樣本學習（Few-shot
-Learning）三大範式。</p>
+Learning）三大範式，從樣本數條件、核心學習目標、語意嵌入與相似度比對機制到元學習與遷移策略進行深入剖析，協助工程師依實務資料條件選擇最合適的模型泛化方案。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2023/05/03/2023/May/Differences%20Between%20Zero-shot,%20One-shot,%20and%20Few-shot%20Learning/#more" rel="contents">
@@ -846,7 +846,7 @@ Learning）三大範式。</p>
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 12:43:15" itemprop="dateModified" datetime="2026-12-14T12:43:15+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:42:39" itemprop="dateModified" datetime="2026-12-21T13:42:39+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -877,14 +877,14 @@ Learning）三大範式。</p>
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>1.9k</span>
+      <span>2.7k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>3 分鐘</span>
+      <span>5 分鐘</span>
     </span>
 </div>
 
@@ -895,10 +895,10 @@ Learning）三大範式。</p>
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>網際網路與各類感測設備每天都在產生海量的影像、文字與語音資料，但這些原始資料絕大多數都沒有經過人工標註。傳統監督式學習雖然準確，卻像個離不開標準答案的學生——沒有成千上萬筆人工標註的標籤，模型就無法展開有效訓練。</p>
-<p>自監督式學習（Self-Supervised Learning,
-SSL）徹底扭轉了這個局面。它巧妙地利用資料本身的內在結構與上下文關聯，自動構造出「自我監督目標（Pretext
-Task）」，讓模型直接從海量未標註資料中自主學習出具備高度泛化能力的特徵表示，並能順利遷移至電腦視覺、自然語言處理與語音辨識等下游任務。</p>
+          <p>面對海量卻缺乏人工標註的真實世界影像、語音與文字資料，傳統監督式學習因高昂標註成本而難以規模化。本文深入解析自監督式學習（Self-Supervised
+Learning, SSL）的核心原理，說明模型如何透過設計自我監督目標（Pretext
+Task）從資料自身提取通用特徵表示，完整對比基於重建、對比、預測與生成四大分類機制（如
+SimCLR、MAE、MLM），並梳理其在電腦視覺、NLP、語音、推薦系統與自動駕駛的落地應用。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2023/05/03/2023/May/Self%20Supervised%20Learning/#more" rel="contents">
@@ -968,7 +968,7 @@ Task）」，讓模型直接從海量未標註資料中自主學習出具備高�
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 12:42:06" itemprop="dateModified" datetime="2026-12-14T12:42:06+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:41:25" itemprop="dateModified" datetime="2026-12-21T13:41:25+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -999,14 +999,14 @@ Task）」，讓模型直接從海量未標註資料中自主學習出具備高�
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>2.3k</span>
+      <span>3.1k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>4 分鐘</span>
+      <span>6 分鐘</span>
     </span>
 </div>
 
@@ -1017,9 +1017,8 @@ Task）」，讓模型直接從海量未標註資料中自主學習出具備高�
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>人類在學習新技能時，往往不需要從零開始。舉例來說，學會騎腳踏車的人，通常很快就能掌握騎機車的平衡感；看過幾張沒見過的動物照片，就能迅速分辨出該物種。然而，傳統機器學習模型卻缺乏這種舉一反三的能力，一旦切換到新任務，往往得重新蒐集大量標註資料並從頭訓練。</p>
-<p>元學習（Meta-Learning），又稱為「學會如何學習（Learning to
-Learn）」，正是為了賦予機器這種快速適應與跨任務泛化能力而發展出的學習範式。它讓演算法從過去多個相關任務的經驗中提煉學習策略，進而在僅有少量樣本的情況下，也能迅速上手全新任務。</p>
+          <p>傳統機器學習模型高度專精於單一任務分佈，一旦面臨全新任務或樣本稀缺情境，往往必須重新蒐集大量標註資料並從頭訓練。本文深入剖析元學習（Meta-Learning，「學會如何學習」）的雙層學習架構（內部任務適應與外部元知識更新），完整拆解從元資料集建置、元訓練與元測試到遷移部署的三階段實作流程，並對比基於任務、基於模型、基於最佳化與基於度量四大流派，協助讀者掌握快速適應
+AI 的設計精髓。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2023/05/03/2023/May/Meta%20Learning/#more" rel="contents">
@@ -1089,7 +1088,7 @@ Learn）」，正是為了賦予機器這種快速適應與跨任務泛化能力
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 12:43:15" itemprop="dateModified" datetime="2026-12-14T12:43:15+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:41:25" itemprop="dateModified" datetime="2026-12-21T13:41:25+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -1112,14 +1111,14 @@ Learn）」，正是為了賦予機器這種快速適應與跨任務泛化能力
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>1.2k</span>
+      <span>1.7k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>2 分鐘</span>
+      <span>3 分鐘</span>
     </span>
 </div>
 
@@ -1130,10 +1129,11 @@ Learn）」，正是為了賦予機器這種快速適應與跨任務泛化能力
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>早期的人工智慧系統多半仰賴人工撰寫的明確規則，或在封閉環境中處理單一特定任務，雖然在棋局或制式分類上展現威力，但一旦面對真實世界的開放環境、自然語言互動與複雜決策，往往顯得捉襟見肘。</p>
-<p>所謂的次世代人工智慧（Next Generation AI，亦常被稱為「人工智慧
-2.0」），代表著 AI
-技術與應用的全面演進階段。它融合了深度學習、自然語言處理、強化學習與沉浸式互動技術，並高度重視倫理與透明度，目標是打造出更能模擬人類智慧、且能安全融入日常與產業的智慧系統。</p>
+          <p>早期人工智慧受限於人工規則與封閉單點任務，難以因應開放真實環境中的自然互動與動態決策需求。本文系統化梳理次世代人工智慧（Next
+Generation AI / 人工智慧 2.0）的演進脈絡，深度解析從傳統 AI 邁向 2.0
+的四大結構性瓶頸，並聚焦大規模深度學習、自然語言處理躍進、強化學習落地、VR/AR
+虛實融合與 AI 倫理可解釋性五大核心支柱，勾勒 AI
+從單點工具進化為可信賴智慧夥伴的技術藍圖。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2023/05/03/2023/May/Next%20Generation%20Artificial%20Intelligence/#more" rel="contents">
@@ -1203,7 +1203,7 @@ Learn）」，正是為了賦予機器這種快速適應與跨任務泛化能力
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 12:47:30" itemprop="dateModified" datetime="2026-12-14T12:47:30+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:42:44" itemprop="dateModified" datetime="2026-12-21T13:42:44+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -1226,7 +1226,7 @@ Learn）」，正是為了賦予機器這種快速適應與跨任務泛化能力
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>849</span>
+      <span>1.2k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
@@ -1244,11 +1244,14 @@ Learn）」，正是為了賦予機器這種快速適應與跨任務泛化能力
     
     
     <div class="post-body" itemprop="articleBody">
-          <p><strong>Docsify</strong> 是一款基於 JavaScript
-的輕量級文件網站產生器，能直接將 Markdown
-檔案動態渲染為美觀、現代化的單頁應用程式（SPA）。不同於傳統靜態網站產生器需要複雜的建置與編譯流程，使用
-Docsify 只需放入 Markdown
-檔案並引入腳本即可即時預覽，特別適合用來快速撰寫專案技術文件、知識庫與線上電子書。</p>
+          <p>Docsify 是一款基於 JavaScript
+的輕量級文件網站產生器，能免去繁瑣的預編譯步驟，直接在瀏覽器端將
+Markdown 檔案動態渲染為流暢的單頁應用程式（SPA）。本文介紹 Docsify
+的核心優勢，並示範如何透過 <code>docsify-cli</code>
+在三步驟內完成專案初始化與本機預覽，最後說明
+<code>index.html</code>、<code>_sidebar.md</code> 與
+<code>_navbar.md</code>
+的目錄結構配置方法，助你快速打造專業技術手冊與線上電子書。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2023/04/26/2023/April/%E4%BD%BF%E7%94%A8docsify%E5%BF%AB%E9%80%9F%E6%92%B0%E5%AF%AB%E6%9B%B8%E7%B1%8D/#more" rel="contents">
@@ -1318,7 +1321,7 @@ Docsify 只需放入 Markdown
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 12:46:39" itemprop="dateModified" datetime="2026-12-14T12:46:39+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:41:26" itemprop="dateModified" datetime="2026-12-21T13:41:26+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -1345,14 +1348,14 @@ Docsify 只需放入 Markdown
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>1.7k</span>
+      <span>2.1k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>3 分鐘</span>
+      <span>4 分鐘</span>
     </span>
 </div>
 
@@ -1364,11 +1367,11 @@ Docsify 只需放入 Markdown
     
     <div class="post-body" itemprop="articleBody">
           <p>OAuth（Open
-Authorization）是一套開放標準的授權協定，能讓使用者授權第三方應用程式存取特定資源，而<strong>無須直接交出自己的帳號與密碼</strong>。相較於早期的
-OAuth 1.0，<strong>OAuth 2.0</strong>
-更加簡潔、易於實作，並支援多種授權模式，如今已被
-Google、Facebook、Twitter 等各大平台廣泛採用。本篇整理 OAuth 2.0
-的四大核心角色、權杖類型與最常見的授權碼流程。</p>
+Authorization）是一套開放標準的授權協定，能讓使用者授權第三方應用程式存取特定資源，而無須直接交出主帳號與密碼。OAuth
+2.0 憑藉更簡潔的架構與多元授權模式，已成為 Google、Facebook
+等主流平台的標準實作。本文系統性解析 OAuth 2.0 的四大核心角色、Access
+Token 與 Refresh Token 等憑證分工，以及最常見的授權碼流程（Authorization
+Code Grant）。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2023/04/26/2023/April/OAuth%E4%B9%8B%E6%A9%9F%E5%88%B6/#more" rel="contents">
@@ -1438,7 +1441,7 @@ Google、Facebook、Twitter 等各大平台廣泛採用。本篇整理 OAuth 2.0
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 12:46:39" itemprop="dateModified" datetime="2026-12-14T12:46:39+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:41:25" itemprop="dateModified" datetime="2026-12-21T13:41:25+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -1465,14 +1468,14 @@ Google、Facebook、Twitter 等各大平台廣泛採用。本篇整理 OAuth 2.0
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>3k</span>
+      <span>3.4k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>5 分鐘</span>
+      <span>6 分鐘</span>
     </span>
 </div>
 
@@ -1483,12 +1486,11 @@ Google、Facebook、Twitter 等各大平台廣泛採用。本篇整理 OAuth 2.0
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>在 Web 開發中，Cookie、Session 與 Token
-是實現身分驗證（Authentication）與授權（Authorization）最常見的三種核心機制。簡言之，Cookie
-與 Session
-主要用於保存使用者身分與狀態（前者存於瀏覽器端、後者存於伺服器端），而
-Token 則多以編碼或 JSON 格式於網路中傳輸，廣泛應用於現代 API
-與分散式系統的驗證與授權。本篇完整釐清認證、授權與三種機制的運作原理與適用場景。</p>
+          <p>在無狀態（Stateless）的 HTTP 協定下，Cookie、Session 與 Token 是實現
+Web
+身分驗證（Authentication）與授權（Authorization）的三種核心機制。本文先釐清認證、授權與憑證的資安定義，再系統性拆解瀏覽器端
+Cookie、伺服器端 Session 與無狀態 Token（含 JWT、Access Token、Refresh
+Token）的運作原理、安全性風險與適用場景，協助架構師做出正確的驗證選型。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2023/04/26/2023/April/Cookie%E3%80%81Session%E3%80%81Token%E4%B9%8B%E6%A9%9F%E5%88%B6/#more" rel="contents">
@@ -1537,13 +1539,13 @@ Token 則多以編碼或 JSON 格式於網路中傳輸，廣泛應用於現代 A
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">607k</span>
+    <span title="總字數">695k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">18:24</span>
+    <span title="所需總閱讀時間">21:04</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

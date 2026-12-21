@@ -21,22 +21,24 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="一家企業好不容易耗費數個月與龐大標註成本，訓練出一套在總部資料中心表現優異的 AI 預測模型；然而，當團隊將同一套模型部署到海外分公司、新上線的產線機台，或是面對疫情後驟變的消費行為時，模型的準確率卻大幅下滑。此時，若放棄既有成果從零重新訓練，代價過高；若放任模型不更新，系統很快就會失去商業價值。 知識適應（Knowledge Adaptation）正是為了解決這類「環境與需求持續變動」而">
+    <meta name="description" content="知識適應（Knowledge Adaptation）是一套修改、微調與持續演進既有 AI 模型與知識表徵的方法論，讓系統能在無需從零重訓的情況下快速銜接新場域、新任務與動態變遷的業務環境。本文深度剖析模型飄移、跨場域資料稀缺與垂直產業落差等結構性痛點，並系統性解析遷移學習、模型微調、領域特定調整與持續學習四大核心實踐維度，協助團隊最大化既有 AI 資產的長期複用價值。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="知識適應（Knowledge Adaptation）核心概念與四大實踐維度">
 <meta property="og:url" content="https://leonicehot.github.io/2023/06/19/2023/June/Knowledge-Adaptation/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="一家企業好不容易耗費數個月與龐大標註成本，訓練出一套在總部資料中心表現優異的 AI 預測模型；然而，當團隊將同一套模型部署到海外分公司、新上線的產線機台，或是面對疫情後驟變的消費行為時，模型的準確率卻大幅下滑。此時，若放棄既有成果從零重新訓練，代價過高；若放任模型不更新，系統很快就會失去商業價值。 知識適應（Knowledge Adaptation）正是為了解決這類「環境與需求持續變動」而">
+<meta property="og:description" content="知識適應（Knowledge Adaptation）是一套修改、微調與持續演進既有 AI 模型與知識表徵的方法論，讓系統能在無需從零重訓的情況下快速銜接新場域、新任務與動態變遷的業務環境。本文深度剖析模型飄移、跨場域資料稀缺與垂直產業落差等結構性痛點，並系統性解析遷移學習、模型微調、領域特定調整與持續學習四大核心實踐維度，協助團隊最大化既有 AI 資產的長期複用價值。">
 <meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/June/knowledge-adaptation.svg">
 <meta property="article:published_time" content="2023-06-19T02:31:55.000Z">
-<meta property="article:modified_time" content="2026-12-14T04:47:50.353Z">
+<meta property="article:modified_time" content="2026-12-21T05:45:22.627Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="Transfer Learning">
 <meta property="article:tag" content="Fine-tuning">
-<meta property="article:tag" content="Domain Adaptation">
 <meta property="article:tag" content="Continual Learning">
 <meta property="article:tag" content="Knowledge Adaptation">
+<meta property="article:tag" content="Domain Adaptation">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2023/June/knowledge-adaptation.svg">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2023/06/19/2023/June/Knowledge-Adaptation/">
@@ -151,12 +153,11 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E7%82%BA%E4%BD%95%E6%97%A2%E6%9C%89-ai-%E6%A8%A1%E5%9E%8B%E8%88%87%E7%B3%BB%E7%B5%B1%E5%BF%85%E9%A0%88%E5%85%B7%E5%82%99%E7%9F%A5%E8%AD%98%E9%81%A9%E6%87%89%E8%83%BD%E5%8A%9B"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：為何既有
-AI 模型與系統必須具備知識適應能力？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E7%9F%A5%E8%AD%98%E9%81%A9%E6%87%89%E7%9A%84%E5%9B%9B%E5%A4%A7%E6%A0%B8%E5%BF%83%E5%AF%A6%E8%B8%90%E9%9D%A2%E5%90%91"><span class="nav-number">2.</span> <span class="nav-text">二、知識適應的四大核心實踐面向</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%81%B7%E7%A7%BB%E5%AD%B8%E7%BF%92%E7%AB%99%E5%9C%A8%E6%97%A2%E6%9C%89%E7%9F%A5%E8%AD%98%E7%9A%84%E8%82%A9%E8%86%80%E4%B8%8A"><span class="nav-number">2.1.</span> <span class="nav-text">1.
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0%E8%88%87%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%B7%B1%E5%BA%A6%E6%8E%A2%E8%A8%8E"><span class="nav-number">1.</span> <span class="nav-text">情境問題描述與痛點分析（深度探討）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E5%AF%A6%E5%8B%99%E6%83%85%E5%A2%83"><span class="nav-number">1.1.</span> <span class="nav-text">常見實務情境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%89%E5%A4%A7%E7%B5%90%E6%A7%8B%E6%80%A7%E7%97%9B%E9%BB%9E%E6%B7%B1%E5%BA%A6%E5%89%96%E6%9E%90"><span class="nav-number">1.2.</span> <span class="nav-text">三大結構性痛點深度剖析</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%9F%A5%E8%AD%98%E9%81%A9%E6%87%89%E7%9A%84%E5%9B%9B%E5%A4%A7%E6%A0%B8%E5%BF%83%E5%AF%A6%E8%B8%90%E9%9D%A2%E5%90%91"><span class="nav-number">2.</span> <span class="nav-text">一、知識適應的四大核心實踐面向</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%81%B7%E7%A7%BB%E5%AD%B8%E7%BF%92%E7%AB%99%E5%9C%A8%E6%97%A2%E6%9C%89%E7%9F%A5%E8%AD%98%E7%9A%84%E8%82%A9%E8%86%80%E4%B8%8A"><span class="nav-number">2.1.</span> <span class="nav-text">1.
 遷移學習：站在既有知識的肩膀上</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A8%A1%E5%9E%8B%E5%BE%AE%E8%AA%BF%E7%B2%BE%E6%BA%96%E5%B0%8D%E9%BD%8A%E7%89%B9%E5%AE%9A%E4%BB%BB%E5%8B%99%E9%9C%80%E6%B1%82"><span class="nav-number">2.2.</span> <span class="nav-text">2.
 模型微調：精準對齊特定任務需求</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%A0%98%E5%9F%9F%E7%89%B9%E5%AE%9A%E8%AA%BF%E6%95%B4%E8%9E%8D%E5%85%A5%E7%94%A2%E6%A5%AD%E5%B0%88%E6%A5%AD%E6%B4%9E%E5%AF%9F"><span class="nav-number">2.3.</span> <span class="nav-text">3.
 領域特定調整：融入產業專業洞察</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8C%81%E7%BA%8C%E5%AD%B8%E7%BF%92%E5%BB%BA%E7%AB%8B%E5%8B%95%E6%85%8B%E6%BC%94%E9%80%B2%E7%9A%84%E9%96%89%E7%92%B0%E6%80%9D%E7%B6%AD"><span class="nav-number">2.4.</span> <span class="nav-text">4.
-持續學習：建立動態演進的閉環思維</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E7%B8%BD%E7%B5%90"><span class="nav-number">3.</span> <span class="nav-text">三、總結</span></a></li></ol></div>
+持續學習：建立動態演進的閉環思維</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E7%B8%BD%E7%B5%90"><span class="nav-number">3.</span> <span class="nav-text">二、總結</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">4.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -180,7 +181,7 @@ AI 模型與系統必須具備知識適應能力？</span></a></li><li class="na
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">720</span>
+        <span class="site-state-item-count">722</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -260,7 +261,7 @@ AI 模型與系統必須具備知識適應能力？</span></a></li><li class="na
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 12:47:50" itemprop="dateModified" datetime="2026-12-14T12:47:50+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:45:22" itemprop="dateModified" datetime="2026-12-21T13:45:22+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -291,14 +292,14 @@ AI 模型與系統必須具備知識適應能力？</span></a></li><li class="na
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>1.6k</span>
+      <span>2.1k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>3 分鐘</span>
+      <span>4 分鐘</span>
     </span>
 </div>
 
@@ -308,23 +309,32 @@ AI 模型與系統必須具備知識適應能力？</span></a></li><li class="na
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>一家企業好不容易耗費數個月與龐大標註成本，訓練出一套在總部資料中心表現優異的
-AI
-預測模型；然而，當團隊將同一套模型部署到海外分公司、新上線的產線機台，或是面對疫情後驟變的消費行為時，模型的準確率卻大幅下滑。此時，若放棄既有成果從零重新訓練，代價過高；若放任模型不更新，系統很快就會失去商業價值。</p>
-<p><strong>知識適應（Knowledge
-Adaptation）</strong>正是為了解決這類「環境與需求持續變動」而生的核心方法論。它指的是一套修改、微調與演進現有知識或模型的過程，旨在讓已經學得的表徵與經驗能夠快速銜接新情境、新領域或新任務，在動態世界中維持高度的相關性與預測效能。</p>
+    <div class="post-body" itemprop="articleBody"><p>知識適應（Knowledge Adaptation）是一套修改、微調與持續演進既有 AI
+模型與知識表徵的方法論，讓系統能在無需從零重訓的情況下快速銜接新場域、新任務與動態變遷的業務環境。本文深度剖析模型飄移、跨場域資料稀缺與垂直產業落差等結構性痛點，並系統性解析遷移學習、模型微調、領域特定調整與持續學習四大核心實踐維度，協助團隊最大化既有
+AI 資產的長期複用價值。</p>
 <span id="more"></span>
-<h2 id="一痛點分析為何既有-ai-模型與系統必須具備知識適應能力">一、痛點分析：為何既有
-AI 模型與系統必須具備知識適應能力？</h2>
-<p>在機器學習、人工智慧與企業數位轉型實務中，若缺乏完善的知識適應機制，團隊往往會面臨以下三項核心痛點：</p>
+<h2 id="情境問題描述與痛點分析深度探討">情境問題描述與痛點分析（深度探討）</h2>
+<h3 id="常見實務情境">常見實務情境</h3>
 <ol type="1">
-<li><strong>環境變遷導致模型效能衰退（Model
-Drift）</strong>：現實世界的資料分佈、使用者偏好與業務規則隨時都在變化，靜態模型上線一段時間後，其預測準確度必然逐步退化。</li>
-<li><strong>跨領域部署成本過高且目標資料稀缺</strong>：將系統擴展至新場域（如新廠區、新醫院或新市場）時，往往難以在短期內蒐集到足夠的大規模標註資料，無法支撐從零訓練（Training
-from Scratch）。</li>
-<li><strong>通用模型難以直接滿足垂直領域需求</strong>：預訓練模型雖具備廣泛的通用表徵，但在面對特定產業的專業術語、特殊雜訊或嚴苛合規限制時，若未經領域針對性調整，往往表現不如預期。</li>
+<li><strong>跨廠區與海外分公司的模型落地落差</strong>：企業總部耗費數月訓練出表現優異的缺陷檢測或需求預測模型，但直接部署到新機台、不同照明條件的海外廠區或新市場時，因感測器規格與當地消費習慣差異，模型準確率隨即大幅下滑。</li>
+<li><strong>通用預訓練模型導入垂直專業領域</strong>：團隊引入開源通用視覺或大型語言模型後，在面對金融合規條款、醫療影像特殊偽影或半導體專有術語時，未經調整的通用表徵難以滿足產業嚴苛的精準度門檻。</li>
+<li><strong>突發外部事件引發的線上模型退化</strong>：市場結構劇變或季節性行為轉換導致輸入資料分佈持續飄移（Data
+Drift），若缺乏常態化回饋與知識更新閉環，原本高價值的線上 AI
+系統將在數月內失去商業效益。</li>
 </ol>
-<h2 id="二知識適應的四大核心實踐面向">二、知識適應的四大核心實踐面向</h2>
+<h3 id="三大結構性痛點深度剖析">三大結構性痛點深度剖析</h3>
+<ol type="1">
+<li><strong>環境變遷導致模型效能持續衰退（Model
+Drift）</strong>：真實世界的資料分佈、使用者偏好與法規業務規則皆處於動態演變中，靜態部署且缺乏適應機制的模型必然隨時間逐步退化。</li>
+<li><strong>跨領域部署成本高昂且目標標註稀缺</strong>：將系統擴展至新場域（如新廠區、新院區或新區域市場）時，往往無法在短期內蒐集到足夠的大規模標註資料，從零重新訓練（Training
+from Scratch）在時間與預算上皆不可行。</li>
+<li><strong>通用知識表徵與垂直領域先驗存在鴻溝</strong>：通用預訓練模型雖具備廣泛特徵能力，但缺乏特定產業的物理約束、雜訊特性與業務邏輯；若僅靠單純更換訓練集而不融入領域特定調整，往往難以突破效能瓶頸。</li>
+</ol>
+<h2 id="一知識適應的四大核心實踐面向">一、知識適應的四大核心實踐面向</h2>
+<figure>
+<img src="/images/2023/June/knowledge-adaptation.svg" alt="知識適應四大核心維度演進閉環流程圖">
+<figcaption aria-hidden="true">知識適應四大核心維度演進閉環流程圖</figcaption>
+</figure>
 <p>要讓現有模型與知識有效適應新環境，實務上通常會從以下四個關鍵維度切入：</p>
 <table>
 <colgroup>
@@ -380,10 +390,23 @@ Knowledge）融入系統設計中——例如重新設計關鍵特徵、調整�
 <h3 id="持續學習建立動態演進的閉環思維">4.
 持續學習：建立動態演進的閉環思維</h3>
 <p>知識適應並非一次性的專案任務，而是一種持續改進的系統生命週期思維。透過持續收集線上推論反饋、監控效能指標並定期迭代更新模型，系統才能真正具備隨環境演進的長期生命力。</p>
-<h2 id="三總結">三、總結</h2>
+<h2 id="二總結">二、總結</h2>
 <p>知識適應（Knowledge
 Adaptation）是串聯「既有知識資產」與「未來動態需求」的關鍵橋樑。透過靈活運用<strong>遷移學習</strong>、<strong>模型微調</strong>、<strong>領域特定調整</strong>與<strong>持續學習</strong>四大策略，團隊不僅能最大化現有模型與資料的複用價值，更能確保
 AI 系統在快速變化的真實世界中持續保持精準、可靠與競爭力。</p>
+<h2 id="參考文獻">參考文獻</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://ieeexplore.ieee.org/document/5288526">Pan, S. J.,
+&amp; Yang, Q. (2010). A Survey on Transfer Learning. IEEE Transactions
+on Knowledge and Data Engineering</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/1911.02685">Zhuang, F. et al. (2021).
+A Comprehensive Survey on Transfer Learning. Proceedings of the
+IEEE</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/1802.03601">Wang, M., &amp; Deng, W.
+(2018). Deep Visual Domain Adaptation: A Survey. Neurocomputing</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2106.09685">Hu, E. J. et al. (2021).
+LoRA: Low-Rank Adaptation of Large Language Models</a></li>
+</ul>
 
     </div>
 
@@ -395,9 +418,9 @@ AI 系統在快速變化的真實世界中持續保持精準、可靠與競爭�
           <div class="post-tags">
               <a href="/tags/Transfer-Learning/" rel="tag"># Transfer Learning</a>
               <a href="/tags/Fine-tuning/" rel="tag"># Fine-tuning</a>
-              <a href="/tags/Domain-Adaptation/" rel="tag"># Domain Adaptation</a>
               <a href="/tags/Continual-Learning/" rel="tag"># Continual Learning</a>
               <a href="/tags/Knowledge-Adaptation/" rel="tag"># Knowledge Adaptation</a>
+              <a href="/tags/Domain-Adaptation/" rel="tag"># Domain Adaptation</a>
           </div>
 
         
@@ -442,13 +465,13 @@ AI 系統在快速變化的真實世界中持續保持精準、可靠與競爭�
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">607k</span>
+    <span title="總字數">695k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">18:24</span>
+    <span title="所需總閱讀時間">21:04</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

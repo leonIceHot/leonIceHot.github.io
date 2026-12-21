@@ -21,23 +21,25 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="想像一個部署在智慧工廠的瑕疵檢測模型，或是一個持續接收新商品的電商推薦系統：每個月都會出現前所未見的新瑕疵類型或新商品類別。如果每次有新資料進來，團隊就必須把過去幾年累積的所有歷史資料重新撈出來、從頭訓練整個模型，不僅算力與時間成本驚人，有時甚至因為隱私規範或儲存限制，根本無法保留舊資料。 增量學習（Incremental Learning）正是為了解決這類動態環境下的模型演進需求而生。它讓機">
+    <meta name="description" content="增量學習（Incremental Learning）讓機器學習模型能在無需從頭重訓全量歷史資料的前提下，隨時間持續吸收新樣本與新任務，在動態環境中兼顧舊知識保留與新知識適應。本文深度剖析災難性遺忘、穩定性與可塑性權衡及資料隱私限制等結構性痛點，比較增量學習、終身學習與線上學習的異同，並系統性解析正則化（EWC）、回放策略與動態架構擴展三大主流技術路線與工程選型建議。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="增量學習（Incremental Learning）核心概念與三大技術路線解析">
 <meta property="og:url" content="https://leonicehot.github.io/2023/06/19/2023/June/Incremental-Learning/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="想像一個部署在智慧工廠的瑕疵檢測模型，或是一個持續接收新商品的電商推薦系統：每個月都會出現前所未見的新瑕疵類型或新商品類別。如果每次有新資料進來，團隊就必須把過去幾年累積的所有歷史資料重新撈出來、從頭訓練整個模型，不僅算力與時間成本驚人，有時甚至因為隱私規範或儲存限制，根本無法保留舊資料。 增量學習（Incremental Learning）正是為了解決這類動態環境下的模型演進需求而生。它讓機">
+<meta property="og:description" content="增量學習（Incremental Learning）讓機器學習模型能在無需從頭重訓全量歷史資料的前提下，隨時間持續吸收新樣本與新任務，在動態環境中兼顧舊知識保留與新知識適應。本文深度剖析災難性遺忘、穩定性與可塑性權衡及資料隱私限制等結構性痛點，比較增量學習、終身學習與線上學習的異同，並系統性解析正則化（EWC）、回放策略與動態架構擴展三大主流技術路線與工程選型建議。">
 <meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/June/incremental-learning.svg">
 <meta property="article:published_time" content="2023-06-19T02:55:01.000Z">
-<meta property="article:modified_time" content="2026-12-14T04:47:50.302Z">
+<meta property="article:modified_time" content="2026-12-21T05:45:22.133Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="Transfer Learning">
-<meta property="article:tag" content="Continual Learning">
 <meta property="article:tag" content="Incremental Learning">
+<meta property="article:tag" content="Continual Learning">
 <meta property="article:tag" content="Lifelong Learning">
 <meta property="article:tag" content="Online Learning">
 <meta property="article:tag" content="Catastrophic Forgetting">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2023/June/incremental-learning.svg">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2023/06/19/2023/June/Incremental-Learning/">
@@ -152,11 +154,11 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E5%8B%95%E6%85%8B%E7%92%B0%E5%A2%83%E4%B8%8B%E6%A8%A1%E5%9E%8B%E6%8C%81%E7%BA%8C%E6%9B%B4%E6%96%B0%E9%9D%A2%E8%87%A8%E7%9A%84%E6%8C%91%E6%88%B0"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：動態環境下模型持續更新面臨的挑戰</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E5%A2%9E%E9%87%8F%E5%AD%B8%E7%BF%92%E7%9A%84%E6%A0%B8%E5%BF%83%E7%89%B9%E6%80%A7%E8%88%87%E7%9B%B8%E9%97%9C%E6%A6%82%E5%BF%B5%E6%AF%94%E8%BC%83"><span class="nav-number">2.</span> <span class="nav-text">二、增量學習的核心特性與相關概念比較</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A2%9E%E9%87%8F%E5%AD%B8%E7%BF%92%E7%9A%84%E5%9B%9B%E5%A4%A7%E7%89%B9%E9%BB%9E"><span class="nav-number">2.1.</span> <span class="nav-text">1. 增量學習的四大特點</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A2%9E%E9%87%8F%E5%AD%B8%E7%BF%92%E7%B5%82%E8%BA%AB%E5%AD%B8%E7%BF%92%E8%88%87%E7%B7%9A%E4%B8%8A%E5%AD%B8%E7%BF%92%E7%9A%84%E9%97%9C%E4%BF%82"><span class="nav-number">2.2.</span> <span class="nav-text">2.
-增量學習、終身學習與線上學習的關係</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E5%A2%9E%E9%87%8F%E5%AD%B8%E7%BF%92%E7%9A%84%E4%B8%89%E5%A4%A7%E4%B8%BB%E6%B5%81%E6%8A%80%E8%A1%93%E8%B7%AF%E7%B7%9A"><span class="nav-number">3.</span> <span class="nav-text">三、增量學習的三大主流技術路線</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9F%BA%E6%96%BC%E6%AD%A3%E5%89%87%E5%8C%96%E7%9A%84%E6%96%B9%E6%B3%95regularization-based-methods"><span class="nav-number">3.1.</span> <span class="nav-text">1.
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0%E8%88%87%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%B7%B1%E5%BA%A6%E6%8E%A2%E8%A8%8E"><span class="nav-number">1.</span> <span class="nav-text">情境問題描述與痛點分析（深度探討）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E5%AF%A6%E5%8B%99%E6%83%85%E5%A2%83"><span class="nav-number">1.1.</span> <span class="nav-text">常見實務情境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9B%9B%E5%A4%A7%E7%B5%90%E6%A7%8B%E6%80%A7%E7%97%9B%E9%BB%9E%E6%B7%B1%E5%BA%A6%E5%89%96%E6%9E%90"><span class="nav-number">1.2.</span> <span class="nav-text">四大結構性痛點深度剖析</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E5%A2%9E%E9%87%8F%E5%AD%B8%E7%BF%92%E7%9A%84%E6%A0%B8%E5%BF%83%E7%89%B9%E6%80%A7%E8%88%87%E7%9B%B8%E9%97%9C%E6%A6%82%E5%BF%B5%E6%AF%94%E8%BC%83"><span class="nav-number">2.</span> <span class="nav-text">一、增量學習的核心特性與相關概念比較</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A2%9E%E9%87%8F%E5%AD%B8%E7%BF%92%E7%9A%84%E5%9B%9B%E5%A4%A7%E7%89%B9%E9%BB%9E"><span class="nav-number">2.1.</span> <span class="nav-text">1. 增量學習的四大特點</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A2%9E%E9%87%8F%E5%AD%B8%E7%BF%92%E7%B5%82%E8%BA%AB%E5%AD%B8%E7%BF%92%E8%88%87%E7%B7%9A%E4%B8%8A%E5%AD%B8%E7%BF%92%E7%9A%84%E9%97%9C%E4%BF%82"><span class="nav-number">2.2.</span> <span class="nav-text">2.
+增量學習、終身學習與線上學習的關係</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E5%A2%9E%E9%87%8F%E5%AD%B8%E7%BF%92%E7%9A%84%E4%B8%89%E5%A4%A7%E4%B8%BB%E6%B5%81%E6%8A%80%E8%A1%93%E8%B7%AF%E7%B7%9A"><span class="nav-number">3.</span> <span class="nav-text">二、增量學習的三大主流技術路線</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9F%BA%E6%96%BC%E6%AD%A3%E5%89%87%E5%8C%96%E7%9A%84%E6%96%B9%E6%B3%95regularization-based-methods"><span class="nav-number">3.1.</span> <span class="nav-text">1.
 基於正則化的方法（Regularization-based Methods）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9F%BA%E6%96%BC%E5%9B%9E%E6%94%BE%E7%9A%84%E6%96%B9%E6%B3%95rehearsal-based-methods"><span class="nav-number">3.2.</span> <span class="nav-text">2.
 基於回放的方法（Rehearsal-based Methods）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9F%BA%E6%96%BC%E6%9E%B6%E6%A7%8B%E7%9A%84%E6%96%B9%E6%B3%95architecture-based-methods"><span class="nav-number">3.3.</span> <span class="nav-text">3.
-基於架構的方法（Architecture-based Methods）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E7%B8%BD%E7%B5%90"><span class="nav-number">4.</span> <span class="nav-text">四、總結</span></a></li></ol></div>
+基於架構的方法（Architecture-based Methods）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E7%B8%BD%E7%B5%90"><span class="nav-number">4.</span> <span class="nav-text">三、總結</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">5.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -180,7 +182,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">720</span>
+        <span class="site-state-item-count">722</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -260,7 +262,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 12:47:50" itemprop="dateModified" datetime="2026-12-14T12:47:50+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:45:22" itemprop="dateModified" datetime="2026-12-21T13:45:22+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -291,14 +293,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>2.6k</span>
+      <span>3.2k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>5 分鐘</span>
+      <span>6 分鐘</span>
     </span>
 </div>
 
@@ -308,22 +310,34 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>想像一個部署在智慧工廠的瑕疵檢測模型，或是一個持續接收新商品的電商推薦系統：每個月都會出現前所未見的新瑕疵類型或新商品類別。如果每次有新資料進來，團隊就必須把過去幾年累積的所有歷史資料重新撈出來、從頭訓練整個模型，不僅算力與時間成本驚人，有時甚至因為隱私規範或儲存限制，根本無法保留舊資料。</p>
-<p>增量學習（Incremental
-Learning）正是為了解決這類動態環境下的模型演進需求而生。它讓機器學習模型能夠持續從新到來的資料中學習與更新參數，無需每次從頭重新訓練整個模型，就能在兼顧舊知識的同時，迅速適應新樣本與新任務。</p>
+    <div class="post-body" itemprop="articleBody"><p>增量學習（Incremental
+Learning）讓機器學習模型能在無需從頭重訓全量歷史資料的前提下，隨時間持續吸收新樣本與新任務，在動態環境中兼顧舊知識保留與新知識適應。本文深度剖析災難性遺忘、穩定性與可塑性權衡及資料隱私限制等結構性痛點，比較增量學習、終身學習與線上學習的異同，並系統性解析正則化（EWC）、回放策略與動態架構擴展三大主流技術路線與工程選型建議。</p>
 <span id="more"></span>
-<h2 id="一痛點分析動態環境下模型持續更新面臨的挑戰">一、痛點分析：動態環境下模型持續更新面臨的挑戰</h2>
-<p>在真實應用中導入增量學習時，工程與研究團隊必須直面以下四項核心痛點：</p>
+<h2 id="情境問題描述與痛點分析深度探討">情境問題描述與痛點分析（深度探討）</h2>
+<h3 id="常見實務情境">常見實務情境</h3>
+<ol type="1">
+<li><strong>智慧工廠產線不斷湧現新型瑕疵</strong>：部署在 AOI
+產線上的缺陷分類模型每隔數週便會遇到新製程導入所產生的未知瑕疵類別；若每次新增一類瑕疵就必須重新彙整過去數年的數百萬張影像從頭訓練，不僅
+GPU 算力與停機更新成本極高，也無法滿足產線即時上線的時效要求。</li>
+<li><strong>電商與影音推薦系統的商品動態擴充</strong>：平台每日上架數以萬計的新商品與新標籤，使用者興趣分佈亦隨季節與趨勢快速飄移，模型必須以低延遲增量更新參數，同時避免忘記既有常青商品的推薦準確度。</li>
+<li><strong>醫療與邊緣裝置的隱私受限更新</strong>：在醫院跨院所協作或終端邊緣裝置中，受限於個資法規（如
+GDPR／HIPAA）或硬體儲存空間，舊有歷史樣本在訓練完成後即被刪除或封存，模型必須在「無法存取完整舊資料」的嚴苛條件下完成知識演進。</li>
+</ol>
+<h3 id="四大結構性痛點深度剖析">四大結構性痛點深度剖析</h3>
 <ol type="1">
 <li><strong>災難性遺忘（Catastrophic
-Forgetting）</strong>：當神經網路僅使用新任務資料進行微調時，新梯度往往會覆寫對舊任務至關重要的權重，導致模型在舊任務上的準確率急劇崩跌。</li>
+Forgetting）</strong>：深度神經網路採用分散式權重表徵，當僅以新任務資料執行梯度下降微調時，新梯度會直接覆寫對舊任務至關重要的參數，導致模型在既有任務上的準確率急劇崩跌。</li>
 <li><strong>穩定性與可塑性權衡（Stability-Plasticity
-Dilemma）</strong>：若過度保護舊權重（高穩定性），模型將難以有效學習新知識；若過度允許權重更新（高可塑性），又會加劇舊知識流失，兩者極難平衡。</li>
-<li><strong>舊資料儲存成本與隱私法規限制</strong>：在醫療、金融或邊緣裝置場景中，往往無法長期保留完整歷史資料供重複訓練，模型必須在缺乏或僅有少量舊樣本的條件下完成更新。</li>
-<li><strong>資料分佈偏移（Distribution
-Shift）</strong>：隨著時間推移，新資料的特徵分佈與類別比例可能持續變化，容易造成模型在新舊類別之間產生預測偏差。</li>
+Dilemma）</strong>：若過度凍結或懲罰舊權重變動（高穩定性），模型將失去學習新類別與複雜特徵的能力；若過度放寬權重更新（高可塑性），又會加速舊知識流失，兩者之間存在根本性的優化張力。</li>
+<li><strong>歷史資料儲存開銷與法規隱私約束</strong>：將全量歷史資料永久保存以供聯合重訓，不僅儲存與訓練成本隨時間線性暴增，在醫療、金融與個人化邊緣應用中更常面臨嚴格的資料留存期限與隱私合規壁壘。</li>
+<li><strong>類別不平衡與分佈偏移（Distribution
+Shift）</strong>：增量階段到達的新資料在樣本數、特徵分佈與類別比例上往往與過去任務存在顯著落差，容易使分類器決策邊界偏向最新到達的類別，造成嚴重的預測偏差。</li>
 </ol>
-<h2 id="二增量學習的核心特性與相關概念比較">二、增量學習的核心特性與相關概念比較</h2>
+<h2 id="一增量學習的核心特性與相關概念比較">一、增量學習的核心特性與相關概念比較</h2>
+<figure>
+<img src="/images/2023/June/incremental-learning.svg" alt="增量學習三大抗遺忘技術路線架構圖">
+<figcaption aria-hidden="true">增量學習三大抗遺忘技術路線架構圖</figcaption>
+</figure>
 <h3 id="增量學習的四大特點">1. 增量學習的四大特點</h3>
 <ul>
 <li><strong>增量訓練（Incremental
@@ -380,7 +394,7 @@ Drift）</td>
 </tr>
 </tbody>
 </table>
-<h2 id="三增量學習的三大主流技術路線">三、增量學習的三大主流技術路線</h2>
+<h2 id="二增量學習的三大主流技術路線">二、增量學習的三大主流技術路線</h2>
 <p>為了緩解災難性遺忘並兼顧模型效能，增量學習演算法主要發展出三大經典方法：</p>
 <h3 id="基於正則化的方法regularization-based-methods">1.
 基於正則化的方法（Regularization-based Methods）</h3>
@@ -419,9 +433,23 @@ Networks）</strong>：為不同任務分配獨立的子網路或模組，新任
 <li><strong>聯合訓練（Joint
 Training）</strong>：結合多任務損失函數與共享骨幹網路，在不同任務間共享通用特徵並同步優化。</li>
 </ul>
-<h2 id="四總結">四、總結</h2>
+<h2 id="三總結">三、總結</h2>
 <p>增量學習打破了傳統機器學習「一次訓練、靜態部署」的框架，讓模型具備在動態環境中持續演進的能力。在實際工程選型上，若受限於隱私與儲存空間，可優先評估<strong>正則化方法（如
 EWC）</strong>或<strong>生成式回放</strong>；若允許保留少量代表性樣本，<strong>緩衝區回放</strong>往往能帶來極為穩健的防遺忘效果；而在算力充足且任務差異大的場景中，<strong>動態架構擴展</strong>則是避免參數干擾的有力方案。</p>
+<h2 id="參考文獻">參考文獻</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.pnas.org/doi/10.1073/pnas.1611835114">Kirkpatrick, J.
+et al. (2017). Overcoming catastrophic forgetting in neural networks
+(EWC). PNAS</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/1909.08383">De Lange, M. et
+al. (2021). A Continual Learning Survey: Defying Forgetting in
+Classification Tasks. IEEE TPAMI</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/1611.07725">Rebuffi, S. A. et
+al. (2017). iCaRL: Incremental Classifier and Representation Learning.
+CVPR</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/ContinualAI/avalanche">Avalanche: an
+End-to-End Library for Continual Learning (GitHub)</a></li>
+</ul>
 
     </div>
 
@@ -432,8 +460,8 @@ EWC）</strong>或<strong>生成式回放</strong>；若允許保留少量代表
     <footer class="post-footer">
           <div class="post-tags">
               <a href="/tags/Transfer-Learning/" rel="tag"># Transfer Learning</a>
-              <a href="/tags/Continual-Learning/" rel="tag"># Continual Learning</a>
               <a href="/tags/Incremental-Learning/" rel="tag"># Incremental Learning</a>
+              <a href="/tags/Continual-Learning/" rel="tag"># Continual Learning</a>
               <a href="/tags/Lifelong-Learning/" rel="tag"># Lifelong Learning</a>
               <a href="/tags/Online-Learning/" rel="tag"># Online Learning</a>
               <a href="/tags/Catastrophic-Forgetting/" rel="tag"># Catastrophic Forgetting</a>
@@ -481,13 +509,13 @@ EWC）</strong>或<strong>生成式回放</strong>；若允許保留少量代表
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">607k</span>
+    <span title="總字數">695k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">18:24</span>
+    <span title="所需總閱讀時間">21:04</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

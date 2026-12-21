@@ -28,8 +28,9 @@
 <meta property="og:site_name" content="利醬の休憩房">
 <meta property="og:description" content="面對雲端原生架構普及、開源相依套件高度複雜化、CI&#x2F;CD 自動化部署與 AI 輔助開發成為常態，傳統以修補單點程式碼漏洞（如 SQL Injection、XSS）為核心的資安思維已難以覆蓋現代 Web 系統的真實攻擊面。OWASP Top 10:2025 基於逾 280 萬個應用程式的實測資料（涵蓋 248 個 CWE 弱點類別）與全球資安社群調查正式發布，明確揭示 Web 安全治理正">
 <meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://leonicehot.github.io/images/2026/December/owasp-2025-sdlc-defense.svg">
 <meta property="article:published_time" content="2026-12-14T05:11:00.000Z">
-<meta property="article:modified_time" content="2026-12-19T05:01:43.040Z">
+<meta property="article:modified_time" content="2026-12-21T05:22:30.070Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="OWASP">
 <meta property="article:tag" content="Web Security">
@@ -37,6 +38,7 @@
 <meta property="article:tag" content="資安防護">
 <meta property="article:tag" content="白話筆記">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2026/December/owasp-2025-sdlc-defense.svg">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2026/12/14/2026/December/OWASP-Top-10-2025-%E7%99%BD%E8%A9%B1%E7%AD%86%E8%A8%98%EF%BC%9A%E5%BE%9E%E6%BC%8F%E6%B4%9E%E4%BF%AE%E8%A3%9C%E8%B5%B0%E5%90%91%E6%9E%B6%E6%A7%8B%E9%9F%8C%E6%80%A7%EF%BC%8C%E5%8D%81%E5%A4%A7-Web-%E8%B3%87%E5%AE%89%E9%A2%A8%E9%9A%AA%E8%88%87%E9%98%B2%E7%A6%A6%E5%B0%8D%E7%AD%96%E5%85%A8%E8%A7%A3%E6%9E%90/">
@@ -193,7 +195,7 @@ Failures）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" 
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">720</span>
+        <span class="site-state-item-count">722</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -273,7 +275,7 @@ Failures）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" 
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-19 13:01:43" itemprop="dateModified" datetime="2026-12-19T13:01:43+08:00">2026-12-19</time>
+      <time title="修改時間：2026-12-21 13:22:30" itemprop="dateModified" datetime="2026-12-21T13:22:30+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -296,7 +298,7 @@ Failures）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" 
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>7.4k</span>
+      <span>7.1k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
@@ -652,12 +654,11 @@ Handler），對外僅回傳通用錯誤碼與友善訊息，詳細堆疊只寫�
 10 風險</strong>，且 Top 10
 只是資安基準的「最低起點」（若需完整驗證規格可銜接 <strong>OWASP ASVS
 5.0</strong>）。實務上應將十大風險分層嵌入整個軟體開發生命週期（SDLC）：</p>
-<pre><code class="mermaid">flowchart LR
-    Design[&quot;1. 設計階段：威脅建模與權限模型 (A01 &#x2F; A06)&quot;] --&gt; Code[&quot;2. 開發與審查：安全寫碼、參數化與 Fail Closed (A04 &#x2F; A05 &#x2F; A10)&quot;]
-    Code --&gt; CI[&quot;3. CI&#x2F;CD 管線：Lockfile、SBOM、SCA 與 Secret 掃描 (A03 &#x2F; A08)&quot;]
-    CI --&gt; Deploy[&quot;4. 部署配置：IaC 最小權限、安全標頭與 WAF 限流 (A02 &#x2F; A07)&quot;]
-    Deploy --&gt; Ops[&quot;5. 維運與演練：結構化日誌、即時告警與定期滲透 (A09 &#x2F; 全項複測)&quot;]
-    Ops -.-&gt;|&quot;異常事件與滲透結果回饋修正&quot;| Design</code></pre>
+<figure>
+<img src="/images/2026/December/owasp-2025-sdlc-defense.svg" alt="OWASP Top 10:2025 SDLC 分層防禦閉環流程圖">
+<figcaption aria-hidden="true">OWASP Top 10:2025 SDLC
+分層防禦閉環流程圖</figcaption>
+</figure>
 <h3 id="各風險類別對應之實務驗證手段">各風險類別對應之實務驗證手段</h3>
 <table>
 <colgroup>
@@ -822,13 +823,13 @@ Application Security Verification Standard (ASVS 5.0)</em></a>.</li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">607k</span>
+    <span title="總字數">695k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">18:24</span>
+    <span title="所需總閱讀時間">21:04</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

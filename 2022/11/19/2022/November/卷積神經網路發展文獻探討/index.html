@@ -21,15 +21,16 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="為了系統化掌握深度學習在電腦視覺領域的演進脈絡，本文彙整截至 2022 年為止四大核心主題的代表性論文清單，涵蓋 物件偵測（Object Detection）、多物體追蹤（Multiple Object Tracking）、空洞卷積（Dilated Convolution） 與 可變形卷積（Deformable Convolution）。若需進一步參閱各篇文獻的詳細綜述與技術比較，亦可對">
+    <meta name="description" content="為了系統化掌握深度學習在電腦視覺領域的演進脈絡，本文彙整截至 2022 年為止四大核心研究主題的代表性文獻清單，涵蓋 物件偵測（Object Detection）、多物體追蹤（Multiple Object Tracking）、空洞卷積（Dilated Convolution） 與 可變形卷積（Deformable Convolution）。透過依主題與演進時間軸歸納經典 CNN 至">
 <meta property="og:type" content="article">
 <meta property="og:title" content="卷積神經網路（CNN）發展文獻探討：物件偵測、多物體追蹤與進階卷積架構">
 <meta property="og:url" content="https://leonicehot.github.io/2022/11/19/2022/November/%E5%8D%B7%E7%A9%8D%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%E7%99%BC%E5%B1%95%E6%96%87%E7%8D%BB%E6%8E%A2%E8%A8%8E/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="為了系統化掌握深度學習在電腦視覺領域的演進脈絡，本文彙整截至 2022 年為止四大核心主題的代表性論文清單，涵蓋 物件偵測（Object Detection）、多物體追蹤（Multiple Object Tracking）、空洞卷積（Dilated Convolution） 與 可變形卷積（Deformable Convolution）。若需進一步參閱各篇文獻的詳細綜述與技術比較，亦可對">
+<meta property="og:description" content="為了系統化掌握深度學習在電腦視覺領域的演進脈絡，本文彙整截至 2022 年為止四大核心研究主題的代表性文獻清單，涵蓋 物件偵測（Object Detection）、多物體追蹤（Multiple Object Tracking）、空洞卷積（Dilated Convolution） 與 可變形卷積（Deformable Convolution）。透過依主題與演進時間軸歸納經典 CNN 至">
 <meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/November/cnn-vision-literature-taxonomy.svg">
 <meta property="article:published_time" content="2022-11-19T13:29:06.000Z">
-<meta property="article:modified_time" content="2026-12-14T04:51:40.788Z">
+<meta property="article:modified_time" content="2026-12-21T05:29:39.708Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="CNN">
 <meta property="article:tag" content="MOT">
@@ -38,6 +39,7 @@
 <meta property="article:tag" content="Deformable Convolution">
 <meta property="article:tag" content="文獻探討">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2022/November/cnn-vision-literature-taxonomy.svg">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2022/11/19/2022/November/%E5%8D%B7%E7%A9%8D%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%E7%99%BC%E5%B1%95%E6%96%87%E7%8D%BB%E6%8E%A2%E8%A8%8E/">
@@ -152,11 +154,11 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E9%9B%BB%E8%85%A6%E8%A6%96%E8%A6%BA%E6%96%87%E7%8D%BB%E8%BF%BD%E8%B9%A4%E8%88%87%E7%A0%94%E7%A9%B6%E8%84%88%E7%B5%A1%E6%A2%B3%E7%90%86%E7%9A%84%E6%8C%91%E6%88%B0"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：電腦視覺文獻追蹤與研究脈絡梳理的挑戰</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E7%89%A9%E4%BB%B6%E5%81%B5%E6%B8%ACobject-detection"><span class="nav-number">2.</span> <span class="nav-text">二、物件偵測（Object
-Detection）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E5%A4%9A%E7%89%A9%E9%AB%94%E8%BF%BD%E8%B9%A4multiple-object-tracking"><span class="nav-number">3.</span> <span class="nav-text">三、多物體追蹤（Multiple
-Object Tracking）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E7%A9%BA%E6%B4%9E%E5%8D%B7%E7%A9%8Ddilated-convolution"><span class="nav-number">4.</span> <span class="nav-text">四、空洞卷積（Dilated
-Convolution）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E5%8F%AF%E8%AE%8A%E5%BD%A2%E5%8D%B7%E7%A9%8Ddeformable-convolution"><span class="nav-number">5.</span> <span class="nav-text">五、可變形卷積（Deformable
-Convolution）</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0%E8%88%87%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%B7%B1%E5%BA%A6%E6%8E%A2%E8%A8%8E"><span class="nav-number">1.</span> <span class="nav-text">情境問題描述與痛點分析（深度探討）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E5%AF%A6%E5%8B%99%E6%83%85%E5%A2%83"><span class="nav-number">1.1.</span> <span class="nav-text">常見實務情境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%89%E5%A4%A7%E7%B5%90%E6%A7%8B%E6%80%A7%E7%97%9B%E9%BB%9E%E6%B7%B1%E5%BA%A6%E5%89%96%E6%9E%90"><span class="nav-number">1.2.</span> <span class="nav-text">三大結構性痛點深度剖析</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%89%A9%E4%BB%B6%E5%81%B5%E6%B8%ACobject-detection"><span class="nav-number">2.</span> <span class="nav-text">一、物件偵測（Object
+Detection）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E5%A4%9A%E7%89%A9%E9%AB%94%E8%BF%BD%E8%B9%A4multiple-object-tracking"><span class="nav-number">3.</span> <span class="nav-text">二、多物體追蹤（Multiple
+Object Tracking）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E7%A9%BA%E6%B4%9E%E5%8D%B7%E7%A9%8Ddilated-convolution"><span class="nav-number">4.</span> <span class="nav-text">三、空洞卷積（Dilated
+Convolution）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E5%8F%AF%E8%AE%8A%E5%BD%A2%E5%8D%B7%E7%A9%8Ddeformable-convolution"><span class="nav-number">5.</span> <span class="nav-text">四、可變形卷積（Deformable
+Convolution）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">6.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -180,7 +182,7 @@ Convolution）</span></a></li></ol></div>
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">720</span>
+        <span class="site-state-item-count">722</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -260,7 +262,7 @@ Convolution）</span></a></li></ol></div>
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 12:51:40" itemprop="dateModified" datetime="2026-12-14T12:51:40+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:29:39" itemprop="dateModified" datetime="2026-12-21T13:29:39+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -291,14 +293,14 @@ Convolution）</span></a></li></ol></div>
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>8.3k</span>
+      <span>9.1k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>15 分鐘</span>
+      <span>17 分鐘</span>
     </span>
 </div>
 
@@ -309,24 +311,35 @@ Convolution）</span></a></li></ol></div>
     
     
     <div class="post-body" itemprop="articleBody"><p>為了系統化掌握深度學習在電腦視覺領域的演進脈絡，本文彙整截至 2022
-年為止四大核心主題的代表性論文清單，涵蓋 <strong>物件偵測（Object
+年為止四大核心研究主題的代表性文獻清單，涵蓋 <strong>物件偵測（Object
 Detection）</strong>、<strong>多物體追蹤（Multiple Object
 Tracking）</strong>、<strong>空洞卷積（Dilated Convolution）</strong> 與
 <strong>可變形卷積（Deformable
-Convolution）</strong>。若需進一步參閱各篇文獻的詳細綜述與技術比較，亦可對照科技部補助研究專案
-110 年度結案報告書面資料。</p>
+Convolution）</strong>。透過依主題與演進時間軸歸納經典 CNN 至
+Transformer
+混合架構論文，協助研究者快速建立文獻回顧骨幹並對應至實務模型選型。</p>
 <span id="more"></span>
-<h2 id="一痛點分析電腦視覺文獻追蹤與研究脈絡梳理的挑戰">一、痛點分析：電腦視覺文獻追蹤與研究脈絡梳理的挑戰</h2>
+<h2 id="情境問題描述與痛點分析深度探討">情境問題描述與痛點分析（深度探討）</h2>
+<h3 id="常見實務情境">常見實務情境</h3>
 <ol type="1">
-<li><strong>領域演進快速且分支龐雜</strong>：從早期兩階段偵測器（Faster
-R-CNN）、單階段偵測器（YOLO、SSD）到結合 Transformer
-的端到端架構（DETR、DN-DETR、DINO），若未按主題分類整理，極易在龐大的論文海中迷失方向。</li>
-<li><strong>傳統標準卷積的幾何限制</strong>：固定形狀的卷積核在面對多尺度物體與非剛性形變時感受野受限，因此需進一步追蹤空洞卷積（Dilated
-Convolution）與可變形卷積（Deformable Convolution）的改良脈絡。</li>
-<li><strong>跨任務技術整合門檻高</strong>：多物體追蹤（MOT）高度依賴上游的物件偵測效能與特徵關聯策略，必須同時掌握偵測與追蹤兩大領域的經典與前沿論文，才能在實作中做出合適的架構選型。</li>
+<li><strong>撰寫研究計畫、論文文獻回顧或年度結案報告</strong>：在執行科技部補助專案或碩博士研究時，需要快速釐清特定視覺任務的技術承先啟後關係，避免遺漏關鍵里程碑論文（如
+FPN、DETR、ByteTrack 或 DCNv2）。</li>
+<li><strong>針對特定視覺場景進行進階卷積算子選型</strong>：面對密集人群計數、語意分割或非剛性物體變形等挑戰時，工程師需要從文獻中評估導入空洞卷積與可變形卷積的計算代價與感受野收益。</li>
 </ol>
-<h2 id="二物件偵測object-detection">二、物件偵測（Object
+<h3 id="三大結構性痛點深度剖析">三大結構性痛點深度剖析</h3>
+<ol type="1">
+<li><strong>電腦視覺領域演進快速且技術分支龐雜</strong>：從早期兩階段偵測器（Faster
+R-CNN）、單階段偵測器（YOLO、SSD）到結合 Transformer
+的端到端架構（DETR、DAB-DETR、DN-DETR、DINO），若未依任務與演進脈絡分類整理，極易在龐大的論文海中迷失主軸。</li>
+<li><strong>傳統標準卷積的幾何形狀與感受野限制</strong>：標準卷積核具備固定的網格採樣位置，在面對多尺度物體與複雜幾何形變時適應力有限；因此必須同步追蹤空洞卷積（擴大感受野並維持解析度）與可變形卷積（學習動態偏移量）兩大改良路線。</li>
+<li><strong>跨任務技術整合與上下游依賴門檻高</strong>：多物體追蹤（MOT）高度仰賴上游物件偵測器效能與特徵關聯策略，研究者唯有同時掌握偵測、追蹤與底層卷積算子的經典與前沿文獻，才能在系統實作中做出合理的架構取捨。</li>
+</ol>
+<h2 id="一物件偵測object-detection">一、物件偵測（Object
 Detection）</h2>
+<figure>
+<img src="/images/2022/November/cnn-vision-literature-taxonomy.svg" alt="電腦視覺四大核心研究主題與技術演進關聯圖">
+<figcaption aria-hidden="true">電腦視覺四大核心研究主題與技術演進關聯圖</figcaption>
+</figure>
 <p>涵蓋經典 CNN 偵測器（Faster R-CNN、YOLO 系列、SSD、FPN）至
 Transformer 架構（DETR、DAB-DETR、DN-DETR、DINO）：</p>
 <ol type="1">
@@ -380,7 +393,7 @@ better queries for DETR. <em>arXiv preprint arXiv:2201.12329</em>.</li>
 Dynamic Anchor Boxes Are Better Queries For DETR
 作者解說（蔻享學術）</a></li>
 </ul>
-<h2 id="三多物體追蹤multiple-object-tracking">三、多物體追蹤（Multiple
+<h2 id="二多物體追蹤multiple-object-tracking">二、多物體追蹤（Multiple
 Object Tracking）</h2>
 <p>涵蓋 Tracking-by-Detection 經典架構（SORT、DeepSORT）、聯合偵測與
 ReID（JDE、FairMOT）至 2022
@@ -417,7 +430,7 @@ on Computer Vision (ECCV)</em> (pp. 1–21). Springer, Cham.</li>
 Zhao, Y. (2022). StrongSORT: Make DeepSORT great again. <em>arXiv
 preprint arXiv:2202.13514</em>.</li>
 </ol>
-<h2 id="四空洞卷積dilated-convolution">四、空洞卷積（Dilated
+<h2 id="三空洞卷積dilated-convolution">三、空洞卷積（Dilated
 Convolution）</h2>
 <p>涵蓋語意分割、多尺度上下文聚合、殘差網路整合與平滑化空洞卷積等關鍵文獻：</p>
 <ol type="1">
@@ -470,7 +483,7 @@ pyramid of dilated convolutions for semantic segmentation. In
 <em>Proceedings of the European Conference on Computer Vision
 (ECCV)</em> (pp. 552–568).</li>
 </ol>
-<h2 id="五可變形卷積deformable-convolution">五、可變形卷積（Deformable
+<h2 id="四可變形卷積deformable-convolution">四、可變形卷積（Deformable
 Convolution）</h2>
 <p>涵蓋局部特徵匹配基礎（ORB、SuperPoint、LoFTR）與可變形卷積（DCNv1、DCNv2、Deformable
 DETR、Deformable GCN）：</p>
@@ -517,6 +530,28 @@ Vision and Pattern Recognition (CVPR)</em> (pp. 8922–8931).</li>
 J. (2022, June). Deformable graph convolutional networks. In
 <em>Proceedings of the AAAI Conference on Artificial Intelligence</em>
 (Vol. 36, No. 7, pp. 7949–7956).</li>
+</ol>
+<blockquote>
+<p>若需進一步參閱各篇文獻的詳細綜述與技術比較，亦可對照科技部補助研究專案
+110 年度結案報告書面資料。</p>
+</blockquote>
+<h2 id="參考文獻">參考文獻</h2>
+<ol type="1">
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/1512.03385">He, K., et al. (2016).
+Deep Residual Learning for Image Recognition (CVPR 2016 /
+arXiv:1512.03385)</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2005.12872">Carion, N., et
+al. (2020). End-to-End Object Detection with Transformers (DETR /
+arXiv:2005.12872)</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2110.06864">Zhang, Y., et al. (2022).
+ByteTrack: Multi-Object Tracking by Associating Every Detection Box
+(arXiv:2110.06864)</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/1511.07122">Yu, F., &amp; Koltun, V.
+(2015). Multi-Scale Context Aggregation by Dilated Convolutions
+(arXiv:1511.07122)</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/1703.06211">Dai, J., et al. (2017).
+Deformable Convolutional Networks (ICCV 2017 /
+arXiv:1703.06211)</a></li>
 </ol>
 
     </div>
@@ -577,13 +612,13 @@ J. (2022, June). Deformable graph convolutional networks. In
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">607k</span>
+    <span title="總字數">695k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">18:24</span>
+    <span title="所需總閱讀時間">21:04</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

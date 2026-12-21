@@ -21,13 +21,14 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="整理 Ubuntu 終端機常用的六款 GPU 與系統監控工具（nvidia-smi、gpustat、nvitop、nvtop、top、htop），包含安裝指令、常用參數與情境選型建議。">
+    <meta name="description" content="在 Ubuntu 深度學習工作站與多卡伺服器維運過程中，訓練速度異常緩慢、無預警觸發 CUDA Out of Memory (OOM) 或多人共用環境下的資源搶佔，往往源自 GPU、CPU 與主機記憶體之間的跨層效能瓶頸。本文系統整理六款 Ubuntu 終端機必備的 GPU 與系統監控工具（nvidia-smi、gpustat、nvitop、nvtop、top、htop），從四大關鍵診斷">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Ubuntu GPU 與系統效能監控工具總整理">
 <meta property="og:url" content="https://leonicehot.github.io/2026/01/22/2026/January/GPU-Monitor/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="整理 Ubuntu 終端機常用的六款 GPU 與系統監控工具（nvidia-smi、gpustat、nvitop、nvtop、top、htop），包含安裝指令、常用參數與情境選型建議。">
+<meta property="og:description" content="在 Ubuntu 深度學習工作站與多卡伺服器維運過程中，訓練速度異常緩慢、無預警觸發 CUDA Out of Memory (OOM) 或多人共用環境下的資源搶佔，往往源自 GPU、CPU 與主機記憶體之間的跨層效能瓶頸。本文系統整理六款 Ubuntu 終端機必備的 GPU 與系統監控工具（nvidia-smi、gpustat、nvitop、nvtop、top、htop），從四大關鍵診斷">
 <meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://leonicehot.github.io/images/2026/January/ubuntu-gpu-monitor-triage.svg">
 <meta property="og:image" content="https://leonicehot.github.io/images/2026/January/gpu/nvidia-smi.png">
 <meta property="og:image" content="https://leonicehot.github.io/images/2026/January/gpu/gpustat.png">
 <meta property="og:image" content="https://leonicehot.github.io/images/2026/January/gpu/nvitop.png">
@@ -35,15 +36,15 @@
 <meta property="og:image" content="https://leonicehot.github.io/images/2026/January/gpu/top.png">
 <meta property="og:image" content="https://leonicehot.github.io/images/2026/January/gpu/htop.png">
 <meta property="article:published_time" content="2026-01-22T06:00:16.000Z">
-<meta property="article:modified_time" content="2026-12-14T05:01:59.845Z">
+<meta property="article:modified_time" content="2026-12-21T05:22:30.152Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="Ubuntu">
 <meta property="article:tag" content="NVIDIA">
 <meta property="article:tag" content="GPU">
 <meta property="article:tag" content="Linux">
-<meta property="article:tag" content="Ubuntu">
 <meta property="article:tag" content="System Monitor">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://leonicehot.github.io/images/2026/January/gpu/nvidia-smi.png">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2026/January/ubuntu-gpu-monitor-triage.svg">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2026/01/22/2026/January/GPU-Monitor/">
@@ -158,8 +159,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E7%82%BA%E4%BB%80%E9%BA%BC%E5%8F%AA%E7%9C%8B-nvidia-smi-%E5%BE%80%E5%BE%80%E4%B8%8D%E5%A4%A0"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：為什麼只看
-nvidia-smi 往往不夠？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E7%9B%A3%E6%8E%A7%E6%99%82%E5%BF%85%E7%9C%8B%E7%9A%84%E5%9B%9B%E5%A4%A7%E9%97%9C%E9%8D%B5%E6%8C%87%E6%A8%99"><span class="nav-number">2.</span> <span class="nav-text">二、監控時必看的四大關鍵指標</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89gpu-%E5%B0%88%E5%B1%AC%E7%9B%A3%E6%8E%A7%E5%B7%A5%E5%85%B7"><span class="nav-number">3.</span> <span class="nav-text">三、GPU 專屬監控工具</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#nvidia-smi"><span class="nav-number">3.1.</span> <span class="nav-text">3.1 nvidia-smi</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#gpustat"><span class="nav-number">3.2.</span> <span class="nav-text">3.2 gpustat</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#nvitop"><span class="nav-number">3.3.</span> <span class="nav-text">3.3 nvitop</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#nvtop"><span class="nav-number">3.4.</span> <span class="nav-text">3.4 nvtop</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9Bcpu-%E8%88%87%E7%B3%BB%E7%B5%B1%E8%A8%98%E6%86%B6%E9%AB%94%E7%9B%A3%E6%8E%A7%E5%B7%A5%E5%85%B7"><span class="nav-number">4.</span> <span class="nav-text">四、CPU 與系統記憶體監控工具</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#top"><span class="nav-number">4.1.</span> <span class="nav-text">4.1 top</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#htop"><span class="nav-number">4.2.</span> <span class="nav-text">4.2 htop</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E5%85%AD%E6%AC%BE%E5%B7%A5%E5%85%B7%E5%BF%AB%E9%80%9F%E9%81%B8%E5%9E%8B%E5%B0%8D%E7%85%A7%E8%A1%A8"><span class="nav-number">5.</span> <span class="nav-text">五、六款工具快速選型對照表</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0%E8%88%87%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%B7%B1%E5%BA%A6%E6%8E%A2%E8%A8%8E"><span class="nav-number">1.</span> <span class="nav-text">情境問題描述與痛點分析（深度探討）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E5%AF%A6%E5%8B%99%E6%83%85%E5%A2%83"><span class="nav-number">1.1.</span> <span class="nav-text">常見實務情境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9B%9B%E5%A4%A7%E7%B5%90%E6%A7%8B%E6%80%A7%E7%97%9B%E9%BB%9E%E6%B7%B1%E5%BA%A6%E5%89%96%E6%9E%90"><span class="nav-number">1.2.</span> <span class="nav-text">四大結構性痛點深度剖析</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%9B%A3%E6%8E%A7%E6%99%82%E5%BF%85%E7%9C%8B%E7%9A%84%E5%9B%9B%E5%A4%A7%E9%97%9C%E9%8D%B5%E6%8C%87%E6%A8%99"><span class="nav-number">2.</span> <span class="nav-text">一、監控時必看的四大關鍵指標</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8Cgpu-%E5%B0%88%E5%B1%AC%E7%9B%A3%E6%8E%A7%E5%B7%A5%E5%85%B7"><span class="nav-number">3.</span> <span class="nav-text">二、GPU 專屬監控工具</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#nvidia-smi"><span class="nav-number">3.1.</span> <span class="nav-text">2.1 nvidia-smi</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#gpustat"><span class="nav-number">3.2.</span> <span class="nav-text">2.2 gpustat</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#nvitop"><span class="nav-number">3.3.</span> <span class="nav-text">2.3 nvitop</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#nvtop"><span class="nav-number">3.4.</span> <span class="nav-text">2.4 nvtop</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89cpu-%E8%88%87%E7%B3%BB%E7%B5%B1%E8%A8%98%E6%86%B6%E9%AB%94%E7%9B%A3%E6%8E%A7%E5%B7%A5%E5%85%B7"><span class="nav-number">4.</span> <span class="nav-text">三、CPU 與系統記憶體監控工具</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#top"><span class="nav-number">4.1.</span> <span class="nav-text">3.1 top</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#htop"><span class="nav-number">4.2.</span> <span class="nav-text">3.2 htop</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E5%85%AD%E6%AC%BE%E5%B7%A5%E5%85%B7%E5%BF%AB%E9%80%9F%E9%81%B8%E5%9E%8B%E5%B0%8D%E7%85%A7%E8%A1%A8"><span class="nav-number">5.</span> <span class="nav-text">四、六款工具快速選型對照表</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">6.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -183,7 +183,7 @@ nvidia-smi 往往不夠？</span></a></li><li class="nav-item nav-level-2"><a cl
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">720</span>
+        <span class="site-state-item-count">722</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -241,7 +241,7 @@ nvidia-smi 往往不夠？</span></a></li><li class="nav-item nav-level-2"><a cl
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
       <meta itemprop="name" content="Ubuntu GPU 與系統效能監控工具總整理 | 利醬の休憩房">
-      <meta itemprop="description" content="整理 Ubuntu 終端機常用的六款 GPU 與系統監控工具（nvidia-smi、gpustat、nvitop、nvtop、top、htop），包含安裝指令、常用參數與情境選型建議。">
+      <meta itemprop="description" content="">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
@@ -263,7 +263,7 @@ nvidia-smi 往往不夠？</span></a></li><li class="nav-item nav-level-2"><a cl
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 13:01:59" itemprop="dateModified" datetime="2026-12-14T13:01:59+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:22:30" itemprop="dateModified" datetime="2026-12-21T13:22:30+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -290,18 +290,17 @@ nvidia-smi 往往不夠？</span></a></li><li class="nav-item nav-level-2"><a cl
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>2.3k</span>
+      <span>3.2k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>4 分鐘</span>
+      <span>6 分鐘</span>
     </span>
 </div>
 
-            <div class="post-description">整理 Ubuntu 終端機常用的六款 GPU 與系統監控工具（nvidia-smi、gpustat、nvitop、nvtop、top、htop），包含安裝指令、常用參數與情境選型建議。</div>
         </div>
       </header>
 
@@ -309,36 +308,60 @@ nvidia-smi 往往不夠？</span></a></li><li class="nav-item nav-level-2"><a cl
     
     
     <div class="post-body" itemprop="articleBody"><p>在 Ubuntu
-工作站或遠端伺服器上啟動深度學習訓練後，你是否常遇到這種情況：明明已經將模型搬到
-CUDA 上執行，訓練速度卻慢得異常，甚至跑到一半無預警跳出
-<code>CUDA Out of Memory (OOM)</code>？又或者在多人共用的多卡伺服器上，根本搞不清楚哪張顯卡還有空餘
-VRAM、是誰的殭屍行程佔住資源不放？</p>
-<p>透過合適的終端機監控工具，你可以即時掌握 GPU 使用率、VRAM
-佔用、溫度與功耗，並搭配 CPU
-與主機記憶體狀態交叉排查，快速揪出真正的效能瓶頸。本文完整整理六款
-Ubuntu 必備的 GPU
-與系統效能監控工具，從原生指令到高顏值互動式介面一次搞懂。</p>
+深度學習工作站與多卡伺服器維運過程中，訓練速度異常緩慢、無預警觸發
+<code>CUDA Out of Memory (OOM)</code>
+或多人共用環境下的資源搶佔，往往源自 GPU、CPU
+與主機記憶體之間的跨層效能瓶頸。本文系統整理六款 Ubuntu 終端機必備的 GPU
+與系統監控工具（<code>nvidia-smi</code>、<code>gpustat</code>、<code>nvitop</code>、<code>nvtop</code>、<code>top</code>、<code>htop</code>），從四大關鍵診斷指標出發，完整說明各工具的安裝方式、核心指令參數、互動操作優勢與跨情境選型對照，協助開發者快速建構高效率的本機與遠端排錯流程。</p>
 <span id="more"></span>
-<h2 id="一痛點分析為什麼只看-nvidia-smi-往往不夠">一、痛點分析：為什麼只看
-<code>nvidia-smi</code> 往往不夠？</h2>
-<p>在日常 AI
-開發與高效能運算（HPC）維運中，單靠預設指令進行監控常會面臨以下四個實務痛點：</p>
+<h2 id="情境問題描述與痛點分析深度探討">情境問題描述與痛點分析（深度探討）</h2>
+<h3 id="常見實務情境">常見實務情境</h3>
+<ul>
+<li><strong>深度學習演算法工程師（訓練速度異常與 OOM
+排查）</strong>：模型已明確搬移至 CUDA 裝置執行，但每個 Epoch
+的耗時卻遠高於預期，或訓練至一半突然拋出
+<code>CUDA Out of Memory</code>；工程師需要即時釐清究竟是 DataLoader
+餵料卡頓、Batch Size 逼近 VRAM 上限，還是記憶體洩漏所致。</li>
+<li><strong>實驗室多卡伺服器管理員（多人共用與殭屍行程治理）</strong>：在
+4 卡或 8
+卡共用工作站中，常有成員的訓練腳本異常中斷卻未釋放顯存，導致其他使用者無法分配資源；管理者亟需一目了然地掌握各張顯卡的剩餘
+VRAM、溫度功耗與行程歸屬帳號。</li>
+<li><strong>系統維運與容器部署工程師（異質硬體與精簡環境診斷）</strong>：面對無法隨意安裝
+Python 套件的最小化 Docker 容器、救援環境，或同時搭載 NVIDIA、AMD、Intel
+顯示卡的異質節點，需要兼顧極低資源開銷與跨廠牌相容性的輕量監控方案。</li>
+</ul>
+<h3 id="四大結構性痛點深度剖析">四大結構性痛點深度剖析</h3>
 <ol type="1">
-<li><strong>靜態輸出難以捕捉瞬間波動</strong>：原生
-<code>nvidia-smi</code> 僅顯示執行當下的快照，若 DataLoader 卡頓導致 GPU
-使用率呈現鋸齒狀劇烈跳動，單次查詢很容易誤判為「顯卡正常滿載」。</li>
-<li><strong>多卡環境資訊過於冗長</strong>：在 4 卡或 8
-卡工作站上，<code>nvidia-smi</code>
-的輸出會佔滿整個終端機視窗，難以在一眼之間對比每張顯卡的溫度、VRAM
-與所屬使用者行程。</li>
-<li><strong>缺乏主機 CPU 與 RAM 的聯動視角</strong>：GPU 運算高度依賴
-CPU 進行資料前處理與餵料，當主機 RAM 爆滿觸發 Swap 或 CPU
-核心滿載時，只盯著 GPU 介面根本找不到瓶頸來源。</li>
-<li><strong>互動操作與跨廠牌支援受限</strong>：遇到殘留的殭屍行程時，傳統工具無法直接選取終止，且若環境中同時包含
-AMD 或 Intel GPU，則需要跨廠牌相容的監控方案。</li>
+<li><strong>靜態快照盲區掩蓋瞬態波動與 I/O 飢餓</strong> 原生
+<code>nvidia-smi</code>
+預設僅回傳執行瞬間的靜態狀態。在實際訓練管線中，若磁碟 I/O 讀取或 CPU
+影像解碼成為瓶頸，GPU 使用率往往會呈現劇烈的鋸齒狀跳動（在 0% 與 95%
+間反覆切換）；單次快照極易讓開發者誤判為「GPU
+滿載正常」，錯失最佳化資料管線（如調整
+<code>num_workers</code>、<code>pin_memory</code>）的關鍵線索。</li>
+<li><strong>多卡拓撲與行程歸屬資訊在預設輸出中過度冗長</strong>
+當主機配置 4 張以上 GPU 時，<code>nvidia-smi</code>
+的純文字表格會迅速撐滿甚至超出終端機視窗，且硬體狀態區與行程列表區彼此分離。使用者必須不斷捲動畫面並手動比對
+GPU 編號、PID
+與使用者帳號，在多人共用伺服器上大幅拉高日常巡檢與溝通成本。</li>
+<li><strong>缺乏主機 CPU、RAM 與 GPU 的聯動診斷視角</strong> GPU
+運算高度仰賴主機端負責資料載入、張量前處理與通訊同步。當主機實體記憶體（RAM）耗盡而觸發大量硬碟
+Swap，或少數 CPU
+核心因資料增強運算滿載時，訓練吞吐量會斷崖式下跌；若僅盯著純 GPU
+監控介面，往往完全找不到真正的系統瓶頸。</li>
+<li><strong>互動治理能力受限與跨廠牌工具生態碎片化</strong>
+傳統純文字輸出工具不具備互動操作介面，發現殘留的殭屍行程後仍須手動複製
+PID 並執行 <code>kill</code> 指令；同時，<code>nvidia-smi</code>
+等工具嚴格綁定 NVML 介面，面對混合搭載 AMD ROCm 或 Intel
+Arc／內顯的開發機與邊緣節點時便會失效，迫使團隊維護多套異質監控流程。</li>
 </ol>
 <hr>
-<h2 id="二監控時必看的四大關鍵指標">二、監控時必看的四大關鍵指標</h2>
+<h2 id="一監控時必看的四大關鍵指標">一、監控時必看的四大關鍵指標</h2>
+<figure>
+<img src="/images/2026/January/ubuntu-gpu-monitor-triage.svg" alt="Ubuntu GPU 與主機系統效能監控工具診斷架構圖">
+<figcaption aria-hidden="true">Ubuntu GPU
+與主機系統效能監控工具診斷架構圖</figcaption>
+</figure>
 <p>在打開監控工具前，先掌握四個最常用來排錯的數值：</p>
 <ul>
 <li><strong>GPU-Util（運算使用率）</strong>：若長期在 0% 至 20%
@@ -354,8 +377,8 @@ Cap）導致降頻。</li>
 餵資料，主機 RAM 爆滿觸發 Swap 會讓訓練速度斷崖式下降。</li>
 </ul>
 <hr>
-<h2 id="三gpu-專屬監控工具">三、GPU 專屬監控工具</h2>
-<h3 id="nvidia-smi">3.1 nvidia-smi</h3>
+<h2 id="二gpu-專屬監控工具">二、GPU 專屬監控工具</h2>
+<h3 id="nvidia-smi">2.1 nvidia-smi</h3>
 <p><code>nvidia-smi</code>（NVIDIA System Management Interface）是基於
 NVIDIA Management Library（NVML）的官方命令列工具，只要裝好 NVIDIA
 驅動就會內建，是所有伺服器環境最可靠的基準工具。</p>
@@ -366,7 +389,7 @@ NVIDIA Management Library（NVML）的官方命令列工具，只要裝好 NVIDI
 <p><strong>常用指令：</strong></p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 單次查詢所有 GPU 狀態與執行中的行程</span></span><br><span class="line">nvidia-smi</span><br><span class="line"></span><br><span class="line"><span class="comment"># 原生每秒自動刷新一次（無須額外透過 watch）</span></span><br><span class="line">nvidia-smi -l 1</span><br><span class="line"></span><br><span class="line"><span class="comment"># 透過 watch 固定間隔刷新並高亮顯示數值變化</span></span><br><span class="line">watch -n 1 -d nvidia-smi</span><br><span class="line"></span><br><span class="line"><span class="comment"># 以精簡表格持續監控功耗、溫度、核心與記憶體使用率</span></span><br><span class="line">nvidia-smi dmon -s pucm</span><br></pre></td></tr></table></figure>
 <hr>
-<h3 id="gpustat">3.2 gpustat</h3>
+<h3 id="gpustat">2.2 gpustat</h3>
 <p><code>gpustat</code> 是一款極度精簡的 NVIDIA GPU
 狀態檢視工具，會將每張顯卡的溫度、使用率、VRAM
 與使用者行程濃縮成<strong>單行彩色輸出</strong>，特別適合多卡工作站或空間有限的終端機視窗。</p>
@@ -379,7 +402,7 @@ NVIDIA Management Library（NVML）的官方命令列工具，只要裝好 NVIDI
 <p><strong>常用指令：</strong></p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 單次輸出精簡狀態</span></span><br><span class="line">gpustat</span><br><span class="line"></span><br><span class="line"><span class="comment"># 每 1 秒刷新，並顯示完整指令名稱 (-c) 與行程 PID (-p)</span></span><br><span class="line">gpustat -i 1 -<span class="built_in">cp</span></span><br></pre></td></tr></table></figure>
 <hr>
-<h3 id="nvitop">3.3 nvitop</h3>
+<h3 id="nvitop">2.3 nvitop</h3>
 <p><code>nvitop</code> 是專為終端機設計的互動式 NVIDIA GPU
 行程檢視器，以 Python 開發。除了顯示詳盡的 GPU
 資訊與歷史趨勢圖外，也會同步呈現主機的 <strong>CPU 與 RAM
@@ -393,7 +416,7 @@ NVIDIA Management Library（NVML）的官方命令列工具，只要裝好 NVIDI
 <p><strong>常用指令：</strong></p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 啟動互動式監控介面（自動依視窗大小調整版面）</span></span><br><span class="line">nvitop</span><br><span class="line"></span><br><span class="line"><span class="comment"># 強制開啟完整檢視模式（顯示進階硬體資訊與行程樹）</span></span><br><span class="line">nvitop -m full</span><br><span class="line"></span><br><span class="line"><span class="comment"># 僅監控指定 GPU（例如 0 號與 1 號卡）</span></span><br><span class="line">nvitop --only 0 1</span><br></pre></td></tr></table></figure>
 <hr>
-<h3 id="nvtop">3.4 nvtop</h3>
+<h3 id="nvtop">2.4 nvtop</h3>
 <p><code>nvtop</code> 是基於 <strong>C 語言</strong>
 開發的高效能監控工具，啟動與刷新速度極快、系統資源佔用極低，風格神似
 Linux 經典的
@@ -406,11 +429,11 @@ NVIDIA 外，也支援 AMD 與 Intel GPU。</p>
 <p><strong>安裝與執行：</strong></p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 直接透過 Ubuntu 官方套件庫安裝</span></span><br><span class="line"><span class="built_in">sudo</span> apt update &amp;&amp; <span class="built_in">sudo</span> apt install -y nvtop</span><br><span class="line"></span><br><span class="line"><span class="comment"># 啟動互動介面</span></span><br><span class="line">nvtop</span><br></pre></td></tr></table></figure>
 <hr>
-<h2 id="四cpu-與系統記憶體監控工具">四、CPU 與系統記憶體監控工具</h2>
+<h2 id="三cpu-與系統記憶體監控工具">三、CPU 與系統記憶體監控工具</h2>
 <p>當你發現 GPU
 使用率忽高忽低，或是程式在載入大型資料集時突然當掉，往往不是顯卡的問題，而是
 CPU 核心滿載或主機 RAM 耗盡。這時就需要搭配系統級工具交叉排查。</p>
-<h3 id="top">4.1 top</h3>
+<h3 id="top">3.1 top</h3>
 <p><code>top</code> 是 Linux
 最經典、幾乎所有發行版（Distro）都預先內建的系統效能監控工具，專門用來檢視
 CPU、RAM 與系統負載（Load
@@ -427,7 +450,7 @@ Average）。在無法安裝任何套件的精簡容器（Docker）或救援環�
 <li><code>q</code>：離開介面</li>
 </ul>
 <hr>
-<h3 id="htop">4.2 htop</h3>
+<h3 id="htop">3.2 htop</h3>
 <p><code>htop</code> 可說是 <code>top</code>
 的現代化升級版，透過彩色進度條直覺呈現每顆核心與記憶體的即時負載，並支援滑鼠點擊、關鍵字搜尋（<code>/</code>）、樹狀行程檢視（<code>F5</code>）以及快速終止行程（<code>F9</code>），是
 Ubuntu 監控 CPU 與 RAM 最推薦的工具。</p>
@@ -438,7 +461,7 @@ Ubuntu 監控 CPU 與 RAM 最推薦的工具。</p>
 <p><strong>安裝與執行：</strong></p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> apt update &amp;&amp; <span class="built_in">sudo</span> apt install -y htop</span><br><span class="line">htop</span><br></pre></td></tr></table></figure>
 <hr>
-<h2 id="五六款工具快速選型對照表">五、六款工具快速選型對照表</h2>
+<h2 id="四六款工具快速選型對照表">四、六款工具快速選型對照表</h2>
 <table style="width:100%;">
 <colgroup>
 <col style="width: 16%">
@@ -515,6 +538,19 @@ Ubuntu 監控 CPU 與 RAM 最推薦的工具。</p>
 工作站，最省心的組合是：<strong>平常開 <code>nvitop</code>（一屏看懂 GPU
 + CPU/RAM），多卡快速掃一眼用 <code>gpustat -i 1 -cp</code>，需要深度查
 CPU 核心負載再開 <code>htop</code></strong>。</p>
+<hr>
+<h2 id="參考文獻">參考文獻</h2>
+<ol type="1">
+<li><a target="_blank" rel="noopener" href="https://developer.nvidia.com/system-management-interface">NVIDIA
+System Management Interface (nvidia-smi) 官方說明</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/wookayin/gpustat">gpustat Official
+GitHub Repository (<code>wookayin/gpustat</code>)</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/XuehaiPan/nvitop">nvitop Official GitHub
+Repository (<code>XuehaiPan/nvitop</code>)</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/Syllo/nvtop">nvtop Official GitHub
+Repository (<code>Syllo/nvtop</code>)</a></li>
+<li><a target="_blank" rel="noopener" href="https://htop.dev/">htop Official Website</a></li>
+</ol>
 
     </div>
 
@@ -524,10 +560,10 @@ CPU 核心負載再開 <code>htop</code></strong>。</p>
 
     <footer class="post-footer">
           <div class="post-tags">
+              <a href="/tags/Ubuntu/" rel="tag"># Ubuntu</a>
               <a href="/tags/NVIDIA/" rel="tag"># NVIDIA</a>
               <a href="/tags/GPU/" rel="tag"># GPU</a>
               <a href="/tags/Linux/" rel="tag"># Linux</a>
-              <a href="/tags/Ubuntu/" rel="tag"># Ubuntu</a>
               <a href="/tags/System-Monitor/" rel="tag"># System Monitor</a>
           </div>
 
@@ -573,13 +609,13 @@ CPU 核心負載再開 <code>htop</code></strong>。</p>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">607k</span>
+    <span title="總字數">695k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">18:24</span>
+    <span title="所需總閱讀時間">21:04</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

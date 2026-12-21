@@ -21,16 +21,17 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="Supabase 近期在平台上啟動了開源 Postgres 作業系統 Multigres 的私有 Alpha 測試，正式為 Supabase Postgres 帶來企業級的高可用性（High Availability, HA）能力。透過跨可用區的三節點叢集架構、自動故障轉移（Automatic Failover）、內建連線池，以及獨創的「寫入協同確認」與「閘道請求暫留」機制，Multigr">
+    <meta name="description" content="Supabase 近期啟動開源 Postgres 作業系統 Multigres 的私有 Alpha 測試，正式為雲端 Postgres 導入跨可用區三節點叢集、自動故障轉移與統一連線池等企業級高可用性（HA）能力。本文深入剖析傳統主從複製架構在主節點失效時面臨的資料遺失與連線報錯難題，完整解析 Multigres 如何透過寫入協同確認、故障轉移共識與閘道請求暫留三大核心機制，在兼顧強一致性">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Supabase 推出 Multigres 高可用性功能：深入解析零資料遺失的 Postgres 自動故障轉移">
 <meta property="og:url" content="https://leonicehot.github.io/2026/12/19/2026/December/Supabase-%E6%8E%A8%E5%87%BA-Multigres-%E9%AB%98%E5%8F%AF%E7%94%A8%E6%80%A7%E5%8A%9F%E8%83%BD%EF%BC%9A%E6%B7%B1%E5%85%A5%E8%A7%A3%E6%9E%90%E9%9B%B6%E8%B3%87%E6%96%99%E9%81%BA%E5%A4%B1%E7%9A%84-Postgres-%E8%87%AA%E5%8B%95%E6%95%85%E9%9A%9C%E8%BD%89%E7%A7%BB/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="Supabase 近期在平台上啟動了開源 Postgres 作業系統 Multigres 的私有 Alpha 測試，正式為 Supabase Postgres 帶來企業級的高可用性（High Availability, HA）能力。透過跨可用區的三節點叢集架構、自動故障轉移（Automatic Failover）、內建連線池，以及獨創的「寫入協同確認」與「閘道請求暫留」機制，Multigr">
+<meta property="og:description" content="Supabase 近期啟動開源 Postgres 作業系統 Multigres 的私有 Alpha 測試，正式為雲端 Postgres 導入跨可用區三節點叢集、自動故障轉移與統一連線池等企業級高可用性（HA）能力。本文深入剖析傳統主從複製架構在主節點失效時面臨的資料遺失與連線報錯難題，完整解析 Multigres 如何透過寫入協同確認、故障轉移共識與閘道請求暫留三大核心機制，在兼顧強一致性">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="https://leonicehot.github.io/images/2026/December/multigres.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2026/December/supabase-multigres-ha-architecture.svg">
 <meta property="article:published_time" content="2026-12-19T02:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-19T06:35:40.167Z">
+<meta property="article:modified_time" content="2026-12-21T05:22:30.079Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="Database">
 <meta property="article:tag" content="Supabase">
@@ -153,11 +154,10 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E8%88%87%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90"><span class="nav-number">1.</span> <span class="nav-text">一、情境問題與痛點分析</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0"><span class="nav-number">1.1.</span> <span class="nav-text">情境問題描述</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%82%B3%E7%B5%B1-postgres-%E9%AB%98%E5%8F%AF%E7%94%A8%E6%80%A7%E7%9A%84%E4%B8%89%E5%A4%A7%E7%97%9B%E9%BB%9E"><span class="nav-number">1.2.</span> <span class="nav-text">傳統 Postgres
-高可用性的三大痛點</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E4%BB%80%E9%BA%BC%E6%98%AF-multigres"><span class="nav-number">2.</span> <span class="nav-text">二、什麼是 Multigres？</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%99%BC%E5%B1%95%E9%87%8C%E7%A8%8B%E7%A2%91"><span class="nav-number">2.1.</span> <span class="nav-text">發展里程碑</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89multigres-%E5%9C%A8-supabase-%E7%9A%84%E6%A0%B8%E5%BF%83%E5%8A%9F%E8%83%BD%E8%88%87%E9%99%90%E5%88%B6"><span class="nav-number">3.</span> <span class="nav-text">三、Multigres 在
-Supabase 的核心功能與限制</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9Bmultigres-%E9%AB%98%E5%8F%AF%E7%94%A8%E6%80%A7%E7%9A%84%E9%97%9C%E9%8D%B5%E6%A9%9F%E5%88%B6"><span class="nav-number">4.</span> <span class="nav-text">四、Multigres
-高可用性的關鍵機制</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%BD%A2%E8%B1%A1%E6%AF%94%E5%96%BB%E5%A4%9A%E4%BA%BA%E5%8D%94%E4%BD%9C%E8%A8%98%E5%B8%B3%E6%9C%AC"><span class="nav-number">4.1.</span> <span class="nav-text">形象比喻：多人協作記帳本</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E5%82%B3%E7%B5%B1-postgres-ha-%E8%88%87-multigres-%E6%A0%B8%E5%BF%83%E6%B5%81%E7%A8%8B%E6%AF%94%E8%BC%83"><span class="nav-number">5.</span> <span class="nav-text">五、傳統 Postgres
-HA 與 Multigres 核心流程比較</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%B8%BD%E7%B5%90"><span class="nav-number">6.</span> <span class="nav-text">總結</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">7.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0%E8%88%87%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%B7%B1%E5%BA%A6%E6%8E%A2%E8%A8%8E"><span class="nav-number">1.</span> <span class="nav-text">情境問題描述與痛點分析（深度探討）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E5%AF%A6%E5%8B%99%E6%83%85%E5%A2%83"><span class="nav-number">1.1.</span> <span class="nav-text">常見實務情境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%89%E5%A4%A7%E7%B5%90%E6%A7%8B%E6%80%A7%E7%97%9B%E9%BB%9E%E6%B7%B1%E5%BA%A6%E5%89%96%E6%9E%90"><span class="nav-number">1.2.</span> <span class="nav-text">三大結構性痛點深度剖析</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E4%BB%80%E9%BA%BC%E6%98%AF-multigres"><span class="nav-number">2.</span> <span class="nav-text">一、什麼是 Multigres？</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%99%BC%E5%B1%95%E9%87%8C%E7%A8%8B%E7%A2%91"><span class="nav-number">2.1.</span> <span class="nav-text">發展里程碑</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8Cmultigres-%E5%9C%A8-supabase-%E7%9A%84%E6%A0%B8%E5%BF%83%E5%8A%9F%E8%83%BD%E8%88%87%E9%99%90%E5%88%B6"><span class="nav-number">3.</span> <span class="nav-text">二、Multigres 在
+Supabase 的核心功能與限制</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89multigres-%E9%AB%98%E5%8F%AF%E7%94%A8%E6%80%A7%E7%9A%84%E9%97%9C%E9%8D%B5%E6%A9%9F%E5%88%B6"><span class="nav-number">4.</span> <span class="nav-text">三、Multigres
+高可用性的關鍵機制</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%BD%A2%E8%B1%A1%E6%AF%94%E5%96%BB%E5%A4%9A%E4%BA%BA%E5%8D%94%E4%BD%9C%E8%A8%98%E5%B8%B3%E6%9C%AC"><span class="nav-number">4.1.</span> <span class="nav-text">形象比喻：多人協作記帳本</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E5%82%B3%E7%B5%B1-postgres-ha-%E8%88%87-multigres-%E6%A0%B8%E5%BF%83%E6%B5%81%E7%A8%8B%E6%AF%94%E8%BC%83"><span class="nav-number">5.</span> <span class="nav-text">四、傳統 Postgres
+HA 與 Multigres 核心流程比較</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E7%B8%BD%E7%B5%90"><span class="nav-number">6.</span> <span class="nav-text">五、總結</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">7.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -181,7 +181,7 @@ HA 與 Multigres 核心流程比較</span></a></li><li class="nav-item nav-level
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">720</span>
+        <span class="site-state-item-count">722</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -253,9 +253,15 @@ HA 與 Multigres 核心流程比較</span></a></li><li class="nav-item nav-level
         <i class="far fa-calendar"></i>
       </span>
       <span class="post-meta-item-text">發表於</span>
-      
 
-      <time title="創建時間：2026-12-19 10:00:00 / 修改時間：14:35:40" itemprop="dateCreated datePublished" datetime="2026-12-19T10:00:00+08:00">2026-12-19</time>
+      <time title="創建時間：2026-12-19 10:00:00" itemprop="dateCreated datePublished" datetime="2026-12-19T10:00:00+08:00">2026-12-19</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新於</span>
+      <time title="修改時間：2026-12-21 13:22:30" itemprop="dateModified" datetime="2026-12-21T13:22:30+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -282,14 +288,14 @@ HA 與 Multigres 核心流程比較</span></a></li><li class="nav-item nav-level
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>2.7k</span>
+      <span>3.1k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>5 分鐘</span>
+      <span>6 分鐘</span>
     </span>
 </div>
 
@@ -299,39 +305,47 @@ HA 與 Multigres 核心流程比較</span></a></li><li class="nav-item nav-level
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>Supabase 近期在平台上啟動了開源 Postgres 作業系統
-<strong>Multigres</strong> 的私有 Alpha 測試，正式為 Supabase Postgres
-帶來企業級的高可用性（High Availability,
-HA）能力。透過跨可用區的三節點叢集架構、自動故障轉移（Automatic
-Failover）、內建連線池，以及獨創的「寫入協同確認」與「閘道請求暫留」機制，Multigres
-解決了傳統 Postgres 在主節點故障時容易發生的<strong>已提交寫入遺失（Data
-Loss）</strong>與<strong>服務短暫報錯</strong>問題，讓開發者在零資料遺失的前提下，享有更平滑的資料庫容錯體驗。</p>
+    <div class="post-body" itemprop="articleBody"><p>Supabase 近期啟動開源 Postgres 作業系統 Multigres 的私有 Alpha
+測試，正式為雲端 Postgres
+導入跨可用區三節點叢集、自動故障轉移與統一連線池等企業級高可用性（HA）能力。本文深入剖析傳統主從複製架構在主節點失效時面臨的資料遺失與連線報錯難題，完整解析
+Multigres
+如何透過寫入協同確認、故障轉移共識與閘道請求暫留三大核心機制，在兼顧強一致性（零資料遺失）的前提下實現平滑容錯切換，並對照其與傳統
+Postgres HA 的關鍵流程差異。</p>
 <span id="more"></span>
-<h2 id="一情境問題與痛點分析">一、情境問題與痛點分析</h2>
-<h3 id="情境問題描述">情境問題描述</h3>
-<p>假設您正在營運一個高流量的電商或 SaaS
-系統，底層採用傳統的主從（Primary-Replica）Postgres
-架構。某天深夜，承載所有寫入流量的主節點（Primary）所處的可用區（Availability
-Zone）突然發生硬體故障。</p>
-<p>系統隨即觸發故障轉移（Failover），將備援節點升級為新主節點。看似系統很快恢復運作，但隔天卻湧入大量客訴：<strong>「明明畫面顯示交易成功，為什麼訂單紀錄不見了？」</strong>同時，應用程式在切換的那幾十秒內，也出現了大量
+<h2 id="情境問題描述與痛點分析深度探討">情境問題描述與痛點分析（深度探討）</h2>
+<h3 id="常見實務情境">常見實務情境</h3>
+<ul>
+<li><strong>高流量電商與 SaaS
+系統遭遇可用區（AZ）無預警故障</strong>：系統底層採用傳統主從（Primary-Replica）Postgres
+架構，深夜承載全站寫入流量的主節點所處可用區突然發生硬體斷線。雖然叢集很快觸發故障轉移並將備援節點升級為新主節點，但隔日卻湧入大量客訴——消費者畫面明明顯示交易成功，訂單紀錄卻憑空消失；同時應用程式在切換的數十秒內出現大量
 <code>Connection refused</code> 與
-<code>500 Internal Server Error</code>。</p>
-<h3 id="傳統-postgres-高可用性的三大痛點">傳統 Postgres
-高可用性的三大痛點</h3>
+<code>500 Internal Server Error</code>。</li>
+<li><strong>多租戶與異質 ORM
+環境下的連線池維運負擔</strong>：開發團隊在同一個專案中同時運行
+Serverless API、長連線背景任務與需要 Prepared Statements 的
+ORM，過去不得不在 Session Mode 與 Transaction Mode
+兩套連線字串之間反覆切換與調校，稍有配置疏漏便引發連線耗盡或交易狀態異常。</li>
+</ul>
+<h3 id="三大結構性痛點深度剖析">三大結構性痛點深度剖析</h3>
 <ol type="1">
-<li><strong>非同步複製導致的「幽靈成功」與資料遺失（RPO &gt;
+<li><strong>非同步複製造成的「幽靈成功」與資料遺失風險（RPO &gt;
 0）</strong> 傳統 Postgres
-為了兼顧寫入延遲，常採用非同步複製。主節點只要將資料寫入本地即回覆應用程式成功，若該筆資料尚未複製到備援節點前主節點就發生故障，被升級的備援節點將遺失這筆已提交的寫入，導致應用程式與資料庫狀態不一致。</li>
-<li><strong>故障轉移期間的連線中斷與報錯（RTO 痛點）</strong>
-在主節點失效到新主節點接手的空窗期內，應用程式發出的請求會直接收到錯誤或逾時，若缺乏良好的重試與退避機制，極易引發重試風暴（Retry
-Storm）。</li>
-<li><strong>連線池管理的複雜度</strong>
-開發者過去常需在不同的連線池模式（如 Session Mode 與 Transaction
-Mode）之間切換連線字串，以因應不同的 ORM
-或資料庫操作需求，增加了維運負擔。</li>
+主從架構為避免寫入延遲飆升，普遍採用非同步複製（Asynchronous
+Replication）。主節點只要將交易日誌（WAL）寫入本地磁碟即向應用程式回傳
+Commit
+成功，卻未保證該筆變更已送達備援節點。一旦主節點在複製延遲窗口內突發硬體崩潰，被升級的備援節點將永久遺失這批「已對外確認」的寫入紀錄，造成應用程式狀態與資料庫實況分歧，後續人工對帳與資料修補成本極高。</li>
+<li><strong>故障轉移空窗期的連線中斷與重試風暴（RTO 衝擊）</strong>
+在偵測主節點失效、執行選主仲裁到 DNS
+或代理層切換指向新主節點的數十秒空窗期內，既有的資料庫 TCP
+連線會全數中斷，新進請求則直接遭遇連線拒絕或逾時錯誤。若前端與微服務缺乏完善的指數退避（Exponential
+Backoff）與熔斷機制，瞬間湧入的大量重試請求將形成重試風暴（Retry
+Storm），甚至在新主節點剛接管流量時立刻將其打垮。</li>
+<li><strong>連線池模式割裂帶來的架構複雜度與除錯成本</strong> 受限於
+Postgres 原生程序模型，高併發雲端部署必須依賴外部連線池（如 PgBouncer 或
+Supavisor），但不同連線池模式在效能與協定相容性上存在結構性取捨。開發者被迫將連線拓撲細節洩漏至應用程式設定層，不僅提高跨環境部署的設定門檻，也增加了故障排查時釐清問題屬於資料庫本身還是連線池層的難度。</li>
 </ol>
 <hr>
-<h2 id="二什麼是-multigres">二、什麼是 Multigres？</h2>
+<h2 id="一什麼是-multigres">一、什麼是 Multigres？</h2>
 <figure>
 <img src="/images/2026/December/multigres.png" alt="Supabase Multigres">
 <figcaption aria-hidden="true">Supabase Multigres</figcaption>
@@ -351,7 +365,7 @@ Availability）與全球分佈部署。</p>
 平台並開放付費方案組織申請測試。</li>
 </ul>
 <hr>
-<h2 id="三multigres-在-supabase-的核心功能與限制">三、Multigres 在
+<h2 id="二multigres-在-supabase-的核心功能與限制">二、Multigres 在
 Supabase 的核心功能與限制</h2>
 <table>
 <colgroup>
@@ -391,8 +405,13 @@ Plan）之組織方可申請參與。</td>
 </tbody>
 </table>
 <hr>
-<h2 id="四multigres-高可用性的關鍵機制">四、Multigres
+<h2 id="三multigres-高可用性的關鍵機制">三、Multigres
 高可用性的關鍵機制</h2>
+<figure>
+<img src="/images/2026/December/supabase-multigres-ha-architecture.svg" alt="Supabase Multigres 零資料遺失三節點高可用架構圖">
+<figcaption aria-hidden="true">Supabase Multigres
+零資料遺失三節點高可用架構圖</figcaption>
+</figure>
 <p>為了解決上述傳統架構的痛點，Multigres 引入了三大核心機制：</p>
 <ol type="1">
 <li><strong>寫入協同確認機制（Replicated Acknowledgement）</strong>
@@ -411,7 +430,7 @@ Plan）之組織方可申請參與。</td>
 - <strong>Multigres
 做法</strong>：每一筆帳目都必須經過所有重要成員（節點）核對並抄錄完成，才算記帳成功。即使其中一人突然離開，剩下的成員手上的帳本依然完整無缺；且在推舉新主記帳人的幾秒鐘內，櫃檯（Gateway）會先請客人稍等片刻，而不是直接把客人趕走。</p>
 <hr>
-<h2 id="五傳統-postgres-ha-與-multigres-核心流程比較">五、傳統 Postgres
+<h2 id="四傳統-postgres-ha-與-multigres-核心流程比較">四、傳統 Postgres
 HA 與 Multigres 核心流程比較</h2>
 <table>
 <colgroup>
@@ -445,7 +464,7 @@ HA 與 Multigres 核心流程比較</h2>
 </tbody>
 </table>
 <hr>
-<h2 id="總結">總結</h2>
+<h2 id="五總結">五、總結</h2>
 <p>Multigres
 透過「協同確認」與「閘道請求暫留」兩大機制，成功在多節點架構中兼顧了<strong>資料強一致性（零資料遺失）</strong>與<strong>系統高可用性（無縫切換）</strong>。雖然目前在
 Supabase 上仍處於私有 Alpha 階段且尚未支援 Realtime
@@ -523,13 +542,13 @@ Architecture Overview - Multigres Docs</a></li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">607k</span>
+    <span title="總字數">695k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">18:24</span>
+    <span title="所需總閱讀時間">21:04</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

@@ -21,15 +21,16 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="就算你已經把模型精簡並量化為 INT8，部署到 Android 手機執行即時相機偵測時，畫面依然可能卡在個位數 FPS、機身迅速發燙——原因往往不是模型不夠小，而是所有張量運算仍全數擠在通用 CPU 上執行，底層強大的 GPU、DSP 與 NPU 完全處於閒置狀態。 為了真正釋放終端硬體算力，兩大主流跨平台推論框架——LiteRT（原 TensorFlow Lite） 與 ONNX Ru">
+    <meta name="description" content="在智慧型手機與邊緣裝置上部署深度學習模型時，僅完成模型量化往往仍不足以達成流暢的即時推論；若未能正確啟用底層 GPU、DSP 或 NPU，大量矩陣運算仍會擁擠在通用 CPU 上，造成高延遲與機身發燙。本文深入解析兩大主流推論框架——LiteRT（原 TensorFlow Lite）的 Delegate 機制與 ONNX Runtime 的 Execution Provider（EP）架構，">
 <meta property="og:type" content="article">
 <meta property="og:title" content="On-Device Inference（裝置端推論）硬體加速架構解析：LiteRT Delegate 與 ONNX Runtime EP">
 <meta property="og:url" content="https://leonicehot.github.io/2026/04/09/2026/April/On-device-Inference/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="就算你已經把模型精簡並量化為 INT8，部署到 Android 手機執行即時相機偵測時，畫面依然可能卡在個位數 FPS、機身迅速發燙——原因往往不是模型不夠小，而是所有張量運算仍全數擠在通用 CPU 上執行，底層強大的 GPU、DSP 與 NPU 完全處於閒置狀態。 為了真正釋放終端硬體算力，兩大主流跨平台推論框架——LiteRT（原 TensorFlow Lite） 與 ONNX Ru">
+<meta property="og:description" content="在智慧型手機與邊緣裝置上部署深度學習模型時，僅完成模型量化往往仍不足以達成流暢的即時推論；若未能正確啟用底層 GPU、DSP 或 NPU，大量矩陣運算仍會擁擠在通用 CPU 上，造成高延遲與機身發燙。本文深入解析兩大主流推論框架——LiteRT（原 TensorFlow Lite）的 Delegate 機制與 ONNX Runtime 的 Execution Provider（EP）架構，">
 <meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://leonicehot.github.io/images/2026/April/on-device-inference.svg">
 <meta property="article:published_time" content="2026-04-09T06:03:29.000Z">
-<meta property="article:modified_time" content="2026-12-14T05:02:21.155Z">
+<meta property="article:modified_time" content="2026-12-21T05:22:30.035Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="Android">
 <meta property="article:tag" content="Edge AI">
@@ -38,6 +39,7 @@
 <meta property="article:tag" content="ONNX Runtime">
 <meta property="article:tag" content="Hardware Acceleration">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2026/April/on-device-inference.svg">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2026/04/09/2026/April/On-device-Inference/">
@@ -264,15 +266,15 @@ mjx-container[display="true"] + br {
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E8%A3%9D%E7%BD%AE%E7%AB%AF%E6%8E%A8%E8%AB%96%E5%B0%8E%E5%85%A5%E7%A1%AC%E9%AB%94%E5%8A%A0%E9%80%9F%E7%9A%84%E5%9B%9B%E5%A4%A7%E5%B7%A5%E7%A8%8B%E9%9B%A3%E9%A1%8C"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：裝置端推論導入硬體加速的四大工程難題</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E5%85%A9%E5%A4%A7%E4%B8%BB%E6%B5%81%E6%A1%86%E6%9E%B6%E7%9A%84%E7%A1%AC%E9%AB%94%E5%8A%A0%E9%80%9F%E6%8A%BD%E8%B1%A1%E5%B1%A4"><span class="nav-number">2.</span> <span class="nav-text">二、兩大主流框架的硬體加速抽象層</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E6%A0%B8%E5%BF%83%E9%81%8B%E4%BD%9C%E5%8E%9F%E7%90%86%E5%9C%96%E5%88%86%E5%89%B2graph-partitioning"><span class="nav-number">3.</span> <span class="nav-text">三、核心運作原理：圖分割（Graph
-Partitioning）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E9%AB%98%E9%80%9A%E7%A1%AC%E9%AB%94%E5%8A%A0%E9%80%9F%E6%BC%94%E9%80%B2%E5%BE%9E-hexagon-delegate-%E5%88%B0-qnn"><span class="nav-number">4.</span> <span class="nav-text">四、高通硬體加速演進：從
-Hexagon Delegate 到 QNN</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A8%A1%E5%9E%8B%E5%89%8D%E7%BD%AE%E8%A6%81%E6%B1%82%E9%97%9C%E9%8D%B5"><span class="nav-number">4.1.</span> <span class="nav-text">4.1 模型前置要求（關鍵）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%B0%E8%88%8A%E6%96%B9%E6%A1%88%E5%B0%8D%E7%85%A7"><span class="nav-number">4.2.</span> <span class="nav-text">4.2 新舊方案對照</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94android-%E7%AB%AF%E5%AE%89%E5%85%A8%E6%8E%9B%E8%BC%89-delegate-%E5%AF%A6%E4%BD%9C%E7%AF%84%E4%BE%8Blitert"><span class="nav-number">5.</span> <span class="nav-text">五、Android
-端安全掛載 Delegate 實作範例（LiteRT）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8A%A0%E5%85%A5-gradle-%E7%9B%B8%E4%BE%9D%E5%A5%97%E4%BB%B6"><span class="nav-number">5.1.</span> <span class="nav-text">5.1 加入 Gradle 相依套件</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%88%9D%E5%A7%8B%E5%8C%96%E5%AE%89%E5%85%A8%E9%80%80%E5%9B%9E%E8%88%87%E7%94%9F%E5%91%BD%E9%80%B1%E6%9C%9F%E7%AE%A1%E7%90%86"><span class="nav-number">5.2.</span> <span class="nav-text">5.2
-初始化、安全退回與生命週期管理</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E7%B3%BB%E7%B5%B1%E6%9E%B6%E6%A7%8B%E8%88%87%E7%A0%94%E7%A9%B6%E6%BC%94%E9%80%B2%E6%96%B9%E5%90%91"><span class="nav-number">6.</span> <span class="nav-text">六、系統架構與研究演進方向</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%96%AE%E4%B8%80%E8%99%95%E7%90%86%E5%99%A8%E6%8E%A8%E8%AB%96%E6%9C%80%E4%BD%B3%E5%8C%96single-dnn-inference-on-single-mobile-processors"><span class="nav-number">6.1.</span> <span class="nav-text">6.1
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0%E8%88%87%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%B7%B1%E5%BA%A6%E6%8E%A2%E8%A8%8E"><span class="nav-number">1.</span> <span class="nav-text">情境問題描述與痛點分析（深度探討）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E5%AF%A6%E5%8B%99%E6%83%85%E5%A2%83"><span class="nav-number">1.1.</span> <span class="nav-text">常見實務情境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9B%9B%E5%A4%A7%E7%B5%90%E6%A7%8B%E6%80%A7%E7%97%9B%E9%BB%9E%E6%B7%B1%E5%BA%A6%E5%89%96%E6%9E%90"><span class="nav-number">1.2.</span> <span class="nav-text">四大結構性痛點深度剖析</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E5%85%A9%E5%A4%A7%E4%B8%BB%E6%B5%81%E6%A1%86%E6%9E%B6%E7%9A%84%E7%A1%AC%E9%AB%94%E5%8A%A0%E9%80%9F%E6%8A%BD%E8%B1%A1%E5%B1%A4"><span class="nav-number">2.</span> <span class="nav-text">一、兩大主流框架的硬體加速抽象層</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E6%A0%B8%E5%BF%83%E9%81%8B%E4%BD%9C%E5%8E%9F%E7%90%86%E5%9C%96%E5%88%86%E5%89%B2graph-partitioning"><span class="nav-number">3.</span> <span class="nav-text">二、核心運作原理：圖分割（Graph
+Partitioning）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E9%AB%98%E9%80%9A%E7%A1%AC%E9%AB%94%E5%8A%A0%E9%80%9F%E6%BC%94%E9%80%B2%E5%BE%9E-hexagon-delegate-%E5%88%B0-qnn"><span class="nav-number">4.</span> <span class="nav-text">三、高通硬體加速演進：從
+Hexagon Delegate 到 QNN</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A8%A1%E5%9E%8B%E5%89%8D%E7%BD%AE%E8%A6%81%E6%B1%82%E9%97%9C%E9%8D%B5"><span class="nav-number">4.1.</span> <span class="nav-text">3.1 模型前置要求（關鍵）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%B0%E8%88%8A%E6%96%B9%E6%A1%88%E5%B0%8D%E7%85%A7"><span class="nav-number">4.2.</span> <span class="nav-text">3.2 新舊方案對照</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9Bandroid-%E7%AB%AF%E5%AE%89%E5%85%A8%E6%8E%9B%E8%BC%89-delegate-%E5%AF%A6%E4%BD%9C%E7%AF%84%E4%BE%8Blitert"><span class="nav-number">5.</span> <span class="nav-text">四、Android
+端安全掛載 Delegate 實作範例（LiteRT）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8A%A0%E5%85%A5-gradle-%E7%9B%B8%E4%BE%9D%E5%A5%97%E4%BB%B6"><span class="nav-number">5.1.</span> <span class="nav-text">4.1 加入 Gradle 相依套件</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%88%9D%E5%A7%8B%E5%8C%96%E5%AE%89%E5%85%A8%E9%80%80%E5%9B%9E%E8%88%87%E7%94%9F%E5%91%BD%E9%80%B1%E6%9C%9F%E7%AE%A1%E7%90%86"><span class="nav-number">5.2.</span> <span class="nav-text">4.2
+初始化、安全退回與生命週期管理</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E7%B3%BB%E7%B5%B1%E6%9E%B6%E6%A7%8B%E8%88%87%E7%A0%94%E7%A9%B6%E6%BC%94%E9%80%B2%E6%96%B9%E5%90%91"><span class="nav-number">6.</span> <span class="nav-text">五、系統架構與研究演進方向</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%96%AE%E4%B8%80%E8%99%95%E7%90%86%E5%99%A8%E6%8E%A8%E8%AB%96%E6%9C%80%E4%BD%B3%E5%8C%96single-dnn-inference-on-single-mobile-processors"><span class="nav-number">6.1.</span> <span class="nav-text">5.1
 單一處理器推論最佳化（Single-DNN Inference on Single Mobile
-Processors）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%95%B0%E8%B3%AA%E8%99%95%E7%90%86%E5%99%A8%E5%8D%94%E5%90%8C%E6%8E%A8%E8%AB%96single-dnn-inference-on-heterogeneous-mobile-processors"><span class="nav-number">6.2.</span> <span class="nav-text">6.2
+Processors）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%95%B0%E8%B3%AA%E8%99%95%E7%90%86%E5%99%A8%E5%8D%94%E5%90%8C%E6%8E%A8%E8%AB%96single-dnn-inference-on-heterogeneous-mobile-processors"><span class="nav-number">6.2.</span> <span class="nav-text">5.2
 異質處理器協同推論（Single-DNN Inference on Heterogeneous Mobile
-Processors）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#reference"><span class="nav-number">7.</span> <span class="nav-text">Reference</span></a></li></ol></div>
+Processors）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">7.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -296,7 +298,7 @@ Processors）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">720</span>
+        <span class="site-state-item-count">722</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -376,7 +378,7 @@ Processors）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 13:02:21" itemprop="dateModified" datetime="2026-12-14T13:02:21+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:22:30" itemprop="dateModified" datetime="2026-12-21T13:22:30+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -403,14 +405,14 @@ Processors）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>4.2k</span>
+      <span>4.7k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>8 分鐘</span>
+      <span>9 分鐘</span>
     </span>
 </div>
 
@@ -420,35 +422,52 @@ Processors）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>就算你已經把模型精簡並量化為 INT8，部署到 Android
-手機執行即時相機偵測時，畫面依然可能卡在個位數
-FPS、機身迅速發燙——原因往往不是模型不夠小，而是所有張量運算仍全數擠在通用
-CPU 上執行，底層強大的 GPU、DSP 與 NPU 完全處於閒置狀態。</p>
-<p>為了真正釋放終端硬體算力，兩大主流跨平台推論框架——<strong>LiteRT（原
-TensorFlow Lite）</strong> 與 <strong>ONNX Runtime</strong>——分別提供了
-<strong>Delegate（委派）</strong> 與 <strong>Execution
-Provider（執行提供者）</strong> 機制。本文將拆解其底層的圖分割（Graph
-Partitioning）原理、各平台加速選項、Android
-安全整合實作，以及異質處理器推論的研究演進方向。</p>
+    <div class="post-body" itemprop="articleBody"><p>在智慧型手機與邊緣裝置上部署深度學習模型時，僅完成模型量化往往仍不足以達成流暢的即時推論；若未能正確啟用底層
+GPU、DSP 或 NPU，大量矩陣運算仍會擁擠在通用 CPU
+上，造成高延遲與機身發燙。本文深入解析兩大主流推論框架——LiteRT（原
+TensorFlow Lite）的 Delegate 機制與 ONNX Runtime 的 Execution
+Provider（EP）架構，完整拆解底層圖分割（Graph
+Partitioning）運作原理、高通晶片從 Hexagon 至 QNN 的演進、Android
+端安全掛載與資源釋放實作，以及單一與異質處理器協同推論的系統研究趨勢。</p>
 <span id="more"></span>
-<h2 id="一痛點分析裝置端推論導入硬體加速的四大工程難題">一、痛點分析：裝置端推論導入硬體加速的四大工程難題</h2>
-<p>在實務上，把模型從「純 CPU 可跑」推進到「穩定啟用 GPU / NPU
-加速」，開發團隊常會遇到四項棘手挑戰：</p>
+<h2 id="情境問題描述與痛點分析深度探討">情境問題描述與痛點分析（深度探討）</h2>
+<h3 id="常見實務情境">常見實務情境</h3>
+<ul>
+<li><strong>即時相機偵測導入 GPU
+加速後反常變慢</strong>：行動開發團隊將量化後的物件偵測模型掛載 GPU
+Delegate，卻發現推論時間反而高於純 CPU
+多執行緒模式。經剖析才發現模型中段夾雜了加速器不支援的自訂算子，導致張量在每幀推論中反覆於
+CPU 與 GPU 之間搬移同步。</li>
+<li><strong>跨廠牌 Android 機型上線後出現大量原生層閃退</strong>：App
+在開發機（Snapdragon
+旗艦晶片）上運作穩定，但推向全球市場後，在中階聯發科、三星 Exynos
+或舊版驅動機型上頻繁於初始化或退出相機頁面時觸發 Native
+Crash，且錯誤堆疊難以從 Java 層追蹤。</li>
+<li><strong>舊專案沿用棄用 API 面臨系統升級斷層</strong>：團隊過去依賴
+Android NNAPI Delegate 或舊版 Hexagon Delegate 加速推論，隨著 Android 15
+正式標記 NNAPI 棄用與新世代晶片停止支援舊版動態庫，急需規劃平滑遷移至
+LiteRT 與 QNN 的現代化架構。</li>
+</ul>
+<h3 id="四大結構性痛點深度剖析">四大結構性痛點深度剖析</h3>
 <ol type="1">
-<li><strong>純 CPU 難以應付密集矩陣運算</strong>：行動端 CPU
-擅長複雜控制邏輯而非大規模平行張量計算，面對即時影像或語音串流時容易拉高延遲並佔滿主執行緒資源。</li>
-<li><strong>算子不支援引發頻繁
-Fallback，反而越加速越慢</strong>：只要計算圖中夾雜加速器不支援的自訂算子，張量就會被迫在
-CPU 與加速器間反覆搬移與同步，傳輸開銷甚至可能超過加速收益。</li>
-<li><strong>Android 生態碎片化與舊版 API
-汰換</strong>：市面上高通、聯發科、三星 Exynos 與 Google Tensor
-晶片並存，加上 NNAPI 與舊版 Hexagon Delegate
-陸續棄用，若缺乏統一抽象與退回機制極易在特定機型閃退。</li>
-<li><strong>原生層（Native）資源釋放順序嚴格</strong>：硬體委派涉及底層驅動與原生記憶體指標，若生命週期管理不當，關閉頁面或切換模型時很容易觸發難以追蹤的
-Native Crash。</li>
+<li><strong>通用 CPU 架構與密集張量運算的本質錯配</strong>：行動端 CPU
+的設計核心在於低延遲分支預測與複雜控制邏輯，面對捲積與大型矩陣乘法時，平行吞吐量與每瓦算力遠不及
+GPU、DSP 與 NPU；若將所有運算留置 CPU，極易與 UI
+主執行緒爭搶資源並迅速觸發溫控降頻。</li>
+<li><strong>圖分割碎片化引發的跨加速器搬運開銷（Fallback
+Overhead）</strong>：硬體委派機制仰賴計算圖切分，一旦模型包含未支援的算子或資料型別，計算圖便會被迫拆散為多個子圖。跨處理器記憶體拷貝、格式轉換與同步等待的延遲，往往會徹底吞噬加速器帶來的計算加速紅利。</li>
+<li><strong>行動晶片生態碎片化與驅動程式行為不一</strong>：Android
+生態同時涵蓋高通、聯發科、三星與 Google 等多家 SoC 供應商，各家 GPU／NPU
+驅動版本與算子支援矩陣差異懸殊，加上 NNAPI
+等舊介面陸續汰換，若未建立動態相容性檢查與優雅退回機制，極難維持跨機型穩定性。</li>
+<li><strong>原生記憶體（Native
+Memory）生命週期管理嚴格</strong>：Delegate 與 Execution Provider
+直接持有底層 C++ 物件與硬體驅動資源，不受 JVM
+垃圾回收機制自動保障順序。若在頁面銷毀或模型熱切換時先釋放 Delegate
+再關閉 Interpreter，將立即引發懸空指標存取與原生層崩潰。</li>
 </ol>
 <hr>
-<h2 id="二兩大主流框架的硬體加速抽象層">二、兩大主流框架的硬體加速抽象層</h2>
+<h2 id="一兩大主流框架的硬體加速抽象層">一、兩大主流框架的硬體加速抽象層</h2>
 <p>雖然名稱不同，但 LiteRT 的 <strong>Delegate</strong> 與 ONNX Runtime
 的 <strong>Execution Provider（EP）</strong>
 解決的是同一個核心問題：<strong>將模型運算節點從通用的 CPU
@@ -523,8 +542,12 @@ Direct（QNN）Delegate</strong> 取代。新專案建議優先採用 LiteRT
 搭配晶片商原生 QNN / GPU Delegate。</p>
 </blockquote>
 <hr>
-<h2 id="三核心運作原理圖分割graph-partitioning">三、核心運作原理：圖分割（Graph
+<h2 id="二核心運作原理圖分割graph-partitioning">二、核心運作原理：圖分割（Graph
 Partitioning）</h2>
+<figure>
+<img src="/images/2026/April/on-device-inference.svg" alt="裝置端推論圖分割與硬體加速架構圖">
+<figcaption aria-hidden="true">裝置端推論圖分割與硬體加速架構圖</figcaption>
+</figure>
 <p>預設情況下，推論引擎會在 CPU 上執行整張計算圖（預設常搭配 XNNPACK
 進行浮點最佳化）。雖然 CPU
 通用性最高，但面對神經網路密集的矩陣乘法，效率與能效遠不如專用加速器。</p>
@@ -556,19 +579,19 @@ CPU 與加速器之間來回拷貝與同步的延遲，反而可能讓總耗時�
 工具檢查實際被委派（Delegated）的節點比例。</p>
 </blockquote>
 <hr>
-<h2 id="四高通硬體加速演進從-hexagon-delegate-到-qnn">四、高通硬體加速演進：從
+<h2 id="三高通硬體加速演進從-hexagon-delegate-到-qnn">三、高通硬體加速演進：從
 Hexagon Delegate 到 QNN</h2>
 <p>在搭載 Qualcomm Snapdragon 處理器的 Android 裝置上，活用內建的
 <strong>Hexagon DSP / HTP（Hexagon Tensor Processor）</strong>
 最大優勢在於<strong>極低功耗</strong>與<strong>高吞吐量整數運算</strong>，特別適合語音喚醒、即時影像分類與背景持續偵測等長時
 AI 任務。</p>
-<h3 id="模型前置要求關鍵">4.1 模型前置要求（關鍵）</h3>
+<h3 id="模型前置要求關鍵">3.1 模型前置要求（關鍵）</h3>
 <p>Hexagon DSP / NPU
 架構針對整數運算深度最佳化。部署前通常必須先完成<strong>全整數量化（Full
 Integer Quantization，如 INT8 / UINT8 或
 INT16x8）</strong>。若直接輸入未量化的 FP32
 浮點模型，算子將無法有效委派，多半會直接退回（Fallback）CPU 執行。</p>
-<h3 id="新舊方案對照">4.2 新舊方案對照</h3>
+<h3 id="新舊方案對照">3.2 新舊方案對照</h3>
 <ul>
 <li><strong>舊版
 <code>Hexagon Delegate</code>（已淘汰）</strong>：早期需引入
@@ -583,18 +606,18 @@ EP</strong>，統一支援最新 Snapdragon 平台的 HTP / NPU、GPU 與
 DSP，並可結合 Qualcomm AI Hub 進行雲端實機效能剖析與自動化量化。</li>
 </ul>
 <hr>
-<h2 id="五android-端安全掛載-delegate-實作範例litert">五、Android
+<h2 id="四android-端安全掛載-delegate-實作範例litert">四、Android
 端安全掛載 Delegate 實作範例（LiteRT）</h2>
 <p>實務上行動裝置晶片碎片化嚴重（高通、聯發科、三星 Exynos、Google
 Tensor 並存），撰寫推論程式碼時務必採取<strong>「動態相容性檢查 +
 Try-Catch 安全退回 CPU」</strong>的設計模式，避免在非支援機型閃退。</p>
 <p>以下以 <strong>LiteRT GPU Delegate</strong> 為例展示標準的
 Android（Java）安全整合與資源釋放流程：</p>
-<h3 id="加入-gradle-相依套件">5.1 加入 Gradle 相依套件</h3>
+<h3 id="加入-gradle-相依套件">4.1 加入 Gradle 相依套件</h3>
 <p>在模組的 <code>app/build.gradle</code> 中加入 LiteRT 核心與 GPU
 委派函式庫：</p>
 <figure class="highlight gradle"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">dependencies</span> {</span><br><span class="line">    <span class="comment">// LiteRT 核心推論函式庫（原 TensorFlow Lite 正式繼任者）</span></span><br><span class="line">    implementation <span class="string">'com.google.ai.edge.litert:litert:1.0.1'</span></span><br><span class="line">    <span class="comment">// LiteRT GPU Delegate 函式庫</span></span><br><span class="line">    implementation <span class="string">'com.google.ai.edge.litert:litert-gpu:1.0.1'</span></span><br><span class="line">}</span><br></pre></td></tr></table></figure>
-<h3 id="初始化安全退回與生命週期管理">5.2
+<h3 id="初始化安全退回與生命週期管理">4.2
 初始化、安全退回與生命週期管理</h3>
 <figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> android.content.Context;</span><br><span class="line"><span class="keyword">import</span> org.tensorflow.lite.Interpreter;</span><br><span class="line"><span class="keyword">import</span> org.tensorflow.lite.gpu.CompatibilityList;</span><br><span class="line"><span class="keyword">import</span> org.tensorflow.lite.gpu.GpuDelegate;</span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> java.nio.MappedByteBuffer;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">OnDeviceModelRunner</span> {</span><br><span class="line">    <span class="keyword">private</span> Interpreter interpreter;</span><br><span class="line">    <span class="keyword">private</span> GpuDelegate gpuDelegate;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">initModel</span><span class="params">(Context context, MappedByteBuffer modelBuffer)</span> {</span><br><span class="line">        Interpreter.<span class="type">Options</span> <span class="variable">options</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">Interpreter</span>.Options();</span><br><span class="line"></span><br><span class="line">        <span class="comment">// 1. 檢查裝置是否支援 GPU Delegate，否則優雅退回多執行緒 CPU</span></span><br><span class="line">        <span class="keyword">try</span> (<span class="type">CompatibilityList</span> <span class="variable">compatList</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">CompatibilityList</span>()) {</span><br><span class="line">            <span class="keyword">if</span> (compatList.isDelegateSupportedOnThisDevice()) {</span><br><span class="line">                GpuDelegate.<span class="type">Options</span> <span class="variable">delegateOptions</span> <span class="operator">=</span> compatList.getBestOptionsForThisDevice();</span><br><span class="line">                gpuDelegate = <span class="keyword">new</span> <span class="title class_">GpuDelegate</span>(delegateOptions);</span><br><span class="line">                options.addDelegate(gpuDelegate);</span><br><span class="line">            } <span class="keyword">else</span> {</span><br><span class="line">                <span class="comment">// 不支援 GPU 委派時，退回 CPU 並設定適當執行緒數</span></span><br><span class="line">                options.setNumThreads(<span class="number">4</span>);</span><br><span class="line">            }</span><br><span class="line">        } <span class="keyword">catch</span> (Exception e) {</span><br><span class="line">            <span class="comment">// 若底層驅動初始化異常，確保清空殘留委派並改用純 CPU</span></span><br><span class="line">            <span class="keyword">if</span> (gpuDelegate != <span class="literal">null</span>) {</span><br><span class="line">                gpuDelegate.close();</span><br><span class="line">                gpuDelegate = <span class="literal">null</span>;</span><br><span class="line">            }</span><br><span class="line">            options = <span class="keyword">new</span> <span class="title class_">Interpreter</span>.Options();</span><br><span class="line">            options.setNumThreads(<span class="number">4</span>);</span><br><span class="line">        }</span><br><span class="line"></span><br><span class="line">        <span class="comment">// 2. 建立 Interpreter 實例（modelBuffer 可透過 FileChannel.map 從 assets 載入）</span></span><br><span class="line">        interpreter = <span class="keyword">new</span> <span class="title class_">Interpreter</span>(modelBuffer, options);</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 3. 資源釋放順序非常關鍵：必須先關閉 Interpreter，再關閉 Delegate</span></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">close</span><span class="params">()</span> {</span><br><span class="line">        <span class="keyword">if</span> (interpreter != <span class="literal">null</span>) {</span><br><span class="line">            interpreter.close();</span><br><span class="line">            interpreter = <span class="literal">null</span>;</span><br><span class="line">        }</span><br><span class="line">        <span class="keyword">if</span> (gpuDelegate != <span class="literal">null</span>) {</span><br><span class="line">            gpuDelegate.close();</span><br><span class="line">            gpuDelegate = <span class="literal">null</span>;</span><br><span class="line">        }</span><br><span class="line">    }</span><br><span class="line">}</span><br></pre></td></tr></table></figure>
 <blockquote>
@@ -604,9 +627,9 @@ Memory）時，務必<strong>先呼叫 <code>interpreter.close()</code>，再呼
 Crash）。</p>
 </blockquote>
 <hr>
-<h2 id="六系統架構與研究演進方向">六、系統架構與研究演進方向</h2>
+<h2 id="五系統架構與研究演進方向">五、系統架構與研究演進方向</h2>
 <p>在學術與系統工程領域，針對行動裝置上的單一深度神經網路（Single-DNN）加速，目前主要沿著兩條技術路線演進：</p>
-<h3 id="單一處理器推論最佳化single-dnn-inference-on-single-mobile-processors">6.1
+<h3 id="單一處理器推論最佳化single-dnn-inference-on-single-mobile-processors">5.1
 單一處理器推論最佳化（Single-DNN Inference on Single Mobile
 Processors）</h3>
 <p>將整個模型盡可能完整地放在<strong>單一主力處理器</strong>（純 CPU、純
@@ -615,7 +638,7 @@ GPU 或純 NPU）上執行，消除跨晶片通訊成本。核心研究聚焦於
 Fusion）</strong>與記憶體存取重排。 * 搭配低位元量化（INT8 /
 INT4）與結構化剪枝，讓權重完全契合片上快取（On-chip SRAM /
 Cache），避免受限於 DRAM 記憶體牆。</p>
-<h3 id="異質處理器協同推論single-dnn-inference-on-heterogeneous-mobile-processors">6.2
+<h3 id="異質處理器協同推論single-dnn-inference-on-heterogeneous-mobile-processors">5.2
 異質處理器協同推論（Single-DNN Inference on Heterogeneous Mobile
 Processors）</h3>
 <p>單一行動 SoC 通常同時內建 CPU、GPU 與
@@ -628,12 +651,14 @@ Parallelism）與功耗感知排程</strong>：在連續影像串流推論時，
 <span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.186ex;" xmlns="http://www.w3.org/2000/svg" width="4.714ex" height="1.692ex" role="img" focusable="false" viewbox="0 -666 2083.4 748"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D461" d="M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z"/></g><g data-mml-node="mo" transform="translate(583.2,0)"><path data-c="2212" d="M84 237T84 250T98 270H679Q694 262 694 250T679 230H98Q84 237 84 250Z"/></g><g data-mml-node="mn" transform="translate(1583.4,0)"><path data-c="31" d="M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z"/></g></g></g></svg></mjx-container></span>
 幀的後處理，同時兼顧晶片熱預算（Thermal Budget）與記憶體頻寬競爭。</p>
 <hr>
-<h2 id="reference">Reference</h2>
+<h2 id="參考文獻">參考文獻</h2>
 <ol type="1">
 <li><a target="_blank" rel="noopener" href="https://docs.qualcomm.com/doc/80-70020-54/topic/litert-landing-page.html">Qualcomm
 Linux Lite Runtime (LiteRT) Reference</a></li>
 <li><a target="_blank" rel="noopener" href="https://ai.google.dev/edge/litert/performance/gpu?hl=zh-tw">Google
 AI Edge – LiteRT 的 GPU 委派官方文件</a></li>
+<li><a target="_blank" rel="noopener" href="https://onnxruntime.ai/docs/execution-providers/">ONNX
+Runtime Official Docs – Execution Providers</a></li>
 <li><a target="_blank" rel="noopener" href="https://github.com/iamseonghoon/Awesome-On-Device-AI-Inference">Awesome-On-Device-AI-Inference
 (GitHub)</a></li>
 <li><a target="_blank" rel="noopener" href="https://github.com/jeho-lee/Awesome-On-Device-AI-Systems">Awesome
@@ -705,13 +730,13 @@ hierarchical. <em>IEEE Internet of Things Journal</em>.</li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">607k</span>
+    <span title="總字數">695k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">18:24</span>
+    <span title="所需總閱讀時間">21:04</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

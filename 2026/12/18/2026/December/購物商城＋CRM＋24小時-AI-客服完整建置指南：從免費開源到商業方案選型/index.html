@@ -28,8 +28,9 @@
 <meta property="og:site_name" content="利醬の休憩房">
 <meta property="og:description" content="建置一座現代化購物商城，除了高轉換率的前台介面，還必須同時兼顧穩定的商品與訂單後台、客戶關係管理（CRM），以及能全天候即時回應顧客的 24 小時 AI 客服助理。然而面對市面上琳瑯滿目的開源框架與商業 SaaS，開發者與中小企業經常陷入「自建開發與現成平台的取捨困境」，更常在導入標榜免費的系統後才遭遇最低帳號數、強制浮水印或 AI 功能額外計費等隱藏門檻。本文系統性盤點 UI 設計框架、">
 <meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://leonicehot.github.io/images/2026/December/ecommerce-crm-ai-support-arch.svg">
 <meta property="article:published_time" content="2026-12-18T02:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-19T04:38:25.403Z">
+<meta property="article:modified_time" content="2026-12-21T05:22:30.133Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="購物商城">
 <meta property="article:tag" content="UI框架">
@@ -37,6 +38,7 @@
 <meta property="article:tag" content="AI客服">
 <meta property="article:tag" content="開源專案">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2026/December/ecommerce-crm-ai-support-arch.svg">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2026/12/18/2026/December/%E8%B3%BC%E7%89%A9%E5%95%86%E5%9F%8E%EF%BC%8BCRM%EF%BC%8B24%E5%B0%8F%E6%99%82-AI-%E5%AE%A2%E6%9C%8D%E5%AE%8C%E6%95%B4%E5%BB%BA%E7%BD%AE%E6%8C%87%E5%8D%97%EF%BC%9A%E5%BE%9E%E5%85%8D%E8%B2%BB%E9%96%8B%E6%BA%90%E5%88%B0%E5%95%86%E6%A5%AD%E6%96%B9%E6%A1%88%E9%81%B8%E5%9E%8B/">
@@ -186,7 +188,7 @@ Agent</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">720</span>
+        <span class="site-state-item-count">722</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -266,7 +268,7 @@ Agent</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-19 12:38:25" itemprop="dateModified" datetime="2026-12-19T12:38:25+08:00">2026-12-19</time>
+      <time title="修改時間：2026-12-21 13:22:30" itemprop="dateModified" datetime="2026-12-21T13:22:30+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -289,14 +291,14 @@ Agent</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>5.9k</span>
+      <span>5.4k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>11 分鐘</span>
+      <span>10 分鐘</span>
     </span>
 </div>
 
@@ -357,13 +359,11 @@ LINE 官方帳號導購幾乎是標配。自建團隊若未將在地金物流 We
 <h3 id="四大模組系統協作架構總覽">四大模組系統協作架構總覽</h3>
 <p>在進入各模組選型前，可先透過下圖掌握現代電商「前台、後台／CRM、AI
 客服」的整合關係：</p>
-<pre><code class="mermaid">flowchart LR
-    UI[&quot;1. UI 設計與元件層：Flowbite &#x2F; Tailwind &#x2F; Figma&quot;] --&gt; Store[&quot;2. 商城前台：Next.js &#x2F; Medusa &#x2F; Shopify&quot;]
-    Store --&gt;|&quot;下單、會員與商品查詢&quot;| Backend[&quot;3. 電商後台與資料庫：Medusa &#x2F; Supabase &#x2F; 開店平台&quot;]
-    Backend --&gt;|&quot;同步顧客名單與消費紀錄&quot;| CRM[&quot;CRM 與 AI Agent：HubSpot &#x2F; monday &#x2F; Salesforce&quot;]
-    Store --&gt;|&quot;嵌入聊天視窗與商品上下文&quot;| Bot[&quot;4. 24小時 AI 客服：Dify+Gemini &#x2F; Botpress &#x2F; Omnichat&quot;]
-    Backend --&gt;|&quot;提供商品目錄、政策與訂單狀態&quot;| Bot
-    Bot --&gt;|&quot;寫入潛客名單與客訴工單&quot;| CRM</code></pre>
+<figure>
+<img src="/images/2026/December/ecommerce-crm-ai-support-arch.svg" alt="購物商城前台、後台資料庫、CRM 與 24 小時 AI 客服四大模組系統協作架構圖">
+<figcaption aria-hidden="true">購物商城前台、後台資料庫、CRM 與 24 小時
+AI 客服四大模組系統協作架構圖</figcaption>
+</figure>
 <p>以下針對上述四大痛點與模組架構，逐一拆解最佳工具、隱藏限制與落地建議。</p>
 <hr>
 <h2 id="一ui-框架與設計資源介面元件與視覺規範">一、UI
@@ -728,13 +728,13 @@ Chat</em></a>.</li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">607k</span>
+    <span title="總字數">695k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">18:24</span>
+    <span title="所需總閱讀時間">21:04</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

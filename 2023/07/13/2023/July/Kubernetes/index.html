@@ -21,22 +21,24 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="當應用程式從單一服務演進為數十甚至數百個微服務容器時，單靠手動執行 docker run 或在單台伺服器上維護容器，很快就會面臨節點故障、流量突增無法擴展，以及跨主機網路與組態管理混亂的困境。 Kubernetes（簡稱 K8s，容器叢集管理系統）正是為了解決大規模容器編排而生的開源平台。它能跨越多台主機自動化部署、擴展與管理容器化應用程式，提供高可用性與彈性伸縮能力。本文將快速介紹 K">
+    <meta name="description" content="當微服務架構從單機幾個容器擴展至跨主機數十、數百個服務實例時，手動執行 docker run 將迅速面臨排程失衡、節點故障無法自癒與流量暴增難以擴縮的維運危機。Kubernetes（K8s）作為業界標準容器編排平台，提供宣告式部署、自動修復、彈性伸縮與服務發現等核心能力。本文深度剖析大規模容器維運痛點，梳理 K8s 叢集核心架構與關鍵元件職責，並提供 Ubuntu 22.04 LTS 上安裝">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Kubernetes（K8s）核心概念與 Ubuntu 22.04 安裝部署實戰指南">
 <meta property="og:url" content="https://leonicehot.github.io/2023/07/13/2023/July/Kubernetes/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="當應用程式從單一服務演進為數十甚至數百個微服務容器時，單靠手動執行 docker run 或在單台伺服器上維護容器，很快就會面臨節點故障、流量突增無法擴展，以及跨主機網路與組態管理混亂的困境。 Kubernetes（簡稱 K8s，容器叢集管理系統）正是為了解決大規模容器編排而生的開源平台。它能跨越多台主機自動化部署、擴展與管理容器化應用程式，提供高可用性與彈性伸縮能力。本文將快速介紹 K">
+<meta property="og:description" content="當微服務架構從單機幾個容器擴展至跨主機數十、數百個服務實例時，手動執行 docker run 將迅速面臨排程失衡、節點故障無法自癒與流量暴增難以擴縮的維運危機。Kubernetes（K8s）作為業界標準容器編排平台，提供宣告式部署、自動修復、彈性伸縮與服務發現等核心能力。本文深度剖析大規模容器維運痛點，梳理 K8s 叢集核心架構與關鍵元件職責，並提供 Ubuntu 22.04 LTS 上安裝">
 <meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/July/kubernetes-cluster-architecture.svg">
 <meta property="article:published_time" content="2023-07-13T04:11:10.000Z">
-<meta property="article:modified_time" content="2026-12-14T04:43:01.620Z">
+<meta property="article:modified_time" content="2026-12-21T05:41:05.895Z">
 <meta property="article:author" content="利醬">
-<meta property="article:tag" content="Docker">
 <meta property="article:tag" content="Ubuntu">
+<meta property="article:tag" content="Docker">
 <meta property="article:tag" content="Kubernetes">
 <meta property="article:tag" content="Container Orchestration">
 <meta property="article:tag" content="DevOps">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2023/July/kubernetes-cluster-architecture.svg">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2023/07/13/2023/July/Kubernetes/">
@@ -151,14 +153,13 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E5%A4%A7%E8%A6%8F%E6%A8%A1%E5%AE%B9%E5%99%A8%E5%8C%96%E9%83%A8%E7%BD%B2%E7%82%BA%E4%BD%95%E9%9C%80%E8%A6%81-kubernetes"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：大規模容器化部署為何需要
-Kubernetes？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8Ckubernetes-%E7%9A%84%E6%A0%B8%E5%BF%83%E6%9E%B6%E6%A7%8B%E8%88%87%E9%97%9C%E9%8D%B5%E5%8A%9F%E8%83%BD"><span class="nav-number">2.</span> <span class="nav-text">二、Kubernetes
-的核心架構與關鍵功能</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89ubuntu-22.04-%E5%AE%89%E8%A3%9D-docker-%E8%88%87-kubernetes-%E5%AF%A6%E6%88%B0%E6%AD%A5%E9%A9%9F"><span class="nav-number">3.</span> <span class="nav-text">三、Ubuntu
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0%E8%88%87%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%B7%B1%E5%BA%A6%E6%8E%A2%E8%A8%8E"><span class="nav-number">1.</span> <span class="nav-text">情境問題描述與痛點分析（深度探討）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E5%AF%A6%E5%8B%99%E6%83%85%E5%A2%83"><span class="nav-number">1.1.</span> <span class="nav-text">常見實務情境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9B%9B%E5%A4%A7%E7%B5%90%E6%A7%8B%E6%80%A7%E7%97%9B%E9%BB%9E%E6%B7%B1%E5%BA%A6%E5%89%96%E6%9E%90"><span class="nav-number">1.2.</span> <span class="nav-text">四大結構性痛點深度剖析</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80kubernetes-%E7%9A%84%E6%A0%B8%E5%BF%83%E6%9E%B6%E6%A7%8B%E8%88%87%E9%97%9C%E9%8D%B5%E5%8A%9F%E8%83%BD"><span class="nav-number">2.</span> <span class="nav-text">一、Kubernetes
+的核心架構與關鍵功能</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8Cubuntu-22.04-%E5%AE%89%E8%A3%9D-docker-%E8%88%87-kubernetes-%E5%AF%A6%E6%88%B0%E6%AD%A5%E9%A9%9F"><span class="nav-number">3.</span> <span class="nav-text">二、Ubuntu
 22.04 安裝 Docker 與 Kubernetes 實戰步驟</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%92%B0%E5%A2%83%E8%A6%8F%E6%A0%BC"><span class="nav-number">3.1.</span> <span class="nav-text">環境規格</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#step-1%E6%9B%B4%E6%96%B0-ubuntu-%E7%B3%BB%E7%B5%B1%E5%A5%97%E4%BB%B6"><span class="nav-number">3.2.</span> <span class="nav-text">Step 1：更新 Ubuntu 系統套件</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#step-2%E5%AE%89%E8%A3%9D-docker-engine"><span class="nav-number">3.3.</span> <span class="nav-text">Step 2：安裝 Docker Engine</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#step-3%E5%95%9F%E5%8B%95%E4%B8%A6%E8%A8%AD%E5%AE%9A-docker-%E9%96%8B%E6%A9%9F%E8%87%AA%E5%8B%95%E5%95%9F%E7%94%A8"><span class="nav-number">3.4.</span> <span class="nav-text">Step 3：啟動並設定 Docker
 開機自動啟用</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#step-4%E7%8D%A8%E7%AB%8B%E5%AE%89%E8%A3%9D%E8%88%87%E9%A9%97%E8%AD%89-kubectl"><span class="nav-number">3.5.</span> <span class="nav-text">Step 4：獨立安裝與驗證
 kubectl</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#step-5%E5%AE%89%E8%A3%9D-kubernetes-%E5%8F%A2%E9%9B%86%E5%B7%A5%E5%85%B7kubeadmkubeletkubectl"><span class="nav-number">3.6.</span> <span class="nav-text">Step
 5：安裝 Kubernetes
-叢集工具（kubeadm、kubelet、kubectl）</span></a></li></ol></li></ol></div>
+叢集工具（kubeadm、kubelet、kubectl）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">4.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -182,7 +183,7 @@ kubectl</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">720</span>
+        <span class="site-state-item-count">722</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -262,7 +263,7 @@ kubectl</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 12:43:01" itemprop="dateModified" datetime="2026-12-14T12:43:01+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:41:05" itemprop="dateModified" datetime="2026-12-21T13:41:05+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -289,14 +290,14 @@ kubectl</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>1.6k</span>
+      <span>2k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>3 分鐘</span>
+      <span>4 分鐘</span>
     </span>
 </div>
 
@@ -306,28 +307,41 @@ kubectl</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>當應用程式從單一服務演進為數十甚至數百個微服務容器時，單靠手動執行
+    <div class="post-body" itemprop="articleBody"><p>當微服務架構從單機幾個容器擴展至跨主機數十、數百個服務實例時，手動執行
 <code>docker run</code>
-或在單台伺服器上維護容器，很快就會面臨節點故障、流量突增無法擴展，以及跨主機網路與組態管理混亂的困境。</p>
-<p><strong>Kubernetes（簡稱
-K8s，容器叢集管理系統）</strong>正是為了解決大規模容器編排而生的開源平台。它能跨越多台主機自動化部署、擴展與管理容器化應用程式，提供高可用性與彈性伸縮能力。本文將快速介紹
-Kubernetes 的核心概念，並完整示範在 Ubuntu 22.04 環境中安裝 Docker 與
-Kubernetes 1.27 相關工具的實戰步驟。</p>
+將迅速面臨排程失衡、節點故障無法自癒與流量暴增難以擴縮的維運危機。Kubernetes（K8s）作為業界標準容器編排平台，提供宣告式部署、自動修復、彈性伸縮與服務發現等核心能力。本文深度剖析大規模容器維運痛點，梳理
+K8s 叢集核心架構與關鍵元件職責，並提供 Ubuntu 22.04 LTS 上安裝 Docker
+Engine 與 Kubernetes
+1.27（<code>kubeadm</code>、<code>kubelet</code>、<code>kubectl</code>）的完整實戰指令。</p>
 <span id="more"></span>
-<h2 id="一痛點分析大規模容器化部署為何需要-kubernetes">一、痛點分析：大規模容器化部署為何需要
-Kubernetes？</h2>
-<p>當系統規模從單機測試邁向正式生產環境，傳統手動管理容器的方式會遇到以下四個痛點：</p>
+<h2 id="情境問題描述與痛點分析深度探討">情境問題描述與痛點分析（深度探討）</h2>
+<h3 id="常見實務情境">常見實務情境</h3>
 <ol type="1">
-<li><strong>跨主機排程與資源調度困難</strong>：面對多台伺服器節點，人工決定每個容器該部署在哪台機器上不僅沒有效率，也難以維持資源負載均衡。</li>
-<li><strong>故障缺乏自動修復機制</strong>：一旦某個容器崩潰或底層主機當機，若沒有自動重啟與重新排程（Self-healing）機制，服務將直接中斷。</li>
-<li><strong>面對流量尖峰難以彈性擴縮</strong>：線上活動或突發流量湧入時，手動啟動新容器並手動更新負載平衡器設定往往緩不濟急。</li>
-<li><strong>服務發現、組態與儲存管理複雜</strong>：數百個容器動態啟停造成
+<li><strong>促銷活動突發流量導致手動擴容不及</strong>：電商微服務原本以
+Docker Compose 跑在數台主機上，大促瞬間湧入十倍流量，維運工程師必須緊急
+SSH 登入各台主機拉起新容器並手動修改 Nginx
+負載平衡設定，導致服務短暫中斷。</li>
+<li><strong>深夜單台伺服器硬體故障造成服務停擺</strong>：某台主機因記憶體異常當機，上面運行的訂單與金流容器全數停擺，由於缺乏自動化健康檢查與跨節點重新排程機制，只能等待值班人員半夜收到告警後人工遷移恢復。</li>
+</ol>
+<h3 id="四大結構性痛點深度剖析">四大結構性痛點深度剖析</h3>
+<ol type="1">
+<li><strong>跨主機排程與資源利用率失衡</strong>：人工決定數十個微服務容器應部署於哪台伺服器，不僅容易造成部分節點
+CPU/記憶體過載、部分節點閒置，也難以在擴充機器時平滑再平衡。</li>
+<li><strong>缺乏自動化故障偵測與自我修復（Self-healing）</strong>：單靠單機容器重啟策略無法應對實體主機離線或網路分區故障，缺乏叢集層級的健康探針與自動重建將大幅拉長平均恢復時間（MTTR）。</li>
+<li><strong>面對流量波峰與波谷缺乏彈性伸縮能力</strong>：無法依據即時
+CPU、記憶體或佇列長度自動增減容器副本數，導致尖峰時段服務雪崩、離峰時段又白白浪費雲端算力成本。</li>
+<li><strong>服務發現、組態與持久化儲存管理破碎</strong>：容器動態啟停使
 IP
-頻繁變動，如何統一管理服務連線、環境設定檔與持久化儲存成為維運團隊的沉重負擔。</li>
+位址不斷變更，加上環境變數、機密金鑰與資料庫磁碟掛載分散於各主機，極易引發組態漂移與安全外洩風險。</li>
 </ol>
 <hr>
-<h2 id="二kubernetes-的核心架構與關鍵功能">二、Kubernetes
+<h2 id="一kubernetes-的核心架構與關鍵功能">一、Kubernetes
 的核心架構與關鍵功能</h2>
+<figure>
+<img src="/images/2023/July/kubernetes-cluster-architecture.svg" alt="Kubernetes 叢集控制平面與節點容器編排架構">
+<figcaption aria-hidden="true">Kubernetes
+叢集控制平面與節點容器編排架構</figcaption>
+</figure>
 <p>Kubernetes 透過宣告式管理簡化大規模容器維運，其最小部署單位為
 <strong>Pod</strong>（一個 Pod
 可包含一個或多個共享網路與儲存的容器），並跨叢集節點自動調度。核心功能涵蓋：</p>
@@ -343,7 +357,7 @@ CPU、記憶體或自訂流量指標自動增減 Pod 數量並分散請求。</l
 / Secret）以及持久化儲存卷（Persistent Volumes）。</li>
 </ul>
 <hr>
-<h2 id="三ubuntu-22.04-安裝-docker-與-kubernetes-實戰步驟">三、Ubuntu
+<h2 id="二ubuntu-22.04-安裝-docker-與-kubernetes-實戰步驟">二、Ubuntu
 22.04 安裝 Docker 與 Kubernetes 實戰步驟</h2>
 <h3 id="環境規格">環境規格</h3>
 <ul>
@@ -425,6 +439,18 @@ Pod 及容器。 - <strong><code>kubectl</code></strong>：與 Kubernetes
 並鎖定版本避免非預期自動升級：</li>
 </ol>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> apt-get update</span><br><span class="line"><span class="built_in">sudo</span> apt-get install -y kubelet kubeadm kubectl</span><br><span class="line"><span class="built_in">sudo</span> apt-mark hold kubelet kubeadm kubectl</span><br></pre></td></tr></table></figure>
+<hr>
+<h2 id="參考文獻">參考文獻</h2>
+<ol type="1">
+<li><a target="_blank" rel="noopener" href="https://kubernetes.io/docs/home/">Kubernetes Official
+Documentation</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.docker.com/engine/install/ubuntu/">Install
+Docker Engine on Ubuntu (Docker Docs)</a></li>
+<li><a target="_blank" rel="noopener" href="https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/">Install
+and Set Up kubectl on Linux (Kubernetes Docs)</a></li>
+<li><a target="_blank" rel="noopener" href="https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/">Installing
+kubeadm (Kubernetes Docs)</a></li>
+</ol>
 
     </div>
 
@@ -434,8 +460,8 @@ Pod 及容器。 - <strong><code>kubectl</code></strong>：與 Kubernetes
 
     <footer class="post-footer">
           <div class="post-tags">
-              <a href="/tags/Docker/" rel="tag"># Docker</a>
               <a href="/tags/Ubuntu/" rel="tag"># Ubuntu</a>
+              <a href="/tags/Docker/" rel="tag"># Docker</a>
               <a href="/tags/Kubernetes/" rel="tag"># Kubernetes</a>
               <a href="/tags/Container-Orchestration/" rel="tag"># Container Orchestration</a>
               <a href="/tags/DevOps/" rel="tag"># DevOps</a>
@@ -483,13 +509,13 @@ Pod 及容器。 - <strong><code>kubectl</code></strong>：與 Kubernetes
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">607k</span>
+    <span title="總字數">695k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">18:24</span>
+    <span title="所需總閱讀時間">21:04</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

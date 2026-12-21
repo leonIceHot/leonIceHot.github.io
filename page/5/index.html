@@ -279,7 +279,7 @@ mjx-container[display="true"] + br {
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">720</span>
+        <span class="site-state-item-count">722</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -358,7 +358,7 @@ mjx-container[display="true"] + br {
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 13:02:21" itemprop="dateModified" datetime="2026-12-14T13:02:21+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:22:30" itemprop="dateModified" datetime="2026-12-21T13:22:30+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -385,14 +385,14 @@ mjx-container[display="true"] + br {
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>4.2k</span>
+      <span>4.7k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>8 分鐘</span>
+      <span>9 分鐘</span>
     </span>
 </div>
 
@@ -403,16 +403,13 @@ mjx-container[display="true"] + br {
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>就算你已經把模型精簡並量化為 INT8，部署到 Android
-手機執行即時相機偵測時，畫面依然可能卡在個位數
-FPS、機身迅速發燙——原因往往不是模型不夠小，而是所有張量運算仍全數擠在通用
-CPU 上執行，底層強大的 GPU、DSP 與 NPU 完全處於閒置狀態。</p>
-<p>為了真正釋放終端硬體算力，兩大主流跨平台推論框架——<strong>LiteRT（原
-TensorFlow Lite）</strong> 與 <strong>ONNX Runtime</strong>——分別提供了
-<strong>Delegate（委派）</strong> 與 <strong>Execution
-Provider（執行提供者）</strong> 機制。本文將拆解其底層的圖分割（Graph
-Partitioning）原理、各平台加速選項、Android
-安全整合實作，以及異質處理器推論的研究演進方向。</p>
+          <p>在智慧型手機與邊緣裝置上部署深度學習模型時，僅完成模型量化往往仍不足以達成流暢的即時推論；若未能正確啟用底層
+GPU、DSP 或 NPU，大量矩陣運算仍會擁擠在通用 CPU
+上，造成高延遲與機身發燙。本文深入解析兩大主流推論框架——LiteRT（原
+TensorFlow Lite）的 Delegate 機制與 ONNX Runtime 的 Execution
+Provider（EP）架構，完整拆解底層圖分割（Graph
+Partitioning）運作原理、高通晶片從 Hexagon 至 QNN 的演進、Android
+端安全掛載與資源釋放實作，以及單一與異質處理器協同推論的系統研究趨勢。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2026/04/09/2026/April/On-device-Inference/#more" rel="contents">
@@ -482,7 +479,7 @@ Partitioning）原理、各平台加速選項、Android
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-07 00:19:23" itemprop="dateModified" datetime="2026-12-07T00:19:23+08:00">2026-12-07</time>
+      <time title="修改時間：2026-12-21 13:22:30" itemprop="dateModified" datetime="2026-12-21T13:22:30+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -513,14 +510,14 @@ Partitioning）原理、各平台加速選項、Android
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>5.6k</span>
+      <span>6.9k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>10 分鐘</span>
+      <span>13 分鐘</span>
     </span>
 </div>
 
@@ -531,11 +528,15 @@ Partitioning）原理、各平台加速選項、Android
     
     
     <div class="post-body" itemprop="articleBody">
-          <blockquote>
-<p>深度解析輕量化醫學影像視覺架構 CoMViT（基於 CCT
-與局部自注意力改進），從卷積標記器、Sequence Pooling
-到對角遮罩與動態溫度縮放，逐層拆解 PyTorch 原始碼與數學原理。</p>
-</blockquote>
+          <p>針對醫學影像分析中「標註資料稀缺、病灶特徵細微、院內推論算力受限」等核心瓶頸，本文深度解析輕量化視覺骨幹網路
+<strong>CoMViT</strong>（<em>An Efficient Vision Backbone for Supervised
+Classification in Medical Imaging</em>）的設計原理與 PyTorch
+原始碼實作。文章沿著完整前向資料流，逐層拆解其基於 Compact Convolutional
+Transformer（CCT）的卷積標記器（Tokenizer）、序列池化（Sequence
+Pooling）、對角遮罩（Diagonal Masking）與動態溫度縮放（Learnable
+Temperature Scaling）機制，說明該架構如何以僅約 450 萬（4.5M）參數在橫跨
+12 種模態的 MedMNIST
+基準測試中兼顧高判別力與臨床可解釋性，作為實務開發輕量醫療視覺模型的工程參考。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2026/01/30/2026/January/CoMViT/#more" rel="contents">
@@ -605,7 +606,7 @@ Partitioning）原理、各平台加速選項、Android
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-07 00:23:19" itemprop="dateModified" datetime="2026-12-07T00:23:19+08:00">2026-12-07</time>
+      <time title="修改時間：2026-12-21 13:22:30" itemprop="dateModified" datetime="2026-12-21T13:22:30+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -632,14 +633,14 @@ Partitioning）原理、各平台加速選項、Android
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>5k</span>
+      <span>6.4k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>9 分鐘</span>
+      <span>12 分鐘</span>
     </span>
 </div>
 
@@ -650,11 +651,14 @@ Partitioning）原理、各平台加速選項、Android
     
     
     <div class="post-body" itemprop="articleBody">
-          <blockquote>
-<p>YOLO26
-針對邊緣裝置部署、推論速度與小物件偵測進行了全面架構革新，其五大關鍵增強功能如下：本文將結合數學原理與
-Ultralytics 原始碼，逐一拆解上述核心設計。</p>
-</blockquote>
+          <p>針對邊緣裝置與純 CPU
+環境在即時物件偵測上面臨的後處理延遲、算子匯出相容性與小目標漏檢等實務瓶頸，<strong>YOLO26</strong>
+從部署制約反推模型與訓練設計，提出五大核心架構革新。本文結合數學推導與
+Ultralytics
+核心原始碼，逐一拆解移除分佈焦點損失（DFL）改採直接迴歸、端到端無 NMS
+推論（NMS-Free）、漸進式損失平衡（ProgLoss）、小目標感知標籤分配（STAL）與
+MuSGD 混合最佳化器的設計機制，說明其如何在 Nano 模式下將 CPU
+推論耗時最高縮減 43%，提供視覺演算法與邊緣部署工程師深入的實作參考。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2026/01/24/2026/January/YOLO26/#more" rel="contents">
@@ -724,7 +728,7 @@ Ultralytics 原始碼，逐一拆解上述核心設計。</p>
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 13:01:59" itemprop="dateModified" datetime="2026-12-14T13:01:59+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:22:30" itemprop="dateModified" datetime="2026-12-21T13:22:30+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -751,14 +755,14 @@ Ultralytics 原始碼，逐一拆解上述核心設計。</p>
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>2.3k</span>
+      <span>3.2k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>4 分鐘</span>
+      <span>6 分鐘</span>
     </span>
 </div>
 
@@ -769,10 +773,15 @@ Ultralytics 原始碼，逐一拆解上述核心設計。</p>
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>整理 Ubuntu 終端機常用的六款 GPU 與系統監控工具（nvidia-smi、gpustat、nvitop、nvtop、top、htop），包含安裝指令、常用參數與情境選型建議。</p>
+          <p>在 Ubuntu
+深度學習工作站與多卡伺服器維運過程中，訓練速度異常緩慢、無預警觸發
+<code>CUDA Out of Memory (OOM)</code>
+或多人共用環境下的資源搶佔，往往源自 GPU、CPU
+與主機記憶體之間的跨層效能瓶頸。本文系統整理六款 Ubuntu 終端機必備的 GPU
+與系統監控工具（<code>nvidia-smi</code>、<code>gpustat</code>、<code>nvitop</code>、<code>nvtop</code>、<code>top</code>、<code>htop</code>），從四大關鍵診斷指標出發，完整說明各工具的安裝方式、核心指令參數、互動操作優勢與跨情境選型對照，協助開發者快速建構高效率的本機與遠端排錯流程。</p>
           <!--noindex-->
             <div class="post-button">
-              <a class="btn" href="/2026/01/22/2026/January/GPU-Monitor/">
+              <a class="btn" href="/2026/01/22/2026/January/GPU-Monitor/#more" rel="contents">
                 閱讀全文 &raquo;
               </a>
             </div>
@@ -839,7 +848,7 @@ Ultralytics 原始碼，逐一拆解上述核心設計。</p>
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 13:01:59" itemprop="dateModified" datetime="2026-12-14T13:01:59+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:22:30" itemprop="dateModified" datetime="2026-12-21T13:22:30+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -866,14 +875,14 @@ Ultralytics 原始碼，逐一拆解上述核心設計。</p>
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>2k</span>
+      <span>2.7k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>4 分鐘</span>
+      <span>5 分鐘</span>
     </span>
 </div>
 
@@ -884,10 +893,18 @@ Ultralytics 原始碼，逐一拆解上述核心設計。</p>
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>解決 Ubuntu 24.04.3 LTS 無法掛載 NTFS 外接硬碟或 Windows 雙系統分區（wrong fs type / bad superblock）問題，透過安裝 ntfs-3g 並執行 ntfsfix 清除 Dirty Bit 快速恢復讀寫。</p>
+          <p>在 Ubuntu 24.04.3 LTS 環境中存取 NTFS 外接硬碟或 Windows
+雙系統共用磁區時，系統常會因核心原生 <code>ntfs3</code>
+驅動對一致性檢查的嚴格防禦機制，跳出
+<code>wrong fs type, bad option, bad superblock</code>
+等具誤導性的掛載錯誤。本文深入剖析該錯誤背後與 NTFS Dirty Bit 及 Windows
+快速啟動的結構性關聯，並提供從 <code>lsblk</code> 裝置識別、安裝
+<code>ntfs-3g</code>、執行 <code>ntfsfix -d</code>
+安全清除旗標，到跨系統防復發設定與 <code>chkdsk</code>
+完整修復邊界的實務排錯指南。</p>
           <!--noindex-->
             <div class="post-button">
-              <a class="btn" href="/2026/01/15/2026/January/How-to-fix-ntfs-issue-on-Ubuntu-version-24-04-3-LTS/">
+              <a class="btn" href="/2026/01/15/2026/January/How-to-fix-ntfs-issue-on-Ubuntu-version-24-04-3-LTS/#more" rel="contents">
                 閱讀全文 &raquo;
               </a>
             </div>
@@ -954,7 +971,7 @@ Ultralytics 原始碼，逐一拆解上述核心設計。</p>
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 13:03:17" itemprop="dateModified" datetime="2026-12-14T13:03:17+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:22:30" itemprop="dateModified" datetime="2026-12-21T13:22:30+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -981,14 +998,14 @@ Ultralytics 原始碼，逐一拆解上述核心設計。</p>
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>9.8k</span>
+      <span>11k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>18 分鐘</span>
+      <span>19 分鐘</span>
     </span>
 </div>
 
@@ -999,13 +1016,14 @@ Ultralytics 原始碼，逐一拆解上述核心設計。</p>
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>訓練分類模型時，你是否曾遇過這樣的困惑：模型在訓練集上已經達到 100%
-準確率，上線面對未知的真實資料卻表現一落千丈？或者在規劃資料標註預算時，團隊總是在問：「究竟要收集幾千還是幾萬筆樣本，才能有把握讓模型在真實環境中穩定泛化？」</p>
-<p><strong>Probably Approximately Correct（PAC）Learning</strong>
-正是統計學習理論中，用來從數學上嚴格回答這個問題的核心框架。本文將系統整理有限假設類在
+          <p>在機器學習實務中，模型在訓練集上達到零誤差卻於線上推論失準，或難以量化「究竟需要多少標註樣本才能確保穩定泛化」，皆源自缺乏嚴謹的統計學習理論依據。本文系統整理
+Leslie Valiant 提出的 <strong>Probably Approximately
+Correct（PAC）Learning</strong> 核心理論，聚焦於有限假設類（<span class="math inline"><mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.564ex;" xmlns="http://www.w3.org/2000/svg" width="8.449ex" height="2.26ex" role="img" focusable="false" viewbox="0 -749.5 3734.6 999"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mo" transform="translate(0 -0.5)"><path data-c="7C" d="M139 -249H137Q125 -249 119 -235V251L120 737Q130 750 139 750Q152 750 159 735V-235Q151 -249 141 -249H139Z"/></g><g data-mml-node="TeXAtom" data-mjx-texclass="ORD" transform="translate(278,0)"><g data-mml-node="mi"><path data-c="48" d="M18 487Q18 496 29 517T67 566T127 621T216 665T330 683Q359 683 376 669T397 643T400 622Q400 584 382 488T348 343Q348 342 467 342H587L594 366Q615 440 648 534T690 641Q701 656 723 669T764 683Q783 683 783 672L750 578Q716 485 677 346T625 101Q624 92 623 82T622 65T621 56Q621 20 658 20Q666 20 701 25Q709 52 736 69T785 87Q803 87 803 75T791 44T754 3T685 -33T588 -48Q568 -48 562 -46Q522 -31 522 13V23Q531 129 562 250L569 281L565 280Q561 278 556 277T549 274L438 273H328L321 249Q307 202 275 107T232 0Q219 -16 196 -28T155 -41Q149 -41 145 -39T140 -34T139 -29Q139 -24 148 -3T181 86T233 247Q240 270 240 272Q240 273 194 273H169Q139 273 139 285Q139 295 153 308T187 332Q206 341 236 342L260 343L264 359Q278 414 289 482T300 578Q300 613 260 613H254Q198 613 169 592Q148 578 127 544T104 508Q72 478 37 475Q18 475 18 487Z"/></g></g><g data-mml-node="mo" transform="translate(1123,0) translate(0 -0.5)"><path data-c="7C" d="M139 -249H137Q125 -249 119 -235V251L120 737Q130 750 139 750Q152 750 159 735V-235Q151 -249 141 -249H139Z"/></g><g data-mml-node="mo" transform="translate(1678.8,0)"><path data-c="3C" d="M694 -11T694 -19T688 -33T678 -40Q671 -40 524 29T234 166L90 235Q83 240 83 250Q83 261 91 266Q664 540 678 540Q681 540 687 534T694 519T687 505Q686 504 417 376L151 250L417 124Q686 -4 687 -5Q694 -11 694 -19Z"/></g><g data-mml-node="mi" transform="translate(2734.6,0)"><path data-c="221E" d="M55 217Q55 305 111 373T254 442Q342 442 419 381Q457 350 493 303L507 284L514 294Q618 442 747 442Q833 442 888 374T944 214Q944 128 889 59T743 -11Q657 -11 580 50Q542 81 506 128L492 147L485 137Q381 -11 252 -11Q166 -11 111 57T55 217ZM907 217Q907 285 869 341T761 397Q740 397 720 392T682 378T648 359T619 335T594 310T574 285T559 263T548 246L543 238L574 198Q605 158 622 138T664 94T714 61T765 51Q827 51 867 100T907 217ZM92 214Q92 145 131 89T239 33Q357 33 456 193L425 233Q364 312 334 337Q285 380 233 380Q171 380 132 331T92 214Z"/></g></g></g></svg></mjx-container></span>）在
 <strong>Realizable（可實現／無雜訊）</strong> 與
-<strong>Agnostic（不可知／允許雜訊）</strong> 兩種設定下的數學定義、ERM
-策略、完整泛化界證明與樣本複雜度比較。</p>
+<strong>Agnostic（不可知／允許雜訊）</strong>
+兩種設定下的數學定義、經驗風險最小化（ERM）、完整泛化界證明（含 Union
+Bound、Uniform Convergence 與 Hoeffding
+不等式）及樣本複雜度比較，協助讀者建立從演算法到泛化保證的完整直觀。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2026/01/12/2026/January/Probably-Approximately-Correct/#more" rel="contents">
@@ -1075,7 +1093,7 @@ Ultralytics 原始碼，逐一拆解上述核心設計。</p>
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 13:01:59" itemprop="dateModified" datetime="2026-12-14T13:01:59+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:22:30" itemprop="dateModified" datetime="2026-12-21T13:22:30+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -1098,14 +1116,14 @@ Ultralytics 原始碼，逐一拆解上述核心設計。</p>
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>5k</span>
+      <span>5.6k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>9 分鐘</span>
+      <span>10 分鐘</span>
     </span>
 </div>
 
@@ -1116,14 +1134,11 @@ Ultralytics 原始碼，逐一拆解上述核心設計。</p>
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>今天的大型語言模型已經能寫出流暢的程式碼、通過律師與醫師考試，但若請它走進廚房「把桌上微濕的玻璃杯穩穩端起來，放進水槽旁而不滑落」，絕大多數數位
-AI
-卻束手無策。原因很簡單：物理世界充滿重力、摩擦力、形變與不可預測的接觸反饋，容錯率遠低於螢幕裡的文字生成。</p>
-<p><strong>Physical AI（實體人工智慧）</strong>
-正是為了跨越這道鴻溝而生——讓數位大腦與機器人、感測器及致動器深度融合。本文將系統性解析
-Physical AI 與具身智慧（Embodied
-AI）的核心定義、閉環控制數學模型、多模態感知、Sim-to-Real、世界模型與
-VLA 基礎模型，並盤點典型應用與工程挑戰。</p>
+          <p>當大型語言模型已能流暢撰寫程式碼並通過專業考試，卻仍難以操控機械手臂穩穩端起微濕的玻璃杯時，數位空間與物理世界的鴻溝便顯露無遺。本文系統性解析
+<strong>Physical AI（實體人工智慧）</strong> 與具身智慧（Embodied
+AI）的核心定義、動態閉環控制數學模型，以及多模態感知、模擬到現實遷移（Sim-to-Real）、視覺-語言-動作基礎模型（VLA）與世界模型（World
+Models）四大關鍵技術，並盤點人形機器人、工業自動化與自動駕駛等應用場域及量產瓶頸，協助讀者掌握實體
+AI 的工程全貌。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2026/01/07/2026/January/Physical-AI/#more" rel="contents">
@@ -1193,7 +1208,7 @@ VLA 基礎模型，並盤點典型應用與工程挑戰。</p>
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 13:01:59" itemprop="dateModified" datetime="2026-12-14T13:01:59+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:22:30" itemprop="dateModified" datetime="2026-12-21T13:22:30+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -1220,14 +1235,14 @@ VLA 基礎模型，並盤點典型應用與工程挑戰。</p>
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>4.2k</span>
+      <span>4.9k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>8 分鐘</span>
+      <span>9 分鐘</span>
     </span>
 </div>
 
@@ -1238,15 +1253,16 @@ VLA 基礎模型，並盤點典型應用與工程挑戰。</p>
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>當你的產品需要即時語音轉錄、行車影像防撞預警，或是處理企業與醫療敏感文件時，單純呼叫雲端大模型
-API
-往往會踢到鐵板：網路一抖動就延遲、進地下室或工廠內網就斷線，更別提隨著活躍用戶成長而暴增的
-Token 與 GPU 伺服器帳單。</p>
-<p>為了打破這些限制，<strong>On-Device AI（裝置端人工智慧）</strong>
-將模型推論直接搬進手機、AI PC、穿戴式裝置與邊緣節點中執行。本文完整解析
-On-Device AI 的核心架構、與雲端 AI
-的權衡比較、模型壓縮與硬體加速技術，並整理 LiteRT、ExecuTorch、ONNX
-Runtime 與 AI PC NPU 等最新開源生態資源。</p>
+          <p>隨著即時語音轉錄、先進駕駛輔助（ADAS）與企業機敏文件處理等應用普及，純雲端
+AI
+推論在網路延遲、離線可用性、資料隱私合規與高昂的算力帳單上日益面臨瓶頸。本文系統解析
+<strong>On-Device AI（裝置端人工智慧）</strong>
+的核心概念與雲邊協同（Hybrid
+AI）權衡，深入探討量化、剪枝、知識蒸餾等模型壓縮技術、NPU
+專用硬體加速器，以及 LiteRT、ExecuTorch、Core ML 與 ONNX Runtime Mobile
+等主流推論引擎，並彙整 AI PC NPU
+與裝置端多模態語言模型的開源生態資源，作為邊緣 AI
+架構選型與落地的完整參考。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2026/01/07/2026/January/On-Device/#more" rel="contents">
@@ -1316,7 +1332,7 @@ Runtime 與 AI PC NPU 等最新開源生態資源。</p>
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 12:22:47" itemprop="dateModified" datetime="2026-12-14T12:22:47+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:28:23" itemprop="dateModified" datetime="2026-12-21T13:28:23+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -1343,7 +1359,7 @@ Runtime 與 AI PC NPU 等最新開源生態資源。</p>
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>1.4k</span>
+      <span>1.9k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
@@ -1361,15 +1377,13 @@ Runtime 與 AI PC NPU 等最新開源生態資源。</p>
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>寫學術論文或含大量公式、圖表與參考文獻的文件時，LaTeX
-幾乎是標準工具。許多人一開始會用線上平台
-Overleaf，但當論文篇幅變大、需要離線編譯或結合 Git
-進行版本控制時，往往會轉到本地端（例如 Windows + MiKTeX + VS
-Code）。然而剛把 Elsevier <code>cas-dc</code>
-等期刊雙欄模板拉到本機，經常一按下編譯就跳出
-<code>LaTeX Error: File 'stfloats.sty' not found.</code> 直接卡住。</p>
-<p>本文整理 LaTeX 線上與本地端的使用情境，並提供遇到 <code>.sty</code>
-套件缺失時的完整解決步驟。</p>
+          <p>撰寫學術論文與技術報告時，許多研究者會從雲端 Overleaf 轉向 Windows +
+MiKTeX + VS Code 本地端編譯，以解決大型專案逾時並整合 Git 版控；但拉取
+Elsevier <code>cas-dc</code> 等期刊雙欄模板時，常立刻遭遇
+<code>stfloats.sty not found</code> 而中斷編譯。本文深度剖析本地 LaTeX
+環境在套件相依與 CTAN
+原始碼封裝上的三大結構性痛點，比較線上與本地方案，並提供兩種可立即落地的
+<code>.sty</code> 缺失排錯流程。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2025/12/29/2025/December/Latex-installation/#more" rel="contents">
@@ -1439,7 +1453,7 @@ Code）。然而剛把 Elsevier <code>cas-dc</code>
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 12:22:47" itemprop="dateModified" datetime="2026-12-14T12:22:47+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:30:22" itemprop="dateModified" datetime="2026-12-21T13:30:22+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -1466,7 +1480,7 @@ Code）。然而剛把 Elsevier <code>cas-dc</code>
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>3.7k</span>
+      <span>3.9k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
@@ -1484,15 +1498,12 @@ Code）。然而剛把 Elsevier <code>cas-dc</code>
     
     
     <div class="post-body" itemprop="articleBody">
-          <p>當生成式 AI 與電腦視覺模型逐步從雲端下放到筆電（AI
-PC）、智慧型手機與機器人等終端裝置時，開發者馬上會遇到現實瓶頸：用 CPU
-跑推論延遲太高，開獨立 GPU
-又面臨耗電、發熱與續航力驟降的問題。<strong>NPU（Neural Processing
-Unit，神經網路處理單元）</strong> 正是為了在低功耗下高效執行 AI
-數學運算而生的專用微處理器。</p>
-<p>如果說 CPU 是通才、GPU 是繪圖專家，那 NPU 就是專為 AI
-矩陣運算打造的加速器。本文將介紹 NPU 的運作原理、關鍵效能指標，並整理
-Windows/Linux、Android 與 iOS 三大平台的實務開發部署流程。</p>
+          <p>隨著生成式 AI 與電腦視覺模型加速下放至 AI
+PC、智慧型手機與實體機器人，NPU（神經網路處理單元）憑藉專用乘積累加（MAC）陣列與極致能效比，成為邊緣端持續性
+AI
+推論的核心引擎。本文深度剖析終端推論在算力功耗、算子回落與工具鏈碎片化上的四大結構性痛點，解析
+NPU 矩陣加速原理與 TOPS／INT8 關鍵指標，並完整整理
+Windows/Linux、Android 與 iOS 三大平台的實務部署與效能驗證流程。</p>
           <!--noindex-->
             <div class="post-button">
               <a class="btn" href="/2025/12/22/2025/December/Neural-Processing-Unit/#more" rel="contents">
@@ -1541,13 +1552,13 @@ Windows/Linux、Android 與 iOS 三大平台的實務開發部署流程。</p>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">607k</span>
+    <span title="總字數">695k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">18:24</span>
+    <span title="所需總閱讀時間">21:04</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

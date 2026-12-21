@@ -21,22 +21,24 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="當機器學習模型深入金融風控、醫療診斷、自動駕駛與網路安全等關鍵基礎設施後，模型的「準確率」已不再是唯一指標——系統安全性正成為決定能否落地部署的生死線。一張肉眼幾乎看不出異狀的圖片，就可能讓影像辨識系統把「貓」誤判為「狗」；幾筆刻意混入的惡意樣本，更可能在訓練階段就悄悄植入後門。本文參考 ACM Computing Surveys（2024）的綜述架構，系統性整理機器學習系統面臨的五大核心威脅">
+    <meta name="description" content="隨著機器學習深度滲透金融風控、醫療診斷與自動駕駛等關鍵基礎設施，模型準確率已不再是唯一門檻，系統安全性正成為決定 AI 能否安全落地的核心關鍵。微小到肉眼無法察覺的輸入擾動，或訓練集中幾筆刻意混入的惡意樣本，都可能讓模型瞬間失效或外洩敏感隱私。本文參考 ACM Computing Surveys（2024）綜述架構，系統性盤點機器學習系統在訓練與推論階段面臨的五大安全威脅，並深入解析對抗訓">
 <meta property="og:type" content="article">
 <meta property="og:title" content="安全的機器學習系統（Secure Machine Learning Systems）：五大威脅與八大防禦策略">
 <meta property="og:url" content="https://leonicehot.github.io/2024/10/26/2024/October/Secure-Machine-Learning-System/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="當機器學習模型深入金融風控、醫療診斷、自動駕駛與網路安全等關鍵基礎設施後，模型的「準確率」已不再是唯一指標——系統安全性正成為決定能否落地部署的生死線。一張肉眼幾乎看不出異狀的圖片，就可能讓影像辨識系統把「貓」誤判為「狗」；幾筆刻意混入的惡意樣本，更可能在訓練階段就悄悄植入後門。本文參考 ACM Computing Surveys（2024）的綜述架構，系統性整理機器學習系統面臨的五大核心威脅">
+<meta property="og:description" content="隨著機器學習深度滲透金融風控、醫療診斷與自動駕駛等關鍵基礎設施，模型準確率已不再是唯一門檻，系統安全性正成為決定 AI 能否安全落地的核心關鍵。微小到肉眼無法察覺的輸入擾動，或訓練集中幾筆刻意混入的惡意樣本，都可能讓模型瞬間失效或外洩敏感隱私。本文參考 ACM Computing Surveys（2024）綜述架構，系統性盤點機器學習系統在訓練與推論階段面臨的五大安全威脅，並深入解析對抗訓">
 <meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://leonicehot.github.io/images/2024/October/secure-ml-threats-defenses.svg">
 <meta property="article:published_time" content="2024-10-26T00:28:46.000Z">
-<meta property="article:modified_time" content="2026-12-14T08:56:52.734Z">
+<meta property="article:modified_time" content="2026-12-21T05:35:37.619Z">
 <meta property="article:author" content="利醬">
+<meta property="article:tag" content="Differential Privacy">
 <meta property="article:tag" content="Federated Learning">
 <meta property="article:tag" content="Machine Learning Security">
 <meta property="article:tag" content="Adversarial Attacks">
 <meta property="article:tag" content="Data Poisoning">
-<meta property="article:tag" content="Differential Privacy">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2024/October/secure-ml-threats-defenses.svg">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2024/10/26/2024/October/Secure-Machine-Learning-System/">
@@ -151,7 +153,7 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E7%82%BA%E4%BB%80%E9%BA%BC%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E7%B3%BB%E7%B5%B1%E7%89%B9%E5%88%A5%E5%AE%B9%E6%98%93%E6%88%90%E7%82%BA%E6%94%BB%E6%93%8A%E7%9B%AE%E6%A8%99"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：為什麼機器學習系統特別容易成為攻擊目標？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E7%B3%BB%E7%B5%B1%E9%9D%A2%E8%87%A8%E7%9A%84%E4%BA%94%E5%A4%A7%E4%B8%BB%E8%A6%81%E5%AE%89%E5%85%A8%E5%A8%81%E8%84%85"><span class="nav-number">2.</span> <span class="nav-text">二、機器學習系統面臨的五大主要安全威脅</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E5%BB%BA%E6%A7%8B%E5%AE%89%E5%85%A8%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E7%B3%BB%E7%B5%B1%E7%9A%84%E5%85%AB%E5%A4%A7%E9%98%B2%E7%A6%A6%E7%AD%96%E7%95%A5"><span class="nav-number">3.</span> <span class="nav-text">三、建構安全機器學習系統的八大防禦策略</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B0%8D%E6%8A%97%E6%80%A7%E8%A8%93%E7%B7%B4adversarial-training"><span class="nav-number">3.1.</span> <span class="nav-text">1. 對抗性訓練（Adversarial
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0%E8%88%87%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%B7%B1%E5%BA%A6%E6%8E%A2%E8%A8%8E"><span class="nav-number">1.</span> <span class="nav-text">情境問題描述與痛點分析（深度探討）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E5%AF%A6%E5%8B%99%E6%83%85%E5%A2%83"><span class="nav-number">1.1.</span> <span class="nav-text">常見實務情境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9B%9B%E5%A4%A7%E7%B5%90%E6%A7%8B%E6%80%A7%E7%97%9B%E9%BB%9E%E6%B7%B1%E5%BA%A6%E5%89%96%E6%9E%90"><span class="nav-number">1.2.</span> <span class="nav-text">四大結構性痛點深度剖析</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E7%B3%BB%E7%B5%B1%E9%9D%A2%E8%87%A8%E7%9A%84%E4%BA%94%E5%A4%A7%E4%B8%BB%E8%A6%81%E5%AE%89%E5%85%A8%E5%A8%81%E8%84%85"><span class="nav-number">2.</span> <span class="nav-text">一、機器學習系統面臨的五大主要安全威脅</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E5%BB%BA%E6%A7%8B%E5%AE%89%E5%85%A8%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E7%B3%BB%E7%B5%B1%E7%9A%84%E5%85%AB%E5%A4%A7%E9%98%B2%E7%A6%A6%E7%AD%96%E7%95%A5"><span class="nav-number">3.</span> <span class="nav-text">二、建構安全機器學習系統的八大防禦策略</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B0%8D%E6%8A%97%E6%80%A7%E8%A8%93%E7%B7%B4adversarial-training"><span class="nav-number">3.1.</span> <span class="nav-text">1. 對抗性訓練（Adversarial
 Training）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A8%A1%E5%9E%8B%E6%AD%A3%E5%89%87%E5%8C%96model-regularization"><span class="nav-number">3.2.</span> <span class="nav-text">2. 模型正則化（Model
 Regularization）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B7%AE%E5%88%86%E9%9A%B1%E7%A7%81differential-privacy"><span class="nav-number">3.3.</span> <span class="nav-text">3. 差分隱私（Differential
 Privacy）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B3%87%E6%96%99%E7%AF%A9%E9%81%B8%E8%88%87%E6%B8%85%E7%90%86data-sanitization"><span class="nav-number">3.4.</span> <span class="nav-text">4. 資料篩選與清理（Data
@@ -159,7 +161,7 @@ Sanitization）</span></a></li><li class="nav-item nav-level-3"><a class="nav-li
 模型驗證與穩健性測試（Robustness Testing &amp; Monitoring）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A4%9A%E6%A8%A1%E5%9E%8B%E8%9E%8D%E5%90%88ensemble-learning"><span class="nav-number">3.6.</span> <span class="nav-text">6. 多模型融合（Ensemble
 Learning）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A8%A1%E5%9E%8B%E4%B8%8D%E5%8F%AF%E7%9F%A5%E9%98%B2%E7%A6%A6model-agnostic-methods"><span class="nav-number">3.7.</span> <span class="nav-text">7.
 模型不可知防禦（Model-Agnostic Methods）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AF%86%E7%A2%BC%E5%AD%B8%E8%88%87%E9%9A%B1%E7%A7%81%E8%A8%88%E7%AE%97%E6%8A%80%E8%A1%93cryptographic-techniques"><span class="nav-number">3.8.</span> <span class="nav-text">8.
-密碼學與隱私計算技術（Cryptographic Techniques）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E5%8F%83%E8%80%83%E8%B3%87%E6%96%99reference"><span class="nav-number">4.</span> <span class="nav-text">四、參考資料（Reference）</span></a></li></ol></div>
+密碼學與隱私計算技術（Cryptographic Techniques）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">4.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -183,7 +185,7 @@ Learning）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" 
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">720</span>
+        <span class="site-state-item-count">722</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -263,7 +265,7 @@ Learning）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" 
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 16:56:52" itemprop="dateModified" datetime="2026-12-14T16:56:52+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:35:37" itemprop="dateModified" datetime="2026-12-21T13:35:37+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -290,14 +292,14 @@ Learning）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" 
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>2.1k</span>
+      <span>2.6k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>4 分鐘</span>
+      <span>5 分鐘</span>
     </span>
 </div>
 
@@ -307,21 +309,35 @@ Learning）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" 
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>當機器學習模型深入金融風控、醫療診斷、自動駕駛與網路安全等關鍵基礎設施後，模型的「準確率」已不再是唯一指標——<strong>系統安全性</strong>正成為決定能否落地部署的生死線。一張肉眼幾乎看不出異狀的圖片，就可能讓影像辨識系統把「貓」誤判為「狗」；幾筆刻意混入的惡意樣本，更可能在訓練階段就悄悄植入後門。本文參考
+    <div class="post-body" itemprop="articleBody"><p>隨著機器學習深度滲透金融風控、醫療診斷與自動駕駛等關鍵基礎設施，模型準確率已不再是唯一門檻，<strong>系統安全性</strong>正成為決定
+AI
+能否安全落地的核心關鍵。微小到肉眼無法察覺的輸入擾動，或訓練集中幾筆刻意混入的惡意樣本，都可能讓模型瞬間失效或外洩敏感隱私。本文參考
 ACM Computing
-Surveys（2024）的綜述架構，系統性整理機器學習系統面臨的五大核心威脅，以及建構安全
-AI 系統的八大防禦策略。</p>
+Surveys（2024）綜述架構，系統性盤點機器學習系統在訓練與推論階段面臨的五大安全威脅，並深入解析對抗訓練、差分隱私、資料清理與密碼學等八大防禦策略。</p>
 <span id="more"></span>
-<h2 id="一痛點分析為什麼機器學習系統特別容易成為攻擊目標">一、痛點分析：為什麼機器學習系統特別容易成為攻擊目標？</h2>
-<p>相較於傳統規則式軟體，以資料驅動的機器學習系統在安全防護上面臨獨特的結構性痛點：</p>
+<h2 id="情境問題描述與痛點分析深度探討">情境問題描述與痛點分析（深度探討）</h2>
+<h3 id="常見實務情境">常見實務情境</h3>
 <ol type="1">
-<li><strong>決策邏輯黑箱且對微小擾動極度敏感</strong>：深度模型的高維決策邊界往往存在盲區，攻擊者只需對輸入施加人類無法察覺的微小雜訊，即可精準誘導模型輸出錯誤結果。</li>
-<li><strong>訓練資料供應鏈難以全面稽核</strong>：現代模型高度依賴海量外部或眾包資料，攻擊者極易在資料收集與標註環節混入有毒樣本或翻轉標籤，從源頭破壞模型行為。</li>
-<li><strong>模型本身隱含隱私與智慧財產權外洩風險</strong>：即便只對外開放推論
-API，攻擊者仍可能透過大量查詢反推出訓練資料中的個人敏感資訊，甚至直接複製出高成本研發的商業模型。</li>
-<li><strong>上線後缺乏持續性的安全監控</strong>：許多團隊只在離線驗證集評估準確率，忽略了針對對抗攻擊與資料中毒的壓力測試及部署後即時異常監控。</li>
+<li><strong>自動駕駛與門禁辨識遭遇物理對抗攻擊</strong>：攻擊者在交通號誌或臉部配件貼上特製紋理貼紙，便能欺騙視覺辨識模型將「停止標誌」誤判為限速標誌，在完全未入侵系統程式碼的情況下造成嚴重安全事故。</li>
+<li><strong>商業推論 API
+遭模型竊取與隱私反推</strong>：企業耗費鉅資訓練的醫療或金融評分模型以
+API
+形式對外提供服務，競爭對手卻透過自動化腳本大量發送探測查詢，不僅低成本複製出高度近似的替代模型，甚至反推出訓練資料中的敏感個資。</li>
+<li><strong>開源與眾包資料管線遭植入後門</strong>：垃圾郵件過濾或內容審核模型定期吸收外部使用者回報的標註資料進行再訓練，攻擊者趁機混入翻轉標籤與有毒樣本，成功讓特定惡意郵件繞過偵測。</li>
 </ol>
-<h2 id="二機器學習系統面臨的五大主要安全威脅">二、機器學習系統面臨的五大主要安全威脅</h2>
+<h3 id="四大結構性痛點深度剖析">四大結構性痛點深度剖析</h3>
+<ol type="1">
+<li><strong>決策邏輯黑箱且對微小擾動極度敏感</strong>：深度神經網路的高維非線性決策邊界往往存在大量未受約束的盲區，攻擊者只需對輸入施加人類感官無法察覺的微小雜訊（對抗樣本），即可精準誘導模型輸出錯誤判斷。</li>
+<li><strong>訓練資料供應鏈難以全面稽核</strong>：現代機器學習高度依賴海量外部、爬取或眾包資料，在缺乏嚴格資料驗證與異常偵測的情況下，攻擊者極易於資料收集與標註環節混入有毒樣本或翻轉標籤，從源頭汙染模型參數。</li>
+<li><strong>模型本身隱含隱私與智慧財產權外洩風險</strong>：即使只開放黑箱推論介面，模型的置信度輸出與決策邊界仍會洩漏底層訓練分佈資訊，使系統暴露於模型反向工程（Model
+Inversion）與模型竊取（Model Stealing）風險之下。</li>
+<li><strong>上線後缺乏持續性的安全監控</strong>：多數工程團隊僅在離線驗證集評估準確率，忽略了上線前的對抗與中毒壓力測試，以及部署後對異常查詢頻率與輸入分佈漂移的即時監控機制。</li>
+</ol>
+<h2 id="一機器學習系統面臨的五大主要安全威脅">一、機器學習系統面臨的五大主要安全威脅</h2>
+<figure>
+<img src="/images/2024/October/secure-ml-threats-defenses.svg" alt="安全機器學習系統的威脅面與防禦架構">
+<figcaption aria-hidden="true">安全機器學習系統的威脅面與防禦架構</figcaption>
+</figure>
 <table>
 <colgroup>
 <col style="width: 33%">
@@ -368,7 +384,7 @@ Attacks）</strong></td>
 </tr>
 </tbody>
 </table>
-<h2 id="三建構安全機器學習系統的八大防禦策略">三、建構安全機器學習系統的八大防禦策略</h2>
+<h2 id="二建構安全機器學習系統的八大防禦策略">二、建構安全機器學習系統的八大防禦策略</h2>
 <p>為了從資料、訓練、推論到部署全方位強化系統韌性，實務上常結合以下八大策略：</p>
 <h3 id="對抗性訓練adversarial-training">1. 對抗性訓練（Adversarial
 Training）</h3>
@@ -401,11 +417,19 @@ Boosting）。由於攻擊者必須同時攻破多個模型才可能奏效，可
 Encryption）</strong>：允許系統直接在加密狀態的資料上進行運算，無須解密即可完成推論。
 - <strong>聯邦學習（Federated
 Learning）</strong>：去中心化的協同訓練架構，讓多方機構在不共享原始資料的前提下共同訓練模型，兼顧資料價值與隱私安全。</p>
-<h2 id="四參考資料reference">四、參考資料（Reference）</h2>
+<h2 id="參考文獻">參考文獻</h2>
 <ol type="1">
-<li>[ACM Comput. Surv. 2024] <em>Security for Machine Learning-based
-Software Systems: A Survey of Threats, Practices, and
-Challenges</em>：<a target="_blank" rel="noopener" href="https://dl.acm.org/doi/10.1145/3638531" class="uri">https://dl.acm.org/doi/10.1145/3638531</a></li>
+<li><a target="_blank" rel="noopener" href="https://dl.acm.org/doi/10.1145/3638531">Security for
+Machine Learning-based Software Systems: A Survey of Threats, Practices,
+and Challenges (ACM Computing Surveys, 2024)</a></li>
+<li><a target="_blank" rel="noopener" href="https://csrc.nist.gov/pubs/ai/100/2/e2023/final">NIST AI
+100-2 E2023 - Adversarial Machine Learning: A Taxonomy and Terminology
+of Attacks and Mitigations</a></li>
+<li><a target="_blank" rel="noopener" href="https://owasp.org/www-project-machine-learning-security-top-10/">OWASP
+Machine Learning Security Top 10</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/1412.6572">Goodfellow, I. J., Shlens,
+J., &amp; Szegedy, C. (2015). Explaining and Harnessing Adversarial
+Examples (ICLR 2015)</a></li>
 </ol>
 
     </div>
@@ -416,11 +440,11 @@ Challenges</em>：<a target="_blank" rel="noopener" href="https://dl.acm.org/doi
 
     <footer class="post-footer">
           <div class="post-tags">
+              <a href="/tags/Differential-Privacy/" rel="tag"># Differential Privacy</a>
               <a href="/tags/Federated-Learning/" rel="tag"># Federated Learning</a>
               <a href="/tags/Machine-Learning-Security/" rel="tag"># Machine Learning Security</a>
               <a href="/tags/Adversarial-Attacks/" rel="tag"># Adversarial Attacks</a>
               <a href="/tags/Data-Poisoning/" rel="tag"># Data Poisoning</a>
-              <a href="/tags/Differential-Privacy/" rel="tag"># Differential Privacy</a>
           </div>
 
         
@@ -465,13 +489,13 @@ Challenges</em>：<a target="_blank" rel="noopener" href="https://dl.acm.org/doi
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">607k</span>
+    <span title="總字數">695k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">18:24</span>
+    <span title="所需總閱讀時間">21:04</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

@@ -28,8 +28,9 @@
 <meta property="og:site_name" content="利醬の休憩房">
 <meta property="og:description" content="在 Windows 與 Ubuntu 26.04 之間建立遠端桌面連線時，傳統慣用的 AnyDesk 會直接跳出 display_server_not_supported 錯誤並強制中斷連線，且過去流傳透過修改 &#x2F;etc&#x2F;gdm3&#x2F;custom.conf 停用 Wayland 的解法已完全失效；若轉而改用開源工具 RustDesk 替代，近期亦常遭遇 The connection is">
 <meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://leonicehot.github.io/images/2026/December/ubuntu-2604-remote-decision.svg">
 <meta property="article:published_time" content="2026-12-10T03:55:25.000Z">
-<meta property="article:modified_time" content="2026-12-19T04:52:42.040Z">
+<meta property="article:modified_time" content="2026-12-21T05:22:30.128Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="Ubuntu 26.04">
 <meta property="article:tag" content="AnyDesk">
@@ -37,6 +38,7 @@
 <meta property="article:tag" content="Wayland">
 <meta property="article:tag" content="遠端桌面">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2026/December/ubuntu-2604-remote-decision.svg">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2026/12/10/2026/December/%E9%81%A0%E7%AB%AF%E9%80%A3%E7%B7%9A-Ubuntu-26-04-%E7%84%A1%E6%B3%95%E9%80%A3%E7%B7%9A/">
@@ -182,7 +184,7 @@ AnyDesk 不可？安裝支援 X11 的桌面環境</span></a><ol class="nav-child
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">720</span>
+        <span class="site-state-item-count">722</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -262,7 +264,7 @@ AnyDesk 不可？安裝支援 X11 的桌面環境</span></a><ol class="nav-child
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-19 12:52:42" itemprop="dateModified" datetime="2026-12-19T12:52:42+08:00">2026-12-19</time>
+      <time title="修改時間：2026-12-21 13:22:30" itemprop="dateModified" datetime="2026-12-21T13:22:30+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -285,14 +287,14 @@ AnyDesk 不可？安裝支援 X11 的桌面環境</span></a><ol class="nav-child
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>4.9k</span>
+      <span>4.5k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>9 分鐘</span>
+      <span>8 分鐘</span>
     </span>
 </div>
 
@@ -364,12 +366,11 @@ Ubuntu 端有啟用 UFW 防火牆卻忘記放行對應埠號（RDP
 <hr>
 <h2 id="一三大可行方案快速比較與選型決策">一、三大可行方案快速比較與選型決策</h2>
 <p>在動手設定前，可先透過下圖與對照表決定最適合自己工作流的路線：</p>
-<pre><code class="mermaid">flowchart LR
-    Start[&quot;Ubuntu 26.04 遠端連線需求&quot;] --&gt; Keep&#123;&quot;是否堅持非用 AnyDesk 不可？&quot;&#125;
-    Keep --&gt;|&quot;是：必須維持 AnyDesk&quot;| S3[&quot;方案三：安裝 Cinnamon &#x2F; XFCE 切換 X11 桌面&quot;]
-    Keep --&gt;|&quot;否：接受換成原生 Wayland 方案&quot;| Net&#123;&quot;連線環境屬於哪一種？&quot;&#125;
-    Net --&gt;|&quot;同區網或已用 Tailscale &#x2F; VPN&quot;| S1[&quot;方案一：Ubuntu 內建原生 RDP（最推薦）&quot;]
-    Net --&gt;|&quot;需要免 VPN 跨網段 ID 連線&quot;| S2[&quot;方案二：保留 GNOME 50 改用 RustDesk&quot;]</code></pre>
+<figure>
+<img src="/images/2026/December/ubuntu-2604-remote-decision.svg" alt="Ubuntu 26.04 遠端桌面原生 RDP、RustDesk 與 X11 桌面選型決策流程圖">
+<figcaption aria-hidden="true">Ubuntu 26.04 遠端桌面原生 RDP、RustDesk
+與 X11 桌面選型決策流程圖</figcaption>
+</figure>
 <table>
 <colgroup>
 <col style="width: 25%">
@@ -638,13 +639,13 @@ Knowledge Base — Mesh VPN for Remote Access</em></a>.</li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">607k</span>
+    <span title="總字數">695k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">18:24</span>
+    <span title="所需總閱讀時間">21:04</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

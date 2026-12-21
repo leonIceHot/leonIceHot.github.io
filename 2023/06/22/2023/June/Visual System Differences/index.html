@@ -21,22 +21,24 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="在人工智慧與自動化領域中，「電腦視覺（Computer Vision）」、「機器視覺（Machine Vision）」、「機器人視覺（Robot Vision）」與「模式識別（Pattern Recognition）」四個詞彙經常被交互使用，甚至在許多技術文章與簡報中遭到混用。 雖然它們都與影像分析或資料規律提取息息相關，但在研究範疇、系統架構、硬體整合程度與最終應用目標上卻各有側重。本文">
+    <meta name="description" content="在人工智慧與工業自動化領域，「電腦視覺」、「機器視覺」、「機器人視覺」與「模式識別」四個術語經常遭到混用，導致跨部門需求對齊困難與技術選型失焦。儘管它們皆涉及影像分析或資料規律提取，但在研究範疇、光學硬體整合程度、即時閉迴路控制與最終應用目標上各有明確分工。本文深入剖析混淆概念帶來的實務痛點，並透過對照表與處理管線系統解析四大領域的核心定義、運作流程與彼此界線，協助團隊精準規劃視覺系統架構。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="視覺系統差異解析：電腦視覺、機器視覺、機器人視覺與模式識別全面比較">
 <meta property="og:url" content="https://leonicehot.github.io/2023/06/22/2023/June/Visual%20System%20Differences/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="在人工智慧與自動化領域中，「電腦視覺（Computer Vision）」、「機器視覺（Machine Vision）」、「機器人視覺（Robot Vision）」與「模式識別（Pattern Recognition）」四個詞彙經常被交互使用，甚至在許多技術文章與簡報中遭到混用。 雖然它們都與影像分析或資料規律提取息息相關，但在研究範疇、系統架構、硬體整合程度與最終應用目標上卻各有側重。本文">
+<meta property="og:description" content="在人工智慧與工業自動化領域，「電腦視覺」、「機器視覺」、「機器人視覺」與「模式識別」四個術語經常遭到混用，導致跨部門需求對齊困難與技術選型失焦。儘管它們皆涉及影像分析或資料規律提取，但在研究範疇、光學硬體整合程度、即時閉迴路控制與最終應用目標上各有明確分工。本文深入剖析混淆概念帶來的實務痛點，並透過對照表與處理管線系統解析四大領域的核心定義、運作流程與彼此界線，協助團隊精準規劃視覺系統架構。">
 <meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/June/visual-systems-architecture.svg">
 <meta property="article:published_time" content="2023-06-22T08:03:47.000Z">
-<meta property="article:modified_time" content="2026-12-14T04:48:13.246Z">
+<meta property="article:modified_time" content="2026-12-21T05:46:52.317Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="Computer Vision">
 <meta property="article:tag" content="Artificial Intelligence">
-<meta property="article:tag" content="Pattern Recognition">
 <meta property="article:tag" content="Machine Vision">
 <meta property="article:tag" content="Robot Vision">
+<meta property="article:tag" content="Pattern Recognition">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2023/June/visual-systems-architecture.svg">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2023/06/22/2023/June/Visual%20System%20Differences/">
@@ -151,8 +153,8 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%B7%B7%E6%B7%86%E5%9B%9B%E5%A4%A7%E8%A6%96%E8%A6%BA%E8%88%87%E8%AD%98%E5%88%A5%E6%A6%82%E5%BF%B5%E7%9A%84%E5%B8%B8%E8%A6%8B%E5%9B%B0%E6%93%BE"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：混淆四大視覺與識別概念的常見困擾</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E5%9B%9B%E5%A4%A7%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E7%B8%BD%E8%A6%BD%E8%88%87%E5%B7%AE%E7%95%B0%E6%AF%94%E8%BC%83"><span class="nav-number">2.</span> <span class="nav-text">二、四大核心概念總覽與差異比較</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E6%B7%B1%E5%85%A5%E8%A7%A3%E6%9E%90%E5%90%84%E8%A6%96%E8%A6%BA%E8%88%87%E8%AD%98%E5%88%A5%E9%A0%98%E5%9F%9F"><span class="nav-number">3.</span> <span class="nav-text">三、深入解析各視覺與識別領域</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%9B%BB%E8%85%A6%E8%A6%96%E8%A6%BAcomputer-vision"><span class="nav-number">3.1.</span> <span class="nav-text">1. 電腦視覺（Computer Vision）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A9%9F%E5%99%A8%E8%A6%96%E8%A6%BAmachine-vision"><span class="nav-number">3.2.</span> <span class="nav-text">2. 機器視覺（Machine Vision）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A9%9F%E5%99%A8%E4%BA%BA%E8%A6%96%E8%A6%BArobot-vision"><span class="nav-number">3.3.</span> <span class="nav-text">3. 機器人視覺（Robot Vision）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A8%A1%E5%BC%8F%E8%AD%98%E5%88%A5pattern-recognition"><span class="nav-number">3.4.</span> <span class="nav-text">4. 模式識別（Pattern
-Recognition）</span></a></li></ol></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0%E8%88%87%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%B7%B1%E5%BA%A6%E6%8E%A2%E8%A8%8E"><span class="nav-number">1.</span> <span class="nav-text">情境問題描述與痛點分析（深度探討）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E5%AF%A6%E5%8B%99%E6%83%85%E5%A2%83"><span class="nav-number">1.1.</span> <span class="nav-text">常見實務情境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9B%9B%E5%A4%A7%E7%B5%90%E6%A7%8B%E6%80%A7%E7%97%9B%E9%BB%9E%E6%B7%B1%E5%BA%A6%E5%89%96%E6%9E%90"><span class="nav-number">1.2.</span> <span class="nav-text">四大結構性痛點深度剖析</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E5%9B%9B%E5%A4%A7%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E7%B8%BD%E8%A6%BD%E8%88%87%E5%B7%AE%E7%95%B0%E6%AF%94%E8%BC%83"><span class="nav-number">2.</span> <span class="nav-text">一、四大核心概念總覽與差異比較</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E6%B7%B1%E5%85%A5%E8%A7%A3%E6%9E%90%E5%90%84%E8%A6%96%E8%A6%BA%E8%88%87%E8%AD%98%E5%88%A5%E9%A0%98%E5%9F%9F"><span class="nav-number">3.</span> <span class="nav-text">二、深入解析各視覺與識別領域</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%9B%BB%E8%85%A6%E8%A6%96%E8%A6%BAcomputer-vision"><span class="nav-number">3.1.</span> <span class="nav-text">1. 電腦視覺（Computer Vision）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A9%9F%E5%99%A8%E8%A6%96%E8%A6%BAmachine-vision"><span class="nav-number">3.2.</span> <span class="nav-text">2. 機器視覺（Machine Vision）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A9%9F%E5%99%A8%E4%BA%BA%E8%A6%96%E8%A6%BArobot-vision"><span class="nav-number">3.3.</span> <span class="nav-text">3. 機器人視覺（Robot Vision）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A8%A1%E5%BC%8F%E8%AD%98%E5%88%A5pattern-recognition"><span class="nav-number">3.4.</span> <span class="nav-text">4. 模式識別（Pattern
+Recognition）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">4.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -176,7 +178,7 @@ Recognition）</span></a></li></ol></li></ol></div>
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">720</span>
+        <span class="site-state-item-count">722</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -256,7 +258,7 @@ Recognition）</span></a></li></ol></li></ol></div>
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 12:48:13" itemprop="dateModified" datetime="2026-12-14T12:48:13+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:46:52" itemprop="dateModified" datetime="2026-12-21T13:46:52+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -283,7 +285,7 @@ Recognition）</span></a></li></ol></li></ol></div>
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>2k</span>
+      <span>2.5k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
@@ -300,22 +302,33 @@ Recognition）</span></a></li></ol></li></ol></div>
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>在人工智慧與自動化領域中，「電腦視覺（Computer
-Vision）」、「機器視覺（Machine Vision）」、「機器人視覺（Robot
-Vision）」與「模式識別（Pattern
-Recognition）」四個詞彙經常被交互使用，甚至在許多技術文章與簡報中遭到混用。</p>
-<p>雖然它們都與影像分析或資料規律提取息息相關，但在研究範疇、系統架構、硬體整合程度與最終應用目標上卻各有側重。本文將系統性釐清這四項核心概念的定義、標準運作流程與彼此差異。</p>
+    <div class="post-body" itemprop="articleBody"><p>在人工智慧與工業自動化領域，「電腦視覺」、「機器視覺」、「機器人視覺」與「模式識別」四個術語經常遭到混用，導致跨部門需求對齊困難與技術選型失焦。儘管它們皆涉及影像分析或資料規律提取，但在研究範疇、光學硬體整合程度、即時閉迴路控制與最終應用目標上各有明確分工。本文深入剖析混淆概念帶來的實務痛點，並透過對照表與處理管線系統解析四大領域的核心定義、運作流程與彼此界線，協助團隊精準規劃視覺系統架構。</p>
 <span id="more"></span>
-<h2 id="一痛點分析混淆四大視覺與識別概念的常見困擾">一、痛點分析：混淆四大視覺與識別概念的常見困擾</h2>
-<p>在規劃專案架構、撰寫研究論文或與軟硬體供應商溝通時，若未釐清這些術語的界線，常會造成以下問題：</p>
+<h2 id="情境問題描述與痛點分析深度探討">情境問題描述與痛點分析（深度探討）</h2>
+<h3 id="常見實務情境">常見實務情境</h3>
 <ol type="1">
-<li><strong>技術選型失焦</strong>：單純的電腦視覺演算法研究偏重影像理解準確率，但工業產線上的機器視覺系統卻更重視光源控制、工業相機硬體整合、微秒級即時性與長期運作穩定度。</li>
-<li><strong>忽略環境互動與閉迴路控制</strong>：機器人視覺不只是「看懂畫面」，還必須結合三維空間姿態估計與機械臂/移動底盤的即時回饋控制，若僅套用靜態影像分類思維將難以落地。</li>
-<li><strong>跨部門溝通成本增加</strong>：演算法團隊、自動化硬體工程師與機器人控制團隊對「視覺系統」的預設邊界不同，容易導致需求規格認知落差。</li>
-<li><strong>基礎方法論脈絡不清</strong>：不清楚模式識別在整體 AI
-體系中的底層角色，容易忽略特徵提取與分類器設計在傳統視覺與深度學習之間的承接關係。</li>
+<li><strong>工業產線導入 AI
+瑕疵檢測的認知落差</strong>：演算法團隊交付了在公開資料集表現優異的電腦視覺模型，但導入工廠機台後卻因反光、震動與未與
+PLC
+觸發同步而頻頻誤判，才發現現場真正需要的是整合光源與工業相機的機器視覺系統。</li>
+<li><strong>機械手臂隨機抓取專案失敗</strong>：自動化團隊原本只套用固定產線的
+2D
+模板比對方案，面對未知角度與堆疊物件時無法估計三維姿態並即時回授給運動控制器，導致抓取碰撞頻發。</li>
+<li><strong>跨模態異常檢測缺乏方法論共識</strong>：團隊同時處理影像、音訊與設備振動時序訊號，卻各自將問題拆開處理，忽略了底層「模式識別」在特徵抽取與分類器設計上的共通脈絡。</li>
 </ol>
-<h2 id="二四大核心概念總覽與差異比較">二、四大核心概念總覽與差異比較</h2>
+<h3 id="四大結構性痛點深度剖析">四大結構性痛點深度剖析</h3>
+<ol type="1">
+<li><strong>技術選型失焦</strong>：電腦視覺研究偏重影像理解準確率與模型創新，但工業產線上的機器視覺系統更重視光源控制、工業相機硬體整合、微秒級即時性與長期穩定運作。</li>
+<li><strong>忽略環境互動與閉迴路控制</strong>：機器人視覺不只是靜態「看懂畫面」，還必須結合三維空間姿態估計與機械臂或移動底盤的即時回饋控制，單純套用靜態影像分類思維難以落地。</li>
+<li><strong>跨部門溝通成本增加</strong>：演算法研究員、光學自動化工程師與機器人控制團隊對「視覺系統」的預設邊界不同，容易造成規格定義與驗收標準的嚴重落差。</li>
+<li><strong>基礎方法論脈絡不清</strong>：不清楚模式識別在整體 AI
+體系中的底層角色，容易割裂傳統特徵工程與現代深度學習在規律辨識上的承接關係。</li>
+</ol>
+<h2 id="一四大核心概念總覽與差異比較">一、四大核心概念總覽與差異比較</h2>
+<figure>
+<img src="/images/2023/June/visual-systems-architecture.svg" alt="視覺系統與模式識別關係架構圖">
+<figcaption aria-hidden="true">視覺系統與模式識別關係架構圖</figcaption>
+</figure>
 <table>
 <colgroup>
 <col style="width: 25%">
@@ -358,7 +371,7 @@ Recognition）」四個詞彙經常被交互使用，甚至在許多技術文章
 </tr>
 </tbody>
 </table>
-<h2 id="三深入解析各視覺與識別領域">三、深入解析各視覺與識別領域</h2>
+<h2 id="二深入解析各視覺與識別領域">二、深入解析各視覺與識別領域</h2>
 <h3 id="電腦視覺computer-vision">1. 電腦視覺（Computer Vision）</h3>
 <p><strong>電腦視覺</strong>是一門涵蓋範圍最廣的跨領域學科，結合電腦科學、數學、機器學習與深度學習，目標是讓電腦系統能像人類一樣理解並詮釋數位影像與視訊資訊。透過影像處理、特徵提取與模型推論，電腦視覺支援影像分類、目標偵測、物體追蹤、場景三維重建與行為分析等多元任務，廣泛應用於安全監控、自動駕駛、醫學影像分析、工業自動化與影視娛樂特效。</p>
 <h3 id="機器視覺machine-vision">2. 機器視覺（Machine Vision）</h3>
@@ -388,6 +401,17 @@ Recognition）</h3>
 <li><strong>模型評估與迭代</strong>：檢驗模型準確度與泛化表現並持續調優。</li>
 </ol>
 <p>總結而言，<strong>模式識別</strong>提供底層的規律分類方法論，<strong>電腦視覺</strong>聚焦於廣義的影像理解研究，<strong>機器視覺</strong>將其工程化並導入工業自動化檢測，而<strong>機器人視覺</strong>則進一步將視覺感知與物理世界的即時互動控制深度結合。</p>
+<h2 id="參考文獻">參考文獻</h2>
+<ol type="1">
+<li><a target="_blank" rel="noopener" href="https://szeliski.org/Book/">Szeliski, R. (2022).
+<em>Computer Vision: Algorithms and Applications</em> (2nd ed.)</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.microsoft.com/en-us/research/publication/pattern-recognition-machine-learning/">Bishop,
+C. M. (2006). <em>Pattern Recognition and Machine Learning</em></a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.opencv.org/">OpenCV Official
+Documentation</a></li>
+<li><a target="_blank" rel="noopener" href="https://petercorke.com/rvc/">Corke, P. (2023).
+<em>Robotics, Vision and Control: Fundamental Algorithms</em></a></li>
+</ol>
 
     </div>
 
@@ -399,9 +423,9 @@ Recognition）</h3>
           <div class="post-tags">
               <a href="/tags/Computer-Vision/" rel="tag"># Computer Vision</a>
               <a href="/tags/Artificial-Intelligence/" rel="tag"># Artificial Intelligence</a>
-              <a href="/tags/Pattern-Recognition/" rel="tag"># Pattern Recognition</a>
               <a href="/tags/Machine-Vision/" rel="tag"># Machine Vision</a>
               <a href="/tags/Robot-Vision/" rel="tag"># Robot Vision</a>
+              <a href="/tags/Pattern-Recognition/" rel="tag"># Pattern Recognition</a>
           </div>
 
         
@@ -446,13 +470,13 @@ Recognition）</h3>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">607k</span>
+    <span title="總字數">695k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">18:24</span>
+    <span title="所需總閱讀時間">21:04</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

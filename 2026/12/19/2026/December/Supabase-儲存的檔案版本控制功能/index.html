@@ -29,8 +29,9 @@
 <meta property="og:description" content="在現代全端應用、電商平台或導入 AI Agent 自動化寫入的系統中，雲端物件儲存（Storage）一旦發生誤刪、腳本異常覆寫或惡意覆蓋，傳統資料庫備份往往因為只保存檔案中繼資料（Metadata）而束手無策。Supabase Storage 檔案版本控制（Object Versioning）為每個 Bucket 內建了檔案層級的「復原按鈕（Undo）」，在不改動既有上傳、下載與刪除程式邏輯">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="https://leonicehot.github.io/images/2026/December/supabase_file.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2026/December/supabase-storage-versioning.svg">
 <meta property="article:published_time" content="2026-12-19T05:45:00.000Z">
-<meta property="article:modified_time" content="2026-12-19T06:20:05.107Z">
+<meta property="article:modified_time" content="2026-12-21T05:22:30.085Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="Web Development">
 <meta property="article:tag" content="Supabase">
@@ -188,7 +189,7 @@ Lifecycle Policies 控制舊版本儲存成本</span></a></li><li class="nav-ite
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">720</span>
+        <span class="site-state-item-count">722</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -260,9 +261,15 @@ Lifecycle Policies 控制舊版本儲存成本</span></a></li><li class="nav-ite
         <i class="far fa-calendar"></i>
       </span>
       <span class="post-meta-item-text">發表於</span>
-      
 
-      <time title="創建時間：2026-12-19 13:45:00 / 修改時間：14:20:05" itemprop="dateCreated datePublished" datetime="2026-12-19T13:45:00+08:00">2026-12-19</time>
+      <time title="創建時間：2026-12-19 13:45:00" itemprop="dateCreated datePublished" datetime="2026-12-19T13:45:00+08:00">2026-12-19</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新於</span>
+      <time title="修改時間：2026-12-21 13:22:30" itemprop="dateModified" datetime="2026-12-21T13:22:30+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -289,14 +296,14 @@ Lifecycle Policies 控制舊版本儲存成本</span></a></li><li class="nav-ite
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>5.4k</span>
+      <span>4.9k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>10 分鐘</span>
+      <span>9 分鐘</span>
     </span>
 </div>
 
@@ -367,14 +374,11 @@ Security（RLS）規則會同時套用於當前版本與所有歷史版本。這
 <p>Supabase Storage 的版本控制採
 <strong>Bucket（儲存桶）為單位</strong>啟用，運作模型對齊 S3 Object
 Versioning，現有的上傳、下載與刪除呼叫方式完全不需要修改：</p>
-<pre><code class="mermaid">flowchart LR
-    Enable[&quot;1. Bucket 開啟 Object Versioning (ENABLED)&quot;] --&gt; Action&#123;&quot;2. 既有程式照常執行檔案操作&quot;&#125;
-    Action --&gt;|&quot;同路徑上傳 (upsert: true)&quot;| Overwrite[&quot;舊檔轉為非當前版本 (Noncurrent)，新檔成為目前版本&quot;]
-    Action --&gt;|&quot;一般刪除 (remove 無 versionId)&quot;| Delete[&quot;寫入刪除標記 (Delete Marker)，App 讀到 not_found 但舊版仍在&quot;]
-    Overwrite --&gt; Manage[&quot;3. 透過 Dashboard 或 listV2 查詢所有 versionId&quot;]
-    Delete --&gt; Manage
-    Manage --&gt;|&quot;需要復原&quot;| Restore[&quot;4A. 呼叫 move (sourceVersionId) 或刪除 Delete Marker 還原&quot;]
-    Manage --&gt;|&quot;自動控管容量&quot;| Lifecycle[&quot;4B. Lifecycle Policies 每日自動清理超齡舊版&quot;]</code></pre>
+<figure>
+<img src="/images/2026/December/supabase-storage-versioning.svg" alt="Supabase Storage 檔案版本控制生命週期流程圖">
+<figcaption aria-hidden="true">Supabase Storage
+檔案版本控制生命週期流程圖</figcaption>
+</figure>
 <h3 id="核心功能面向總覽">核心功能面向總覽</h3>
 <table>
 <colgroup>
@@ -688,13 +692,13 @@ Storage: Versioning (Public Alpha) #54551</em></a>.</li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">607k</span>
+    <span title="總字數">695k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">18:24</span>
+    <span title="所需總閱讀時間">21:04</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

@@ -21,22 +21,24 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="在現代網頁開發中，JavaScript 檔案體積直接影響頁面載入速度與使用者體驗。透過程式碼壓縮（Minification）工具移除多餘空白、註解並縮短變數名稱，能顯著減少網路傳輸量；而在除錯或檢視壓縮後的程式碼時，也常需要借助格式化工具還原可讀排版。本篇整理常見的 JavaScript 壓縮工具與快速復原排版的方法。">
+    <meta name="description" content="在現代網頁開發中，JavaScript 檔案體積直接決定頁面載入效能與頻寬成本。透過程式碼壓縮（Minification）工具自動移除多餘空白、註解並縮短變數名稱，可顯著減少網路傳輸量；而在檢視或除錯已壓縮的線上腳本時，則需借助格式化工具還原排版。本文比較 UglifyJS、Closure Compiler 與 Webpack 的壓縮機制，並說明透過 VS Code 的 Prettier 快">
 <meta property="og:type" content="article">
 <meta property="og:title" content="JavaScript 壓縮程式碼（Minification）與格式化復原指南">
 <meta property="og:url" content="https://leonicehot.github.io/2023/04/18/2023/April/Javascript%20%E5%A3%93%E7%B8%AE%E7%A8%8B%E5%BC%8F%E7%A2%BC%E8%88%87%E5%BE%A9%E5%8E%9F/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="在現代網頁開發中，JavaScript 檔案體積直接影響頁面載入速度與使用者體驗。透過程式碼壓縮（Minification）工具移除多餘空白、註解並縮短變數名稱，能顯著減少網路傳輸量；而在除錯或檢視壓縮後的程式碼時，也常需要借助格式化工具還原可讀排版。本篇整理常見的 JavaScript 壓縮工具與快速復原排版的方法。">
+<meta property="og:description" content="在現代網頁開發中，JavaScript 檔案體積直接決定頁面載入效能與頻寬成本。透過程式碼壓縮（Minification）工具自動移除多餘空白、註解並縮短變數名稱，可顯著減少網路傳輸量；而在檢視或除錯已壓縮的線上腳本時，則需借助格式化工具還原排版。本文比較 UglifyJS、Closure Compiler 與 Webpack 的壓縮機制，並說明透過 VS Code 的 Prettier 快">
 <meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/April/js-minification-prettier-flow.svg">
 <meta property="article:published_time" content="2023-04-18T00:54:05.000Z">
-<meta property="article:modified_time" content="2026-12-14T04:46:39.174Z">
+<meta property="article:modified_time" content="2026-12-21T05:41:26.250Z">
 <meta property="article:author" content="利醬">
-<meta property="article:tag" content="Webpack">
 <meta property="article:tag" content="JavaScript">
 <meta property="article:tag" content="Minification">
 <meta property="article:tag" content="UglifyJS">
+<meta property="article:tag" content="Webpack">
 <meta property="article:tag" content="Prettier">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2023/April/js-minification-prettier-flow.svg">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2023/04/18/2023/April/Javascript%20%E5%A3%93%E7%B8%AE%E7%A8%8B%E5%BC%8F%E7%A2%BC%E8%88%87%E5%BE%A9%E5%8E%9F/">
@@ -151,8 +153,8 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E5%89%8D%E7%AB%AF%E6%95%88%E8%83%BD%E5%84%AA%E5%8C%96%E8%88%87%E9%99%A4%E9%8C%AF%E5%8F%AF%E8%AE%80%E6%80%A7%E7%9A%84%E5%85%A9%E9%9B%A3"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：前端效能優化與除錯可讀性的兩難</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8Cjavascript-%E7%A8%8B%E5%BC%8F%E7%A2%BC%E5%A3%93%E7%B8%AE%E6%96%B9%E5%BC%8F%E8%88%87%E5%B7%A5%E5%85%B7%E6%AF%94%E8%BC%83"><span class="nav-number">2.</span> <span class="nav-text">二、JavaScript
-程式碼壓縮方式與工具比較</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E5%A3%93%E7%B8%AE%E7%A8%8B%E5%BC%8F%E7%A2%BC%E7%9A%84%E6%A0%BC%E5%BC%8F%E5%8C%96%E8%88%87%E5%BE%A9%E5%8E%9F"><span class="nav-number">3.</span> <span class="nav-text">三、壓縮程式碼的格式化與復原</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0%E8%88%87%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%B7%B1%E5%BA%A6%E6%8E%A2%E8%A8%8E"><span class="nav-number">1.</span> <span class="nav-text">情境問題描述與痛點分析（深度探討）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E5%AF%A6%E5%8B%99%E6%83%85%E5%A2%83"><span class="nav-number">1.1.</span> <span class="nav-text">常見實務情境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9B%9B%E5%A4%A7%E7%B5%90%E6%A7%8B%E6%80%A7%E7%97%9B%E9%BB%9E%E6%B7%B1%E5%BA%A6%E5%89%96%E6%9E%90"><span class="nav-number">1.2.</span> <span class="nav-text">四大結構性痛點深度剖析</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80javascript-%E7%A8%8B%E5%BC%8F%E7%A2%BC%E5%A3%93%E7%B8%AE%E6%96%B9%E5%BC%8F%E8%88%87%E5%B7%A5%E5%85%B7%E6%AF%94%E8%BC%83"><span class="nav-number">2.</span> <span class="nav-text">一、JavaScript
+程式碼壓縮方式與工具比較</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E5%A3%93%E7%B8%AE%E7%A8%8B%E5%BC%8F%E7%A2%BC%E7%9A%84%E6%A0%BC%E5%BC%8F%E5%8C%96%E8%88%87%E5%BE%A9%E5%8E%9F"><span class="nav-number">3.</span> <span class="nav-text">二、壓縮程式碼的格式化與復原</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">4.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -176,7 +178,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">720</span>
+        <span class="site-state-item-count">722</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -256,7 +258,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 12:46:39" itemprop="dateModified" datetime="2026-12-14T12:46:39+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:41:26" itemprop="dateModified" datetime="2026-12-21T13:41:26+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -283,14 +285,14 @@
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>1k</span>
+      <span>1.4k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>2 分鐘</span>
+      <span>3 分鐘</span>
     </span>
 </div>
 
@@ -301,21 +303,36 @@
     
     
     <div class="post-body" itemprop="articleBody"><p>在現代網頁開發中，JavaScript
-檔案體積直接影響頁面載入速度與使用者體驗。透過程式碼壓縮（Minification）工具移除多餘空白、註解並縮短變數名稱，能顯著減少網路傳輸量；而在除錯或檢視壓縮後的程式碼時，也常需要借助格式化工具還原可讀排版。本篇整理常見的
-JavaScript 壓縮工具與快速復原排版的方法。</p>
+檔案體積直接決定頁面載入效能與頻寬成本。透過程式碼壓縮（Minification）工具自動移除多餘空白、註解並縮短變數名稱，可顯著減少網路傳輸量；而在檢視或除錯已壓縮的線上腳本時，則需借助格式化工具還原排版。本文比較
+UglifyJS、Closure Compiler 與 Webpack 的壓縮機制，並說明透過 VS Code 的
+Prettier 快速復原可讀程式碼的實務方法。</p>
 <span id="more"></span>
-<h2 id="一痛點分析前端效能優化與除錯可讀性的兩難">一、痛點分析：前端效能優化與除錯可讀性的兩難</h2>
-<p>在部署與維護前端 JavaScript 程式碼時，開發者常面臨以下痛點：</p>
+<h2 id="情境問題描述與痛點分析深度探討">情境問題描述與痛點分析（深度探討）</h2>
+<h3 id="常見實務情境">常見實務情境</h3>
 <ol type="1">
-<li><strong>原始碼體積過大拖慢載入速度</strong>：未經壓縮的開發版程式碼包含大量空白、換行、註解與長變數名稱，增加使用者的下載時間與頻寬消耗。</li>
-<li><strong>多檔案載入導致 HTTP
-請求過多</strong>：專案拆分出數十個模組檔案後，若直接逐一載入，會造成大量網路請求延遲。</li>
-<li><strong>手動精簡費時且極易出錯</strong>：靠人工刪除註解與縮減語法不僅耗費精力，還容易誤刪關鍵邏輯導致執行期錯誤。</li>
-<li><strong>壓縮後的程式碼難以閱讀與除錯</strong>：所有程式碼擠成單行後，若需緊急檢視線上的
-<code>.min.js</code> 邏輯，幾乎無法直接閱讀。</li>
+<li><strong>前端資源過大導致首屏載入緩慢</strong>：開發階段拆分為數十個語意清晰的
+JavaScript
+模組並保留詳盡註解，若直接部署至正式環境，過大的檔案體積與頻繁的 HTTP
+請求將大幅拖慢瀏覽器解析與渲染速度。</li>
+<li><strong>線上 <code>.min.js</code>
+緊急排錯難以閱讀</strong>：排查第三方套件或既有舊系統的線上腳本問題時，開啟壓縮後的單行程式碼完全缺乏縮排與換行，開發者幾乎無法快速定位函式邊界與條件分支。</li>
 </ol>
-<h2 id="二javascript-程式碼壓縮方式與工具比較">二、JavaScript
+<h3 id="四大結構性痛點深度剖析">四大結構性痛點深度剖析</h3>
+<ol type="1">
+<li><strong>原始碼體積過大拖慢載入速度</strong>：未經壓縮的開發版程式碼包含大量空白字元、換行、註解與長識別名稱，直接增加使用者的下載時間與行動網路流量消耗。</li>
+<li><strong>多檔案載入導致 HTTP
+請求過多</strong>：專案模組化後產生數十個獨立 <code>.js</code>
+檔案，若缺乏打包合併機制，將引發大量網路連線開銷與載入延遲。</li>
+<li><strong>手動精簡費時且極易出錯</strong>：仰賴人工刪除註解與縮寫語法不僅耗費維護精力，更極易因誤刪關鍵分號或作用域邏輯而引發難以追蹤的執行期錯誤。</li>
+<li><strong>壓縮後的程式碼難以閱讀與除錯</strong>：壓縮工具將整份腳本擠成單一長行並混淆變數名稱後，若未搭配自動化排版工具還原結構，人工審閱與除錯效率將急劇下降。</li>
+</ol>
+<h2 id="一javascript-程式碼壓縮方式與工具比較">一、JavaScript
 程式碼壓縮方式與工具比較</h2>
+<figure>
+<img src="/images/2023/April/js-minification-prettier-flow.svg" alt="JavaScript 壓縮打包與格式化復原流程">
+<figcaption aria-hidden="true">JavaScript
+壓縮打包與格式化復原流程</figcaption>
+</figure>
 <p>針對不同專案規模與建置流程，可選擇以下幾種常見的壓縮方式：</p>
 <table>
 <colgroup>
@@ -359,7 +376,7 @@ Elimination）與變數名稱縮短</td>
 </tr>
 </tbody>
 </table>
-<h2 id="三壓縮程式碼的格式化與復原">三、壓縮程式碼的格式化與復原</h2>
+<h2 id="二壓縮程式碼的格式化與復原">二、壓縮程式碼的格式化與復原</h2>
 <p>當需要檢視已被壓縮成單行的 JavaScript 檔案時，可在 <strong>Visual
 Studio Code</strong> 的擴充功能市集（Extensions）中安裝 <strong>Prettier
 - Code formatter</strong>。</p>
@@ -367,6 +384,17 @@ Studio Code</strong> 的擴充功能市集（Extensions）中安裝 <strong>Pret
 檔案中執行格式化指令（Windows 預設為 <code>Shift + Alt + F</code>，macOS
 為
 <code>Shift + Option + F</code>），即可迅速還原縮排、換行與階層結構，大幅提升閱讀與除錯效率。</p>
+<h2 id="參考文獻">參考文獻</h2>
+<ol type="1">
+<li><a target="_blank" rel="noopener" href="https://webpack.js.org/guides/production/">Webpack 官方文件
+- Production Optimization</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/google/closure-compiler">Google Closure
+Compiler - GitHub</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/mishoo/UglifyJS">UglifyJS -
+GitHub</a></li>
+<li><a target="_blank" rel="noopener" href="https://prettier.io/docs/en/">Prettier - Code formatter
+官方文件</a></li>
+</ol>
 
     </div>
 
@@ -376,10 +404,10 @@ Studio Code</strong> 的擴充功能市集（Extensions）中安裝 <strong>Pret
 
     <footer class="post-footer">
           <div class="post-tags">
-              <a href="/tags/Webpack/" rel="tag"># Webpack</a>
               <a href="/tags/JavaScript/" rel="tag"># JavaScript</a>
               <a href="/tags/Minification/" rel="tag"># Minification</a>
               <a href="/tags/UglifyJS/" rel="tag"># UglifyJS</a>
+              <a href="/tags/Webpack/" rel="tag"># Webpack</a>
               <a href="/tags/Prettier/" rel="tag"># Prettier</a>
           </div>
 
@@ -425,13 +453,13 @@ Studio Code</strong> 的擴充功能市集（Extensions）中安裝 <strong>Pret
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">607k</span>
+    <span title="總字數">695k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">18:24</span>
+    <span title="所需總閱讀時間">21:04</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

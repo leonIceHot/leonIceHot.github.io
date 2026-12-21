@@ -28,15 +28,17 @@
 <meta property="og:site_name" content="利醬の休憩房">
 <meta property="og:description" content="儘管 Google 至今仍未推出官方的 Linux 桌面版 Google Drive 客戶端，開源社群與商業生態早已發展出多套成熟替代方案。然而在 Linux 環境下存取雲端硬碟，使用者經常遭遇 GNOME 虛擬路徑亂碼導致終端機與 IDE 無法讀寫、大量小檔案掛載卡頓、.gdoc&#x2F;.gsheet 無法以本機軟體開啟、重開機掛載消失，以及 rclone 共用 API 金鑰遭限速等實務痛點">
 <meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://leonicehot.github.io/images/2026/December/linux-gdrive-decision.svg">
 <meta property="article:published_time" content="2026-12-01T09:05:20.000Z">
-<meta property="article:modified_time" content="2026-12-19T04:58:12.059Z">
+<meta property="article:modified_time" content="2026-12-21T05:22:30.062Z">
 <meta property="article:author" content="利醬">
-<meta property="article:tag" content="Linux">
 <meta property="article:tag" content="Ubuntu">
+<meta property="article:tag" content="Linux">
 <meta property="article:tag" content="Google Drive">
 <meta property="article:tag" content="rclone">
 <meta property="article:tag" content="雲端同步">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2026/December/linux-gdrive-decision.svg">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2026/12/01/2026/December/Linux-%E4%B8%8A%E5%AD%98%E5%8F%96-Google-Drive-%E4%B8%BB%E8%A6%81%E6%9C%89%E5%9B%9B%E7%A8%AE%E6%88%90%E7%86%9F%E6%96%B9%E6%A1%88/">
@@ -183,7 +185,7 @@ fuse3</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">720</span>
+        <span class="site-state-item-count">722</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -263,7 +265,7 @@ fuse3</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-19 12:58:12" itemprop="dateModified" datetime="2026-12-19T12:58:12+08:00">2026-12-19</time>
+      <time title="修改時間：2026-12-21 13:22:30" itemprop="dateModified" datetime="2026-12-21T13:22:30+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -290,14 +292,14 @@ fuse3</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>5.1k</span>
+      <span>4.6k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>9 分鐘</span>
+      <span>8 分鐘</span>
     </span>
 </div>
 
@@ -415,14 +417,11 @@ IDE 且無離線同步。</td>
 </tr>
 </tbody>
 </table>
-<pre><code class="mermaid">flowchart LR
-    Start[&quot;Linux 存取 Google Drive 需求&quot;] --&gt; Env&#123;&quot;是否為無桌面伺服器或需程式 &#x2F; 腳本讀寫？&quot;&#125;
-    Env --&gt;|&quot;是&quot;| Rclone[&quot;選 rclone：FUSE 掛載或 copy &#x2F; sync 自動化&quot;]
-    Env --&gt;|&quot;否：一般桌面環境&quot;| Offline&#123;&quot;是否需要離線編輯與本機雙向同步？&quot;&#125;
-    Offline --&gt;|&quot;否：偶爾下載或開檔&quot;| Native[&quot;選 GNOME &#x2F; KDE 內建線上帳號（最省事）&quot;]
-    Offline --&gt;|&quot;是：需本機完整同步&quot;| Paid&#123;&quot;是否需要多帳號、大型目錄或 Docs 自動轉檔？&quot;&#125;
-    Paid --&gt;|&quot;否：中小量文書且追求免費&quot;| Celeste[&quot;選 Celeste（開源 GUI 雙向同步）&quot;]
-    Paid --&gt;|&quot;是：重度辦公追求零折騰&quot;| Insync[&quot;選 Insync（商業完整客戶端）&quot;]</code></pre>
+<figure>
+<img src="/images/2026/December/linux-gdrive-decision.svg" alt="Linux 存取 Google Drive 四大方案選型決策圖">
+<figcaption aria-hidden="true">Linux 存取 Google Drive
+四大方案選型決策圖</figcaption>
+</figure>
 <hr>
 <h2 id="二方案實作指南">二、方案實作指南</h2>
 <h3 id="桌面環境最省事內建帳號整合">1. 桌面環境最省事：內建帳號整合</h3>
@@ -603,8 +602,8 @@ Google Drive Integration for KDE Applications</em></a>.</li>
 
     <footer class="post-footer">
           <div class="post-tags">
-              <a href="/tags/Linux/" rel="tag"># Linux</a>
               <a href="/tags/Ubuntu/" rel="tag"># Ubuntu</a>
+              <a href="/tags/Linux/" rel="tag"># Linux</a>
               <a href="/tags/Google-Drive/" rel="tag"># Google Drive</a>
               <a href="/tags/rclone/" rel="tag"># rclone</a>
               <a href="/tags/%E9%9B%B2%E7%AB%AF%E5%90%8C%E6%AD%A5/" rel="tag"># 雲端同步</a>
@@ -652,13 +651,13 @@ Google Drive Integration for KDE Applications</em></a>.</li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">607k</span>
+    <span title="總字數">695k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">18:24</span>
+    <span title="所需總閱讀時間">21:04</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

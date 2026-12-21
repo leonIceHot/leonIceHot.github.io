@@ -21,15 +21,16 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="剛從 Keras 轉到 PyTorch 開發深度學習模型時，許多人第一個懷念的功能就是 model.summary()。在 PyTorch 中，直接 print(model) 雖然能看到各層的定義，卻看不到資料流經每一層後的張量維度變化（Output Shape）以及各層的參數量統計（Param #）。 本文示範如何透過 torchsummary 套件，以類似 Keras 的表格形式">
+    <meta name="description" content="在 PyTorch 開發深度學習模型時，原生 print(model) 僅能顯示靜態的模組定義，無法直覺呈現資料流經每一層後的張量輸出維度（Output Shape）與參數量分布。本文以 SuperPointNet_gauss2 特徵提取網路為範例，示範如何透過 torchsummary 套件產生類似 Keras model.summary() 的逐層結構總表，協助開發者快速追蹤空間降採">
 <meta property="og:type" content="article">
 <meta property="og:title" content="使用 torchsummary 檢視 PyTorch 類神經網路架構與參數量">
 <meta property="og:url" content="https://leonicehot.github.io/2021/12/11/2021/December/%E6%AA%A2%E8%A6%96%E5%85%A7%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%E6%9E%B6%E6%A7%8B/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="剛從 Keras 轉到 PyTorch 開發深度學習模型時，許多人第一個懷念的功能就是 model.summary()。在 PyTorch 中，直接 print(model) 雖然能看到各層的定義，卻看不到資料流經每一層後的張量維度變化（Output Shape）以及各層的參數量統計（Param #）。 本文示範如何透過 torchsummary 套件，以類似 Keras 的表格形式">
+<meta property="og:description" content="在 PyTorch 開發深度學習模型時，原生 print(model) 僅能顯示靜態的模組定義，無法直覺呈現資料流經每一層後的張量輸出維度（Output Shape）與參數量分布。本文以 SuperPointNet_gauss2 特徵提取網路為範例，示範如何透過 torchsummary 套件產生類似 Keras model.summary() 的逐層結構總表，協助開發者快速追蹤空間降採">
 <meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://leonicehot.github.io/images/2021/December/torchsummary-layer-inspection-flow.svg">
 <meta property="article:published_time" content="2021-12-11T10:59:22.000Z">
-<meta property="article:modified_time" content="2026-12-14T04:58:37.329Z">
+<meta property="article:modified_time" content="2026-12-21T05:28:36.011Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="PyTorch">
 <meta property="article:tag" content="Deep Learning">
@@ -37,6 +38,7 @@
 <meta property="article:tag" content="類神經網路">
 <meta property="article:tag" content="模型架構">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2021/December/torchsummary-layer-inspection-flow.svg">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2021/12/11/2021/December/%E6%AA%A2%E8%A6%96%E5%85%A7%E7%A5%9E%E7%B6%93%E7%B6%B2%E8%B7%AF%E6%9E%B6%E6%A7%8B/">
@@ -151,9 +153,8 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E7%82%BA%E4%BD%95%E5%96%AE%E9%9D%A0-printmodel-%E4%B8%8D%E5%A4%A0%E7%94%A8"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：為何單靠
-print(model) 不夠用？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E4%BD%BF%E7%94%A8-torchsummary-%E5%8D%B0%E5%87%BA%E6%A8%A1%E5%9E%8B%E6%91%98%E8%A6%81"><span class="nav-number">2.</span> <span class="nav-text">二、使用
-torchsummary 印出模型摘要</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E6%A8%A1%E5%9E%8B%E9%80%90%E5%B1%A4%E6%9E%B6%E6%A7%8B%E8%88%87%E5%8F%83%E6%95%B8%E9%87%8F%E8%BC%B8%E5%87%BA"><span class="nav-number">3.</span> <span class="nav-text">三、模型逐層架構與參數量輸出</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E5%8F%83%E8%80%83%E8%B3%87%E6%96%99"><span class="nav-number">4.</span> <span class="nav-text">四、參考資料</span></a></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0%E8%88%87%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%B7%B1%E5%BA%A6%E6%8E%A2%E8%A8%8E"><span class="nav-number">1.</span> <span class="nav-text">情境問題描述與痛點分析（深度探討）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E5%AF%A6%E5%8B%99%E6%83%85%E5%A2%83"><span class="nav-number">1.1.</span> <span class="nav-text">常見實務情境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%89%E5%A4%A7%E7%B5%90%E6%A7%8B%E6%80%A7%E7%97%9B%E9%BB%9E%E6%B7%B1%E5%BA%A6%E5%89%96%E6%9E%90"><span class="nav-number">1.2.</span> <span class="nav-text">三大結構性痛點深度剖析</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E4%BD%BF%E7%94%A8-torchsummary-%E5%8D%B0%E5%87%BA%E6%A8%A1%E5%9E%8B%E6%91%98%E8%A6%81"><span class="nav-number">2.</span> <span class="nav-text">一、使用
+torchsummary 印出模型摘要</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E6%A8%A1%E5%9E%8B%E9%80%90%E5%B1%A4%E6%9E%B6%E6%A7%8B%E8%88%87%E5%8F%83%E6%95%B8%E9%87%8F%E8%BC%B8%E5%87%BA"><span class="nav-number">3.</span> <span class="nav-text">二、模型逐層架構與參數量輸出</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">4.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -177,7 +178,7 @@ torchsummary 印出模型摘要</span></a></li><li class="nav-item nav-level-2">
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">720</span>
+        <span class="site-state-item-count">722</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -257,7 +258,7 @@ torchsummary 印出模型摘要</span></a></li><li class="nav-item nav-level-2">
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 12:58:37" itemprop="dateModified" datetime="2026-12-14T12:58:37+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:28:36" itemprop="dateModified" datetime="2026-12-21T13:28:36+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -288,14 +289,14 @@ torchsummary 印出模型摘要</span></a></li><li class="nav-item nav-level-2">
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>1k</span>
+      <span>1.5k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>2 分鐘</span>
+      <span>3 分鐘</span>
     </span>
 </div>
 
@@ -305,37 +306,54 @@ torchsummary 印出模型摘要</span></a></li><li class="nav-item nav-level-2">
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>剛從 Keras 轉到 PyTorch
-開發深度學習模型時，許多人第一個懷念的功能就是
-<code>model.summary()</code>。在 PyTorch 中，直接
-<code>print(model)</code>
-雖然能看到各層的定義，卻看不到資料流經每一層後的張量維度變化（Output
-Shape）以及各層的參數量統計（Param #）。</p>
-<p>本文示範如何透過 <code>torchsummary</code> 套件，以類似 Keras
-的表格形式快速檢視 <code>SuperPointNet_gauss2</code>
-模型的完整架構、每層輸出尺寸與參數量，讓模型除錯與架構分析更直覺。</p>
+    <div class="post-body" itemprop="articleBody"><p>在 PyTorch 開發深度學習模型時，原生 <code>print(model)</code>
+僅能顯示靜態的模組定義，無法直覺呈現資料流經每一層後的張量輸出維度（Output
+Shape）與參數量分布。本文以 <code>SuperPointNet_gauss2</code>
+特徵提取網路為範例，示範如何透過 <code>torchsummary</code> 套件產生類似
+Keras <code>model.summary()</code>
+的逐層結構總表，協助開發者快速追蹤空間降採樣變化、定位參數量瓶頸，並大幅縮短網路架構設計與除錯時間。</p>
 <span id="more"></span>
-<h2 id="一痛點分析為何單靠-printmodel-不夠用">一、痛點分析：為何單靠
-<code>print(model)</code> 不夠用？</h2>
+<h2 id="情境問題描述與痛點分析深度探討">情境問題描述與痛點分析（深度探討）</h2>
+<h3 id="常見實務情境">常見實務情境</h3>
 <ol type="1">
-<li><strong>無法一眼看出每層的張量維度變化</strong>：撰寫或修改
-CNN、U-Net
-等多層網路時，最常遇到的錯誤就是通道數或空間解析度對不齊；單靠
-<code>print(model)</code>
-只能看到網路層定義，無法得知實際前向傳播（Forward
-Pass）後的輸出形狀。</li>
-<li><strong>難以掌握各層參數量分布</strong>：要評估模型是否過於肥大、或找出計算量瓶頸在哪一層時，手動逐層計算卷積核參數既耗時又容易出錯。</li>
-<li><strong>缺乏結構化的視覺摘要</strong>：當模型包含巢狀子模組（如
-<code>double_conv</code>、<code>down</code>、<code>LinearAttentionX</code>）時，需要一張清晰的逐層總表，才能快速核對資料流是否符合論文或設計預期。</li>
+<li><strong>魔改 CNN / U-Net
+遭遇通道或解析度對不齊</strong>：在既有的特徵提取主幹後方銜接自訂
+<code>LinearAttentionX</code> 或特徵金字塔時，因不確定經過數次
+<code>MaxPool2d</code> 後的實際特徵圖尺寸，導致前向傳播頻繁拋出
+<code>RuntimeError: shape mismatch</code>。</li>
+<li><strong>評估模型參數量瓶頸與部署成本</strong>：模型訓練過慢或推論延遲過高，想找出哪幾層卷積佔用了最多參數量，卻得手動逐層套用公式計算輸入輸出通道與卷積核乘積。</li>
+<li><strong>跨框架遷移的除錯體驗落差</strong>：習慣 Keras
+<code>model.summary()</code> 一鍵檢視全網路結構的開發者，轉戰 PyTorch
+後面對巢狀 <code>Sequential</code>
+與自訂容器模組的文字輸出，往往難以快速核對資料流是否符合論文架構。</li>
 </ol>
-<h2 id="二使用-torchsummary-印出模型摘要">二、使用
+<h3 id="三大結構性痛點深度剖析">三大結構性痛點深度剖析</h3>
+<ol type="1">
+<li><strong>靜態模組列印缺乏動態前向形狀資訊</strong>：PyTorch
+採用動態計算圖（Define-by-Run），<code>print(model)</code> 只反映
+<code>__init__</code> 中註冊的子模組清單，不會執行實際的 Forward
+Pass，因此無從得知各層輸出張量的 <code>(C, H, W)</code> 演變。</li>
+<li><strong>手動估算參數量耗時且容易遺漏細節</strong>：在包含數十層
+<code>Conv2d</code>、<code>BatchNorm2d</code>
+與偏置項（Bias）的深度網路中，人工計算參數量與記憶體佔用不僅費工，也難以即時對照調整超參數前後的結構差異。</li>
+<li><strong>巢狀容器模組掩蓋了真實的計算層級</strong>：當網路大量使用
+<code>double_conv</code>、<code>down</code> 等複合模組封裝時，若沒有透過
+Hook 機制在執行期記錄每個葉節點（Leaf
+Module）的輸入輸出，很難一眼看穿資料在各階段的降採樣與升維節奏。</li>
+</ol>
+<h2 id="一使用-torchsummary-印出模型摘要">一、使用
 <code>torchsummary</code> 印出模型摘要</h2>
+<figure>
+<img src="/images/2021/December/torchsummary-layer-inspection-flow.svg" alt="torchsummary 檢視 PyTorch 模型架構與參數量流程圖">
+<figcaption aria-hidden="true">torchsummary 檢視 PyTorch
+模型架構與參數量流程圖</figcaption>
+</figure>
 <p>只需先將模型移至目標裝置（GPU 或 CPU），再呼叫
 <code>summary(model, input_size=...)</code>
 並指定單筆輸入張量的尺寸（不含 Batch 維度，格式為
 <code>(C, H, W)</code>）：</p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">device = torch.device(<span class="string">&#x27;cuda&#x27;</span> <span class="keyword">if</span> torch.cuda.is_available() <span class="keyword">else</span> <span class="string">&#x27;cpu&#x27;</span>)</span><br><span class="line">model = SuperPointNet_gauss2()</span><br><span class="line">model = model.to(device)</span><br><span class="line"></span><br><span class="line"><span class="comment"># check keras-like model summary using torchsummary</span></span><br><span class="line"><span class="keyword">from</span> torchsummary <span class="keyword">import</span> summary</span><br><span class="line">summary(model, input_size=(<span class="number">1</span>, <span class="number">240</span>, <span class="number">320</span>))</span><br></pre></td></tr></table></figure>
-<h2 id="三模型逐層架構與參數量輸出">三、模型逐層架構與參數量輸出</h2>
+<h2 id="二模型逐層架構與參數量輸出">二、模型逐層架構與參數量輸出</h2>
 <p>執行後會列出每一層的類型、輸出張量形狀（其中 <code>-1</code>
 代表可變的 Batch Size）以及該層的參數量：</p>
 <figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br></pre></td><td class="code"><pre><span class="line">   Layer (type)             Output Shape           Param #</span><br><span class="line">       Conv2d-1         [-1, 64, 240, 320]             640</span><br><span class="line">  BatchNorm2d-2         [-1, 64, 240, 320]             128</span><br><span class="line">         ReLU-3         [-1, 64, 240, 320]               0</span><br><span class="line">       Conv2d-4         [-1, 64, 240, 320]          36,928</span><br><span class="line">  BatchNorm2d-5         [-1, 64, 240, 320]             128</span><br><span class="line">         ReLU-6         [-1, 64, 240, 320]               0</span><br><span class="line">  double_conv-7         [-1, 64, 240, 320]               0</span><br><span class="line">       inconv-8         [-1, 64, 240, 320]               0</span><br><span class="line">    MaxPool2d-9         [-1, 64, 120, 160]               0</span><br><span class="line">      Conv2d-10         [-1, 64, 120, 160]          36,928</span><br><span class="line"> BatchNorm2d-11         [-1, 64, 120, 160]             128</span><br><span class="line">        ReLU-12         [-1, 64, 120, 160]               0</span><br><span class="line">      Conv2d-13         [-1, 64, 120, 160]          36,928</span><br><span class="line"> BatchNorm2d-14         [-1, 64, 120, 160]             128</span><br><span class="line">        ReLU-15         [-1, 64, 120, 160]               0</span><br><span class="line"> double_conv-16         [-1, 64, 120, 160]               0</span><br><span class="line">        down-17         [-1, 64, 120, 160]               0</span><br><span class="line">   MaxPool2d-18           [-1, 64, 60, 80]               0</span><br><span class="line">      Conv2d-19          [-1, 128, 60, 80]          73,856</span><br><span class="line"> BatchNorm2d-20          [-1, 128, 60, 80]             256</span><br><span class="line">        ReLU-21          [-1, 128, 60, 80]               0</span><br><span class="line">      Conv2d-22          [-1, 128, 60, 80]         147,584</span><br><span class="line"> BatchNorm2d-23          [-1, 128, 60, 80]             256</span><br><span class="line">        ReLU-24          [-1, 128, 60, 80]               0</span><br><span class="line"> double_conv-25          [-1, 128, 60, 80]               0</span><br><span class="line">        down-26          [-1, 128, 60, 80]               0</span><br><span class="line">   MaxPool2d-27          [-1, 128, 30, 40]               0</span><br><span class="line">      Conv2d-28          [-1, 128, 30, 40]         147,584</span><br><span class="line"> BatchNorm2d-29          [-1, 128, 30, 40]             256</span><br><span class="line">        ReLU-30          [-1, 128, 30, 40]               0</span><br><span class="line">      Conv2d-31          [-1, 128, 30, 40]         147,584</span><br><span class="line"> BatchNorm2d-32          [-1, 128, 30, 40]             256</span><br><span class="line">        ReLU-33          [-1, 128, 30, 40]               0</span><br><span class="line"> double_conv-34          [-1, 128, 30, 40]               0</span><br><span class="line">        down-35          [-1, 128, 30, 40]               0</span><br><span class="line">      Conv2d-36          [-1, 256, 30, 40]         295,168</span><br><span class="line"> BatchNorm2d-37          [-1, 256, 30, 40]             512</span><br><span class="line">        ReLU-38          [-1, 256, 30, 40]               0</span><br><span class="line">      Conv2d-39           [-1, 65, 30, 40]          16,705</span><br><span class="line"> BatchNorm2d-40           [-1, 65, 30, 40]             130</span><br><span class="line">      Conv2d-41          [-1, 256, 30, 40]         295,168</span><br><span class="line"> BatchNorm2d-42          [-1, 256, 30, 40]             512</span><br><span class="line">        ReLU-43          [-1, 256, 30, 40]               0</span><br><span class="line">      Conv2d-44          [-1, 256, 30, 40]          65,792</span><br><span class="line"> BatchNorm2d-45          [-1, 256, 30, 40]             512</span><br><span class="line">      Conv2d-46          [-1, 256, 30, 40]          65,792</span><br><span class="line">      Conv2d-47          [-1, 256, 30, 40]          65,792</span><br><span class="line">      Conv2d-48          [-1, 256, 30, 40]          65,792</span><br><span class="line">LinearAttentionX-49      [-1, 256, 30, 40]               0</span><br></pre></td></tr></table></figure>
@@ -351,11 +369,17 @@ Pass）後的輸出形狀。</li>
 這類自訂容器模組本身顯示為 <code>0</code>，其內部子層（如各
 <code>Conv2d</code> 與
 <code>BatchNorm2d</code>）的參數量已分別獨立列出計算。</p>
-<h2 id="四參考資料">四、參考資料</h2>
-<ul>
-<li><a target="_blank" rel="noopener" href="https://stackoverflow.com/questions/49201236/check-the-total-number-of-parameters-in-a-pytorch-model">Check
-the total number of parameters in a PyTorch model</a></li>
-</ul>
+<h2 id="參考文獻">參考文獻</h2>
+<ol type="1">
+<li><a target="_blank" rel="noopener" href="https://github.com/sksq96/pytorch-summary">GitHub：sksq96/pytorch-summary（torchsummary）</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/TylerYep/torchinfo">GitHub：TylerYep/torchinfo（torchsummary
+現代後繼套件）</a></li>
+<li><a target="_blank" rel="noopener" href="https://pytorch.org/docs/stable/generated/torch.nn.Module.html">PyTorch
+官方文件：torch.nn.Module</a></li>
+<li><a target="_blank" rel="noopener" href="https://stackoverflow.com/questions/49201236/check-the-total-number-of-parameters-in-a-pytorch-model">Stack
+Overflow：Check the total number of parameters in a PyTorch
+model</a></li>
+</ol>
 
     </div>
 
@@ -411,13 +435,13 @@ the total number of parameters in a PyTorch model</a></li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">607k</span>
+    <span title="總字數">695k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">18:24</span>
+    <span title="所需總閱讀時間">21:04</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

@@ -28,14 +28,16 @@
 <meta property="og:site_name" content="利醬の休憩房">
 <meta property="og:description" content="每逢月底結算或跨部門決策會議前，營運與業務團隊頻繁向資料工程師提出臨時取數需求，導致分析人力長期陷入重複撰寫 SQL 的排程瓶頸。隨著大型語言模型（LLM）與檢索增強生成（RAG）技術成熟，透過自然語言直接查詢資料庫並自動產圖的 Text-to-SQL 與 ChatBI 工具已成為企業自助分析的主流解方。然而，直接將資料庫 Schema 交給通用模型往往伴隨商業口徑幻覺、資料外洩與拖垮正">
 <meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://leonicehot.github.io/images/2026/December/text-to-sql-guardrail-workflow.svg">
 <meta property="article:published_time" content="2026-12-05T08:17:55.000Z">
-<meta property="article:modified_time" content="2026-12-19T04:49:29.288Z">
+<meta property="article:modified_time" content="2026-12-21T05:22:30.115Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="LLM">
 <meta property="article:tag" content="Text-to-SQL">
 <meta property="article:tag" content="SQLBot">
 <meta property="article:tag" content="RAG">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2026/December/text-to-sql-guardrail-workflow.svg">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2026/12/05/2026/December/%E8%87%AA%E7%84%B6%E8%AA%9E%E8%A8%80%E6%9F%A5%E8%B3%87%E6%96%99%E5%BA%AB%E6%80%8E%E9%BA%BC%E9%81%B8%EF%BC%9F-6-%E6%AC%BE%E4%B8%BB%E6%B5%81%E9%96%8B%E6%BA%90%E6%9B%BF%E4%BB%A3%E6%96%B9%E6%A1%88%E6%AF%94%E8%BC%83/">
@@ -181,7 +183,7 @@ ChatBI（最接近 SQLBot）</span></a></li><li class="nav-item nav-level-3"><a 
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">720</span>
+        <span class="site-state-item-count">722</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -261,7 +263,7 @@ ChatBI（最接近 SQLBot）</span></a></li><li class="nav-item nav-level-3"><a 
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-19 12:49:29" itemprop="dateModified" datetime="2026-12-19T12:49:29+08:00">2026-12-19</time>
+      <time title="修改時間：2026-12-21 13:22:30" itemprop="dateModified" datetime="2026-12-21T13:22:30+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -288,7 +290,7 @@ ChatBI（最接近 SQLBot）</span></a></li><li class="nav-item nav-level-3"><a 
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>5.1k</span>
+      <span>4.7k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
@@ -361,13 +363,11 @@ SQL 效能最佳化」，系統架構師則希望把查詢引擎透過 SDK／API
 安全防呆架構圖</h3>
 <p>無論最終選擇哪套開源工具，建議在架構規劃階段就對齊以下四道關鍵防線（語意檢索
 → 語法白名單檢查 → 唯讀副本隔離 → 視覺化輸出）：</p>
-<pre><code class="mermaid">flowchart LR
-    User[&quot;1. 使用者自然語言提問&quot;] --&gt; Rag[&quot;2. 語意層 &#x2F; RAG 檢索：Schema、業務術語與歷史正確 SQL&quot;]
-    Rag --&gt; LLM[&quot;3. LLM 生成候選 SQL（雲端 API 或地端 Ollama &#x2F; vLLM）&quot;]
-    LLM --&gt; Guard[&quot;4. 安全閘門：強制唯讀白名單 &#x2F; 權限檢查 &#x2F; Timeout 與 LIMIT&quot;]
-    Guard --&gt;|&quot;違規或語法錯誤：自動退回修正&quot;| LLM
-    Guard --&gt;|&quot;通過安全驗證&quot;| DB[&quot;5. 資料庫唯讀副本（Read Replica）執行查詢&quot;]
-    DB --&gt; Viz[&quot;6. 結果整理、自動推薦圖表與匯出明細&quot;]</code></pre>
+<figure>
+<img src="/images/2026/December/text-to-sql-guardrail-workflow.svg" alt="企業級 Text-to-SQL 語意檢索、安全防呆閘門與唯讀副本查詢工作流程圖">
+<figcaption aria-hidden="true">企業級 Text-to-SQL
+語意檢索、安全防呆閘門與唯讀副本查詢工作流程圖</figcaption>
+</figure>
 <hr>
 <h2 id="一什麼是-sqlbot">一、什麼是 SQLBot？</h2>
 <p><strong>SQLBot</strong> 是一款基於
@@ -666,13 +666,13 @@ Text-to-SQLs</em></a>.</li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">607k</span>
+    <span title="總字數">695k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">18:24</span>
+    <span title="所需總閱讀時間">21:04</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

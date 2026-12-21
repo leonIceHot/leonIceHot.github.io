@@ -21,15 +21,16 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="在撰寫中大型網頁專案的樣式表時，原生 CSS 往往因為缺乏變數、巢狀結構與邏輯重用機制，導致檔案日益龐大且難以維護。SASS（Syntactically Awesome Style Sheets） 與 SCSS（Sassy CSS） 作為主流的 CSS 預處理器擴展語言，透過引入變數、巢狀規則、Mixin 與函式等特性，能讓樣式程式碼更加易讀、易寫且高度可重用。">
+    <meta name="description" content="在建構中大型網頁應用程式時，原生 CSS 常因缺乏變數管理、巢狀階層與邏輯重用機制，導致樣式表日益臃腫難改。SASS 與完全相容 CSS3 語法的 SCSS 作為主流 CSS 預處理器，透過變數、巢狀規則與 Mixin 等特性，大幅提升樣式程式碼的可讀性與模組化程度。本文完整比較 SASS 與 SCSS 的核心差異，並以實務程式碼示範三大基礎語法。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="SASS &#x2F; SCSS 概念解析與基本語法實作">
 <meta property="og:url" content="https://leonicehot.github.io/2023/04/18/2023/April/SASS-SCSS-%E5%9F%BA%E6%9C%AC%E8%AA%9E%E6%B3%95%E5%AF%A6%E4%BD%9C/index.html">
 <meta property="og:site_name" content="利醬の休憩房">
-<meta property="og:description" content="在撰寫中大型網頁專案的樣式表時，原生 CSS 往往因為缺乏變數、巢狀結構與邏輯重用機制，導致檔案日益龐大且難以維護。SASS（Syntactically Awesome Style Sheets） 與 SCSS（Sassy CSS） 作為主流的 CSS 預處理器擴展語言，透過引入變數、巢狀規則、Mixin 與函式等特性，能讓樣式程式碼更加易讀、易寫且高度可重用。">
+<meta property="og:description" content="在建構中大型網頁應用程式時，原生 CSS 常因缺乏變數管理、巢狀階層與邏輯重用機制，導致樣式表日益臃腫難改。SASS 與完全相容 CSS3 語法的 SCSS 作為主流 CSS 預處理器，透過變數、巢狀規則與 Mixin 等特性，大幅提升樣式程式碼的可讀性與模組化程度。本文完整比較 SASS 與 SCSS 的核心差異，並以實務程式碼示範三大基礎語法。">
 <meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/April/sass-scss-compile-workflow.svg">
 <meta property="article:published_time" content="2023-04-18T00:38:39.000Z">
-<meta property="article:modified_time" content="2026-12-14T04:47:30.529Z">
+<meta property="article:modified_time" content="2026-12-21T05:42:43.923Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="Web Development">
 <meta property="article:tag" content="Frontend">
@@ -37,6 +38,7 @@
 <meta property="article:tag" content="SCSS">
 <meta property="article:tag" content="CSS">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2023/April/sass-scss-compile-workflow.svg">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2023/04/18/2023/April/SASS-SCSS-%E5%9F%BA%E6%9C%AC%E8%AA%9E%E6%B3%95%E5%AF%A6%E4%BD%9C/">
@@ -151,9 +153,8 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E5%8E%9F%E7%94%9F-css-%E5%9C%A8%E5%A4%A7%E5%9E%8B%E5%B0%88%E6%A1%88%E4%B8%AD%E7%9A%84%E7%B6%AD%E8%AD%B7%E7%93%B6%E9%A0%B8"><span class="nav-number">1.</span> <span class="nav-text">一、痛點分析：原生
-CSS 在大型專案中的維護瓶頸</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8Csass-%E8%88%87-scss-%E7%9A%84%E6%A0%B8%E5%BF%83%E5%B7%AE%E7%95%B0%E6%AF%94%E8%BC%83"><span class="nav-number">2.</span> <span class="nav-text">二、SASS 與 SCSS
-的核心差異比較</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89scss-%E5%9F%BA%E6%9C%AC%E8%AA%9E%E6%B3%95%E5%AF%A6%E4%BD%9C%E7%AF%84%E4%BE%8B"><span class="nav-number">3.</span> <span class="nav-text">三、SCSS 基本語法實作範例</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AE%8A%E6%95%B8variables"><span class="nav-number">3.1.</span> <span class="nav-text">1. 變數（Variables）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B7%A2%E7%8B%80%E8%A6%8F%E5%89%87nesting"><span class="nav-number">3.2.</span> <span class="nav-text">2. 巢狀規則（Nesting）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%B7%B7%E5%85%A5mixin"><span class="nav-number">3.3.</span> <span class="nav-text">3. 混入（Mixin）</span></a></li></ol></li></ol></div>
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0%E8%88%87%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%B7%B1%E5%BA%A6%E6%8E%A2%E8%A8%8E"><span class="nav-number">1.</span> <span class="nav-text">情境問題描述與痛點分析（深度探討）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E5%AF%A6%E5%8B%99%E6%83%85%E5%A2%83"><span class="nav-number">1.1.</span> <span class="nav-text">常見實務情境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%89%E5%A4%A7%E7%B5%90%E6%A7%8B%E6%80%A7%E7%97%9B%E9%BB%9E%E6%B7%B1%E5%BA%A6%E5%89%96%E6%9E%90"><span class="nav-number">1.2.</span> <span class="nav-text">三大結構性痛點深度剖析</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80sass-%E8%88%87-scss-%E7%9A%84%E6%A0%B8%E5%BF%83%E5%B7%AE%E7%95%B0%E6%AF%94%E8%BC%83"><span class="nav-number">2.</span> <span class="nav-text">一、SASS 與 SCSS
+的核心差異比較</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8Cscss-%E5%9F%BA%E6%9C%AC%E8%AA%9E%E6%B3%95%E5%AF%A6%E4%BD%9C%E7%AF%84%E4%BE%8B"><span class="nav-number">3.</span> <span class="nav-text">二、SCSS 基本語法實作範例</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AE%8A%E6%95%B8variables"><span class="nav-number">3.1.</span> <span class="nav-text">1. 變數（Variables）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B7%A2%E7%8B%80%E8%A6%8F%E5%89%87nesting"><span class="nav-number">3.2.</span> <span class="nav-text">2. 巢狀規則（Nesting）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%B7%B7%E5%85%A5mixin"><span class="nav-number">3.3.</span> <span class="nav-text">3. 混入（Mixin）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">4.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -177,7 +178,7 @@ CSS 在大型專案中的維護瓶頸</span></a></li><li class="nav-item nav-lev
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">720</span>
+        <span class="site-state-item-count">722</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -257,7 +258,7 @@ CSS 在大型專案中的維護瓶頸</span></a></li><li class="nav-item nav-lev
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-14 12:47:30" itemprop="dateModified" datetime="2026-12-14T12:47:30+08:00">2026-12-14</time>
+      <time title="修改時間：2026-12-21 13:42:43" itemprop="dateModified" datetime="2026-12-21T13:42:43+08:00">2026-12-21</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -280,7 +281,7 @@ CSS 在大型專案中的維護瓶頸</span></a></li><li class="nav-item nav-lev
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>990</span>
+      <span>1.3k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
@@ -297,23 +298,39 @@ CSS 在大型專案中的維護瓶頸</span></a></li><li class="nav-item nav-lev
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>在撰寫中大型網頁專案的樣式表時，原生 CSS
-往往因為缺乏變數、巢狀結構與邏輯重用機制，導致檔案日益龐大且難以維護。<strong>SASS（Syntactically
-Awesome Style Sheets）</strong> 與 <strong>SCSS（Sassy CSS）</strong>
-作為主流的 CSS 預處理器擴展語言，透過引入變數、巢狀規則、Mixin
-與函式等特性，能讓樣式程式碼更加易讀、易寫且高度可重用。</p>
+    <div class="post-body" itemprop="articleBody"><p>在建構中大型網頁應用程式時，原生 CSS
+常因缺乏變數管理、巢狀階層與邏輯重用機制，導致樣式表日益臃腫難改。SASS
+與完全相容 CSS3 語法的 SCSS 作為主流 CSS 預處理器，透過變數、巢狀規則與
+Mixin 等特性，大幅提升樣式程式碼的可讀性與模組化程度。本文完整比較 SASS
+與 SCSS 的核心差異，並以實務程式碼示範三大基礎語法。</p>
 <span id="more"></span>
-<h2 id="一痛點分析原生-css-在大型專案中的維護瓶頸">一、痛點分析：原生
-CSS 在大型專案中的維護瓶頸</h2>
-<p>隨著頁面元件與主題樣式越來越多，純手寫原生 CSS 常面臨以下痛點：</p>
+<h2 id="情境問題描述與痛點分析深度探討">情境問題描述與痛點分析（深度探討）</h2>
+<h3 id="常見實務情境">常見實務情境</h3>
 <ol type="1">
-<li><strong>重複值難以統一管理</strong>：品牌主色、字體大小或間距數值散落於各個樣式檔案中，日後調整視覺風格時需逐一搜尋取代，極易遺漏。</li>
-<li><strong>選擇器冗長且階層不明確</strong>：為了限定樣式作用範圍，必須反覆撰寫長串父子選擇器，既費時又難以一眼看出
-HTML 結構對應關係。</li>
-<li><strong>樣式區塊難以模組化重用</strong>：相同的排版組合（如置中對齊、按鈕狀態變化）必須不斷複製貼上，增加維護成本與程式碼膨脹。</li>
+<li><strong>品牌視覺改版需全面調整色票與字級</strong>：當設計團隊決定更新主色調或字體間距時，若專案仍以純手寫原生
+CSS
+維護，工程師必須在數十個樣式檔中逐一搜尋色碼與像素值，稍有遺漏便造成介面風格不一致。</li>
+<li><strong>複雜元件樣式重複複製且層級混亂</strong>：開發導覽列、卡片與互動按鈕時，相同的
+Flexbox 置中排版與 Hover
+狀態規則被迫在各處複製貼上，加上冗長的父子選擇器串接，讓樣式表難以閱讀與重構。</li>
 </ol>
-<h2 id="二sass-與-scss-的核心差異比較">二、SASS 與 SCSS
+<h3 id="三大結構性痛點深度剖析">三大結構性痛點深度剖析</h3>
+<ol type="1">
+<li><strong>重複值難以統一管理</strong>：原生 CSS
+在未導入預處理器變數的情況下，品牌主色、字體大小與間距常數散落各處，缺乏單一事實來源（Single
+Source of Truth），改版與主題切換成本高昂。</li>
+<li><strong>選擇器冗長且階層不明確</strong>：為限定樣式作用範圍，必須反覆重寫長串父子選擇器，不僅增加輸入負擔，也難以直覺對應
+HTML 文件結構。</li>
+<li><strong>樣式區塊難以模組化重用</strong>：重複出現的排版組合與跨瀏覽器前綴規則無法封裝為帶參數的函式或
+Mixin，導致程式碼膨脹與維護困難。</li>
+</ol>
+<h2 id="一sass-與-scss-的核心差異比較">一、SASS 與 SCSS
 的核心差異比較</h2>
+<figure>
+<img src="/images/2023/April/sass-scss-compile-workflow.svg" alt="SASS / SCSS 預處理器編譯與應用流程">
+<figcaption aria-hidden="true">SASS / SCSS
+預處理器編譯與應用流程</figcaption>
+</figure>
 <p>SASS 與 SCSS
 本質上屬於同一套預處理器技術，主要差異在於語法風格與相容性：</p>
 <table>
@@ -362,7 +379,7 @@ Dart Sass）已廣泛整合於 Node.js、Webpack 與 Vite
 等現代前端建置工具中，且實務上多優先採用相容性最高的
 <strong>SCSS</strong> 語法。</p>
 </blockquote>
-<h2 id="三scss-基本語法實作範例">三、SCSS 基本語法實作範例</h2>
+<h2 id="二scss-基本語法實作範例">二、SCSS 基本語法實作範例</h2>
 <p>以下以實務最常用的 SCSS 語法示範三項最核心的功能：</p>
 <h3 id="變數variables">1. 變數（Variables）</h3>
 <p>統一管理顏色、字體大小等常用屬性，修改一處即可全域套用：</p>
@@ -375,6 +392,15 @@ Dart Sass）已廣泛整合於 Node.js、Webpack 與 Vite
 <figure class="highlight scss"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">@mixin</span> flex-center(<span class="variable">$direction</span>: row) &#123;</span><br><span class="line">  <span class="attribute">display</span>: flex;</span><br><span class="line">  <span class="attribute">flex-direction</span>: <span class="variable">$direction</span>;</span><br><span class="line">  <span class="attribute">justify-content</span>: center;</span><br><span class="line">  <span class="attribute">align-items</span>: center;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="selector-class">.card</span> &#123;</span><br><span class="line">  <span class="keyword">@include</span> flex-center(column);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 <p>透過 SASS / SCSS 的這些特性，開發者能在不破壞既有 CSS
 結構的前提下逐步導入模組化管理，顯著提升樣式開發效率與程式碼品質。</p>
+<h2 id="參考文獻">參考文獻</h2>
+<ol type="1">
+<li><a target="_blank" rel="noopener" href="https://sass-lang.com/documentation/">Sass
+官方文件與語法指南</a></li>
+<li><a target="_blank" rel="noopener" href="https://sass-lang.com/guide/">Sass Basics - Official
+Guide</a></li>
+<li><a target="_blank" rel="noopener" href="https://developer.mozilla.org/en-US/docs/Glossary/CSS_preprocessor">MDN
+Web Docs - CSS 預處理器簡介</a></li>
+</ol>
 
     </div>
 
@@ -433,13 +459,13 @@ Dart Sass）已廣泛整合於 Node.js、Webpack 與 Vite
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">607k</span>
+    <span title="總字數">695k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">18:24</span>
+    <span title="所需總閱讀時間">21:04</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動
