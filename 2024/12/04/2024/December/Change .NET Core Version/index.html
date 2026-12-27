@@ -29,9 +29,8 @@
 <meta property="og:description" content="當開發機同時維護多個跨版本 ASP.NET Core 專案時，.NET CLI 預設套用最新 SDK 的機制常引發建置警告、套件不相容或本機與 CI&#x2F;CD 結果分歧。本文完整整理透過 dotnet --list-sdks 盤點環境、運用 global.json 精準控制全域或單一專案 SDK 版本，以及在 Visual Studio 調整目標框架（Target Framework）的操作">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="https://leonicehot.github.io/images/2024/December/dotnet-sdk-version-switch.svg">
-<meta property="og:image" content="https://leonicehot.github.io/images/2024/%E5%88%87%E6%8F%9B-dotnet-%E7%89%88%E6%9C%AC/switch-net-version.png">
 <meta property="article:published_time" content="2024-12-04T15:14:02.000Z">
-<meta property="article:modified_time" content="2026-12-21T05:33:07.207Z">
+<meta property="article:modified_time" content="2026-12-27T10:27:02.611Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content=".NET Core">
 <meta property="article:tag" content=".NET SDK">
@@ -266,7 +265,7 @@ Studio 中切換專案的 Target Framework</span></a></li></ol></li><li class="n
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-21 13:33:07" itemprop="dateModified" datetime="2026-12-21T13:33:07+08:00">2026-12-21</time>
+      <time title="修改時間：2026-12-27 18:27:02" itemprop="dateModified" datetime="2026-12-27T18:27:02+08:00">2026-12-27</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -415,17 +414,15 @@ Studio 中切換專案的 Target Framework</h3>
 <p>若使用 Visual Studio 進行開發，除了透過 <code>global.json</code> 控制
 SDK 版本外，也可以直接在專案屬性中修改目標框架（Target Framework）：</p>
 <ol type="1">
-<li>在「方案總管」中<strong>右鍵點擊專案 &gt;
-屬性（Properties）</strong>。</li>
-<li>切換至 <strong>Application（應用程式）</strong> 分頁，找到
-<strong>Target Framework（目標架構）</strong> 選項。</li>
-<li>從下拉選單中選擇本機已安裝的目標 .NET 版本（例如
-<code>.NET 8.0</code>）並儲存即可。</li>
+<li><p>在「方案總管」中<strong>右鍵點擊專案 &gt;
+屬性（Properties）</strong>。</p></li>
+<li><p>切換至 <strong>Application（應用程式）</strong> 分頁，找到
+<strong>Target Framework（目標架構）</strong> 選項。</p></li>
+<li><p>從下拉選單中選擇本機已安裝的目標 .NET 版本（例如
+<code>.NET 8.0</code>）並儲存即可，或直接於專案的 <code>.csproj</code>
+中調整 <code>&lt;TargetFramework&gt;</code>：</p>
+<figure class="highlight xml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">Project</span> <span class="attr">Sdk</span>=<span class="string">&quot;Microsoft.NET.Sdk.Web&quot;</span>&gt;</span></span><br><span class="line">  <span class="tag">&lt;<span class="name">PropertyGroup</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">TargetFramework</span>&gt;</span>net8.0<span class="tag">&lt;/<span class="name">TargetFramework</span>&gt;</span></span><br><span class="line">  <span class="tag">&lt;/<span class="name">PropertyGroup</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">Project</span>&gt;</span></span><br></pre></td></tr></table></figure></li>
 </ol>
-<figure>
-<img src="/images/2024/切換-dotnet-版本/switch-net-version.png" alt="switch">
-<figcaption aria-hidden="true">switch</figcaption>
-</figure>
 <h2 id="四總結">四、總結</h2>
 <p>面對多專案並行開發的 .NET 環境，建議養成以下操作習慣：先以
 <code>dotnet --list-sdks</code> 與 <code>dotnet --info</code>
