@@ -28,19 +28,19 @@
 <meta property="og:description" content="影像匹配（Image Matching）是電腦視覺、三維重建、物體追蹤與影像拼接的核心技術，涵蓋關鍵點偵測、描述子生成與特徵對應三大步驟。本文系統性整理特徵點匹配、模板匹配、直接方法、結構匹配與深度學習方法五大類型與適用情境，並完整紀錄在訓練特徵點模型時，使用 OpenCV 繪製關鍵點卻隨機遭遇 OverflowError: signed integer is less than minim">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="https://leonicehot.github.io/images/2022/February/image-matching-debug-workflow.svg">
-<meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2FOverflowError.png?alt=media&amp;token=100081fa-cc30-4484-af42-bea15f439784">
-<meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2Fsolution.png?alt=media&amp;token=1b614ee3-7467-40fb-ae95-8cc30c5a4507">
-<meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2FdrawKeypoint.png?alt=media&amp;token=01583322-7306-4ce2-b6a1-10b781ed56f7">
-<meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2FdrawKeypoint2.png?alt=media&amp;token=d9fd96fe-c788-4c8a-9656-bf812815eade">
-<meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2FdrawKeypoint3.png?alt=media&amp;token=f3e98d4f-0711-4d2c-87af-1eebfc6f9187">
-<meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2FNAN.png?alt=media&amp;token=6de148f7-92be-4e89-bd66-7022bee62b07">
-<meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2Fnormal.png?alt=media&amp;token=a140e99e-0c20-44eb-aa72-bd129a0e0c99">
-<meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2Fdefault1.png?alt=media&amp;token=3f58c9f6-864b-4df6-9078-a03d604a3a69">
-<meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2Fdefault2.png?alt=media&amp;token=3c74be0e-128a-4b80-a911-e7b11d82ea45">
-<meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2Fdefault3.png?alt=media&amp;token=5e6554ca-7478-4ea1-8535-7269210f18a7">
-<meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2Fsolution2.png?alt=media&amp;token=45f34105-69ee-4885-a029-e01fa84fd4d8">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D/OverflowError.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D/solution.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D/drawKeypoint.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D/drawKeypoint2.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D/drawKeypoint3.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D/NAN.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D/normal.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D/default1.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D/default2.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D/default3.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D/solution2.webp">
 <meta property="article:published_time" content="2022-02-12T06:29:09.000Z">
-<meta property="article:modified_time" content="2026-12-21T05:31:51.029Z">
+<meta property="article:modified_time" content="2026-12-27T13:58:41.357Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="OpenCV">
 <meta property="article:tag" content="Image Matching">
@@ -273,7 +273,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-21 13:31:51" itemprop="dateModified" datetime="2026-12-21T13:31:51+08:00">2026-12-21</time>
+      <time title="修改時間：2026-12-27 21:58:41" itemprop="dateModified" datetime="2026-12-27T21:58:41+08:00">2026-12-27</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -416,29 +416,29 @@ Methods）</strong></td>
 繪製特徵點時，程式拋出以下例外錯誤：</p>
 <figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">OverflowError: signed integer is less than minimum</span><br></pre></td></tr></table></figure>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2FOverflowError.png?alt=media&amp;token=100081fa-cc30-4484-af42-bea15f439784" alt="OverflowError" loading="lazy" decoding="async">
+<img src="/images/2022/特徵匹配/OverflowError.webp" alt="OverflowError" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">OverflowError</figcaption>
 </figure>
 <p>以下紀錄四個階段的排查思路與最終解法。</p>
 <h3 id="思路-1放大整數變數型別">思路 1：放大整數變數型別</h3>
 <p>初步懷疑是座標數值超出有號整數範圍，嘗試調整繪製關鍵點函式中的整數型別與轉換邏輯：</p>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2Fsolution.png?alt=media&amp;token=1b614ee3-7467-40fb-ae95-8cc30c5a4507" alt="solution" loading="lazy" decoding="async">
+<img src="/images/2022/特徵匹配/solution.webp" alt="solution" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">solution</figcaption>
 </figure>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2FdrawKeypoint.png?alt=media&amp;token=01583322-7306-4ce2-b6a1-10b781ed56f7" alt="drawKeypoint" loading="lazy" decoding="async">
+<img src="/images/2022/特徵匹配/drawKeypoint.webp" alt="drawKeypoint" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">drawKeypoint</figcaption>
 </figure>
 <h3 id="思路-2調整與控制影像邊界">思路 2：調整與控制影像邊界</h3>
 <p>由於使用自行產生的模擬資料，輸出影像解析度固定為
 <code>Height: 240</code>、<code>Width: 320</code>，考量在邊緣處畫圓圈時可能超出影像邊界，因此加上邊界條件限制進行測試：</p>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2FdrawKeypoint2.png?alt=media&amp;token=d9fd96fe-c788-4c8a-9656-bf812815eade" alt="drawKeypoint2" loading="lazy" decoding="async">
+<img src="/images/2022/特徵匹配/drawKeypoint2.webp" alt="drawKeypoint2" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">drawKeypoint2</figcaption>
 </figure>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2FdrawKeypoint3.png?alt=media&amp;token=f3e98d4f-0711-4d2c-87af-1eebfc6f9187" alt="drawKeypoint3" loading="lazy" decoding="async">
+<img src="/images/2022/特徵匹配/drawKeypoint3.webp" alt="drawKeypoint3" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">drawKeypoint3</figcaption>
 </figure>
 <h3 id="思路-3排查-nan-數值與缺陷影像">思路 3：排查 <code>NaN</code>
@@ -449,7 +449,7 @@ Methods）</strong></td>
 <li><strong>問題點（座標出現 <code>NaN</code>）</strong>：</li>
 </ul>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2FNAN.png?alt=media&amp;token=6de148f7-92be-4e89-bd66-7022bee62b07" alt="NAN" loading="lazy" decoding="async">
+<img src="/images/2022/特徵匹配/NAN.webp" alt="NAN" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">NAN</figcaption>
 </figure>
 <p>回頭人工檢查資料集中的圖片品質，將正常影像與缺陷影像比對如下：</p>
@@ -457,35 +457,35 @@ Methods）</strong></td>
 <li><strong>正常圖</strong>：</li>
 </ul>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2Fnormal.png?alt=media&amp;token=a140e99e-0c20-44eb-aa72-bd129a0e0c99" alt="normal" loading="lazy" decoding="async">
+<img src="/images/2022/特徵匹配/normal.webp" alt="normal" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">normal</figcaption>
 </figure>
 <ul>
 <li><strong>缺陷圖 1</strong>：</li>
 </ul>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2Fdefault1.png?alt=media&amp;token=3f58c9f6-864b-4df6-9078-a03d604a3a69" alt="default1" loading="lazy" decoding="async">
+<img src="/images/2022/特徵匹配/default1.png" alt="default1" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">default1</figcaption>
 </figure>
 <ul>
 <li><strong>缺陷圖 2</strong>：</li>
 </ul>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2Fdefault2.png?alt=media&amp;token=3c74be0e-128a-4b80-a911-e7b11d82ea45" alt="default2" loading="lazy" decoding="async">
+<img src="/images/2022/特徵匹配/default2.webp" alt="default2" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">default2</figcaption>
 </figure>
 <ul>
 <li><strong>缺陷圖 3</strong>：</li>
 </ul>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2Fdefault3.png?alt=media&amp;token=5e6554ca-7478-4ea1-8535-7269210f18a7" alt="default3" loading="lazy" decoding="async">
+<img src="/images/2022/特徵匹配/default3.webp" alt="default3" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">default3</figcaption>
 </figure>
 <h3 id="思路-4處理機率性異常資料">思路 4：處理機率性異常資料</h3>
 <p>確認此現象屬於資料生成或前處理階段偶發的機率性異常後，將異常檔案人工刪除並重新匯出，即可徹底排除
 <code>NaN</code> 造成的 OpenCV 繪圖溢位錯誤：</p>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2Fsolution2.png?alt=media&amp;token=45f34105-69ee-4885-a029-e01fa84fd4d8" alt="solution2" loading="lazy" decoding="async">
+<img src="/images/2022/特徵匹配/solution2.webp" alt="solution2" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">solution2</figcaption>
 </figure>
 <h2 id="參考文獻">參考文獻</h2>

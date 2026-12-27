@@ -28,9 +28,9 @@
 <meta property="og:description" content="在進行深度學習模型訓練、資料前處理或大型檔案輸出時，Python 程式常於最後存檔階段拋出 OSError: ... requested and 0 written 異常。由於此錯誤訊息並未直接標明磁碟容量已滿，開發者往往誤以為是權限、緩衝區或程式邏輯出錯而耗費大量除錯時間。本文完整記錄該錯誤的實務現象、底層成因與快速排解步驟，協助工程師在面對大型資料寫入失敗時迅速定位根因。">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="https://leonicehot.github.io/images/2022/October/python-oserror-disk-full-flow.svg">
-<meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/Python-Bug-%E7%B4%80%E9%8C%84%2F0.png?alt=media&amp;token=452a83a4-ae3d-4587-8944-94e81054d331">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/Python-Bug-%E7%B4%80%E9%8C%84/0.png">
 <meta property="article:published_time" content="2022-10-17T01:14:20.000Z">
-<meta property="article:modified_time" content="2026-12-21T05:28:34.991Z">
+<meta property="article:modified_time" content="2026-12-27T13:58:41.369Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="Python">
 <meta property="article:tag" content="Bug">
@@ -260,7 +260,7 @@ OSError: 47918080 requested and 0 written</span></a><ol class="nav-child"><li cl
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-21 13:28:34" itemprop="dateModified" datetime="2026-12-21T13:28:34+08:00">2026-12-21</time>
+      <time title="修改時間：2026-12-27 21:58:41" itemprop="dateModified" datetime="2026-12-27T21:58:41+08:00">2026-12-27</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -349,7 +349,7 @@ GB，若未在寫入前檢查目標路徑剩餘容量（如
 <code>0</code>：</p>
 <figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">OSError: 47918080 requested and 0 written</span><br></pre></td></tr></table></figure>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/Python-Bug-%E7%B4%80%E9%8C%84%2F0.png?alt=media&amp;token=452a83a4-ae3d-4587-8944-94e81054d331" alt="0" loading="lazy" decoding="async">
+<img src="/images/2022/Python-Bug-紀錄/0.png" alt="0" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">0</figcaption>
 </figure>
 <h4 id="原因分析">2. 原因分析</h4>

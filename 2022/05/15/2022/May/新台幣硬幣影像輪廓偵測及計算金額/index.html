@@ -28,14 +28,14 @@
 <meta property="og:description" content="在智慧零售、自動清分與日常零錢整理等場景中，透過單張影像自動辨識新台幣硬幣並計算總金額是經典的電腦視覺實務課題。本文以 Python 搭配 OpenCV 與 imutils，完整實作從影像統一縮放、灰階化、反向二值化、高斯模糊、形態學腐蝕到霍夫圓變換（Hough Circle Transform）的偵測管線，並依據圓半徑區間精準分類 1 元、5 元、10 元與 50 元面額，同時呈現單一與">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="https://leonicehot.github.io/images/2022/May/ntd-coin-hough-detection.svg">
-<meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E6%96%B0%E5%8F%B0%E5%B9%A3%E7%A1%AC%E5%B9%A3%E5%BD%B1%E5%83%8F%E8%BC%AA%E5%BB%93%E5%81%B5%E6%B8%AC%E5%8F%8A%E8%A8%88%E7%AE%97%E9%87%91%E9%A1%8D%2Fcoins1.png?alt=media&amp;token=2b04478b-ccfa-47ac-be8e-64796f531736">
-<meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E6%96%B0%E5%8F%B0%E5%B9%A3%E7%A1%AC%E5%B9%A3%E5%BD%B1%E5%83%8F%E8%BC%AA%E5%BB%93%E5%81%B5%E6%B8%AC%E5%8F%8A%E8%A8%88%E7%AE%97%E9%87%91%E9%A1%8D%2Fcoins5.png?alt=media&amp;token=8b6f6c15-d253-4ae6-b964-0e36f9687b62">
-<meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E6%96%B0%E5%8F%B0%E5%B9%A3%E7%A1%AC%E5%B9%A3%E5%BD%B1%E5%83%8F%E8%BC%AA%E5%BB%93%E5%81%B5%E6%B8%AC%E5%8F%8A%E8%A8%88%E7%AE%97%E9%87%91%E9%A1%8D%2Fcoins10.png?alt=media&amp;token=8005f75b-3992-4f41-be0b-768138d95665">
-<meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E6%96%B0%E5%8F%B0%E5%B9%A3%E7%A1%AC%E5%B9%A3%E5%BD%B1%E5%83%8F%E8%BC%AA%E5%BB%93%E5%81%B5%E6%B8%AC%E5%8F%8A%E8%A8%88%E7%AE%97%E9%87%91%E9%A1%8D%2Fcoins50.png?alt=media&amp;token=b537d3a6-d4f9-43f9-a65c-8ede8cb165c8">
-<meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E6%96%B0%E5%8F%B0%E5%B9%A3%E7%A1%AC%E5%B9%A3%E5%BD%B1%E5%83%8F%E8%BC%AA%E5%BB%93%E5%81%B5%E6%B8%AC%E5%8F%8A%E8%A8%88%E7%AE%97%E9%87%91%E9%A1%8D%2Fcoins001.png?alt=media&amp;token=e1f5c86e-1050-4e15-82b2-0da500a7e6dd">
-<meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E6%96%B0%E5%8F%B0%E5%B9%A3%E7%A1%AC%E5%B9%A3%E5%BD%B1%E5%83%8F%E8%BC%AA%E5%BB%93%E5%81%B5%E6%B8%AC%E5%8F%8A%E8%A8%88%E7%AE%97%E9%87%91%E9%A1%8D%2Fcoins002.png?alt=media&amp;token=2e9b6ad0-8ec0-429b-9bd5-6cf58519d5f4">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/%E6%96%B0%E5%8F%B0%E5%B9%A3%E7%A1%AC%E5%B9%A3%E5%BD%B1%E5%83%8F%E8%BC%AA%E5%BB%93%E5%81%B5%E6%B8%AC%E5%8F%8A%E8%A8%88%E7%AE%97%E9%87%91%E9%A1%8D/coins1.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/%E6%96%B0%E5%8F%B0%E5%B9%A3%E7%A1%AC%E5%B9%A3%E5%BD%B1%E5%83%8F%E8%BC%AA%E5%BB%93%E5%81%B5%E6%B8%AC%E5%8F%8A%E8%A8%88%E7%AE%97%E9%87%91%E9%A1%8D/coins5.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/%E6%96%B0%E5%8F%B0%E5%B9%A3%E7%A1%AC%E5%B9%A3%E5%BD%B1%E5%83%8F%E8%BC%AA%E5%BB%93%E5%81%B5%E6%B8%AC%E5%8F%8A%E8%A8%88%E7%AE%97%E9%87%91%E9%A1%8D/coins10.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/%E6%96%B0%E5%8F%B0%E5%B9%A3%E7%A1%AC%E5%B9%A3%E5%BD%B1%E5%83%8F%E8%BC%AA%E5%BB%93%E5%81%B5%E6%B8%AC%E5%8F%8A%E8%A8%88%E7%AE%97%E9%87%91%E9%A1%8D/coins50.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/%E6%96%B0%E5%8F%B0%E5%B9%A3%E7%A1%AC%E5%B9%A3%E5%BD%B1%E5%83%8F%E8%BC%AA%E5%BB%93%E5%81%B5%E6%B8%AC%E5%8F%8A%E8%A8%88%E7%AE%97%E9%87%91%E9%A1%8D/coins001.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/%E6%96%B0%E5%8F%B0%E5%B9%A3%E7%A1%AC%E5%B9%A3%E5%BD%B1%E5%83%8F%E8%BC%AA%E5%BB%93%E5%81%B5%E6%B8%AC%E5%8F%8A%E8%A8%88%E7%AE%97%E9%87%91%E9%A1%8D/coins002.webp">
 <meta property="article:published_time" content="2022-05-15T00:53:12.000Z">
-<meta property="article:modified_time" content="2026-12-21T05:31:12.663Z">
+<meta property="article:modified_time" content="2026-12-27T13:58:33.892Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="OpenCV">
 <meta property="article:tag" content="Python">
@@ -265,7 +265,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-21 13:31:12" itemprop="dateModified" datetime="2026-12-21T13:31:12+08:00">2026-12-21</time>
+      <time title="修改時間：2026-12-27 21:58:33" itemprop="dateModified" datetime="2026-12-27T21:58:33+08:00">2026-12-27</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -441,35 +441,35 @@ Circle Transform）的偵測管線，並依據圓半徑區間精準分類 1 元�
 元硬幣影像，右圖為圈出硬幣輪廓後的結果；黑色區塊顯示程式計算出的圓尺寸，1
 元區間約落在 25～30 之間，共偵測 6 個硬幣，計算金額為新台幣 6 元。</p>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E6%96%B0%E5%8F%B0%E5%B9%A3%E7%A1%AC%E5%B9%A3%E5%BD%B1%E5%83%8F%E8%BC%AA%E5%BB%93%E5%81%B5%E6%B8%AC%E5%8F%8A%E8%A8%88%E7%AE%97%E9%87%91%E9%A1%8D%2Fcoins1.png?alt=media&amp;token=2b04478b-ccfa-47ac-be8e-64796f531736" alt="硬幣1元計算結果圖" loading="lazy" decoding="async">
+<img src="/images/2022/新台幣硬幣影像輪廓偵測及計算金額/coins1.webp" alt="硬幣1元計算結果圖" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">硬幣1元計算結果圖</figcaption>
 </figure>
 <h3 id="硬幣-5-元計算結果圖">2. 硬幣 5 元計算結果圖</h3>
 <p>左圖為原始 5 元硬幣影像，右圖為偵測標記結果；5 元區間約落在 31～35
 之間，共偵測 7 個硬幣，計算金額為新台幣 35 元。</p>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E6%96%B0%E5%8F%B0%E5%B9%A3%E7%A1%AC%E5%B9%A3%E5%BD%B1%E5%83%8F%E8%BC%AA%E5%BB%93%E5%81%B5%E6%B8%AC%E5%8F%8A%E8%A8%88%E7%AE%97%E9%87%91%E9%A1%8D%2Fcoins5.png?alt=media&amp;token=8b6f6c15-d253-4ae6-b964-0e36f9687b62" alt="硬幣5元計算結果圖" loading="lazy" decoding="async">
+<img src="/images/2022/新台幣硬幣影像輪廓偵測及計算金額/coins5.webp" alt="硬幣5元計算結果圖" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">硬幣5元計算結果圖</figcaption>
 </figure>
 <h3 id="硬幣-10-元計算結果圖">3. 硬幣 10 元計算結果圖</h3>
 <p>左圖為原始 10 元硬幣影像，右圖為偵測標記結果；10 元區間約落在 35～45
 之間，共偵測 4 個硬幣，計算金額為新台幣 40 元。</p>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E6%96%B0%E5%8F%B0%E5%B9%A3%E7%A1%AC%E5%B9%A3%E5%BD%B1%E5%83%8F%E8%BC%AA%E5%BB%93%E5%81%B5%E6%B8%AC%E5%8F%8A%E8%A8%88%E7%AE%97%E9%87%91%E9%A1%8D%2Fcoins10.png?alt=media&amp;token=8005f75b-3992-4f41-be0b-768138d95665" alt="硬幣10元計算結果圖" loading="lazy" decoding="async">
+<img src="/images/2022/新台幣硬幣影像輪廓偵測及計算金額/coins10.webp" alt="硬幣10元計算結果圖" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">硬幣10元計算結果圖</figcaption>
 </figure>
 <h3 id="硬幣-50-元計算結果圖">4. 硬幣 50 元計算結果圖</h3>
 <p>左圖為原始 50 元硬幣影像，右圖為偵測標記結果；50 元區間約落在 45～50
 之間，共偵測 6 個硬幣，計算金額為新台幣 300 元。</p>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E6%96%B0%E5%8F%B0%E5%B9%A3%E7%A1%AC%E5%B9%A3%E5%BD%B1%E5%83%8F%E8%BC%AA%E5%BB%93%E5%81%B5%E6%B8%AC%E5%8F%8A%E8%A8%88%E7%AE%97%E9%87%91%E9%A1%8D%2Fcoins50.png?alt=media&amp;token=b537d3a6-d4f9-43f9-a65c-8ede8cb165c8" alt="硬幣50元計算結果圖" loading="lazy" decoding="async">
+<img src="/images/2022/新台幣硬幣影像輪廓偵測及計算金額/coins50.webp" alt="硬幣50元計算結果圖" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">硬幣50元計算結果圖</figcaption>
 </figure>
 <h3 id="元與-5-元混合計算結果圖">5. 10 元與 5 元混合計算結果圖</h3>
 <p>影像前處理尺寸為寬度 600、高度 830；程式成功區分出 10 元硬幣 4 個、5
 元硬幣 2 個，共計 6 個硬幣，計算總金額為新台幣 50 元。</p>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E6%96%B0%E5%8F%B0%E5%B9%A3%E7%A1%AC%E5%B9%A3%E5%BD%B1%E5%83%8F%E8%BC%AA%E5%BB%93%E5%81%B5%E6%B8%AC%E5%8F%8A%E8%A8%88%E7%AE%97%E9%87%91%E9%A1%8D%2Fcoins001.png?alt=media&amp;token=e1f5c86e-1050-4e15-82b2-0da500a7e6dd" alt="10元與5元計算結果圖" loading="lazy" decoding="async">
+<img src="/images/2022/新台幣硬幣影像輪廓偵測及計算金額/coins001.webp" alt="10元與5元計算結果圖" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">10元與5元計算結果圖</figcaption>
 </figure>
 <h3 id="元與-1-元混合計算結果圖">6. 10 元與 1 元混合計算結果圖</h3>
@@ -478,7 +478,7 @@ Circle Transform）的偵測管線，並依據圓半徑區間精準分類 1 元�
 元（註：實測圖檔中因部分圓偵測分類差異，實際加總邏輯為
 <code>10 * len(Ten) + 1 * len(One)</code>）。</p>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E6%96%B0%E5%8F%B0%E5%B9%A3%E7%A1%AC%E5%B9%A3%E5%BD%B1%E5%83%8F%E8%BC%AA%E5%BB%93%E5%81%B5%E6%B8%AC%E5%8F%8A%E8%A8%88%E7%AE%97%E9%87%91%E9%A1%8D%2Fcoins002.png?alt=media&amp;token=2e9b6ad0-8ec0-429b-9bd5-6cf58519d5f4" alt="10元與1元計算結果圖" loading="lazy" decoding="async">
+<img src="/images/2022/新台幣硬幣影像輪廓偵測及計算金額/coins002.webp" alt="10元與1元計算結果圖" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">10元與1元計算結果圖</figcaption>
 </figure>
 <hr>

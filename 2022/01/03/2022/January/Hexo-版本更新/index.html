@@ -28,11 +28,11 @@
 <meta property="og:description" content="長期維護 Hexo 靜態部落格與 NexT 佈景主題時，定期升級核心程式與外掛是確保安全性與相容性的必要工作，卻也常因 npm 嚴格的 Peer Dependencies 檢查或樣式語法變動而導致建置中斷。本文紀錄透過 npm-upgrade 盤點並更新 package.json、使用 npm list 檢核版本漂移、以 legacy-peer-deps 化解相依衝突，以及排查 Nex">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="https://leonicehot.github.io/images/2022/January/hexo-next-upgrade-workflow.svg">
-<meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/Hexo-%E7%89%88%E6%9C%AC%E6%9B%B4%E6%96%B0%2Fhexo-update.png?alt=media&amp;token=6f198661-6fb4-4e6e-957e-a73f996e065e">
-<meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/Hexo-%E7%89%88%E6%9C%AC%E6%9B%B4%E6%96%B0%2Fnpm-upgrade.png?alt=media&amp;token=3ee1d750-bf44-4330-aa3f-5b167511e83f">
-<meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/Hexo-%E7%89%88%E6%9C%AC%E6%9B%B4%E6%96%B0%2Fnpm-list.png?alt=media&amp;token=c54a47f0-901e-454d-8ed9-61bbf2be0d43">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/Hexo-%E7%89%88%E6%9C%AC%E6%9B%B4%E6%96%B0/hexo-update.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/Hexo-%E7%89%88%E6%9C%AC%E6%9B%B4%E6%96%B0/npm-upgrade.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/Hexo-%E7%89%88%E6%9C%AC%E6%9B%B4%E6%96%B0/npm-list.png">
 <meta property="article:published_time" content="2022-01-03T11:18:12.000Z">
-<meta property="article:modified_time" content="2026-12-21T05:30:50.256Z">
+<meta property="article:modified_time" content="2026-12-27T13:58:41.362Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="Hexo">
 <meta property="article:tag" content="NexT">
@@ -265,7 +265,7 @@ Dependencies 衝突</span></a></li><li class="nav-item nav-level-2"><a class="na
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-21 13:30:50" itemprop="dateModified" datetime="2026-12-21T13:30:50+08:00">2026-12-21</time>
+      <time title="修改時間：2026-12-27 21:58:41" itemprop="dateModified" datetime="2026-12-27T21:58:41+08:00">2026-12-27</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -356,7 +356,7 @@ NexT 主題 <code>RGB or HSL value expected</code>
 <p>近期頻繁收到 Hexo
 版本更新的通知信件，決定一次盤點並升級本機專案套件：</p>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/Hexo-%E7%89%88%E6%9C%AC%E6%9B%B4%E6%96%B0%2Fhexo-update.png?alt=media&amp;token=6f198661-6fb4-4e6e-957e-a73f996e065e" alt="hexo-update" loading="lazy" decoding="async">
+<img src="/images/2022/Hexo-版本更新/hexo-update.webp" alt="hexo-update" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">hexo-update</figcaption>
 </figure>
 <ul>
@@ -372,7 +372,7 @@ or HSL value expected 解決方式</a></li>
 可以逐一檢視哪些套件有新版本並更新 <code>package.json</code>：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">npm install -g npm-upgrade</span><br><span class="line">npm-upgrade</span><br></pre></td></tr></table></figure>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/Hexo-%E7%89%88%E6%9C%AC%E6%9B%B4%E6%96%B0%2Fnpm-upgrade.png?alt=media&amp;token=3ee1d750-bf44-4330-aa3f-5b167511e83f" alt="npm-upgrade" loading="lazy" decoding="async">
+<img src="/images/2022/Hexo-版本更新/npm-upgrade.webp" alt="npm-upgrade" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">npm-upgrade</figcaption>
 </figure>
 <hr>
@@ -381,7 +381,7 @@ or HSL value expected 解決方式</a></li>
 檢視目前專案中各套件的實際版本與相依樹：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npm list</span><br></pre></td></tr></table></figure>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/Hexo-%E7%89%88%E6%9C%AC%E6%9B%B4%E6%96%B0%2Fnpm-list.png?alt=media&amp;token=c54a47f0-901e-454d-8ed9-61bbf2be0d43" alt="npm-list" loading="lazy" decoding="async">
+<img src="/images/2022/Hexo-版本更新/npm-list.png" alt="npm-list" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">npm-list</figcaption>
 </figure>
 <hr>

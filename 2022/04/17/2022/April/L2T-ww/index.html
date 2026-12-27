@@ -28,17 +28,17 @@
 <meta property="og:description" content="遷移學習（Transfer Learning）能將來源網域的特徵知識遷移至目標任務，但在論文復現過程中，嚴格的資料集目錄階層與繁雜的超參數設定往往是最大門檻。本文詳細記錄復現 ICML 2019 經典論文 L2T-ww（Learning What and Where to Transfer） 的實戰步驟，涵蓋 PyTorch 環境需求、CUB-200 與 Stanford Dogs 細粒度">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="https://leonicehot.github.io/images/2022/April/l2t-ww-transfer-workflow.svg">
-<meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/L2T-ww%2FOriginal%20data%20-%20CUB200.png?alt=media&amp;token=2d607547-c45b-47a4-8281-422391cde43d">
-<meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/L2T-ww%2Fcub200%20dataset.png?alt=media&amp;token=b0536668-a66b-4428-8c7a-0488b62f9454">
-<meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/L2T-ww%2FSplit%20data%20-%20CUB200.png?alt=media&amp;token=752d4444-c834-496d-bd83-9339ffeb7fb7">
-<meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/L2T-ww%2FOriginal%20data%20-%20Stanford%20Dogs.png?alt=media&amp;token=54f61451-0002-4986-aeda-746d890eead5">
-<meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/L2T-ww%2Fdog%20dataset.png?alt=media&amp;token=68a729ca-b375-4a95-bcf6-976d21f1e169">
-<meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/L2T-ww%2FSplit%20data%20-%20Stanford%20Dogs.png?alt=media&amp;token=89cbe1cc-cbf3-43ad-8953-203e1e0ef571">
-<meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/L2T-ww%2Ftrain%20cmd.png?alt=media&amp;token=37e3ed7f-c395-45b0-8ee6-a035a19252b3">
-<meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/L2T-ww%2Ftrain%20process.png?alt=media&amp;token=16887b39-31a5-43e6-b41e-5fc0a9cb9378">
-<meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/L2T-ww%2Fresult.png?alt=media&amp;token=6b320fb8-ca74-4661-9dc0-c34cb1b839a6">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/L2T-ww/Original%20data%20-%20CUB200.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/L2T-ww/cub200%20dataset.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/L2T-ww/Split%20data%20-%20CUB200.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/L2T-ww/Original%20data%20-%20Stanford%20Dogs.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/L2T-ww/dog%20dataset.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/L2T-ww/Split%20data%20-%20Stanford%20Dogs.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/L2T-ww/train%20cmd.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/L2T-ww/train%20process.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/L2T-ww/result.webp">
 <meta property="article:published_time" content="2022-04-17T05:32:54.000Z">
-<meta property="article:modified_time" content="2026-12-21T05:29:49.220Z">
+<meta property="article:modified_time" content="2026-12-27T13:58:41.354Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="Transfer Learning">
 <meta property="article:tag" content="Deep Learning">
@@ -270,7 +270,7 @@ Birds-200-2011 (CUB-200)</span></a></li><li class="nav-item nav-level-3"><a clas
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-21 13:29:49" itemprop="dateModified" datetime="2026-12-21T13:29:49+08:00">2026-12-21</time>
+      <time title="修改時間：2026-12-27 21:58:41" itemprop="dateModified" datetime="2026-12-27T21:58:41+08:00">2026-12-27</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -391,15 +391,15 @@ Birds-200-2011 (CUB-200)</h3>
 <code>cub200.py</code> 產生訓練／測試切分資料。</li>
 </ul>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/L2T-ww%2FOriginal%20data%20-%20CUB200.png?alt=media&amp;token=2d607547-c45b-47a4-8281-422391cde43d" alt="Original data - CUB200" loading="lazy" decoding="async">
+<img src="/images/2022/L2T-ww/Original%20data%20-%20CUB200.webp" alt="Original data - CUB200" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">Original data - CUB200</figcaption>
 </figure>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/L2T-ww%2Fcub200%20dataset.png?alt=media&amp;token=b0536668-a66b-4428-8c7a-0488b62f9454" alt="cub200 dataset" loading="lazy" decoding="async">
+<img src="/images/2022/L2T-ww/cub200%20dataset.png" alt="cub200 dataset" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">cub200 dataset</figcaption>
 </figure>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/L2T-ww%2FSplit%20data%20-%20CUB200.png?alt=media&amp;token=752d4444-c834-496d-bd83-9339ffeb7fb7" alt="Split data - CUB200" loading="lazy" decoding="async">
+<img src="/images/2022/L2T-ww/Split%20data%20-%20CUB200.webp" alt="Split data - CUB200" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">Split data - CUB200</figcaption>
 </figure>
 <h3 id="stanford-dogs-dataset">2. Stanford Dogs Dataset</h3>
@@ -414,16 +414,16 @@ Birds-200-2011 (CUB-200)</h3>
 <code>dog.py</code> 完成資料切分。</li>
 </ul>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/L2T-ww%2FOriginal%20data%20-%20Stanford%20Dogs.png?alt=media&amp;token=54f61451-0002-4986-aeda-746d890eead5" alt="Original data - Stanford Dogs" loading="lazy" decoding="async">
+<img src="/images/2022/L2T-ww/Original%20data%20-%20Stanford%20Dogs.webp" alt="Original data - Stanford Dogs" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">Original data - Stanford
 Dogs</figcaption>
 </figure>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/L2T-ww%2Fdog%20dataset.png?alt=media&amp;token=68a729ca-b375-4a95-bcf6-976d21f1e169" alt="dog dataset" loading="lazy" decoding="async">
+<img src="/images/2022/L2T-ww/dog%20dataset.webp" alt="dog dataset" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">dog dataset</figcaption>
 </figure>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/L2T-ww%2FSplit%20data%20-%20Stanford%20Dogs.png?alt=media&amp;token=89cbe1cc-cbf3-43ad-8953-203e1e0ef571" alt="Split data - Stanford Dogs" loading="lazy" decoding="async">
+<img src="/images/2022/L2T-ww/Split%20data%20-%20Stanford%20Dogs.webp" alt="Split data - Stanford Dogs" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">Split data - Stanford Dogs</figcaption>
 </figure>
 <hr>
@@ -431,7 +431,7 @@ Dogs</figcaption>
 <h3 id="切換至專案根目錄">1. 切換至專案根目錄</h3>
 <p>開啟終端機並切換工作路徑至專案根目錄，即可輸入對應指令啟動訓練：</p>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/L2T-ww%2Ftrain%20cmd.png?alt=media&amp;token=37e3ed7f-c395-45b0-8ee6-a035a19252b3" alt="train cmd" loading="lazy" decoding="async">
+<img src="/images/2022/L2T-ww/train%20cmd.webp" alt="train cmd" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">train cmd</figcaption>
 </figure>
 <h3 id="訓練指令windows">2. 訓練指令（Windows）</h3>
@@ -440,12 +440,12 @@ Dogs</figcaption>
 <ul>
 <li><p><strong>訓練過程紀錄</strong></p>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/L2T-ww%2Ftrain%20process.png?alt=media&amp;token=16887b39-31a5-43e6-b41e-5fc0a9cb9378" alt="train process" loading="lazy" decoding="async">
+<img src="/images/2022/L2T-ww/train%20process.webp" alt="train process" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">train process</figcaption>
 </figure></li>
 <li><p><strong>訓練結果</strong></p>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/L2T-ww%2Fresult.png?alt=media&amp;token=6b320fb8-ca74-4661-9dc0-c34cb1b839a6" alt="result" loading="lazy" decoding="async">
+<img src="/images/2022/L2T-ww/result.webp" alt="result" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">result</figcaption>
 </figure></li>
 </ul>
