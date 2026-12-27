@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
+  <link rel="preload" href="/css/main.css" as="style">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#ffffff">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="經濟部智慧財產局於 2026 年 12 月 24 日正式公告《生成式人工智慧著作權指引 1.0 版》，針對台灣產業與創作者最關切的 AI 著作權爭議提出系統性實務指南。指引明確指出「純粹由 AI 獨立生成的內容不受著作權法保護」，並從模型開發者、服務提供者到終端使用者，完整拆解訓練階段重製風險、微調與 RAG 的法律界線、合法訓練語料來源（含政府開放資料與臺灣主權 AI 訓練語料庫）、">
+<meta property="og:type" content="article">
+<meta property="og:title" content="台灣《生成式人工智慧著作權指引 1.0 版》完全解析：AI 訓練、RAG、商用授權與舉證實戰指南">
+<meta property="og:url" content="https://leonicehot.github.io/2026/12/27/2026/December/%E5%8F%B0%E7%81%A3%E3%80%8A%E7%94%9F%E6%88%90%E5%BC%8F%E4%BA%BA%E5%B7%A5%E6%99%BA%E6%85%A7%E8%91%97%E4%BD%9C%E6%AC%8A%E6%8C%87%E5%BC%95-1.0-%E7%89%88%E3%80%8B%E5%AE%8C%E5%85%A8%E8%A7%A3%E6%9E%90%EF%BC%9AAI-%E8%A8%93%E7%B7%B4%E3%80%81RAG%E3%80%81%E5%95%86%E7%94%A8%E6%8E%88%E6%AC%8A%E8%88%87%E8%88%89%E8%AD%89%E5%AF%A6%E6%88%B0%E6%8C%87%E5%8D%97/index.html">
+<meta property="og:site_name" content="利醬の休憩房">
+<meta property="og:description" content="經濟部智慧財產局於 2026 年 12 月 24 日正式公告《生成式人工智慧著作權指引 1.0 版》，針對台灣產業與創作者最關切的 AI 著作權爭議提出系統性實務指南。指引明確指出「純粹由 AI 獨立生成的內容不受著作權法保護」，並從模型開發者、服務提供者到終端使用者，完整拆解訓練階段重製風險、微調與 RAG 的法律界線、合法訓練語料來源（含政府開放資料與臺灣主權 AI 訓練語料庫）、">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://leonicehot.github.io/images/2026/December/tw-genai-copyright-guideline-1-0.svg">
+<meta property="article:published_time" content="2026-12-27T10:35:00.000Z">
+<meta property="article:modified_time" content="2026-12-27T10:35:36.445Z">
+<meta property="article:author" content="利醬">
+<meta property="article:tag" content="Trustworthy AI">
+<meta property="article:tag" content="RAG">
+<meta property="article:tag" content="生成式AI">
+<meta property="article:tag" content="著作權">
+<meta property="article:tag" content="智慧財產局">
+<meta property="article:tag" content="AI合規">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2026/December/tw-genai-copyright-guideline-1-0.svg">
+
+
+<link rel="canonical" href="https://leonicehot.github.io/2026/12/27/2026/December/%E5%8F%B0%E7%81%A3%E3%80%8A%E7%94%9F%E6%88%90%E5%BC%8F%E4%BA%BA%E5%B7%A5%E6%99%BA%E6%85%A7%E8%91%97%E4%BD%9C%E6%AC%8A%E6%8C%87%E5%BC%95-1.0-%E7%89%88%E3%80%8B%E5%AE%8C%E5%85%A8%E8%A7%A3%E6%9E%90%EF%BC%9AAI-%E8%A8%93%E7%B7%B4%E3%80%81RAG%E3%80%81%E5%95%86%E7%94%A8%E6%8E%88%E6%AC%8A%E8%88%87%E8%88%89%E8%AD%89%E5%AF%A6%E6%88%B0%E6%8C%87%E5%8D%97/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2026/12/27/2026/December/%E5%8F%B0%E7%81%A3%E3%80%8A%E7%94%9F%E6%88%90%E5%BC%8F%E4%BA%BA%E5%B7%A5%E6%99%BA%E6%85%A7%E8%91%97%E4%BD%9C%E6%AC%8A%E6%8C%87%E5%BC%95-1.0-%E7%89%88%E3%80%8B%E5%AE%8C%E5%85%A8%E8%A7%A3%E6%9E%90%EF%BC%9AAI-%E8%A8%93%E7%B7%B4%E3%80%81RAG%E3%80%81%E5%95%86%E7%94%A8%E6%8E%88%E6%AC%8A%E8%88%87%E8%88%89%E8%AD%89%E5%AF%A6%E6%88%B0%E6%8C%87%E5%8D%97/","path":"2026/12/27/2026/December/台灣《生成式人工智慧著作權指引-1.0-版》完全解析：AI-訓練、RAG、商用授權與舉證實戰指南/","title":"台灣《生成式人工智慧著作權指引 1.0 版》完全解析：AI 訓練、RAG、商用授權與舉證實戰指南"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>台灣《生成式人工智慧著作權指引 1.0 版》完全解析：AI 訓練、RAG、商用授權與舉證實戰指南 | 利醬の休憩房</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"dark"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.1/mermaid.min.js","integrity":"sha256-BmQmdWDS8X2OTbrwELWK366LV6escyWhHHe0XCTU/Hk="}}</script>
+  <script src="/js/third-party/tags/mermaid.js" defer></script>
+
+
+
+
+
+  
+
+
+
+
+<meta name="color-scheme" content="light dark">
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<script type="speculationrules">
+{
+  "prefetch": [
+    {
+      "tag": "blog-prefetch",
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "selector_matches": "[rel~=nofollow]" } },
+          { "not": { "selector_matches": ".do-not-prefetch" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ]
+}
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜尋" role="button">
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">利醬の休憩房</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切換導航欄" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首頁</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分類</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>歸檔</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>關於</a></li><li class="menu-item menu-item-隱私權政策"><a href="/privacy/" rel="section"><i class="fa fa-shield-alt fa-fw"></i>隱私權政策</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目錄
+        </li>
+        <li class="sidebar-nav-overview">
+          本站概要
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0%E8%88%87%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%B7%B1%E5%BA%A6%E6%8E%A2%E8%A8%8E"><span class="nav-number">1.</span> <span class="nav-text">情境問題描述與痛點分析（深度探討）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E5%AF%A6%E5%8B%99%E6%83%85%E5%A2%83"><span class="nav-number">1.1.</span> <span class="nav-text">常見實務情境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9B%9B%E5%A4%A7%E7%B5%90%E6%A7%8B%E6%80%A7%E7%97%9B%E9%BB%9E%E6%B7%B1%E5%BA%A6%E5%89%96%E6%9E%90"><span class="nav-number">1.2.</span> <span class="nav-text">四大結構性痛點深度剖析</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%A8%E7%94%9F%E5%91%BD%E9%80%B1%E6%9C%9F%E5%90%88%E8%A6%8F%E8%88%87%E8%91%97%E4%BD%9C%E6%AC%8A%E5%88%A4%E6%96%B7%E6%B5%81%E7%A8%8B%E5%9C%96"><span class="nav-number">2.</span> <span class="nav-text">全生命週期合規與著作權判斷流程圖</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%94%9F%E6%88%90%E5%BC%8F-ai-%E9%81%8B%E4%BD%9C%E4%BA%94%E9%9A%8E%E6%AE%B5%E5%BE%AE%E8%AA%BF%E8%88%87-rag-%E7%9A%84%E8%91%97%E4%BD%9C%E6%AC%8A%E7%95%8C%E7%B7%9A"><span class="nav-number">3.</span> <span class="nav-text">一、生成式 AI
+運作五階段、微調與 RAG 的著作權界線</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E7%94%9F%E6%88%90%E5%BC%8F-ai-%E6%A5%AD%E8%80%85%E4%B9%8B%E4%BD%BF%E7%94%A8%E6%8C%87%E5%BC%95%E9%96%8B%E7%99%BC%E8%80%85%E8%88%87%E6%9C%8D%E5%8B%99%E6%8F%90%E4%BE%9B%E8%80%85"><span class="nav-number">4.</span> <span class="nav-text">二、生成式 AI
+業者之使用指引（開發者與服務提供者）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%A8%93%E7%B7%B4%E9%9A%8E%E6%AE%B5%E5%90%88%E7%90%86%E4%BD%BF%E7%94%A8%E6%9C%AA%E6%98%8E%E6%9C%97%E5%84%AA%E5%85%88%E5%8F%96%E5%BE%97%E5%90%88%E6%B3%95%E8%A8%93%E7%B7%B4%E8%B3%87%E6%96%99"><span class="nav-number">4.1.</span> <span class="nav-text">1.
+訓練階段：合理使用未明朗，優先取得合法訓練資料</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%85%A7%E5%AE%B9%E7%94%9F%E6%88%90%E9%9A%8E%E6%AE%B5%E4%B8%89%E5%A4%A7%E9%99%8D%E4%BD%8E%E4%BE%B5%E6%AC%8A%E9%A2%A8%E9%9A%AA%E6%8E%AA%E6%96%BD"><span class="nav-number">4.2.</span> <span class="nav-text">2.
+內容生成階段：三大降低侵權風險措施</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E7%94%9F%E6%88%90%E5%BC%8F-ai-%E4%BD%BF%E7%94%A8%E8%80%85%E4%B9%8B%E4%BD%BF%E7%94%A8%E6%8C%87%E5%BC%95%E8%91%97%E4%BD%9C%E6%AC%8A%E6%AD%B8%E5%B1%AC%E8%88%87%E8%87%AA%E4%BF%9D%E7%AD%96%E7%95%A5"><span class="nav-number">5.</span> <span class="nav-text">三、生成式 AI
+使用者之使用指引（著作權歸屬與自保策略）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%94%9F%E6%88%90%E5%85%A7%E5%AE%B9%E5%88%B0%E5%BA%95%E5%8F%97%E4%B8%8D%E5%8F%97%E8%91%97%E4%BD%9C%E6%AC%8A%E4%BF%9D%E8%AD%B7"><span class="nav-number">5.1.</span> <span class="nav-text">1.
+生成內容到底受不受著作權保護？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%99%8D%E4%BD%8E%E4%BE%B5%E6%AC%8A%E9%A2%A8%E9%9A%AA%E8%88%87%E7%B6%AD%E8%AD%B7%E6%AC%8A%E7%9B%8A%E7%9A%84%E5%9B%9B%E5%A4%A7%E5%AF%A6%E5%8B%99%E5%81%9A%E6%B3%95"><span class="nav-number">5.2.</span> <span class="nav-text">2.
+降低侵權風險與維護權益的四大實務做法</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9B%9B%E5%A4%A7%E5%B8%B8%E8%A6%8B%E8%B8%A9%E9%9B%B7%E6%A1%88%E4%BE%8B%E5%B0%8D%E7%85%A7%E8%A1%A8"><span class="nav-number">5.3.</span> <span class="nav-text">3. 四大常見踩雷案例對照表</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E7%86%B1%E9%96%80%E5%AF%A6%E5%8B%99-qaai-%E8%81%B2%E9%9F%B3%E8%A8%93%E7%B7%B4%E8%88%87%E7%BF%BB%E5%94%B1%E6%AD%8C%E6%9B%B2"><span class="nav-number">6.</span> <span class="nav-text">四、熱門實務 Q&amp;A：AI
+聲音訓練與翻唱歌曲</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E7%B8%BD%E7%B5%90%E7%B5%A6%E9%96%8B%E7%99%BC%E8%80%85%E8%88%87%E5%89%B5%E4%BD%9C%E8%80%85%E7%9A%84%E4%B8%89%E6%A2%9D%E8%A1%8C%E5%8B%95%E6%B8%85%E5%96%AE"><span class="nav-number">7.</span> <span class="nav-text">五、總結：給開發者與創作者的三條行動清單</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">8.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">利醬</p>
+  <div class="site-description" itemprop="description">本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，動手玩科學、品味技術細節，持續探索前沿知識。</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">215</span>
+          <span class="site-state-item-name">文章</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">70</span>
+        <span class="site-state-item-name">分類</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">752</span>
+        <span class="site-state-item-name">標籤</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/leonIceHot" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;leonIceHot" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:chwang128@outlook.com" title="E-Mail → mailto:chwang128@outlook.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://www.cake.me/hj098128" title="Cake → https:&#x2F;&#x2F;www.cake.me&#x2F;hj098128" rel="noopener me" target="_blank"><i class="fa fa-coffee fa-fw"></i>Cake</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://scholar.google.com/citations?user=Wpa0FKAAAAAJ&hl=zh-TW" title="Google Scholar → https:&#x2F;&#x2F;scholar.google.com&#x2F;citations?user&#x3D;Wpa0FKAAAAAJ&amp;hl&#x3D;zh-TW" rel="noopener me" target="_blank"><i class="fa fa-graduation-cap fa-fw"></i>Google Scholar</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://ieeexplore.ieee.org/author/792408471929812" title="IEEE → https:&#x2F;&#x2F;ieeexplore.ieee.org&#x2F;author&#x2F;792408471929812" rel="noopener me" target="_blank"><i class="fa fa-graduation-cap fa-fw"></i>IEEE</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-TW">
+    <link itemprop="mainEntityOfPage" href="https://leonicehot.github.io/2026/12/27/2026/December/%E5%8F%B0%E7%81%A3%E3%80%8A%E7%94%9F%E6%88%90%E5%BC%8F%E4%BA%BA%E5%B7%A5%E6%99%BA%E6%85%A7%E8%91%97%E4%BD%9C%E6%AC%8A%E6%8C%87%E5%BC%95-1.0-%E7%89%88%E3%80%8B%E5%AE%8C%E5%85%A8%E8%A7%A3%E6%9E%90%EF%BC%9AAI-%E8%A8%93%E7%B7%B4%E3%80%81RAG%E3%80%81%E5%95%86%E7%94%A8%E6%8E%88%E6%AC%8A%E8%88%87%E8%88%89%E8%AD%89%E5%AF%A6%E6%88%B0%E6%8C%87%E5%8D%97/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="利醬">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="利醬の休憩房">
+      <meta itemprop="description" content="本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，動手玩科學、品味技術細節，持續探索前沿知識。">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="台灣《生成式人工智慧著作權指引 1.0 版》完全解析：AI 訓練、RAG、商用授權與舉證實戰指南 | 利醬の休憩房">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          台灣《生成式人工智慧著作權指引 1.0 版》完全解析：AI 訓練、RAG、商用授權與舉證實戰指南
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">發表於</span>
+      
+
+      <time title="創建時間：2026-12-27 18:35:00 / 修改時間：18:35:36" itemprop="dateCreated datePublished" datetime="2026-12-27T18:35:00+08:00">2026-12-27</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分類於</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/" itemprop="url" rel="index"><span itemprop="name">Computer Science</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/Artificial-Intelligence/" itemprop="url" rel="index"><span itemprop="name">Artificial Intelligence</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/Artificial-Intelligence/Trustworthy-AI/" itemprop="url" rel="index"><span itemprop="name">Trustworthy AI</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="文章字數">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">文章字數：</span>
+      <span>4.8k</span>
+    </span>
+    <span class="post-meta-item" title="所需閱讀時間">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
+      <span>9 分鐘</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>經濟部智慧財產局於 <strong>2026 年 12 月 24
+日</strong>正式公告《生成式人工智慧著作權指引 1.0
+版》，針對台灣產業與創作者最關切的 AI
+著作權爭議提出系統性實務指南。指引明確指出「<strong>純粹由 AI
+獨立生成的內容不受著作權法保護</strong>」，並從模型開發者、服務提供者到終端使用者，完整拆解訓練階段重製風險、微調與
+RAG 的法律界線、合法訓練語料來源（含政府開放資料與臺灣主權 AI
+訓練語料庫）、商業使用避坑原則、過程舉證方式，以及 AI
+聲音訓練與翻唱歌曲等熱門案例。本文將這份 21
+頁官方指引濃縮為工程師、企業與創作者可直接落地的合規地圖。</p>
+<span id="more"></span>
+<h2 id="情境問題描述與痛點分析深度探討">情境問題描述與痛點分析（深度探討）</h2>
+<h3 id="常見實務情境">常見實務情境</h3>
+<ol type="1">
+<li><strong>創作者與行銷團隊的著作權迷思</strong>：設計師花了數小時反覆調整數十次
+Prompt，透過 Midjourney 或 ChatGPT
+產出一組品牌主視覺與文案，卻不確定自己究竟能不能對這組圖文主張著作權，或防止競爭對手直接照抄。</li>
+<li><strong>AI 新創與工程團隊建置
+RAG／微調系統</strong>：團隊抓取公開網頁文章、技術文件或書籍建立企業內部向量資料庫（RAG）與領域微調（Fine-tuning）模型，卻誤以為「公開在網路上的資料就能免費拿來訓練
+AI」。</li>
+<li><strong>企業商用導入的潛在侵權地雷</strong>：員工將客戶提供的未公開手稿、他人攝影作品或受保護的影視片段直接丟進免費版生成式
+AI
+改寫或生成宣傳素材，不僅可能觸犯重製、改作與公開傳輸權，還可能導致營業秘密外洩。</li>
+</ol>
+<h3 id="四大結構性痛點深度剖析">四大結構性痛點深度剖析</h3>
+<ol type="1">
+<li><strong>「提示詞調了很久」不等於「擁有著作權」</strong>：許多使用者直覺認為反覆修改
+Prompt
+耗費大量心血就應享有著作權，但台灣與國際共識均要求「人類實際創意投入與實質控制」，單純下指令由模型隨機演算產出的結果仍不受保護。</li>
+<li><strong>台灣尚無 AI
+訓練合理使用判決，法制不確定性高</strong>：相較歐盟與日本設有「資料探勘（TDM）」法定例外，台灣與美國同樣採「概括合理使用（著作權法第
+65 條第 2
+項）」，個案必須由法院依四要件認定；在判決塵埃落定前，直接爬蟲訓練商業模型存在高度訴訟風險。</li>
+<li><strong>混用「聲音人格權」與「錄音／音樂著作權」</strong>：AI
+翻唱與語音複製爆紅，許多團隊誤以為聲音不受著作權保護就能任意抓取有聲書或歌手音檔訓練，卻忽略素材本身承載的語文、表演、音樂與錄音著作權，以及民法上的人格權風險。</li>
+<li><strong>缺乏生成歷程留存，發生爭議時無從舉證</strong>：當人機協作產出內容遭遇侵權指控或需要主張原創權利時，若未保留
+Prompt、原始生成結果、時間戳記與人類後續編修軌跡，將難以向法院證明哪些部分屬於人類原創。</li>
+</ol>
+<hr>
+<h2 id="全生命週期合規與著作權判斷流程圖">全生命週期合規與著作權判斷流程圖</h2>
+<figure>
+<img src="/images/2026/December/tw-genai-copyright-guideline-1-0.svg" alt="台灣《生成式 AI 著作權指引 1.0 版》全生命週期合規與保護判斷流程">
+<figcaption aria-hidden="true">台灣《生成式 AI 著作權指引 1.0
+版》全生命週期合規與保護判斷流程</figcaption>
+</figure>
+<blockquote>
+<p><strong>指引法律定位提醒</strong>：本指引以我國現行《著作權法》為說明依據，屬於<strong>具參考與引導作用之資訊性質，不具法律拘束力</strong>。個案是否構成合理使用或侵權，仍由司法機關依具體事實調查證據認定；若涉及個資法、民法（人格權／隱私權）或公平交易法，亦須一併遵守。</p>
+</blockquote>
+<hr>
+<h2 id="一生成式-ai-運作五階段微調與-rag-的著作權界線">一、生成式 AI
+運作五階段、微調與 RAG 的著作權界線</h2>
+<p>指引將生成式 AI
+的運作拆解為五個階段，並明確點出前四階段與進階技術（Fine-tuning、RAG）在著作權法上的核心爭點：</p>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">運作階段／技術</th>
+<th style="text-align: left;">核心技術行為</th>
+<th style="text-align: left;">潛在著作權問題</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1. 資料收集</strong></td>
+<td style="text-align: left;">收集文字、圖像、音樂等各類著作</td>
+<td style="text-align: left;">涵蓋受保護著作時，國際普遍共識為涉及<strong>「重製」</strong>行為（著作權法第
+3 條、第 22 條）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2. 資料預處理</strong></td>
+<td style="text-align: left;">篩選、彙編、清理、格式化與標準化</td>
+<td style="text-align: left;">同上，涉及暫時或永久性<strong>重製</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3. 模型訓練</strong></td>
+<td style="text-align: left;">以預處理資料訓練模型參數</td>
+<td style="text-align: left;">同上，訓練過程涉及<strong>重製</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4. 模型評估與優化</strong></td>
+<td style="text-align: left;">以驗證資料集（Validation
+Dataset）評估並調參</td>
+<td style="text-align: left;">同上，驗證與儲存資料涉及<strong>重製</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>5. AI 內容生成</strong></td>
+<td style="text-align: left;">依使用者輸入之提示（Prompt）產出內容</td>
+<td style="text-align: left;">生成結果可能與既有著作構成<strong>「實質近似」</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>微調（Fine-tuning）</strong></td>
+<td style="text-align: left;">以特定領域（如醫療、法律）資料對基礎模型再訓練</td>
+<td style="text-align: left;">利用特定領域著作可能涉及<strong>重製</strong>；若集中學習特定創作者作品，輸出侵權風險大增</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>檢索增強生成（RAG）</strong></td>
+<td style="text-align: left;">① 即時檢索外部網頁並儲存運用<br>②
+預先建立內部知識庫供查詢</td>
+<td style="text-align: left;">①
+儲存外部著作可能構成<strong>重製</strong><br>②
+建立內部資料庫時即已涉及<strong>重製</strong></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="二生成式-ai-業者之使用指引開發者與服務提供者">二、生成式 AI
+業者之使用指引（開發者與服務提供者）</h2>
+<p>指引開宗明義提出兩大紅線：<strong>「著作公開在網路上，不等於著作權人同意他人任意使用其內容」</strong>，以及<strong>「若著作權人已明確表示不授權
+AI 訓練，建議不要使用」</strong>。</p>
+<h3 id="訓練階段合理使用未明朗優先取得合法訓練資料">1.
+訓練階段：合理使用未明朗，優先取得合法訓練資料</h3>
+<p>在美國雖已有 <em>Bartz v.
+Anthropic</em>（正版紙本書數位化訓練具合理使用空間，但盜版書籍仍屬侵權）與
+<em>Kadrey v.
+Meta</em>（提取參數具高度轉化性）等初步裁決，但判決尚未確定且台灣尚無司法先例。因此指引建議業者優先從以下三大管道取得合法訓練資料：</p>
+<ol type="1">
+<li><strong>無須取得授權的資料</strong>：
+<ul>
+<li><strong>著作權法第 9
+條不受保護之標的</strong>：憲法、法律、命令或公文（含公務員職務草擬之文告、講稿、新聞稿）、機關就前款作成之翻譯物／編輯物、標語及通用符號／名詞／公式／表格、單純傳達事實之新聞報導（僅限語文，不含圖片與評論）、依法令舉行之各類考試試題。</li>
+<li><strong>著作財產權屆滿進入公眾領域（Public
+Domain）</strong>：一般著作及共同著作為著作人死亡後 50 年（第 30、31
+條）；法人著作、攝影、視聽、錄音著作及表演為公開發表後 50 年（第 33、34
+條）。注意著作權採屬地主義，跨國利用須符合當地保護期間。</li>
+<li><strong>公眾領域貢獻宣告（CC0）</strong>：著作權人明示不保留權利之資料。<strong>務必留意並非所有
+CC 授權皆為 CC0</strong>（例如 CC BY-NC-SA
+附帶禁止商用或改作條件，不可直接視為無限制訓練語料）。</li>
+</ul></li>
+<li><strong>取得授權之資料</strong>：
+<ul>
+<li>網路資料如設有<strong>付費牆、帳號限制或加密技術</strong>，嚴禁規避並須經權利人授權（盜版資料如
+Books3、LibGen 不可主張合理使用）。</li>
+<li>簽訂授權契約時應以書面明確約定利用目的、內容、範圍與期限；依<strong>著作權法第
+37 條第 1
+項後段</strong>，約定不明之部分依法推定為<strong>未授權</strong>。</li>
+</ul></li>
+<li><strong>政府開放資料與主權 AI 語料庫</strong>：
+<ul>
+<li><strong>政府資料開放平臺（<code>data.gov.tw</code>）</strong>：標示「政府網站資料開放宣告」之文本資料，以無償、非專屬、得再授權方式開放，可用於模型訓練（惟須避開機關特別聲明含第三方權利之素材）。</li>
+<li><strong>臺灣主權 AI
+訓練語料庫（<code>taic.moda.gov.tw</code>）</strong>：由數位發展部建置，提供具台灣文化特色之正體中文語料，業者可註冊申請審核後合法下載。</li>
+</ul></li>
+</ol>
+<h3 id="內容生成階段三大降低侵權風險措施">2.
+內容生成階段：三大降低侵權風險措施</h3>
+<p>參考德國慕尼黑法院 <em>GEMA v.
+OpenAI</em>（2025/11/11）判決意旨——模型輸出侵權可能歸責於掌控內部參數的業者，而非僅歸咎於輸入
+Prompt 的使用者——指引建議服務提供者落實三項機制：</p>
+<ul>
+<li><strong>訂定適當使用者條款</strong>：清楚揭示不當利用方式（如要求重現受保護著作）與法律風險，並以易懂方式說明技術運作原理。</li>
+<li><strong>建立過濾機制等技術措施</strong>：導入內容比對工具、中繼提示（Metaprompt）、內容過濾器與濫用偵測（如拒絕生成受著作權保護之書籍內容）。</li>
+<li><strong>建置侵權應對與回報機制</strong>：提供外部爭議通報管道，接獲通知後展開調查，視情況暫停功能、調整模型或封鎖特定提示關鍵字。</li>
+</ul>
+<hr>
+<h2 id="三生成式-ai-使用者之使用指引著作權歸屬與自保策略">三、生成式 AI
+使用者之使用指引（著作權歸屬與自保策略）</h2>
+<h3 id="生成內容到底受不受著作權保護">1.
+生成內容到底受不受著作權保護？</h3>
+<p>我國著作權法僅保護「人類精神作用的成果」，生成式 AI
+本身不具法人格，無法成為著作人（參考美國 <em>Thaler v. Perlmutter</em>
+案，2026
+年美國最高法院拒絕受理上訴，確立作者必須是人類）。指引將使用情境明確區分為兩類：</p>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">創作類型</th>
+<th style="text-align: left;">判斷標準與範例</th>
+<th style="text-align: left;">著作權保護與歸屬</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>由生成式 AI 獨立生成</strong></td>
+<td style="text-align: left;">完全由模型演算產出，如單純輸入「寫一篇閱讀心得」、「做一張宣傳海報」或
+AI
+翻譯，<strong>即使反覆修改提示多次</strong>，仍無人類實際創意投入</td>
+<td style="text-align: left;"><strong>不受著作權保護</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>將生成式 AI
+作為創作工具</strong></td>
+<td style="text-align: left;">① 人類投入實際創意，在可實質控制下以 AI
+輔助完成<br>② AI 僅執行技術性／機械性之<strong>微量（de
+minimis）</strong>修改（如拼字檢查、格式排版、單純影像銳化）</td>
+<td style="text-align: left;"><strong>僅人類投入創意具原創性的部分受保護</strong>（由自然人或依法約定之法人為著作人）；<strong>原本不受保護的
+AI 生成部分不會因此自動取得保護</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>舉證責任原則</strong>：如發生著作權爭議，<strong>應由主張享有著作權之人舉出證明</strong>，說明哪些部分由人類創作、哪些部分由生成式
+AI 生成。</p>
+</blockquote>
+<h3 id="降低侵權風險與維護權益的四大實務做法">2.
+降低侵權風險與維護權益的四大實務做法</h3>
+<ol type="1">
+<li><strong>詳閱服務條款與隱私設定</strong>：留意免費版與付費版於商用授權、責任歸屬的差異；若系統預設將使用者輸入用於模型訓練，應先關閉訓練選項（Opt-out），避免將未公開手稿、客戶資料或營業秘密輸入模型。</li>
+<li><strong>優先選用合法訓練且提供侵權擔保的服務</strong>：例如採用已授權圖庫與公眾領域資料訓練之模型（如
+Adobe Firefly），或提供商業客戶著作權訴訟防禦承諾之服務（如 Microsoft
+Copilot Copyright
+Commitment），但仍須仔細檢視其<strong>適用條件、排除事項與賠償上限</strong>。</li>
+<li><strong>避免要求模仿或重現既有著作</strong>：切勿在 Prompt
+中指明重現特定受保護角色、作品或創作者代表作，避免衍生重製權或改作權爭議。</li>
+<li><strong>主動保留生成與編修過程紀錄</strong>：妥善備份輸入的
+Prompt、各階段 AI 輸出結果、生成時間以及人類反覆編輯修改的歷程（如 Git
+Commit、設計檔圖層歷史），作為日後主張原創性或釐清責任的關鍵證據。</li>
+</ol>
+<h3 id="四大常見踩雷案例對照表">3. 四大常見踩雷案例對照表</h3>
+<p>即使模型業者已設過濾器，若生成結果與既有著作構成實質近似，使用者公開或商用仍可能構成侵權：</p>
+<table>
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">使用者行為情境</th>
+<th style="text-align: left;">可能侵害之著作權類型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">輸入提示生成近似既有 IP（如 Hello
+Kitty、柯南）之圖片並印製貼紙販售</td>
+<td style="text-align: left;"><strong>重製權、散布權</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">將他人小說內容輸入生成式
+AI，改寫為劇本形式</td>
+<td style="text-align: left;"><strong>重製權、改作權</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">將他人受保護照片輸入 AI
+作為背景製作活動海報，發布於社群媒體廣告</td>
+<td style="text-align: left;"><strong>重製權、改作權、公開傳輸權</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">將他人受保護影片片段輸入 AI
+衍生宣傳片，於戶外電視牆投放</td>
+<td style="text-align: left;"><strong>重製權、改作權、公開上映權</strong></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="四熱門實務-qaai-聲音訓練與翻唱歌曲">四、熱門實務 Q&amp;A：AI
+聲音訓練與翻唱歌曲</h2>
+<p>指引附錄特別針對近期最常引發爭議的「聲音與音樂」兩大情境作出釐清：</p>
+<ol type="1">
+<li><strong>拿配音員聲音訓練
+AI，需要取得「聲音」的著作權授權嗎？</strong>
+<ul>
+<li><strong>聲音本身</strong>：聲線、語氣、腔調屬於個人生物特徵，<strong>不受著作權法保護</strong>（但若具辨識性，可能受<strong>《民法》人格權</strong>保護）。</li>
+<li><strong>訓練素材本身</strong>：若素材取自有聲書、脫口秀或配音檔，其內容本身可能受<strong>語文著作、表演、錄音著作或視聽著作</strong>保護，抓取訓練將涉及「重製」，除符合合理使用外，建議優先取得著作權人授權。</li>
+</ul></li>
+<li><strong>用 AI 模仿 A 歌手聲音翻唱 B
+歌手歌曲並上傳網路，會侵權嗎？</strong>
+<ul>
+<li><strong>對 A
+歌手聲音</strong>：因聲音本身非著作權標的，模仿聲線<strong>不涉及著作權侵害</strong>（但須另行留意民法人格權與公平交易法風險）。</li>
+<li><strong>對 B
+歌手歌曲</strong>：詞曲屬<strong>音樂著作</strong>、原曲音檔屬<strong>錄音著作</strong>，製作翻唱涉及<strong>重製</strong>，上傳網路則涉及<strong>公開傳輸</strong>，除符合法定合理使用外，建議優先取得著作財產權人授權。</li>
+</ul></li>
+</ol>
+<hr>
+<h2 id="五總結給開發者與創作者的三條行動清單">五、總結：給開發者與創作者的三條行動清單</h2>
+<ol type="1">
+<li><strong>AI
+工程團隊（建置微調／RAG）</strong>：盤點訓練與向量庫資料來源，優先採用
+CC0、政府開放資料與臺灣主權 AI
+語料庫；商業資料務必以書面簽署明確授權，並於服務端建立內容過濾與侵權回報機制。</li>
+<li><strong>內容創作者與企業行銷</strong>：把 AI
+定位為「可控的創作輔助工具」而非全自動代工，對外發布或商用前務必檢視有無與知名
+IP 實質近似，並建立 <strong>Prompt
+與人類編修歷程的留存規範</strong>。</li>
+<li><strong>個人部落格與技術社群</strong>：於網站「關於」或「授權聲明」中透明說明原創內容與
+AI
+輔助邊界，並提供明確的著作權異議與下架聯絡窗口，兼顧技術分享與法遵韌性。</li>
+</ol>
+<hr>
+<h2 id="參考文獻">參考文獻</h2>
+<ol type="1">
+<li><a target="_blank" rel="noopener" href="https://topic.tipo.gov.tw/copyright-tw/">經濟部智慧財產局（TIPO）—
+著作權主題網與最新公告</a>（《生成式人工智慧著作權指引 1.0 版》，115 年
+12 月／2026 年 12 月 24 日公告）</li>
+<li><a target="_blank" rel="noopener" href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0070017">全國法規資料庫
+— 中華民國著作權法（第 3、9、22、30–34、37、44–65 條）</a></li>
+<li><a target="_blank" rel="noopener" href="https://data.gov.tw/">政府資料開放平臺（data.gov.tw）</a></li>
+<li><a target="_blank" rel="noopener" href="https://taic.moda.gov.tw/">數位發展部 — 臺灣主權 AI
+訓練語料庫（TAIC）</a></li>
+<li><a target="_blank" rel="noopener" href="https://tw.creativecommons.net/publicdomain/">創用 CC
+臺灣社群 — 公眾領域貢獻宣告（CC0）說明</a></li>
+<li><a target="_blank" rel="noopener" href="https://blogs.microsoft.com/on-the-issues/2023/09/07/copilot-copyright-commitment-ai-legal-concerns/">Microsoft
+On the Issues — Copilot Copyright Commitment</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.adobe.com/tw/products/firefly.html">Adobe
+Firefly — 商業安全與授權資料說明</a></li>
+</ol>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Trustworthy-AI/" rel="tag"># Trustworthy AI</a>
+              <a href="/tags/RAG/" rel="tag"># RAG</a>
+              <a href="/tags/%E7%94%9F%E6%88%90%E5%BC%8FAI/" rel="tag"># 生成式AI</a>
+              <a href="/tags/%E8%91%97%E4%BD%9C%E6%AC%8A/" rel="tag"># 著作權</a>
+              <a href="/tags/%E6%99%BA%E6%85%A7%E8%B2%A1%E7%94%A2%E5%B1%80/" rel="tag"># 智慧財產局</a>
+              <a href="/tags/AI%E5%90%88%E8%A6%8F/" rel="tag"># AI合規</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/12/27/2026/December/%E9%98%B2%E7%81%AB%E7%89%86%E9%A1%9E%E5%9E%8B%E8%88%87%E5%88%86%E9%A1%9E%E5%AE%8C%E5%85%A8%E6%8C%87%E5%8D%97%EF%BC%9A%E5%BE%9E-OSI-%E5%B1%A4%E7%B4%9A%E8%A7%A3%E6%9E%90%E5%85%AB%E5%A4%A7%E9%98%B2%E7%81%AB%E7%89%86%E6%8A%80%E8%A1%93%E3%80%81%E6%95%88%E8%83%BD%E7%9F%A9%E9%99%A3%E8%88%87%E7%B8%B1%E6%B7%B1%E9%98%B2%E7%A6%A6%E7%AD%96%E7%95%A5/" rel="prev" title="防火牆類型與分類完全指南：從 OSI 層級解析八大防火牆技術、效能矩陣與縱深防禦策略">
+                  <i class="fa fa-angle-left"></i> 防火牆類型與分類完全指南：從 OSI 層級解析八大防火牆技術、效能矩陣與縱深防禦策略
+                </a>
+            </div>
+            <div class="post-nav-item">
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">利醬</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="總字數">725k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="所需總閱讀時間">21:59</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="回到頂端">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<div class="mwg-scroll-progress" aria-hidden="true"></div>
+
+</body>
+</html>
