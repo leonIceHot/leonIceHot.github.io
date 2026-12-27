@@ -17,9 +17,8 @@
 
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
     <meta name="description" content="在實務開發企業系統時，資料庫結構往往早已存在，採用 Entity Framework Core 的 Database First 模式直接反向產生 Model 與 DbContext 是最有效率的做法。本文完整記錄 ASP.NET Core Web API 安裝 EF Core 套件、執行 Scaffold-DbContext、將連線字串移至 appsettings.json 並於 Pro">
 <meta property="og:type" content="article">
@@ -29,30 +28,30 @@
 <meta property="og:description" content="在實務開發企業系統時，資料庫結構往往早已存在，採用 Entity Framework Core 的 Database First 模式直接反向產生 Model 與 DbContext 是最有效率的做法。本文完整記錄 ASP.NET Core Web API 安裝 EF Core 套件、執行 Scaffold-DbContext、將連線字串移至 appsettings.json 並於 Pro">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="https://leonicehot.github.io/images/2023/April/aspnet-core-ef-core-db-first.svg">
-<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/asp-net-core-web-api.png">
-<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/NuGet.png">
-<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/EntityFrameworkCore-SqlServer.png">
-<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/NuGetConsole.png">
-<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/Scaffold-DbContext.png">
-<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/ERPContext.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/asp-net-core-web-api.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/NuGet.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/EntityFrameworkCore-SqlServer.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/NuGetConsole.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/Scaffold-DbContext.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/ERPContext.webp">
 <meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/OnConfiguring.png">
-<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/program.png">
-<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/LocalDBDownload.png">
-<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/SqlLocalDB.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/program.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/LocalDBDownload.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/SqlLocalDB.webp">
 <meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/appsetting.png">
-<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/mdf.png">
-<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/database-attach1.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/mdf.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/database-attach1.webp">
 <meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/database-attach2.png">
-<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/server-management.png">
-<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/server-management2.png">
-<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/server-management3.png">
-<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/server-management4.png">
-<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/sql-server.png">
-<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/APIController.png">
-<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/TodoController.png">
-<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/json.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/server-management.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/server-management2.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/server-management3.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/server-management4.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/sql-server.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/APIController.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/TodoController.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/ASP-NET-CORE-DATABASE/json.webp">
 <meta property="article:published_time" content="2023-04-11T01:06:43.000Z">
-<meta property="article:modified_time" content="2026-12-21T05:39:52.174Z">
+<meta property="article:modified_time" content="2026-12-27T12:05:10.888Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="ASP.NET Core">
 <meta property="article:tag" content="Entity Framework Core">
@@ -83,7 +82,7 @@
 
 
   
-<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   
 
@@ -99,6 +98,9 @@
 
 
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.2/quicklink.umd.js" integrity="sha256-Qo2BTvlsBVXIr5fEHp8xlBpUmkbDINr5cQZeSfMTES8=" crossorigin="anonymous" defer></script>
+  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":true,"archive":true,"delay":true,"timeout":3000,"priority":true,"url":"https://leonicehot.github.io/2023/04/11/2023/April/ASP-Net-Core-%E8%B3%87%E6%96%99%E5%BA%AB%E9%80%A3%E7%B7%9A%E8%A8%AD%E5%AE%9A/"}</script>
+  <script src="/js/third-party/quicklink.js" defer></script>
 <meta name="color-scheme" content="light dark">
 <link rel="dns-prefetch" href="https://www.googletagmanager.com">
 <script type="speculationrules">
@@ -124,7 +126,7 @@
   </noscript>
 </head>
 
-<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+<body itemscope itemtype="http://schema.org/WebPage">
   <div class="headband"></div>
 
   <main class="main">
@@ -195,7 +197,7 @@ Server 2022 Express LocalDB 與設定連線字串</span></a></li><li class="nav-
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">215</span>
+          <span class="site-state-item-count">273</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -206,7 +208,7 @@ Server 2022 Express LocalDB 與設定連線字串</span></a></li><li class="nav-
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">752</span>
+        <span class="site-state-item-count">934</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -286,7 +288,7 @@ Server 2022 Express LocalDB 與設定連線字串</span></a></li><li class="nav-
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-21 13:39:52" itemprop="dateModified" datetime="2026-12-21T13:39:52+08:00">2026-12-21</time>
+      <time title="修改時間：2026-12-27 20:05:10" itemprop="dateModified" datetime="2026-12-27T20:05:10+08:00">2026-12-27</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -370,14 +372,14 @@ Server 引擎將無法寫入交易記錄或附加檔案，導致唯讀或開啟�
 <h2 id="一建立專案與安裝-ef-core-套件">一、建立專案與安裝 EF Core
 套件</h2>
 <figure>
-<img src="/images/2023/April/aspnet-core-ef-core-db-first.svg" alt="EF Core Database First 與 LocalDB 連線設定流程">
+<img src="/images/2023/April/aspnet-core-ef-core-db-first.svg" alt="EF Core Database First 與 LocalDB 連線設定流程" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">EF Core Database First 與 LocalDB
 連線設定流程</figcaption>
 </figure>
 <p>首先在 Visual Studio 中建立 <strong>ASP.NET Core Web API</strong>
 專案：</p>
 <figure>
-<img src="/images/2023/ASP-NET-CORE-DATABASE/asp-net-core-web-api.png" alt="asp-net-core-web-api">
+<img src="/images/2023/ASP-NET-CORE-DATABASE/asp-net-core-web-api.webp" alt="asp-net-core-web-api" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">asp-net-core-web-api</figcaption>
 </figure>
 <p>接著開啟 <strong>NuGet
@@ -388,14 +390,14 @@ Server 引擎將無法寫入交易記錄或附加檔案，導致唯讀或開啟�
 <li><code>Microsoft.EntityFrameworkCore.Tools</code></li>
 <li><code>Microsoft.EntityFrameworkCore.Design</code></li>
 </ul>
-<p><img src="/images/2023/ASP-NET-CORE-DATABASE/NuGet.png" alt="NuGet"> <img src="/images/2023/ASP-NET-CORE-DATABASE/EntityFrameworkCore-SqlServer.png" alt="EntityFrameworkCore-SqlServer"></p>
+<p><img src="/images/2023/ASP-NET-CORE-DATABASE/NuGet.webp" alt="NuGet" loading="lazy" decoding="async"> <img src="/images/2023/ASP-NET-CORE-DATABASE/EntityFrameworkCore-SqlServer.webp" alt="EntityFrameworkCore-SqlServer" loading="lazy" decoding="async"></p>
 <h2 id="二使用-scaffold-dbcontext-建立連線與-model">二、使用
 <code>Scaffold-DbContext</code> 建立連線與 Model</h2>
 <h3 id="執行-scaffold-指令">1. 執行 Scaffold 指令</h3>
 <p>開啟 <strong>套件管理器主控台（Package Manager
 Console）</strong>：</p>
 <figure>
-<img src="/images/2023/ASP-NET-CORE-DATABASE/NuGetConsole.png" alt="NuGetConsole">
+<img src="/images/2023/ASP-NET-CORE-DATABASE/NuGetConsole.webp" alt="NuGetConsole" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">NuGetConsole</figcaption>
 </figure>
 <p>輸入 <code>Scaffold-DbContext</code> 指令，將資料庫結構反向產生至
@@ -404,7 +406,7 @@ Console）</strong>：</p>
 <p>實際指定 <code>DbContext</code> 名稱的範例：</p>
 <figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Scaffold<span class="literal">-DbContext</span> <span class="string">&quot;Server=DESKTOP-C7VSQGJ\SQLEXPRESS;Database=ERP;User ID=chwang;Password=Agh120986;Trusted_Connection=True;TrustServerCertificate=true;&quot;</span> Microsoft.EntityFrameworkCore.SqlServer <span class="literal">-OutputDir</span> Models <span class="literal">-Force</span> <span class="literal">-CoNtext</span> ErpContext</span><br></pre></td></tr></table></figure>
 <figure>
-<img src="/images/2023/ASP-NET-CORE-DATABASE/Scaffold-DbContext.png" alt="Scaffold-DbContext">
+<img src="/images/2023/ASP-NET-CORE-DATABASE/Scaffold-DbContext.webp" alt="Scaffold-DbContext" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">Scaffold-DbContext</figcaption>
 </figure>
 <h3 id="移除硬編碼連線字串並改由-program.cs-注入">2.
@@ -416,18 +418,18 @@ Console）</strong>：</p>
 <p><code>#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see http://go.microsoft.com/fwlink/?LinkId=723263.</code></p>
 </blockquote>
 <figure>
-<img src="/images/2023/ASP-NET-CORE-DATABASE/ERPContext.png" alt="ERPContext">
+<img src="/images/2023/ASP-NET-CORE-DATABASE/ERPContext.webp" alt="ERPContext" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">ERPContext</figcaption>
 </figure>
 <p>將 <code>OnConfiguring</code> 方法內的連線字串清空：</p>
 <figure>
-<img src="/images/2023/ASP-NET-CORE-DATABASE/OnConfiguring.png" alt="OnConfiguring">
+<img src="/images/2023/ASP-NET-CORE-DATABASE/OnConfiguring.png" alt="OnConfiguring" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">OnConfiguring</figcaption>
 </figure>
 <p>接著在 <code>Program.cs</code> 中註冊 <code>DbContext</code>
 並改由設定檔（<code>appsettings.json</code>）讀取連線字串：</p>
 <figure>
-<img src="/images/2023/ASP-NET-CORE-DATABASE/program.png" alt="program">
+<img src="/images/2023/ASP-NET-CORE-DATABASE/program.webp" alt="program" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">program</figcaption>
 </figure>
 <h2 id="三sql-server-express-localdb-設定流程">三、SQL Server Express
@@ -438,13 +440,13 @@ SQL Server 2022 Express LocalDB 進行開發。</p>
 Server 2022 Express LocalDB 與設定連線字串</h3>
 <p>下載並安裝 SQL Server Express LocalDB，完成後於
 <code>appsettings.json</code> 設定對應的 LocalDB 連線字串：</p>
-<p><img src="/images/2023/ASP-NET-CORE-DATABASE/LocalDBDownload.png" alt="LocalDBDownload"> <img src="/images/2023/ASP-NET-CORE-DATABASE/SqlLocalDB.png" alt="SqlLocalDB"> <img src="/images/2023/ASP-NET-CORE-DATABASE/appsetting.png" alt="appsetting"></p>
+<p><img src="/images/2023/ASP-NET-CORE-DATABASE/LocalDBDownload.webp" alt="LocalDBDownload" loading="lazy" decoding="async"> <img src="/images/2023/ASP-NET-CORE-DATABASE/SqlLocalDB.webp" alt="SqlLocalDB" loading="lazy" decoding="async"> <img src="/images/2023/ASP-NET-CORE-DATABASE/appsetting.png" alt="appsetting" loading="lazy" decoding="async"></p>
 <h3 id="匯入-.mdf-資料庫檔案">2. 匯入 <code>.mdf</code> 資料庫檔案</h3>
 <p>在附加 <code>.mdf</code>
 檔案前，請先於檔案內容中開啟<strong>完全控制</strong>權限，避免 SQL
 Server 無法讀寫：</p>
-<p><img src="/images/2023/ASP-NET-CORE-DATABASE/mdf.png" alt="mdf">
-<img src="/images/2023/ASP-NET-CORE-DATABASE/database-attach1.png" alt="database-attach1"> <img src="/images/2023/ASP-NET-CORE-DATABASE/database-attach2.png" alt="database-attach2"></p>
+<p><img src="/images/2023/ASP-NET-CORE-DATABASE/mdf.webp" alt="mdf" loading="lazy" decoding="async">
+<img src="/images/2023/ASP-NET-CORE-DATABASE/database-attach1.webp" alt="database-attach1" loading="lazy" decoding="async"> <img src="/images/2023/ASP-NET-CORE-DATABASE/database-attach2.png" alt="database-attach2" loading="lazy" decoding="async"></p>
 <h3 id="透過-nuget-console-產生-localdb-model">3. 透過 NuGet Console
 產生 LocalDB Model</h3>
 <p>在套件管理器主控台執行指令，指向本機的 <code>.mdf</code> 檔案：</p>
@@ -452,16 +454,16 @@ Server 無法讀寫：</p>
 <h3 id="開啟伺服器管理與檢視資料表">4. 開啟伺服器管理與檢視資料表</h3>
 <p>透過 Visual Studio 的伺服器總管 / SQL Server 物件總管確認 LocalDB
 連線狀態與資料表內容：</p>
-<p><img src="/images/2023/ASP-NET-CORE-DATABASE/server-management.png" alt="server-management"> <img src="/images/2023/ASP-NET-CORE-DATABASE/server-management2.png" alt="server-management2"> <img src="/images/2023/ASP-NET-CORE-DATABASE/server-management3.png" alt="server-management3"> <img src="/images/2023/ASP-NET-CORE-DATABASE/server-management4.png" alt="server-management4"> <img src="/images/2023/ASP-NET-CORE-DATABASE/sql-server.png" alt="sql-server"></p>
+<p><img src="/images/2023/ASP-NET-CORE-DATABASE/server-management.webp" alt="server-management" loading="lazy" decoding="async"> <img src="/images/2023/ASP-NET-CORE-DATABASE/server-management2.webp" alt="server-management2" loading="lazy" decoding="async"> <img src="/images/2023/ASP-NET-CORE-DATABASE/server-management3.webp" alt="server-management3" loading="lazy" decoding="async"> <img src="/images/2023/ASP-NET-CORE-DATABASE/server-management4.webp" alt="server-management4" loading="lazy" decoding="async"> <img src="/images/2023/ASP-NET-CORE-DATABASE/sql-server.webp" alt="sql-server" loading="lazy" decoding="async"></p>
 <h2 id="四建立-api-controller-驗證資料庫查詢">四、建立 API Controller
 驗證資料庫查詢</h2>
 <p>新增 API Controller 並透過依賴注入取得 <code>TodoContext</code>
 來操作資料庫物件：</p>
-<p><img src="/images/2023/ASP-NET-CORE-DATABASE/APIController.png" alt="APIController"> <img src="/images/2023/ASP-NET-CORE-DATABASE/TodoController.png" alt="TodoController"></p>
+<p><img src="/images/2023/ASP-NET-CORE-DATABASE/APIController.webp" alt="APIController" loading="lazy" decoding="async"> <img src="/images/2023/ASP-NET-CORE-DATABASE/TodoController.webp" alt="TodoController" loading="lazy" decoding="async"></p>
 <p>啟動專案後，開啟 <code>https://localhost:7165/api/Todo</code>
 即可看到 API 成功回傳 JSON 格式資料：</p>
 <figure>
-<img src="/images/2023/ASP-NET-CORE-DATABASE/json.png" alt="json">
+<img src="/images/2023/ASP-NET-CORE-DATABASE/json.webp" alt="json" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">json</figcaption>
 </figure>
 <p>後續實作完整的資料維護功能時，可依 RESTful API 規範對應以下 CRUD
@@ -576,13 +578,13 @@ Learn</a></li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">725k</span>
+    <span title="總字數">1.1m</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">21:59</span>
+    <span title="所需總閱讀時間">32:12</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

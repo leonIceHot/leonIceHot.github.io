@@ -17,9 +17,8 @@
 
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
     <meta name="description" content="影像匹配（Image Matching）是電腦視覺、三維重建、物體追蹤與影像拼接的核心技術，涵蓋關鍵點偵測、描述子生成與特徵對應三大步驟。本文系統性整理特徵點匹配、模板匹配、直接方法、結構匹配與深度學習方法五大類型與適用情境，並完整紀錄在訓練特徵點模型時，使用 OpenCV 繪製關鍵點卻隨機遭遇 OverflowError: signed integer is less than minim">
 <meta property="og:type" content="article">
@@ -43,11 +42,11 @@
 <meta property="article:published_time" content="2022-02-12T06:29:09.000Z">
 <meta property="article:modified_time" content="2026-12-21T05:31:51.029Z">
 <meta property="article:author" content="利醬">
-<meta property="article:tag" content="電腦視覺">
-<meta property="article:tag" content="特徵點偵測">
 <meta property="article:tag" content="Image Matching">
 <meta property="article:tag" content="影像匹配">
 <meta property="article:tag" content="OpenCV">
+<meta property="article:tag" content="電腦視覺">
+<meta property="article:tag" content="特徵點偵測">
 <meta property="article:tag" content="Debug">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://leonicehot.github.io/images/2022/February/image-matching-debug-workflow.svg">
@@ -73,7 +72,7 @@
 
 
   
-<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   
 
@@ -89,6 +88,9 @@
 
 
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.2/quicklink.umd.js" integrity="sha256-Qo2BTvlsBVXIr5fEHp8xlBpUmkbDINr5cQZeSfMTES8=" crossorigin="anonymous" defer></script>
+  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":true,"archive":true,"delay":true,"timeout":3000,"priority":true,"url":"https://leonicehot.github.io/2022/02/12/2022/February/Image%20Matching/"}</script>
+  <script src="/js/third-party/quicklink.js" defer></script>
 <meta name="color-scheme" content="light dark">
 <link rel="dns-prefetch" href="https://www.googletagmanager.com">
 <script type="speculationrules">
@@ -114,7 +116,7 @@
   </noscript>
 </head>
 
-<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+<body itemscope itemtype="http://schema.org/WebPage">
   <div class="headband"></div>
 
   <main class="main">
@@ -180,7 +182,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">215</span>
+          <span class="site-state-item-count">273</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -191,7 +193,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">752</span>
+        <span class="site-state-item-count">934</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -405,7 +407,7 @@ Methods）</strong></td>
 <h2 id="二實戰除錯opencv-繪製特徵點-overflowerror-排查">二、實戰除錯：OpenCV
 繪製特徵點 OverflowError 排查</h2>
 <figure>
-<img src="/images/2022/February/image-matching-debug-workflow.svg" alt="OpenCV 特徵點繪圖 OverflowError 排查與資料清理流程圖">
+<img src="/images/2022/February/image-matching-debug-workflow.svg" alt="OpenCV 特徵點繪圖 OverflowError 排查與資料清理流程圖" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">OpenCV 特徵點繪圖 OverflowError
 排查與資料清理流程圖</figcaption>
 </figure>
@@ -414,29 +416,29 @@ Methods）</strong></td>
 繪製特徵點時，程式拋出以下例外錯誤：</p>
 <figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">OverflowError: signed integer is less than minimum</span><br></pre></td></tr></table></figure>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2FOverflowError.png?alt=media&amp;token=100081fa-cc30-4484-af42-bea15f439784" alt="OverflowError">
+<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2FOverflowError.png?alt=media&amp;token=100081fa-cc30-4484-af42-bea15f439784" alt="OverflowError" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">OverflowError</figcaption>
 </figure>
 <p>以下紀錄四個階段的排查思路與最終解法。</p>
 <h3 id="思路-1放大整數變數型別">思路 1：放大整數變數型別</h3>
 <p>初步懷疑是座標數值超出有號整數範圍，嘗試調整繪製關鍵點函式中的整數型別與轉換邏輯：</p>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2Fsolution.png?alt=media&amp;token=1b614ee3-7467-40fb-ae95-8cc30c5a4507" alt="solution">
+<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2Fsolution.png?alt=media&amp;token=1b614ee3-7467-40fb-ae95-8cc30c5a4507" alt="solution" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">solution</figcaption>
 </figure>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2FdrawKeypoint.png?alt=media&amp;token=01583322-7306-4ce2-b6a1-10b781ed56f7" alt="drawKeypoint">
+<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2FdrawKeypoint.png?alt=media&amp;token=01583322-7306-4ce2-b6a1-10b781ed56f7" alt="drawKeypoint" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">drawKeypoint</figcaption>
 </figure>
 <h3 id="思路-2調整與控制影像邊界">思路 2：調整與控制影像邊界</h3>
 <p>由於使用自行產生的模擬資料，輸出影像解析度固定為
 <code>Height: 240</code>、<code>Width: 320</code>，考量在邊緣處畫圓圈時可能超出影像邊界，因此加上邊界條件限制進行測試：</p>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2FdrawKeypoint2.png?alt=media&amp;token=d9fd96fe-c788-4c8a-9656-bf812815eade" alt="drawKeypoint2">
+<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2FdrawKeypoint2.png?alt=media&amp;token=d9fd96fe-c788-4c8a-9656-bf812815eade" alt="drawKeypoint2" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">drawKeypoint2</figcaption>
 </figure>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2FdrawKeypoint3.png?alt=media&amp;token=f3e98d4f-0711-4d2c-87af-1eebfc6f9187" alt="drawKeypoint3">
+<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2FdrawKeypoint3.png?alt=media&amp;token=f3e98d4f-0711-4d2c-87af-1eebfc6f9187" alt="drawKeypoint3" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">drawKeypoint3</figcaption>
 </figure>
 <h3 id="思路-3排查-nan-數值與缺陷影像">思路 3：排查 <code>NaN</code>
@@ -447,7 +449,7 @@ Methods）</strong></td>
 <li><strong>問題點（座標出現 <code>NaN</code>）</strong>：</li>
 </ul>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2FNAN.png?alt=media&amp;token=6de148f7-92be-4e89-bd66-7022bee62b07" alt="NAN">
+<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2FNAN.png?alt=media&amp;token=6de148f7-92be-4e89-bd66-7022bee62b07" alt="NAN" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">NAN</figcaption>
 </figure>
 <p>回頭人工檢查資料集中的圖片品質，將正常影像與缺陷影像比對如下：</p>
@@ -455,35 +457,35 @@ Methods）</strong></td>
 <li><strong>正常圖</strong>：</li>
 </ul>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2Fnormal.png?alt=media&amp;token=a140e99e-0c20-44eb-aa72-bd129a0e0c99" alt="normal">
+<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2Fnormal.png?alt=media&amp;token=a140e99e-0c20-44eb-aa72-bd129a0e0c99" alt="normal" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">normal</figcaption>
 </figure>
 <ul>
 <li><strong>缺陷圖 1</strong>：</li>
 </ul>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2Fdefault1.png?alt=media&amp;token=3f58c9f6-864b-4df6-9078-a03d604a3a69" alt="default1">
+<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2Fdefault1.png?alt=media&amp;token=3f58c9f6-864b-4df6-9078-a03d604a3a69" alt="default1" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">default1</figcaption>
 </figure>
 <ul>
 <li><strong>缺陷圖 2</strong>：</li>
 </ul>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2Fdefault2.png?alt=media&amp;token=3c74be0e-128a-4b80-a911-e7b11d82ea45" alt="default2">
+<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2Fdefault2.png?alt=media&amp;token=3c74be0e-128a-4b80-a911-e7b11d82ea45" alt="default2" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">default2</figcaption>
 </figure>
 <ul>
 <li><strong>缺陷圖 3</strong>：</li>
 </ul>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2Fdefault3.png?alt=media&amp;token=5e6554ca-7478-4ea1-8535-7269210f18a7" alt="default3">
+<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2Fdefault3.png?alt=media&amp;token=5e6554ca-7478-4ea1-8535-7269210f18a7" alt="default3" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">default3</figcaption>
 </figure>
 <h3 id="思路-4處理機率性異常資料">思路 4：處理機率性異常資料</h3>
 <p>確認此現象屬於資料生成或前處理階段偶發的機率性異常後，將異常檔案人工刪除並重新匯出，即可徹底排除
 <code>NaN</code> 造成的 OpenCV 繪圖溢位錯誤：</p>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2Fsolution2.png?alt=media&amp;token=45f34105-69ee-4885-a029-e01fa84fd4d8" alt="solution2">
+<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/%E7%89%B9%E5%BE%B5%E5%8C%B9%E9%85%8D%2Fsolution2.png?alt=media&amp;token=45f34105-69ee-4885-a029-e01fa84fd4d8" alt="solution2" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">solution2</figcaption>
 </figure>
 <h2 id="參考文獻">參考文獻</h2>
@@ -508,11 +510,11 @@ Matching with Transformers (arXiv)</a></li>
 
     <footer class="post-footer">
           <div class="post-tags">
-              <a href="/tags/%E9%9B%BB%E8%85%A6%E8%A6%96%E8%A6%BA/" rel="tag"># 電腦視覺</a>
-              <a href="/tags/%E7%89%B9%E5%BE%B5%E9%BB%9E%E5%81%B5%E6%B8%AC/" rel="tag"># 特徵點偵測</a>
               <a href="/tags/Image-Matching/" rel="tag"># Image Matching</a>
               <a href="/tags/%E5%BD%B1%E5%83%8F%E5%8C%B9%E9%85%8D/" rel="tag"># 影像匹配</a>
               <a href="/tags/OpenCV/" rel="tag"># OpenCV</a>
+              <a href="/tags/%E9%9B%BB%E8%85%A6%E8%A6%96%E8%A6%BA/" rel="tag"># 電腦視覺</a>
+              <a href="/tags/%E7%89%B9%E5%BE%B5%E9%BB%9E%E5%81%B5%E6%B8%AC/" rel="tag"># 特徵點偵測</a>
               <a href="/tags/Debug/" rel="tag"># Debug</a>
           </div>
 
@@ -558,13 +560,13 @@ Matching with Transformers (arXiv)</a></li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">725k</span>
+    <span title="總字數">1.1m</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">21:59</span>
+    <span title="所需總閱讀時間">32:12</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

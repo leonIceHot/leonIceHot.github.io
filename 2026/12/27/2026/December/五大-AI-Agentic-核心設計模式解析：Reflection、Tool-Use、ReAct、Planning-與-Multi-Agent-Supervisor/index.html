@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
+  <link rel="preload" href="/css/main.css" as="style">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#ffffff">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="單次提示詞（Zero-Shot Prompting）在處理複雜的現實工程與商業任務時，極易受限於大型語言模型（LLM）的知識截止日期、幻覺傾向與單步推理瓶頸。透過導入代理式工作流（Agentic Workflows），開發者能將 LLM 從「被動文本生成器」升級為具備自我修正、工具操作、長程規劃與團隊協作能力的自主系統。本文深度拆解五大核心 AI Agentic 設計模式——Reflect">
+<meta property="og:type" content="article">
+<meta property="og:title" content="五大 AI Agentic 核心設計模式解析：Reflection、Tool Use、ReAct、Planning 與 Multi-Agent Supervisor">
+<meta property="og:url" content="https://leonicehot.github.io/2026/12/27/2026/December/%E4%BA%94%E5%A4%A7-AI-Agentic-%E6%A0%B8%E5%BF%83%E8%A8%AD%E8%A8%88%E6%A8%A1%E5%BC%8F%E8%A7%A3%E6%9E%90%EF%BC%9AReflection%E3%80%81Tool-Use%E3%80%81ReAct%E3%80%81Planning-%E8%88%87-Multi-Agent-Supervisor/index.html">
+<meta property="og:site_name" content="利醬の休憩房">
+<meta property="og:description" content="單次提示詞（Zero-Shot Prompting）在處理複雜的現實工程與商業任務時，極易受限於大型語言模型（LLM）的知識截止日期、幻覺傾向與單步推理瓶頸。透過導入代理式工作流（Agentic Workflows），開發者能將 LLM 從「被動文本生成器」升級為具備自我修正、工具操作、長程規劃與團隊協作能力的自主系統。本文深度拆解五大核心 AI Agentic 設計模式——Reflect">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://leonicehot.github.io/images/2026/December/5-ai-agentic-design-patterns.svg">
+<meta property="article:published_time" content="2026-12-27T11:18:00.000Z">
+<meta property="article:modified_time" content="2026-12-27T11:40:00.000Z">
+<meta property="article:author" content="利醬">
+<meta property="article:tag" content="Design Patterns">
+<meta property="article:tag" content="Agentic AI">
+<meta property="article:tag" content="Multi-Agent">
+<meta property="article:tag" content="ReAct">
+<meta property="article:tag" content="Reflection">
+<meta property="article:tag" content="Planning">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2026/December/5-ai-agentic-design-patterns.svg">
+
+
+<link rel="canonical" href="https://leonicehot.github.io/2026/12/27/2026/December/%E4%BA%94%E5%A4%A7-AI-Agentic-%E6%A0%B8%E5%BF%83%E8%A8%AD%E8%A8%88%E6%A8%A1%E5%BC%8F%E8%A7%A3%E6%9E%90%EF%BC%9AReflection%E3%80%81Tool-Use%E3%80%81ReAct%E3%80%81Planning-%E8%88%87-Multi-Agent-Supervisor/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2026/12/27/2026/December/%E4%BA%94%E5%A4%A7-AI-Agentic-%E6%A0%B8%E5%BF%83%E8%A8%AD%E8%A8%88%E6%A8%A1%E5%BC%8F%E8%A7%A3%E6%9E%90%EF%BC%9AReflection%E3%80%81Tool-Use%E3%80%81ReAct%E3%80%81Planning-%E8%88%87-Multi-Agent-Supervisor/","path":"2026/12/27/2026/December/五大-AI-Agentic-核心設計模式解析：Reflection、Tool-Use、ReAct、Planning-與-Multi-Agent-Supervisor/","title":"五大 AI Agentic 核心設計模式解析：Reflection、Tool Use、ReAct、Planning 與 Multi-Agent Supervisor"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>五大 AI Agentic 核心設計模式解析：Reflection、Tool Use、ReAct、Planning 與 Multi-Agent Supervisor | 利醬の休憩房</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"dark"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.1/mermaid.min.js","integrity":"sha256-BmQmdWDS8X2OTbrwELWK366LV6escyWhHHe0XCTU/Hk="}}</script>
+  <script src="/js/third-party/tags/mermaid.js" defer></script>
+
+
+
+
+
+  
+
+
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.2/quicklink.umd.js" integrity="sha256-Qo2BTvlsBVXIr5fEHp8xlBpUmkbDINr5cQZeSfMTES8=" crossorigin="anonymous" defer></script>
+  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":true,"archive":true,"delay":true,"timeout":3000,"priority":true,"url":"https://leonicehot.github.io/2026/12/27/2026/December/%E4%BA%94%E5%A4%A7-AI-Agentic-%E6%A0%B8%E5%BF%83%E8%A8%AD%E8%A8%88%E6%A8%A1%E5%BC%8F%E8%A7%A3%E6%9E%90%EF%BC%9AReflection%E3%80%81Tool-Use%E3%80%81ReAct%E3%80%81Planning-%E8%88%87-Multi-Agent-Supervisor/"}</script>
+  <script src="/js/third-party/quicklink.js" defer></script>
+<meta name="color-scheme" content="light dark">
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<script type="speculationrules">
+{
+  "prefetch": [
+    {
+      "tag": "blog-prefetch",
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "selector_matches": "[rel~=nofollow]" } },
+          { "not": { "selector_matches": ".do-not-prefetch" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ]
+}
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜尋" role="button">
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">利醬の休憩房</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切換導航欄" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首頁</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分類</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>歸檔</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>關於</a></li><li class="menu-item menu-item-隱私權政策"><a href="/privacy/" rel="section"><i class="fa fa-shield-alt fa-fw"></i>隱私權政策</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目錄
+        </li>
+        <li class="sidebar-nav-overview">
+          本站概要
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0%E8%88%87%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%B7%B1%E5%BA%A6%E6%8E%A2%E8%A8%8E"><span class="nav-number">1.</span> <span class="nav-text">情境問題描述與痛點分析（深度探討）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E5%AF%A6%E5%8B%99%E6%83%85%E5%A2%83"><span class="nav-number">1.1.</span> <span class="nav-text">常見實務情境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9B%9B%E5%A4%A7%E7%B5%90%E6%A7%8B%E6%80%A7%E7%97%9B%E9%BB%9E%E6%B7%B1%E5%BA%A6%E5%89%96%E6%9E%90"><span class="nav-number">1.2.</span> <span class="nav-text">四大結構性痛點深度剖析</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E5%A4%A7-ai-agentic-%E6%A0%B8%E5%BF%83%E8%A8%AD%E8%A8%88%E6%A8%A1%E5%BC%8F%E6%B7%B1%E5%BA%A6%E6%8B%86%E8%A7%A3"><span class="nav-number">2.</span> <span class="nav-text">五大 AI Agentic
+核心設計模式深度拆解</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#reflection-pattern%E8%87%AA%E6%88%91%E5%8F%8D%E6%80%9D%E6%A8%A1%E5%BC%8F"><span class="nav-number">2.1.</span> <span class="nav-text">01 Reflection
+Pattern（自我反思模式）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#tool-use-pattern%E5%B7%A5%E5%85%B7%E4%BD%BF%E7%94%A8%E6%A8%A1%E5%BC%8F"><span class="nav-number">2.2.</span> <span class="nav-text">02 Tool Use
+Pattern（工具使用模式）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#reason-actreactpattern%E6%8E%A8%E7%90%86%E8%88%87%E8%A1%8C%E5%8B%95%E4%BA%A4%E6%9B%BF%E6%A8%A1%E5%BC%8F"><span class="nav-number">2.3.</span> <span class="nav-text">03 Reason &amp;
+Act（ReAct）Pattern（推理與行動交替模式）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#planning-pattern%E4%BB%BB%E5%8B%99%E8%A6%8F%E5%8A%83%E8%88%87%E5%8B%95%E6%85%8B%E9%87%8D%E8%A6%8F%E5%8A%83%E6%A8%A1%E5%BC%8F"><span class="nav-number">2.4.</span> <span class="nav-text">04 Planning
+Pattern（任務規劃與動態重規劃模式）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#multi-agentsupervisorpattern%E5%A4%9A%E4%BB%A3%E7%90%86%E7%B8%BD%E7%AE%A1%E5%8D%94%E4%BD%9C%E6%A8%A1%E5%BC%8F"><span class="nav-number">2.5.</span> <span class="nav-text">05
+Multi-Agent（Supervisor）Pattern（多代理總管協作模式）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E5%A4%A7%E8%A8%AD%E8%A8%88%E6%A8%A1%E5%BC%8F%E6%9E%B6%E6%A7%8B%E8%88%87%E6%88%90%E6%9C%AC%E6%AC%8A%E8%A1%A1%E6%AF%94%E8%BC%83%E8%A1%A8"><span class="nav-number">3.</span> <span class="nav-text">五大設計模式架構與成本權衡比較表</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AF%A6%E6%88%B0%E8%90%BD%E5%9C%B0%E5%B0%8D%E7%85%A7microsoft-agent-framework-1.0-%E4%BA%94%E5%A4%A7%E5%A4%9A%E4%BB%A3%E7%90%86%E7%B7%A8%E6%8E%92%E6%A8%A1%E5%BC%8F"><span class="nav-number">4.</span> <span class="nav-text">實戰落地對照：Microsoft
+Agent Framework 1.0 五大多代理編排模式</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%94%E5%A4%A7%E7%B7%A8%E6%8E%92-builder-%E6%A0%B8%E5%BF%83%E6%A9%9F%E5%88%B6%E8%A7%A3%E6%9E%90"><span class="nav-number">4.1.</span> <span class="nav-text">五大編排 Builder
+核心機制解析</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#group-chat-vs.-magentic-%E6%B7%B1%E5%BA%A6%E6%AF%94%E8%BC%83%E8%A1%A8"><span class="nav-number">4.2.</span> <span class="nav-text">Group Chat vs. Magentic
+深度比較表</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%94%E6%A8%A1%E5%BC%8F%E5%BF%AB%E9%80%9F%E9%81%B8%E5%9E%8B%E5%B0%8D%E7%85%A7%E8%A1%A8"><span class="nav-number">4.3.</span> <span class="nav-text">五模式快速選型對照表</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B7%A5%E7%A8%8B%E5%AF%A6%E5%8B%99%E9%81%B8%E5%9E%8B%E8%88%87%E6%9C%80%E4%BD%B3%E5%AF%A6%E8%B8%90"><span class="nav-number">5.</span> <span class="nav-text">工程實務選型與最佳實踐</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">6.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">利醬</p>
+  <div class="site-description" itemprop="description">本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，動手玩科學、品味技術細節，持續探索前沿知識。</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">273</span>
+          <span class="site-state-item-name">文章</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">70</span>
+        <span class="site-state-item-name">分類</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">934</span>
+        <span class="site-state-item-name">標籤</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/leonIceHot" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;leonIceHot" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:chwang128@outlook.com" title="E-Mail → mailto:chwang128@outlook.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://www.cake.me/hj098128" title="Cake → https:&#x2F;&#x2F;www.cake.me&#x2F;hj098128" rel="noopener me" target="_blank"><i class="fa fa-coffee fa-fw"></i>Cake</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://scholar.google.com/citations?user=Wpa0FKAAAAAJ&hl=zh-TW" title="Google Scholar → https:&#x2F;&#x2F;scholar.google.com&#x2F;citations?user&#x3D;Wpa0FKAAAAAJ&amp;hl&#x3D;zh-TW" rel="noopener me" target="_blank"><i class="fa fa-graduation-cap fa-fw"></i>Google Scholar</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://ieeexplore.ieee.org/author/792408471929812" title="IEEE → https:&#x2F;&#x2F;ieeexplore.ieee.org&#x2F;author&#x2F;792408471929812" rel="noopener me" target="_blank"><i class="fa fa-graduation-cap fa-fw"></i>IEEE</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-TW">
+    <link itemprop="mainEntityOfPage" href="https://leonicehot.github.io/2026/12/27/2026/December/%E4%BA%94%E5%A4%A7-AI-Agentic-%E6%A0%B8%E5%BF%83%E8%A8%AD%E8%A8%88%E6%A8%A1%E5%BC%8F%E8%A7%A3%E6%9E%90%EF%BC%9AReflection%E3%80%81Tool-Use%E3%80%81ReAct%E3%80%81Planning-%E8%88%87-Multi-Agent-Supervisor/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="利醬">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="利醬の休憩房">
+      <meta itemprop="description" content="本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，動手玩科學、品味技術細節，持續探索前沿知識。">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="五大 AI Agentic 核心設計模式解析：Reflection、Tool Use、ReAct、Planning 與 Multi-Agent Supervisor | 利醬の休憩房">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          五大 AI Agentic 核心設計模式解析：Reflection、Tool Use、ReAct、Planning 與 Multi-Agent Supervisor
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">發表於</span>
+      
+
+      <time title="創建時間：2026-12-27 19:18:00 / 修改時間：19:40:00" itemprop="dateCreated datePublished" datetime="2026-12-27T19:18:00+08:00">2026-12-27</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分類於</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/" itemprop="url" rel="index"><span itemprop="name">Computer Science</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/Artificial-Intelligence/" itemprop="url" rel="index"><span itemprop="name">Artificial Intelligence</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/Artificial-Intelligence/AI-Agent/" itemprop="url" rel="index"><span itemprop="name">AI Agent</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="文章字數">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">文章字數：</span>
+      <span>6.8k</span>
+    </span>
+    <span class="post-meta-item" title="所需閱讀時間">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
+      <span>12 分鐘</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>單次提示詞（Zero-Shot
+Prompting）在處理複雜的現實工程與商業任務時，極易受限於大型語言模型（LLM）的知識截止日期、幻覺傾向與單步推理瓶頸。透過導入代理式工作流（Agentic
+Workflows），開發者能將 LLM
+從「被動文本生成器」升級為具備自我修正、工具操作、長程規劃與團隊協作能力的自主系統。本文深度拆解五大核心
+AI Agentic 設計模式——<strong>Reflection、Tool Use、ReAct、Planning 與
+Multi-Agent Supervisor</strong>，從執行迴圈、適用邊界、延遲與 Token
+成本權衡，提供完整的架構選型指南。</p>
+<span id="more"></span>
+<h2 id="情境問題描述與痛點分析深度探討">情境問題描述與痛點分析（深度探討）</h2>
+<h3 id="常見實務情境">常見實務情境</h3>
+<p>當企業與開發團隊嘗試將 LLM
+從「客服問答機器人」推進至「自動化程式碼審查、財務盡職調查、跨系統維運排錯」等高價值場景時，經常遇到以下實務瓶頸：</p>
+<ol type="1">
+<li><strong>一次生成的品質不穩定</strong>：要求模型直接撰寫完整的單元測試或技術規格書時，初稿常出現邊界條件遺漏、語法錯誤或前後邏輯矛盾，必須仰賴人工反覆來回修正。</li>
+<li><strong>無法取得即時與私有資料</strong>：模型不知道今天早上的股價、公司內部資料庫的即時庫存，也無法直接執行
+SQL 查詢或呼叫外部 SaaS API 來驗證假設。</li>
+<li><strong>長程任務中途迷失方向</strong>：面對「分析近三季營收異常、比對競品財報並產出簡報」這類跨越多個子領域的複合任務，單一超長提示詞往往在執行到一半時遺忘前期目標或陷入上下文過載（Context
+Overload）。</li>
+</ol>
+<h3 id="四大結構性痛點深度剖析">四大結構性痛點深度剖析</h3>
+<p>若未根據任務複雜度選用恰當的 Agentic
+設計模式，系統在投入生產環境後會面臨四大結構性痛點：</p>
+<ol type="1">
+<li><strong>過度設計導致延遲與 Token
+成本暴增</strong>：許多團隊在只需單次 Tool Call
+就能解決的查詢場景中，盲目套用 Multi-Agent 架構，導致每次請求消耗 5–10
+倍的推論成本與數十秒的等待時間。</li>
+<li><strong>無止盡循環與自我反思退化</strong>：在 Reflection 或 ReAct
+迴圈中，若缺乏明確的終止條件（Max
+Iterations）或客觀外部驗證訊號（如編譯器錯誤、測試結果），模型可能陷入「反覆修改卻越改越差」的死循環。</li>
+<li><strong>規劃與現實脫節（Plan Drift）</strong>：靜態規劃（Static
+Planning）在開頭一口氣拆解十個步驟，但若第三步的 API
+回傳資料與預期不符，缺乏動態重規劃（Replan）機制的執行器便會帶著錯誤前提繼續執行後續步驟。</li>
+<li><strong>多代理狀態同步與責任邊界模糊</strong>：在 Multi-Agent
+系統中，若 Supervisor 委派給 Worker
+的任務定義不清、缺乏結構化輸出契約（JSON Schema），各 Worker
+產出的片段將難以彙整，甚至出現上下文重複傳輸與互相覆蓋的混亂局面。</li>
+</ol>
+<figure>
+<img src="/images/2026/December/5-ai-agentic-design-patterns.svg" alt="五大 AI Agentic 核心設計模式演進與編排流程" loading="lazy" decoding="async">
+<figcaption aria-hidden="true">五大 AI Agentic
+核心設計模式演進與編排流程</figcaption>
+</figure>
+<h2 id="五大-ai-agentic-核心設計模式深度拆解">五大 AI Agentic
+核心設計模式深度拆解</h2>
+<p>依據任務的「不確定性」與「協作複雜度」，五大設計模式構成一條由簡入繁的工程演進階梯。</p>
+<h3 id="reflection-pattern自我反思模式">01 Reflection
+Pattern（自我反思模式）</h3>
+<p><strong>核心流程</strong>：<code>User Query → LLM Generate → Initial Response → LLM Reflect（批評與檢核）→ Reflected Output → 重複迭代 N 次 → Final Response</code>。</p>
+<p>Reflection
+是成本最低卻最容易見效的品質提升模式。系統將「生成者（Generator）」與「審查者（Critic）」的角色分離（可為同一個模型搭配不同
+System Prompt，或以更強的模型擔任
+Critic）：先產出初稿，再依據預定義的檢核準則（如程式碼風格、安全性、論述完整性）進行自我批判與修訂。實務上，若能結合<strong>外部確定性回饋</strong>（例如執行
+<code>pytest</code> 或靜態型別檢查並將錯誤訊息餵給
+Critic），反思收斂的效果會遠勝純文字自我評分。</p>
+<h3 id="tool-use-pattern工具使用模式">02 Tool Use
+Pattern（工具使用模式）</h3>
+<p><strong>核心流程</strong>：<code>User Query → LLM 判斷意圖並選擇工具 → 存取 Web Search / Vector DB / REST APIs → 取得結構化回傳 → LLM Generate → Final Response</code>。</p>
+<p>Tool Use（亦稱 Function Calling）賦予 LLM
+突破訓練資料時間邊界與純文字限制的能力。開發者透過 JSON Schema
+向模型宣告可用工具的名稱、用途與參數格式；當使用者提出需要即時資訊或外部操作的請求時，模型會輸出結構化的工具呼叫請求，由宿主程式執行實際
+API
+並將結果注入上下文，最終由模型整合成自然語言回覆。此模式特別適合<strong>步驟確定、單輪或少數幾輪即可完成</strong>的資料檢索與動作觸發。</p>
+<h3 id="reason-actreactpattern推理與行動交替模式">03 Reason &amp;
+Act（ReAct）Pattern（推理與行動交替模式）</h3>
+<p><strong>核心流程</strong>：<code>User Query → [Thought（推理）→ Action（呼叫工具/API）→ Observation（觀察結果）] 多輪動態循環 → LLM Generate → Final Response</code>。</p>
+<p>ReAct 由 Yao 等人於 2022
+年提出，將「思維鏈推理（Chain-of-Thought）」與「外部環境互動（Tool
+Use）」緊密交織。不同於單次 Tool Use，ReAct 允許 Agent
+在<strong>資訊不完整、路徑無法事前預測</strong>的環境中探索：每執行一步
+Action 並觀察回傳的 Observation 後，模型會在下一輪 Thought
+中重新評估現況，決定是否要更換查詢關鍵字、呼叫另一個
+API，或認定資訊已足夠而結束循環。它是現代自主除錯代理與深度搜尋代理的基礎骨架。</p>
+<h3 id="planning-pattern任務規劃與動態重規劃模式">04 Planning
+Pattern（任務規劃與動態重規劃模式）</h3>
+<p><strong>核心流程</strong>：<code>Goal → Planner 拆解為 Subtask 1 / 2 / 3（DAG 或步驟清單）→ Executor 依序或並行執行 → 檢查偏差並視需要觸發 Replan → Final Response</code>。</p>
+<p>當目標過於宏大（例如「為專案新增 OAuth2
+登入並完成端到端測試」），單純仰賴 ReAct
+容易出現「見樹不見林」的短視行為，導致執行數十步後仍偏離最終目標。Planning
+模式（如 Plan-and-Solve 或
+LLMCompiler）將「高階策略規劃（Planner）」與「底層步驟執行（Executor）」解耦：Planner
+先建立清晰的子任務清單與相依關係，Executor
+專注落實各子任務並回報結果；當環境發生未預期變化（例如某個套件版本不相容）時，控制權交回
+Planner
+進行動態重規劃（Replanning），大幅提升長程任務的成功率與可觀測性。</p>
+<h3 id="multi-agentsupervisorpattern多代理總管協作模式">05
+Multi-Agent（Supervisor）Pattern（多代理總管協作模式）</h3>
+<p><strong>核心流程</strong>：<code>Prompt → Supervisor 分析需求並拆解 Task 2a / 2b / 2c → 並行委派給專責 Worker 1 / 2 / 3 → 各 Worker 以專屬工具與獨立脈絡執行 → Supervisor 彙整驗證 Results → Final Response</code>。</p>
+<p>當單一 Agent
+必須同時掛載數十個工具與龐雜的領域提示詞時，工具選擇準確率會顯著下降，且上下文視窗會迅速被中間雜訊填滿。Multi-Agent
+Supervisor
+模式引入「分工與隔離」原則：由總管代理（Supervisor）負責任務拆解、路由調度與最終審核，底下配置具備不同專長、專屬工具集與獨立上下文視窗的專責代理（如
+Research Worker、Code Worker、SQL Analyst
+Worker）。這不僅能實現<strong>跨任務並行加速（Parallel
+Execution）</strong>，更能讓每個 Worker
+維持精簡、高訊噪比的系統提示詞，是建構企業級複雜自動化平台的終極形態。</p>
+<h2 id="五大設計模式架構與成本權衡比較表">五大設計模式架構與成本權衡比較表</h2>
+<table>
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">設計模式</th>
+<th style="text-align: left;">核心機制</th>
+<th style="text-align: left;">適用任務特徵</th>
+<th style="text-align: left;">延遲與 Token 成本</th>
+<th style="text-align: left;">主要風險與防護機制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>01 Reflection</strong></td>
+<td style="text-align: left;">生成 → 批評 → 迭代修正</td>
+<td style="text-align: left;">寫作潤飾、程式碼審查、規格檢核</td>
+<td style="text-align: left;">中（取決於迭代次數 <span class="math inline">\(N\)</span>）</td>
+<td style="text-align: left;">陷入無效自我修改；需設上限 <span class="math inline">\(N \le 3\)</span> 並結合測試回饋</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>02 Tool Use</strong></td>
+<td style="text-align: left;">意圖判斷 → 單次/少次工具呼叫</td>
+<td style="text-align: left;">即時資訊查詢、RAG 檢索、單一 API 觸發</td>
+<td style="text-align: left;">低至中</td>
+<td style="text-align: left;">工具描述不清導致誤觸；需嚴格定義 Schema
+與權限白名單</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>03 ReAct</strong></td>
+<td style="text-align: left;">交替執行 Reason / Act / Observe</td>
+<td style="text-align: left;">動態除錯、多跳搜尋、路徑未知的探索任務</td>
+<td style="text-align: left;">中至高（隨步數線性成長）</td>
+<td style="text-align: left;">死循環或上下文膨脹；需設 Max Steps
+與歷史摘要壓縮</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>04 Planning</strong></td>
+<td style="text-align: left;">Planner 拆解子任務 + Executor
+執行/重規劃</td>
+<td style="text-align: left;">長程專案實作、多階段資料管線、複雜研究</td>
+<td style="text-align: left;">高</td>
+<td style="text-align: left;">計畫與環境脫節；需設計狀態檢查點與動態
+Replan 觸發</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>05 Multi-Agent
+Supervisor</strong></td>
+<td style="text-align: left;">Supervisor 路由委派 + 專責 Worker
+並行</td>
+<td style="text-align: left;">跨領域複合任務、需大量異質工具與脈絡隔離</td>
+<td style="text-align: left;">高（但可透過並行壓縮牆鐘時間）</td>
+<td style="text-align: left;">代理間溝通失真；需制定嚴格結構化交接格式與預算上限</td>
+</tr>
+</tbody>
+</table>
+<h2 id="實戰落地對照microsoft-agent-framework-1.0-五大多代理編排模式">實戰落地對照：Microsoft
+Agent Framework 1.0 五大多代理編排模式</h2>
+<p>理解上述抽象設計模式後，在企業生產環境中往往需要成熟的編排框架來降低狀態管理與容錯開發成本。微軟推出的
+<strong>Microsoft Agent Framework 1.0</strong>（同時提供 <strong>Python
+與 .NET</strong> 穩定版 1.0 SDK）將多代理協作收斂為五種開箱即用的
+Builder 編排模式，涵蓋從確定性流水線到動態計畫驅動協作的完整光譜。</p>
+<h3 id="五大編排-builder-核心機制解析">五大編排 Builder
+核心機制解析</h3>
+<ol type="1">
+<li><strong>Sequential（<code>SequentialBuilder</code>）</strong>：
+<ul>
+<li><strong>執行流向</strong>：<code>Task → Drafter → Editor → Finalizer → Output</code>。</li>
+<li><strong>核心機制</strong>：嚴格依照固定順序依序執行，每個代理都會接收到截至目前為止的完整對話脈絡（Full
+conversation so
+far），在前一位代理的產出基礎上進行精修或轉換。最適合步驟明確、具前後相依性的文件產製與程式碼審查管線。</li>
+</ul></li>
+<li><strong>Concurrent（<code>ConcurrentBuilder</code>）</strong>：
+<ul>
+<li><strong>執行流向</strong>：同一份輸入同時並行派發給
+<code>Researcher / Marketer / Legal</code> 等多個專責代理，最後交由
+<code>.with_aggregator()</code> 聚合器彙整為最終
+<code>Output</code>。</li>
+<li><strong>核心機制</strong>：透過 Fan-out / Fan-in
+並行模式大幅壓縮牆鐘時間（Wall-Clock
+Time），並讓不同專業視角獨立分析、互不干擾，再由自訂或 LLM
+驅動的聚合器收斂結論。</li>
+</ul></li>
+<li><strong>Handoff（<code>HandoffBuilder</code>）</strong>：
+<ul>
+<li><strong>執行流向</strong>：採無總管（No Boss /
+Mesh）拓樸；<code>User → Triage</code> 依據使用者意圖透過 Tool Call
+主動交接給 <code>Orders / Returns / Refunds</code>
+等專責代理；若當前代理未觸發交接，流程即暫停等待使用者進一步輸入（Pauses
+for user if no handoff）。</li>
+<li><strong>核心機制</strong>：將控制權與路由決策分散至各專責節點，避免單一中央總管成為瓶頸，極度契合多輪客服分流、技術支援與業務受理等互動式場景。</li>
+</ul></li>
+<li><strong>Group Chat（<code>GroupChatBuilder</code>）</strong>：
+<ul>
+<li><strong>執行流向</strong>：<code>Researcher / Writer / Reviewer</code>
+等代理共享同一段群組對話紀錄，由 <strong>Orchestrator</strong>
+決定下一位發言者。</li>
+<li><strong>核心機制</strong>：發言權調度高度彈性，可採用輪詢（Round-Robin）、自訂選擇函式（Custom
+Selection Function），或交由專責的 Orchestrator Agent
+依據對話脈絡動態點名，適合需要反覆腦力激盪、交叉辯論與逐步收斂的協作任務。</li>
+</ul></li>
+<li><strong>Magentic（<code>MagenticBuilder</code>）</strong>：
+<ul>
+<li><strong>執行流向</strong>：由 <strong>Manager Agent</strong>
+在開局先擬定整體執行計畫（支援可選的人工審批介面 <code>approve()</code>
+/ <code>revise()</code>），每一輪迭代皆更新 <strong>Progress
+Ledger（進度帳本）</strong> 並動態指派任務給各
+<strong>Specialists</strong>；一旦偵測到進度停滯（Stall），Manager
+會主動重置並重新規劃（Reset &amp; Replan）。</li>
+<li><strong>安全護欄</strong>：內建確定性保護參數
+<code>max_round_count</code>（最大總輪數）、<code>max_stall_count</code>（最大停滯容忍次數）與
+<code>max_reset_count</code>（最大重置重規劃次數），防止開放式長程任務陷入無限迴圈或成本失控。</li>
+</ul></li>
+</ol>
+<h3 id="group-chat-vs.-magentic-深度比較表">Group Chat vs. Magentic
+深度比較表</h3>
+<p>在動態多代理討論場景中，開發者最常猶豫該選用
+<code>GroupChatBuilder</code> 還是
+<code>MagenticBuilder</code>，以下從控制架構與適用邊界進行對照：</p>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">比較維度</th>
+<th style="text-align: left;">Group
+Chat（<code>GroupChatBuilder</code>）</th>
+<th style="text-align: left;">Magentic（<code>MagenticBuilder</code>）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>核心調度方式</strong></td>
+<td style="text-align: left;">Orchestrator
+依輪詢、自訂函式或代理判斷挑選「下一位發言者」</td>
+<td style="text-align: left;">Manager Agent 先制定全局計畫，每輪維護
+<strong>Progress Ledger</strong> 並動態指派 Specialists</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>前置計畫與人工介入</strong></td>
+<td style="text-align: left;">無強制前置計畫，偏向即時對話式推進</td>
+<td style="text-align: left;">內建 Upfront Plan，支援
+<code>approve()</code> / <code>revise()</code> 人工審批與修訂</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>停滯偵測與自我修復</strong></td>
+<td style="text-align: left;">依賴結束條件或最大輪數停止，缺乏結構化重規劃</td>
+<td style="text-align: left;">透過 Progress Ledger
+偵測停滯（Stall），自動觸發 <strong>Reset &amp; Replan</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>內建安全護欄</strong></td>
+<td style="text-align: left;">最大輪數與終止條件判定</td>
+<td style="text-align: left;">細粒度三層護欄：<code>max_round_count</code>、<code>max_stall_count</code>、<code>max_reset_count</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>典型適用場景</strong></td>
+<td style="text-align: left;">創意發想、內容審校辯論、規則明確的多角色輪流協作</td>
+<td style="text-align: left;">路徑未知的開放式研究、跨系統複雜排錯、需追蹤階段進度的長程任務</td>
+</tr>
+</tbody>
+</table>
+<h3 id="五模式快速選型對照表">五模式快速選型對照表</h3>
+<table>
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">編排模式</th>
+<th style="text-align: left;">對應 Builder</th>
+<th style="text-align: left;">拓樸結構</th>
+<th style="text-align: left;">控制權歸屬</th>
+<th style="text-align: left;">最佳實務場景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Sequential</strong></td>
+<td style="text-align: left;"><code>SequentialBuilder</code></td>
+<td style="text-align: left;">線性串接（Pipeline）</td>
+<td style="text-align: left;">靜態固定順序</td>
+<td style="text-align: left;">草稿撰寫 → 編輯潤飾 → 定稿輸出、多階段 ETL
+轉換</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Concurrent</strong></td>
+<td style="text-align: left;"><code>ConcurrentBuilder</code></td>
+<td style="text-align: left;">扇出並行 + 聚合（Fan-out/Fan-in）</td>
+<td style="text-align: left;">並行執行 +
+<code>.with_aggregator()</code></td>
+<td style="text-align: left;">多視角盡職調查（研究／行銷／法務同步分析並彙整）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Handoff</strong></td>
+<td style="text-align: left;"><code>HandoffBuilder</code></td>
+<td style="text-align: left;">去中心化網狀（Mesh / No Boss）</td>
+<td style="text-align: left;">代理透過 Tool Call 動態交接</td>
+<td style="text-align: left;">客服分流（Triage →
+訂單／退貨／退款）與多輪互動受理</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Group Chat</strong></td>
+<td style="text-align: left;"><code>GroupChatBuilder</code></td>
+<td style="text-align: left;">共享對話室（Shared Thread）</td>
+<td style="text-align: left;">Orchestrator 動態選取下一位發言者</td>
+<td style="text-align: left;">跨角色共同創作、評審辯論與迭代式反思修訂</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Magentic</strong></td>
+<td style="text-align: left;"><code>MagenticBuilder</code></td>
+<td style="text-align: left;">計畫驅動總管（Manager + Ledger）</td>
+<td style="text-align: left;">Manager 維護進度帳本並驅動重規劃</td>
+<td style="text-align: left;">高不確定性長程專案、自主深度研究與自動化維運調查</td>
+</tr>
+</tbody>
+</table>
+<h2 id="工程實務選型與最佳實踐">工程實務選型與最佳實踐</h2>
+<ol type="1">
+<li><strong>遵循「最小足夠複雜度」原則</strong>：Anthropic 在
+<em>Building Effective Agents</em> 指南中明確指出，能用單次 LLM
+呼叫搭配工作流（Workflow）解決的問題，就不要升級成自主 Agent；能用單一
+ReAct Agent 解決的問題，就不要過早引入 Multi-Agent。先從 Reflection +
+Tool Use 建立基線，再依評估指標逐步升級。</li>
+<li><strong>為所有迴圈設計確定性護欄（Deterministic
+Guardrails）</strong>：無論採用 ReAct、Planning 或
+Supervisor，都必須在程式碼層級強制設定
+<code>max_iterations</code>、<code>token_budget</code> 與
+<code>wall_clock_timeout</code>，並針對具有副作用的工具（如寫入資料庫、發送郵件、執行刪除指令）導入人工審批（Human-in-the-Loop）。</li>
+<li><strong>區分模型等級以優化推論成本（Model Routing）</strong>：在
+Planning 與 Supervisor
+層級使用推理能力最強的旗艦模型負責決策與彙整，而在底層單純的格式化、檢索摘要或簡單子任務
+Executor 上使用輕量高速模型，往往能在維持同等級品質下降低 40%–60%
+的推論費用。</li>
+<li><strong>建立端到端軌跡評估（Trajectory Evaluation）</strong>：評估
+Agent 不能只看最終答案是否正確，更應追蹤工具呼叫精準度、冗餘步數比例與
+Replan 觸發率，透過 LangSmith、OpenTelemetry
+或自建評測集持續觀測每次提示詞與模型版本變動的回歸影響。</li>
+</ol>
+<h2 id="參考文獻">參考文獻</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.anthropic.com/engineering/building-effective-agents">Building
+Effective Agents — Anthropic Research</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2210.03629">ReAct: Synergizing
+Reasoning and Acting in Language Models — Yao et
+al. (arXiv:2210.03629)</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.deeplearning.ai/the-batch/how-agents-can-improve-llm-performance/">Agentic
+Design Patterns — DeepLearning.AI (Andrew Ng)</a></li>
+<li><a target="_blank" rel="noopener" href="https://langchain-ai.github.io/langgraph/concepts/multi_agent/">LangGraph
+Multi-Agent &amp; Planning Concepts — LangChain Documentation</a></li>
+<li><a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/agent-framework/user-guide/workflows/orchestrations/overview">Microsoft
+Agent Framework Documentation — Multi-Agent Orchestration
+Workflows</a></li>
+</ul>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Design-Patterns/" rel="tag"># Design Patterns</a>
+              <a href="/tags/Agentic-AI/" rel="tag"># Agentic AI</a>
+              <a href="/tags/Multi-Agent/" rel="tag"># Multi-Agent</a>
+              <a href="/tags/ReAct/" rel="tag"># ReAct</a>
+              <a href="/tags/Reflection/" rel="tag"># Reflection</a>
+              <a href="/tags/Planning/" rel="tag"># Planning</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/12/27/2026/December/%E5%BE%AE%E6%9C%8D%E5%8B%99%E6%9E%B6%E6%A7%8B%EF%BC%88Microservices%EF%BC%89%E5%AE%8C%E5%85%A8%E5%9C%96%E8%A7%A3%EF%BC%9ADNS%E3%80%81API-Gateway%E3%80%81%E6%9C%8D%E5%8B%99%E8%A8%BB%E5%86%8A%E3%80%81%E5%88%86%E6%95%A3%E5%BC%8F%E5%BF%AB%E5%8F%96%E5%88%B0-ELK-%E8%A7%80%E6%B8%AC%E7%9A%84%E4%B9%9D%E5%A4%A7%E6%A0%B8%E5%BF%83%E7%B5%84%E4%BB%B6/" rel="prev" title="微服務架構（Microservices）完全圖解：DNS、API Gateway、服務註冊、分散式快取到 ELK 觀測的九大核心組件">
+                  <i class="fa fa-angle-left"></i> 微服務架構（Microservices）完全圖解：DNS、API Gateway、服務註冊、分散式快取到 ELK 觀測的九大核心組件
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2026/12/27/2026/December/%E7%8F%BE%E4%BB%A3-AI-Agent-%E9%96%8B%E7%99%BC%E5%A5%97%E4%BB%B6%E4%BA%94%E5%B1%A4%E6%9E%B6%E6%A7%8B%E8%A7%A3%E6%9E%90%EF%BC%9ACLAUDE.md%E3%80%81Skills%E3%80%81Hooks%E3%80%81Subagents-%E8%88%87-Plugins/" rel="next" title="現代 AI Agent 開發套件五層架構解析：CLAUDE.md、Skills、Hooks、Subagents 與 Plugins">
+                  現代 AI Agent 開發套件五層架構解析：CLAUDE.md、Skills、Hooks、Subagents 與 Plugins <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">利醬</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="總字數">1.1m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="所需總閱讀時間">32:12</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="回到頂端">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<div class="mwg-scroll-progress" aria-hidden="true"></div>
+
+</body>
+</html>

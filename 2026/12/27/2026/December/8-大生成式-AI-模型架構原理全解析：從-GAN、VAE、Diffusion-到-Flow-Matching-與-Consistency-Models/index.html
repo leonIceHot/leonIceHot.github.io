@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
+  <link rel="preload" href="/css/main.css" as="style">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#ffffff">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="生成式 AI 的核心問題看似單純：「如何從隨機雜訊或一段文字提示，合成出逼真且全新的資料？」但在過去十年間，學術界與工業界發展出截然不同的數學路徑來逼近真實資料分佈。本文系統化拆解 8 大主流生成式 AI 模型架構——包含 GAN、VAE、Diffusion、Autoregressive（AR）、Flow Matching（FM）、Normalizing Flow（NF）、Consiste">
+<meta property="og:type" content="article">
+<meta property="og:title" content="8 大生成式 AI 模型架構原理全解析：從 GAN、VAE、Diffusion 到 Flow Matching 與 Consistency Models">
+<meta property="og:url" content="https://leonicehot.github.io/2026/12/27/2026/December/8-%E5%A4%A7%E7%94%9F%E6%88%90%E5%BC%8F-AI-%E6%A8%A1%E5%9E%8B%E6%9E%B6%E6%A7%8B%E5%8E%9F%E7%90%86%E5%85%A8%E8%A7%A3%E6%9E%90%EF%BC%9A%E5%BE%9E-GAN%E3%80%81VAE%E3%80%81Diffusion-%E5%88%B0-Flow-Matching-%E8%88%87-Consistency-Models/index.html">
+<meta property="og:site_name" content="利醬の休憩房">
+<meta property="og:description" content="生成式 AI 的核心問題看似單純：「如何從隨機雜訊或一段文字提示，合成出逼真且全新的資料？」但在過去十年間，學術界與工業界發展出截然不同的數學路徑來逼近真實資料分佈。本文系統化拆解 8 大主流生成式 AI 模型架構——包含 GAN、VAE、Diffusion、Autoregressive（AR）、Flow Matching（FM）、Normalizing Flow（NF）、Consiste">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://leonicehot.github.io/images/2026/December/8-types-generative-ai-models.svg">
+<meta property="article:published_time" content="2026-12-27T11:14:00.000Z">
+<meta property="article:modified_time" content="2026-12-27T10:59:54.119Z">
+<meta property="article:author" content="利醬">
+<meta property="article:tag" content="GAN">
+<meta property="article:tag" content="Generative AI">
+<meta property="article:tag" content="Diffusion">
+<meta property="article:tag" content="Flow Matching">
+<meta property="article:tag" content="VAE">
+<meta property="article:tag" content="Autoregressive">
+<meta property="article:tag" content="Consistency Models">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2026/December/8-types-generative-ai-models.svg">
+
+
+<link rel="canonical" href="https://leonicehot.github.io/2026/12/27/2026/December/8-%E5%A4%A7%E7%94%9F%E6%88%90%E5%BC%8F-AI-%E6%A8%A1%E5%9E%8B%E6%9E%B6%E6%A7%8B%E5%8E%9F%E7%90%86%E5%85%A8%E8%A7%A3%E6%9E%90%EF%BC%9A%E5%BE%9E-GAN%E3%80%81VAE%E3%80%81Diffusion-%E5%88%B0-Flow-Matching-%E8%88%87-Consistency-Models/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2026/12/27/2026/December/8-%E5%A4%A7%E7%94%9F%E6%88%90%E5%BC%8F-AI-%E6%A8%A1%E5%9E%8B%E6%9E%B6%E6%A7%8B%E5%8E%9F%E7%90%86%E5%85%A8%E8%A7%A3%E6%9E%90%EF%BC%9A%E5%BE%9E-GAN%E3%80%81VAE%E3%80%81Diffusion-%E5%88%B0-Flow-Matching-%E8%88%87-Consistency-Models/","path":"2026/12/27/2026/December/8-大生成式-AI-模型架構原理全解析：從-GAN、VAE、Diffusion-到-Flow-Matching-與-Consistency-Models/","title":"8 大生成式 AI 模型架構原理全解析：從 GAN、VAE、Diffusion 到 Flow Matching 與 Consistency Models"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>8 大生成式 AI 模型架構原理全解析：從 GAN、VAE、Diffusion 到 Flow Matching 與 Consistency Models | 利醬の休憩房</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"dark"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.1/mermaid.min.js","integrity":"sha256-BmQmdWDS8X2OTbrwELWK366LV6escyWhHHe0XCTU/Hk="}}</script>
+  <script src="/js/third-party/tags/mermaid.js" defer></script>
+
+
+
+
+
+  
+
+
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.2/quicklink.umd.js" integrity="sha256-Qo2BTvlsBVXIr5fEHp8xlBpUmkbDINr5cQZeSfMTES8=" crossorigin="anonymous" defer></script>
+  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":true,"archive":true,"delay":true,"timeout":3000,"priority":true,"url":"https://leonicehot.github.io/2026/12/27/2026/December/8-%E5%A4%A7%E7%94%9F%E6%88%90%E5%BC%8F-AI-%E6%A8%A1%E5%9E%8B%E6%9E%B6%E6%A7%8B%E5%8E%9F%E7%90%86%E5%85%A8%E8%A7%A3%E6%9E%90%EF%BC%9A%E5%BE%9E-GAN%E3%80%81VAE%E3%80%81Diffusion-%E5%88%B0-Flow-Matching-%E8%88%87-Consistency-Models/"}</script>
+  <script src="/js/third-party/quicklink.js" defer></script>
+<meta name="color-scheme" content="light dark">
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<script type="speculationrules">
+{
+  "prefetch": [
+    {
+      "tag": "blog-prefetch",
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "selector_matches": "[rel~=nofollow]" } },
+          { "not": { "selector_matches": ".do-not-prefetch" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ]
+}
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜尋" role="button">
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">利醬の休憩房</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切換導航欄" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首頁</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分類</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>歸檔</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>關於</a></li><li class="menu-item menu-item-隱私權政策"><a href="/privacy/" rel="section"><i class="fa fa-shield-alt fa-fw"></i>隱私權政策</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目錄
+        </li>
+        <li class="sidebar-nav-overview">
+          本站概要
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0%E8%88%87%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%B7%B1%E5%BA%A6%E6%8E%A2%E8%A8%8E"><span class="nav-number">1.</span> <span class="nav-text">情境問題描述與痛點分析（深度探討）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E5%AF%A6%E5%8B%99%E6%83%85%E5%A2%83"><span class="nav-number">1.1.</span> <span class="nav-text">常見實務情境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9B%9B%E5%A4%A7%E7%B5%90%E6%A7%8B%E6%80%A7%E7%97%9B%E9%BB%9E%E6%B7%B1%E5%BA%A6%E5%89%96%E6%9E%90"><span class="nav-number">1.2.</span> <span class="nav-text">四大結構性痛點深度剖析</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%B6%E6%97%8F%E4%B8%80%E9%9A%B1%E7%A9%BA%E9%96%93%E6%98%A0%E5%B0%84%E8%88%87%E5%B0%8D%E6%8A%97%E7%94%9F%E6%88%90ganvaenf"><span class="nav-number">2.</span> <span class="nav-text">家族一：隱空間映射與對抗生成（GAN、VAE、NF）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#gangenerative-adversarial-network%E7%94%9F%E6%88%90%E5%B0%8D%E6%8A%97%E7%B6%B2%E8%B7%AF"><span class="nav-number">2.1.</span> <span class="nav-text">1.
+GAN（Generative Adversarial Network，生成對抗網路）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#vaevariational-autoencoder%E8%AE%8A%E5%88%86%E8%87%AA%E7%B7%A8%E7%A2%BC%E5%99%A8"><span class="nav-number">2.2.</span> <span class="nav-text">2. VAE（Variational
+Autoencoder，變分自編碼器）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#nfnormalizing-flow%E6%A8%99%E6%BA%96%E5%8C%96%E6%B5%81"><span class="nav-number">2.3.</span> <span class="nav-text">3. NF（Normalizing
+Flow，標準化流）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%B6%E6%97%8F%E4%BA%8C%E5%8E%BB%E5%99%AA%E8%BF%AD%E4%BB%A3%E8%88%87%E9%80%A3%E7%BA%8C%E6%B5%81%E6%A8%A1%E5%9E%8Bdiffusionfmcm"><span class="nav-number">3.</span> <span class="nav-text">家族二：去噪迭代與連續流模型（Diffusion、FM、CM）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#diffusiondenoising-diffusion-model%E5%8E%BB%E5%99%AA%E6%93%B4%E6%95%A3%E6%A8%A1%E5%9E%8B"><span class="nav-number">3.1.</span> <span class="nav-text">4.
+Diffusion（Denoising Diffusion Model，去噪擴散模型）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#fmflow-matching%E6%B5%81%E5%8C%B9%E9%85%8D%E6%A8%A1%E5%9E%8B"><span class="nav-number">3.2.</span> <span class="nav-text">5. FM（Flow
+Matching，流匹配模型）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#cmconsistency-model%E4%B8%80%E8%87%B4%E6%80%A7%E6%A8%A1%E5%9E%8B"><span class="nav-number">3.3.</span> <span class="nav-text">6. CM（Consistency
+Model，一致性模型）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%B6%E6%97%8F%E4%B8%89%E5%BA%8F%E5%88%97%E6%A9%9F%E7%8E%87%E8%88%87%E8%83%BD%E9%87%8F%E6%A8%A1%E5%9E%8Barebm"><span class="nav-number">4.</span> <span class="nav-text">家族三：序列機率與能量模型（AR、EBM）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#arautoregressive-model%E8%87%AA%E8%BF%B4%E6%AD%B8%E6%A8%A1%E5%9E%8B"><span class="nav-number">4.1.</span> <span class="nav-text">7. AR（Autoregressive
+Model，自迴歸模型）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#ebmenergy-based-model%E8%83%BD%E9%87%8F%E6%A8%A1%E5%9E%8B"><span class="nav-number">4.2.</span> <span class="nav-text">8. EBM（Energy-Based
+Model，能量模型）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%A4%A7%E7%94%9F%E6%88%90%E5%BC%8F-ai-%E6%A8%A1%E5%9E%8B%E6%9E%B6%E6%A7%8B%E7%B6%9C%E5%90%88%E6%AF%94%E8%BC%83%E8%A1%A8"><span class="nav-number">5.</span> <span class="nav-text">8 大生成式 AI
+模型架構綜合比較表</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AF%A6%E5%8B%99%E6%9E%B6%E6%A7%8B%E9%81%B8%E5%9E%8B%E8%88%87%E6%B7%B7%E5%90%88%E7%B3%BB%E7%B5%B1%E8%A8%AD%E8%A8%88%E5%8E%9F%E5%89%87"><span class="nav-number">6.</span> <span class="nav-text">實務架構選型與混合系統設計原則</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">7.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">利醬</p>
+  <div class="site-description" itemprop="description">本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，動手玩科學、品味技術細節，持續探索前沿知識。</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">273</span>
+          <span class="site-state-item-name">文章</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">70</span>
+        <span class="site-state-item-name">分類</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">934</span>
+        <span class="site-state-item-name">標籤</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/leonIceHot" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;leonIceHot" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:chwang128@outlook.com" title="E-Mail → mailto:chwang128@outlook.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://www.cake.me/hj098128" title="Cake → https:&#x2F;&#x2F;www.cake.me&#x2F;hj098128" rel="noopener me" target="_blank"><i class="fa fa-coffee fa-fw"></i>Cake</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://scholar.google.com/citations?user=Wpa0FKAAAAAJ&hl=zh-TW" title="Google Scholar → https:&#x2F;&#x2F;scholar.google.com&#x2F;citations?user&#x3D;Wpa0FKAAAAAJ&amp;hl&#x3D;zh-TW" rel="noopener me" target="_blank"><i class="fa fa-graduation-cap fa-fw"></i>Google Scholar</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://ieeexplore.ieee.org/author/792408471929812" title="IEEE → https:&#x2F;&#x2F;ieeexplore.ieee.org&#x2F;author&#x2F;792408471929812" rel="noopener me" target="_blank"><i class="fa fa-graduation-cap fa-fw"></i>IEEE</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-TW">
+    <link itemprop="mainEntityOfPage" href="https://leonicehot.github.io/2026/12/27/2026/December/8-%E5%A4%A7%E7%94%9F%E6%88%90%E5%BC%8F-AI-%E6%A8%A1%E5%9E%8B%E6%9E%B6%E6%A7%8B%E5%8E%9F%E7%90%86%E5%85%A8%E8%A7%A3%E6%9E%90%EF%BC%9A%E5%BE%9E-GAN%E3%80%81VAE%E3%80%81Diffusion-%E5%88%B0-Flow-Matching-%E8%88%87-Consistency-Models/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="利醬">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="利醬の休憩房">
+      <meta itemprop="description" content="本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，動手玩科學、品味技術細節，持續探索前沿知識。">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="8 大生成式 AI 模型架構原理全解析：從 GAN、VAE、Diffusion 到 Flow Matching 與 Consistency Models | 利醬の休憩房">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          8 大生成式 AI 模型架構原理全解析：從 GAN、VAE、Diffusion 到 Flow Matching 與 Consistency Models
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">發表於</span>
+      
+
+      <time title="創建時間：2026-12-27 19:14:00 / 修改時間：18:59:54" itemprop="dateCreated datePublished" datetime="2026-12-27T19:14:00+08:00">2026-12-27</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分類於</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/" itemprop="url" rel="index"><span itemprop="name">Computer Science</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/Artificial-Intelligence/" itemprop="url" rel="index"><span itemprop="name">Artificial Intelligence</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/Artificial-Intelligence/Generative-AI/" itemprop="url" rel="index"><span itemprop="name">Generative AI</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="文章字數">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">文章字數：</span>
+      <span>5.2k</span>
+    </span>
+    <span class="post-meta-item" title="所需閱讀時間">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
+      <span>9 分鐘</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>生成式 AI
+的核心問題看似單純：「如何從隨機雜訊或一段文字提示，合成出逼真且全新的資料？」但在過去十年間，學術界與工業界發展出截然不同的數學路徑來逼近真實資料分佈。本文系統化拆解
+8 大主流生成式 AI 模型架構——包含
+<strong>GAN、VAE、Diffusion、Autoregressive（AR）、Flow
+Matching（FM）、Normalizing Flow（NF）、Consistency Models（CM）與
+Energy-Based
+Models（EBM）</strong>——將其歸納為三大理論家族，深入剖析各架構的訓練目標、推論機制、計算複雜度與典型應用，並揭示現代旗艦系統（如
+Latent Diffusion
+與多模態大模型）如何融合多種架構達成品質與效能的最佳平衡。</p>
+<span id="more"></span>
+<h2 id="情境問題描述與痛點分析深度探討">情境問題描述與痛點分析（深度探討）</h2>
+<h3 id="常見實務情境">常見實務情境</h3>
+<p>在評估圖像生成、語音合成、分子設計或文字大模型方案時，工程師與架構師常面臨眼花撩亂的模型名詞：為什麼
+Stable Diffusion 1.5 使用 U-Net Diffusion，到了 Stable Diffusion 3
+卻改採 Rectified Flow（Flow
+Matching）？為什麼影像生成系統裡明明有擴散模型，卻還需要內嵌一個
+VAE？當業務要求「100 毫秒內即時生成高解析度影像」時，應該選擇傳統
+GAN、LCM（Consistency Models）還是蒸餾後的 Flow Matching？若缺乏對這 8
+大生成範式的全局理解，團隊很容易陷入只看 Benchmark
+榜單卻忽略推論延遲、記憶體佔用與訓練穩定度的選型誤區。</p>
+<h3 id="四大結構性痛點深度剖析">四大結構性痛點深度剖析</h3>
+<ol type="1">
+<li><strong>生成式 AI 的「不可能三角」權衡（Generative Learning
+Trilemma）</strong>：高樣本品質、高樣本多樣性（模式覆蓋度）與快速採樣速度三者往往難以兼得。例如
+GAN 採樣極快但容易模式崩潰，傳統 Diffusion
+品質與多樣性極佳卻需要數十至上千步迭代。</li>
+<li><strong>將「單一演算法」與「生產系統架構」混為一談</strong>：許多開發者誤以為
+Stable Diffusion 等於純粹的擴散模型，忽略了它其實是「VAE 隱空間壓縮 +
+文本編碼器 + Diffusion / Flow Matching
+去噪骨幹」的複合架構，導致在微調或最佳化推論管線時找錯瓶頸層。</li>
+<li><strong>忽略似然函數（Likelihood）估計能力對下游任務的影響</strong>：在異常偵測、資料壓縮或嚴格機率建模場景中，需要精確計算
+<span class="math inline">\(p(x)\)</span>；若誤選無法直接計算似然的
+GAN，將導致系統無法進行機率校準與密度評估。</li>
+<li><strong>低估訓練穩定性與算力成本差異</strong>：EBM 的 MCMC /
+朗之萬動力學（Langevin Dynamics）採樣與 GAN
+的雙網路極小極大博弈（Minimax Game）在實務上極難調參；相較之下，Flow
+Matching
+的無模擬（Simulation-free）直線路徑訓練大幅降低了大規模預訓練的工程風險。</li>
+</ol>
+<figure>
+<img src="/images/2026/December/8-types-generative-ai-models.svg" alt="8 大生成式 AI 模型架構分類與原理圖譜" loading="lazy" decoding="async">
+<figcaption aria-hidden="true">8 大生成式 AI
+模型架構分類與原理圖譜</figcaption>
+</figure>
+<h2 id="家族一隱空間映射與對抗生成ganvaenf">家族一：隱空間映射與對抗生成（GAN、VAE、NF）</h2>
+<p>這三類架構的核心思想，皆是學習從簡單的先驗分佈（如標準常態分佈 <span class="math inline">\(z \sim \mathcal{N}(0,
+I)\)</span>）映射到高維真實資料空間 <span class="math inline">\(x\)</span>
+的轉換函數，但在數學約束與訓練目標上各有取捨。</p>
+<h3 id="gangenerative-adversarial-network生成對抗網路">1.
+GAN（Generative Adversarial Network，生成對抗網路）</h3>
+<ul>
+<li><strong>核心原理</strong>：由<strong>生成器（Generator, <span class="math inline">\(G\)</span>）</strong>與<strong>判別器（Discriminator,
+<span class="math inline">\(D\)</span>）</strong>構成零和博弈。生成器嘗試將隨機雜訊
+<span class="math inline">\(z\)</span> 轉換為足以亂真的樣本 <span class="math inline">\(G(z)\)</span>，判別器則試圖區分真實資料 <span class="math inline">\(x\)</span>
+與生成假樣本。兩者交替更新，直到達到納許均衡。</li>
+<li><strong>優勢與限制</strong>：推論時只需<strong>單步前向傳播</strong>，速度極快且影像銳利度高（代表作如
+<strong>StyleGAN</strong>
+系列）；但訓練極度不穩定，容易出現<strong>模式崩潰（Mode
+Collapse）</strong>（只生成少數幾種樣貌）與梯度消失，且無法直接計算精確機率密度。</li>
+</ul>
+<h3 id="vaevariational-autoencoder變分自編碼器">2. VAE（Variational
+Autoencoder，變分自編碼器）</h3>
+<ul>
+<li><strong>核心原理</strong>：透過<strong>編碼器（Encoder）</strong>將輸入資料壓縮為隱空間分佈的均值（<span class="math inline">\(\mu\)</span>）與變異數（<span class="math inline">\(\sigma^2\)</span>），再經由重參數化技巧（Reparameterization
+Trick）採樣出隱向量 <span class="math inline">\(z\)</span>，交由<strong>解碼器（Decoder）</strong>還原為資料。其損失函數由<strong>重構損失（Reconstruction
+Loss）</strong>與 <strong>KL 散度（KL
+Divergence）</strong>兩項組成（即最大化 ELBO 證據下界）。</li>
+<li><strong>優勢與限制</strong>：訓練極為穩定且具備平滑、連續的隱空間結構，非常適合作為壓縮與表徵學習模組；單獨用於高解析度影像生成時容易產生模糊細節，因此現代系統多將其作為核心壓縮器（例如
+<strong>Stable Diffusion 內部的
+VAE</strong>，將像素空間壓縮至低維隱空間以大幅降低去噪算力）。</li>
+</ul>
+<h3 id="nfnormalizing-flow標準化流">3. NF（Normalizing
+Flow，標準化流）</h3>
+<ul>
+<li><strong>核心原理</strong>：透過一連串<strong>可逆（Invertible）且可微</strong>的雙射變換層
+<span class="math inline">\(f_1, f_2, \dots,
+f_K\)</span>，將簡單的高斯分佈 <span class="math inline">\(z\)</span>
+逐步變形為複雜的真實資料分佈 <span class="math inline">\(x\)</span>。利用微積分的變數變換定理（Change of
+Variables）與雅可比行列式（Jacobian
+Determinant），可實現精確的雙向映射（<span class="math inline">\(z
+\leftrightarrow x\)</span>）。</li>
+<li><strong>優勢與限制</strong>：能直接計算<strong>精確對數似然（Exact
+Log-likelihood）</strong>，在異常偵測與科學計算中價值極高（代表作如
+<strong>RealNVP、Glow</strong>）；但為了維持網路可逆與行列式易計算，模型架構受限且參數效率較低，難以單獨擴展至超大規模影像生成。</li>
+</ul>
+<h2 id="家族二去噪迭代與連續流模型diffusionfmcm">家族二：去噪迭代與連續流模型（Diffusion、FM、CM）</h2>
+<p>此家族是當代視覺、音訊與影片生成的絕對主力，核心演進脈絡在於：<strong>如何將多步隨機去噪加速為更筆直、步數更少甚至單步的確定性映射</strong>。</p>
+<h3 id="diffusiondenoising-diffusion-model去噪擴散模型">4.
+Diffusion（Denoising Diffusion Model，去噪擴散模型）</h3>
+<ul>
+<li><strong>核心原理</strong>：包含前向加噪與反向去噪兩個過程。前向過程逐步為真實資料加入高斯雜訊直到變成純雜訊；反向過程則訓練一個
+U-Net 或 Diffusion
+Transformer（DiT）去噪網路，學習從雜訊中逐步預測並移除雜訊，通常需經過
+<strong>20 至 1,000 步</strong>迭代還原出清晰樣本。</li>
+<li><strong>優勢與限制</strong>：生成品質與多樣性皆為頂尖，訓練目標單純穩定（代表作如
+<strong>DALL-E 2、Imagen、Stable Diffusion
+1.x/XL</strong>）；最大痛點在於推論步數多、延遲高，需要搭配
+DDIM、DPM-Solver 等加速採樣器。</li>
+</ul>
+<h3 id="fmflow-matching流匹配模型">5. FM（Flow
+Matching，流匹配模型）</h3>
+<ul>
+<li><strong>核心原理</strong>：相較於擴散模型沿著彎曲的隨機微分方程（SDE）軌跡去噪，Flow
+Matching 直接學習一個連續時間的<strong>速度場（Velocity
+Field）</strong>，將雜訊 <span class="math inline">\(x_0\)</span>
+沿著<strong>近乎直線的最優傳輸路徑（Rectified
+Flow）</strong>推送到真實資料 <span class="math inline">\(x_1\)</span>。訓練過程完全<strong>無需數值模擬（Simulation-free）</strong>，推論時只需以極少步數的常微分方程（ODE）求解器即可高品質生成。</li>
+<li><strong>優勢與限制</strong>：大幅縮短採樣步數（常在 10 至 28
+步即達頂尖品質）且更易於擴展至百億參數級別，已成為新一代影像與影片模型首選（代表作如
+<strong>Stable Diffusion 3、FLUX</strong>）。</li>
+</ul>
+<h3 id="cmconsistency-model一致性模型">6. CM（Consistency
+Model，一致性模型）</h3>
+<ul>
+<li><strong>核心原理</strong>：針對擴散或流模型生成軌跡上的任意時間點，訓練網路滿足「<strong>自一致性（Self-consistency）</strong>」性質——無論輸入處於哪個雜訊層級，模型都能直接將其一步映射回軌跡起點的乾淨樣本
+<span class="math inline">\(x_0\)</span>。可透過從預訓練擴散模型蒸餾（Consistency
+Distillation）或從頭訓練取得。</li>
+<li><strong>優勢與限制</strong>：支援 <strong>1 至 2
+步極速生成</strong>，同時保留透過多步迭代進一步換取更高品質的彈性（代表作如
+<strong>Latent Consistency Models,
+LCMs</strong>），極度適合即時互動繪圖與邊緣裝置部署。</li>
+</ul>
+<h2 id="家族三序列機率與能量模型arebm">家族三：序列機率與能量模型（AR、EBM）</h2>
+<h3 id="arautoregressive-model自迴歸模型">7. AR（Autoregressive
+Model，自迴歸模型）</h3>
+<ul>
+<li><strong>核心原理</strong>：依據機率鏈式法則 <span class="math inline">\(p(x) = \prod_{t=1}^{T} p(x_t \mid
+x_{&lt;t})\)</span>，將聯合分佈拆解為條件機率乘積。現代架構以
+<strong>Transformer Decoder</strong>
+為核心，每次根據先前所有上下文預測下一個 Token
+的機率分佈，並逐一自迴歸生成。</li>
+<li><strong>優勢與限制</strong>：具備精確似然計算、極佳的規模擴展律（Scaling
+Laws）與通用推理能力，是 <strong>GPT、Claude、Llama
+等大型語言模型</strong>以及早期 <strong>PixelCNN</strong>
+的基石；限制在於生成延遲與序列長度呈線性正比（需依賴 KV Cache 與投機解碼
+Speculative Decoding 最佳化）。</li>
+</ul>
+<h3 id="ebmenergy-based-model能量模型">8. EBM（Energy-Based
+Model，能量模型）</h3>
+<ul>
+<li><strong>核心原理</strong>：不直接輸出歸一化機率，而是訓練一個<strong>能量網路
+<span class="math inline">\(E_\theta(x)\)</span></strong>，賦予真實資料低能量、不合理資料高能量，其機率密度滿足波茲曼分佈
+<span class="math inline">\(p_\theta(x) \propto
+\exp(-E_\theta(x))\)</span>。採樣時通常使用<strong>朗之萬動力學（Langevin
+Dynamics）</strong>沿著能量梯度下降尋找低能量樣本。</li>
+<li><strong>優勢與限制</strong>：無需受限於歸一化常數，架構設計極具彈性且天然適合多條件組合生成（代表作如
+<strong>JEM、Boltzmann
+Machines</strong>）；但訓練時計算配分函數（Partition
+Function）梯度昂貴，且 MCMC
+採樣緩慢，實務上常與擴散模型在分數匹配（Score
+Matching）視角下統一。</li>
+</ul>
+<h2 id="大生成式-ai-模型架構綜合比較表">8 大生成式 AI
+模型架構綜合比較表</h2>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">模型架構</th>
+<th style="text-align: left;">核心生成機制</th>
+<th style="text-align: left;">典型推論步數</th>
+<th style="text-align: left;">似然估計能力</th>
+<th style="text-align: left;">訓練穩定度</th>
+<th style="text-align: left;">代表系統與應用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>GAN</strong></td>
+<td style="text-align: left;">生成器 vs 判別器對抗博弈</td>
+<td style="text-align: left;">1 步（極快）</td>
+<td style="text-align: left;">無（隱式分佈）</td>
+<td style="text-align: left;">低（易模式崩潰）</td>
+<td style="text-align: left;">StyleGAN、即時超解析度</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>VAE</strong></td>
+<td style="text-align: left;">編碼隱分佈 + 重構與 KL 損失</td>
+<td style="text-align: left;">1 步（極快）</td>
+<td style="text-align: left;">近似下界（ELBO）</td>
+<td style="text-align: left;">高</td>
+<td style="text-align: left;">Stable Diffusion 隱空間壓縮器</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>NF</strong></td>
+<td style="text-align: left;">可逆雙射網路 + 雅可比行列式</td>
+<td style="text-align: left;">1 步（雙向）</td>
+<td style="text-align: left;">精確似然</td>
+<td style="text-align: left;">中高</td>
+<td style="text-align: left;">RealNVP、Glow、異常偵測</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Diffusion</strong></td>
+<td style="text-align: left;">U-Net / DiT 多步隨機迭代去噪</td>
+<td style="text-align: left;">20–1,000 步</td>
+<td style="text-align: left;">近似下界</td>
+<td style="text-align: left;">極高</td>
+<td style="text-align: left;">DALL-E 2、Imagen、SD 1.x</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Flow Matching</strong></td>
+<td style="text-align: left;">直線路徑速度場 + ODE 求解</td>
+<td style="text-align: left;">10–30 步</td>
+<td style="text-align: left;">透過連續流估計</td>
+<td style="text-align: left;">極高</td>
+<td style="text-align: left;">Stable Diffusion 3、FLUX</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Consistency</strong></td>
+<td style="text-align: left;">任意雜訊層級直映乾淨樣本</td>
+<td style="text-align: left;">1–4 步（極快）</td>
+<td style="text-align: left;">近似（依蒸餾源）</td>
+<td style="text-align: left;">高</td>
+<td style="text-align: left;">Latent Consistency Models (LCM)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>AR</strong></td>
+<td style="text-align: left;">Transformer 逐 Token 條件預測</td>
+<td style="text-align: left;"><span class="math inline">\(N\)</span>
+步（序列長）</td>
+<td style="text-align: left;">精確似然</td>
+<td style="text-align: left;">極高</td>
+<td style="text-align: left;">GPT、Claude、Llama、PixelCNN</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>EBM</strong></td>
+<td style="text-align: left;">能量函數塑形 + 朗之萬採樣</td>
+<td style="text-align: left;">數十至數百步</td>
+<td style="text-align: left;">未歸一化能量</td>
+<td style="text-align: left;">低（採樣昂貴）</td>
+<td style="text-align: left;">JEM、Boltzmann Machines</td>
+</tr>
+</tbody>
+</table>
+<h2 id="實務架構選型與混合系統設計原則">實務架構選型與混合系統設計原則</h2>
+<p>在 2026 年的真實生產環境中，頂尖系統幾乎都是<strong>混合架構（Hybrid
+Architectures）</strong>：</p>
+<ol type="1">
+<li><strong>影像與影片生成首選「VAE + Flow Matching /
+Consistency」</strong>：先由預訓練 VAE 將高維像素壓縮至隱空間（降低 8 至
+64 倍計算量），主幹採用 DiT 搭配 Flow Matching
+確保高畫質與構圖遵循度；若產品需要毫秒級即時預覽，再透過 Consistency
+Distillation 壓縮至 1 至 4 步推論。</li>
+<li><strong>文字、程式碼與通用推理鎖定「AR +
+加速推論引擎」</strong>：語言與符號邏輯的離散序列本質決定了 AR
+Transformer 的統治地位，實務最佳化重心應放在
+PagedAttention、量化（FP8/INT4）與投機解碼。</li>
+<li><strong>原生多模態（Omni-modal）走向「AR 理解規劃 +
+擴散/流解碼」</strong>：利用 AR
+模型處理跨模態語意推理與指令遵循，再將隱藏狀態條件輸入 Flow Matching
+解碼器輸出高保真影像或語音，兼顧邏輯智商與視覺品質。</li>
+</ol>
+<h2 id="參考文獻">參考文獻</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/1406.2661">Goodfellow et al. -
+Generative Adversarial Nets (NeurIPS 2014)</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/1312.6114">Kingma &amp; Welling -
+Auto-Encoding Variational Bayes (ICLR 2014)</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2006.11239">Ho et al. - Denoising
+Diffusion Probabilistic Models (NeurIPS 2020)</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2210.02747">Lipman et al. - Flow
+Matching for Generative Modeling (ICLR 2023)</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2303.01469">Song et al. - Consistency
+Models (ICML 2023)</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2403.03206">Esser et al. - Scaling
+Rectified Flow Transformers for High-Resolution Image Synthesis (SD3,
+2024)</a></li>
+</ul>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/GAN/" rel="tag"># GAN</a>
+              <a href="/tags/Generative-AI/" rel="tag"># Generative AI</a>
+              <a href="/tags/Diffusion/" rel="tag"># Diffusion</a>
+              <a href="/tags/Flow-Matching/" rel="tag"># Flow Matching</a>
+              <a href="/tags/VAE/" rel="tag"># VAE</a>
+              <a href="/tags/Autoregressive/" rel="tag"># Autoregressive</a>
+              <a href="/tags/Consistency-Models/" rel="tag"># Consistency Models</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/12/27/2026/December/%E5%BE%9E-PM-%E8%BD%89%E5%9E%8B-AI-%E7%94%A2%E5%93%81%E7%B6%93%E7%90%86%EF%BC%88AI-PM%EF%BC%89%E7%9A%84-12-%E9%9A%8E%E8%81%B7%E6%B6%AF%E9%80%B2%E9%9A%8E%E5%9C%B0%E5%9C%96%EF%BC%9A%E5%9F%BA%E7%A4%8E%E7%B4%A0%E9%A4%8A%E3%80%81%E8%A9%95%E4%BC%B0%E5%AF%A6%E9%A9%97%E5%88%B0%E4%BB%A3%E7%90%86%E7%94%A2%E5%93%81%E7%AD%96%E7%95%A5/" rel="prev" title="從 PM 轉型 AI 產品經理（AI PM）的 12 階職涯進階地圖：基礎素養、評估實驗到代理產品策略">
+                  <i class="fa fa-angle-left"></i> 從 PM 轉型 AI 產品經理（AI PM）的 12 階職涯進階地圖：基礎素養、評估實驗到代理產品策略
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2026/12/27/2026/December/Agentic-AI-%E5%BF%85%E5%82%99%E7%9A%84-8-%E7%A8%AE%E4%BA%BA%E6%A9%9F%E5%8D%94%E4%BD%9C%E6%8E%A7%E5%88%B6%E6%A9%9F%E5%88%B6%EF%BC%88HITL%EF%BC%89%EF%BC%9A%E5%BE%9E%E5%AF%A9%E6%A0%B8%E9%96%98%E9%96%80%E3%80%81%E4%BF%A1%E5%BF%83%E5%88%86%E6%B5%81%E5%88%B0%E7%B7%8A%E6%80%A5%E7%85%9E%E8%BB%8A/" rel="next" title="Agentic AI 必備的 8 種人機協作控制機制（HITL）：從審核閘門、信心分流到緊急煞車">
+                  Agentic AI 必備的 8 種人機協作控制機制（HITL）：從審核閘門、信心分流到緊急煞車 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">利醬</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="總字數">1.1m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="所需總閱讀時間">32:12</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="回到頂端">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<div class="mwg-scroll-progress" aria-hidden="true"></div>
+
+</body>
+</html>

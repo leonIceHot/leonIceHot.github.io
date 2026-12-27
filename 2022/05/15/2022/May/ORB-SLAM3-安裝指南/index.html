@@ -17,9 +17,8 @@
 
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
     <meta name="description" content="ORB-SLAM3（v1.0）是目前機器人與電腦視覺領域最具代表性的開源視覺慣性 SLAM 框架，支援單眼、立體、RGB-D 與魚眼相機模型。然而在 Ubuntu 22 與 ROS2 Humble 環境中從原始碼建置整套系統，極易遭遇編譯器標頭檔缺失與 cv_bridge 函式庫衝突。本文完整記錄 Eigen3、Pangolin、OpenCV 4.5、Thirdparty（g2o／DBoW">
 <meta property="og:type" content="article">
@@ -29,15 +28,15 @@
 <meta property="og:description" content="ORB-SLAM3（v1.0）是目前機器人與電腦視覺領域最具代表性的開源視覺慣性 SLAM 框架，支援單眼、立體、RGB-D 與魚眼相機模型。然而在 Ubuntu 22 與 ROS2 Humble 環境中從原始碼建置整套系統，極易遭遇編譯器標頭檔缺失與 cv_bridge 函式庫衝突。本文完整記錄 Eigen3、Pangolin、OpenCV 4.5、Thirdparty（g2o／DBoW">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="https://leonicehot.github.io/images/2022/May/orb-slam3-ros2-pipeline.svg">
-<meta property="og:image" content="https://leonicehot.github.io/images/2022/ORB-SLAM3/opencv3.2-1.png">
-<meta property="og:image" content="https://leonicehot.github.io/images/2022/ORB-SLAM3/opencv3.2-2.png">
-<meta property="og:image" content="https://leonicehot.github.io/images/2022/ORB-SLAM3/opencv3.2-3.png">
-<meta property="og:image" content="https://leonicehot.github.io/images/2022/ORB-SLAM3/opencv4.5.png">
-<meta property="og:image" content="https://leonicehot.github.io/images/2022/ORB-SLAM3/cmake.png">
-<meta property="og:image" content="https://leonicehot.github.io/images/2022/ORB-SLAM3/DSO1.png">
-<meta property="og:image" content="https://leonicehot.github.io/images/2022/ORB-SLAM3/DSO2.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/ORB-SLAM3/opencv3.2-1.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/ORB-SLAM3/opencv3.2-2.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/ORB-SLAM3/opencv3.2-3.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/ORB-SLAM3/opencv4.5.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/ORB-SLAM3/cmake.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/ORB-SLAM3/DSO1.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/ORB-SLAM3/DSO2.webp">
 <meta property="article:published_time" content="2022-05-15T03:00:37.000Z">
-<meta property="article:modified_time" content="2026-12-21T05:29:49.650Z">
+<meta property="article:modified_time" content="2026-12-27T12:05:10.856Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="Ubuntu">
 <meta property="article:tag" content="OpenCV">
@@ -69,7 +68,7 @@
 
 
   
-<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   
 
@@ -85,6 +84,9 @@
 
 
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.2/quicklink.umd.js" integrity="sha256-Qo2BTvlsBVXIr5fEHp8xlBpUmkbDINr5cQZeSfMTES8=" crossorigin="anonymous" defer></script>
+  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":true,"archive":true,"delay":true,"timeout":3000,"priority":true,"url":"https://leonicehot.github.io/2022/05/15/2022/May/ORB-SLAM3-%E5%AE%89%E8%A3%9D%E6%8C%87%E5%8D%97/"}</script>
+  <script src="/js/third-party/quicklink.js" defer></script>
 <meta name="color-scheme" content="light dark">
 <link rel="dns-prefetch" href="https://www.googletagmanager.com">
 <script type="speculationrules">
@@ -110,7 +112,7 @@
   </noscript>
 </head>
 
-<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+<body itemscope itemtype="http://schema.org/WebPage">
   <div class="headband"></div>
 
   <main class="main">
@@ -188,7 +190,7 @@ RealSense SDK 與 ROS2 Wrapper</span></a></li><li class="nav-item nav-level-3"><
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">215</span>
+          <span class="site-state-item-count">273</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -199,7 +201,7 @@ RealSense SDK 與 ROS2 Wrapper</span></a></li><li class="nav-item nav-level-3"><
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">752</span>
+        <span class="site-state-item-count">934</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -279,7 +281,7 @@ RealSense SDK 與 ROS2 Wrapper</span></a></li><li class="nav-item nav-level-3"><
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-21 13:29:49" itemprop="dateModified" datetime="2026-12-21T13:29:49+08:00">2026-12-21</time>
+      <time title="修改時間：2026-12-27 20:05:10" itemprop="dateModified" datetime="2026-12-27T20:05:10+08:00">2026-12-27</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -377,7 +379,7 @@ Eigen3、Pangolin、OpenCV、g2o、DBoW2 與 Sophus 等六大 C++
 <hr>
 <h2 id="一系統環境與專案結構">一、系統環境與專案結構</h2>
 <figure>
-<img src="/images/2022/May/orb-slam3-ros2-pipeline.svg" alt="ORB-SLAM3 與 ROS2 Humble 系統整合架構圖">
+<img src="/images/2022/May/orb-slam3-ros2-pipeline.svg" alt="ORB-SLAM3 與 ROS2 Humble 系統整合架構圖" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">ORB-SLAM3 與 ROS2 Humble
 系統整合架構圖</figcaption>
 </figure>
@@ -451,11 +453,11 @@ Humble</li>
 並進行以下修正：
 <ol type="1">
 <li>註解 <code>opencv-3.2.0/cmake/OpenCVCompilerOptions.cmake</code> 第
-21、22 行： <img src="/images/2022/ORB-SLAM3/opencv3.2-1.png" alt="opencv3.2-1"></li>
+21、22 行： <img src="/images/2022/ORB-SLAM3/opencv3.2-1.webp" alt="opencv3.2-1" loading="lazy" decoding="async"></li>
 <li>於 <code>opencv-3.2.0/modules/videoio/src/cap_ffmpeg_impl.hpp</code>
-加入定義： <figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">define</span> AV_CODEC_FLAG_GLOBAL_HEADER (1 &lt;&lt; 22)</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> CODEC_FLAG_GLOBAL_HEADER AV_CODEC_FLAG_GLOBAL_HEADER</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> AVFMT_RAWPICTURE 0x0020</span></span><br></pre></td></tr></table></figure> <img src="/images/2022/ORB-SLAM3/opencv3.2-2.png" alt="opencv3.2-2"></li>
+加入定義： <figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">define</span> AV_CODEC_FLAG_GLOBAL_HEADER (1 &lt;&lt; 22)</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> CODEC_FLAG_GLOBAL_HEADER AV_CODEC_FLAG_GLOBAL_HEADER</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> AVFMT_RAWPICTURE 0x0020</span></span><br></pre></td></tr></table></figure> <img src="/images/2022/ORB-SLAM3/opencv3.2-2.webp" alt="opencv3.2-2" loading="lazy" decoding="async"></li>
 <li>修正 <code>opencv-3.2.0/modules/python/src2/cv2.cpp</code> 第 730
-行： <figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">const</span> <span class="type">char</span>* str = <span class="built_in">PyString_AsString</span>(obj);</span><br></pre></td></tr></table></figure> <img src="/images/2022/ORB-SLAM3/opencv3.2-3.png" alt="opencv3.2-3"></li>
+行： <figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">const</span> <span class="type">char</span>* str = <span class="built_in">PyString_AsString</span>(obj);</span><br></pre></td></tr></table></figure> <img src="/images/2022/ORB-SLAM3/opencv3.2-3.webp" alt="opencv3.2-3" loading="lazy" decoding="async"></li>
 <li>編譯安裝： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> opencv &amp;&amp; <span class="built_in">mkdir</span> build &amp;&amp; <span class="built_in">cd</span> build</span><br><span class="line">cmake -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=/usr/local -D OPENCV_EXTRA_MODULES_PATH=/opencv-3.2.0/opencv_contrib-3.2.0/modules ..</span><br><span class="line">make -j 8</span><br><span class="line"><span class="built_in">sudo</span> make install</span><br></pre></td></tr></table></figure></li>
 </ol></li>
 </ul>
@@ -540,16 +542,16 @@ Monocular-Inertial</h4>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> apt-get remove ros-humble-cv-bridge</span><br></pre></td></tr></table></figure></li>
 <li><strong>下載對應版本的 <code>vision_opencv</code></strong>：<a target="_blank" rel="noopener" href="https://github.com/ros-perception/vision_opencv">https://github.com/ros-perception/vision_opencv</a></li>
 <li><strong>修改 <code>cv_bridge/CMakeLists.txt</code></strong>，指定
-<code>find_package(OpenCV 4.5 REQUIRED)</code>： <img src="/images/2022/ORB-SLAM3/opencv4.5.png" alt="opencv4.5"></li>
+<code>find_package(OpenCV 4.5 REQUIRED)</code>： <img src="/images/2022/ORB-SLAM3/opencv4.5.webp" alt="opencv4.5" loading="lazy" decoding="async"></li>
 <li><strong>編譯並安裝 <code>cv_bridge</code></strong>：
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">mkdir</span> build &amp;&amp; <span class="built_in">cd</span> build</span><br><span class="line">cmake ..</span><br><span class="line">make</span><br><span class="line"><span class="built_in">sudo</span> make install</span><br></pre></td></tr></table></figure></li>
 <li><strong>在 <code>orbslam3_ros2/CMakeLists.txt</code> 的
 <code>find_package</code> 之前加入 <code>cv_bridge</code>
-路徑</strong>： <figure class="highlight cmake"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">set</span>(cv_bridge_DIR /usr/local/share/cv_bridge/cmake)</span><br></pre></td></tr></table></figure> <img src="/images/2022/ORB-SLAM3/cmake.png" alt="cmake"></li>
+路徑</strong>： <figure class="highlight cmake"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">set</span>(cv_bridge_DIR /usr/local/share/cv_bridge/cmake)</span><br></pre></td></tr></table></figure> <img src="/images/2022/ORB-SLAM3/cmake.webp" alt="cmake" loading="lazy" decoding="async"></li>
 </ol>
 <h3 id="解決-dso-missing-from-command-line-連結錯誤">5. 解決
 <code>DSO missing from command line</code> 連結錯誤</h3>
-<p><img src="/images/2022/ORB-SLAM3/DSO1.png" alt="DSO1"> <img src="/images/2022/ORB-SLAM3/DSO2.png" alt="DSO2"></p>
+<p><img src="/images/2022/ORB-SLAM3/DSO1.webp" alt="DSO1" loading="lazy" decoding="async"> <img src="/images/2022/ORB-SLAM3/DSO2.webp" alt="DSO2" loading="lazy" decoding="async"></p>
 <p>在 <code>CMakeLists.txt</code> 中明確匯入
 <code>libopencv_calib3d.so.4.5</code> 並連結至 <code>stereo</code> 與
 <code>stereo-inertial</code> 目標，完整 <code>CMakeLists.txt</code>
@@ -694,13 +696,13 @@ Camera: 相機校正（Camera Calibration）</a></li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">725k</span>
+    <span title="總字數">1.1m</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">21:59</span>
+    <span title="所需總閱讀時間">32:12</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

@@ -17,9 +17,8 @@
 
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
     <meta name="description" content="在 Ubuntu 深度學習工作站與多卡伺服器維運過程中，訓練速度異常緩慢、無預警觸發 CUDA Out of Memory (OOM) 或多人共用環境下的資源搶佔，往往源自 GPU、CPU 與主機記憶體之間的跨層效能瓶頸。本文系統整理六款 Ubuntu 終端機必備的 GPU 與系統監控工具（nvidia-smi、gpustat、nvitop、nvtop、top、htop），從四大關鍵診斷">
 <meta property="og:type" content="article">
@@ -29,14 +28,14 @@
 <meta property="og:description" content="在 Ubuntu 深度學習工作站與多卡伺服器維運過程中，訓練速度異常緩慢、無預警觸發 CUDA Out of Memory (OOM) 或多人共用環境下的資源搶佔，往往源自 GPU、CPU 與主機記憶體之間的跨層效能瓶頸。本文系統整理六款 Ubuntu 終端機必備的 GPU 與系統監控工具（nvidia-smi、gpustat、nvitop、nvtop、top、htop），從四大關鍵診斷">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="https://leonicehot.github.io/images/2026/January/ubuntu-gpu-monitor-triage.svg">
-<meta property="og:image" content="https://leonicehot.github.io/images/2026/January/gpu/nvidia-smi.png">
-<meta property="og:image" content="https://leonicehot.github.io/images/2026/January/gpu/gpustat.png">
-<meta property="og:image" content="https://leonicehot.github.io/images/2026/January/gpu/nvitop.png">
-<meta property="og:image" content="https://leonicehot.github.io/images/2026/January/gpu/nvtop.png">
-<meta property="og:image" content="https://leonicehot.github.io/images/2026/January/gpu/top.png">
-<meta property="og:image" content="https://leonicehot.github.io/images/2026/January/gpu/htop.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2026/January/gpu/nvidia-smi.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2026/January/gpu/gpustat.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2026/January/gpu/nvitop.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2026/January/gpu/nvtop.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2026/January/gpu/top.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2026/January/gpu/htop.webp">
 <meta property="article:published_time" content="2026-01-22T06:00:16.000Z">
-<meta property="article:modified_time" content="2026-12-21T05:22:30.152Z">
+<meta property="article:modified_time" content="2026-12-27T12:05:11.145Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="Ubuntu">
 <meta property="article:tag" content="NVIDIA">
@@ -67,7 +66,7 @@
 
 
   
-<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   
 
@@ -83,6 +82,9 @@
 
 
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.2/quicklink.umd.js" integrity="sha256-Qo2BTvlsBVXIr5fEHp8xlBpUmkbDINr5cQZeSfMTES8=" crossorigin="anonymous" defer></script>
+  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":true,"archive":true,"delay":true,"timeout":3000,"priority":true,"url":"https://leonicehot.github.io/2026/01/22/2026/January/GPU-Monitor/"}</script>
+  <script src="/js/third-party/quicklink.js" defer></script>
 <meta name="color-scheme" content="light dark">
 <link rel="dns-prefetch" href="https://www.googletagmanager.com">
 <script type="speculationrules">
@@ -108,7 +110,7 @@
   </noscript>
 </head>
 
-<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+<body itemscope itemtype="http://schema.org/WebPage">
   <div class="headband"></div>
 
   <main class="main">
@@ -172,7 +174,7 @@
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">215</span>
+          <span class="site-state-item-count">273</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -183,7 +185,7 @@
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">752</span>
+        <span class="site-state-item-count">934</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -263,7 +265,7 @@
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-21 13:22:30" itemprop="dateModified" datetime="2026-12-21T13:22:30+08:00">2026-12-21</time>
+      <time title="修改時間：2026-12-27 20:05:11" itemprop="dateModified" datetime="2026-12-27T20:05:11+08:00">2026-12-27</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -358,7 +360,7 @@ Arc／內顯的開發機與邊緣節點時便會失效，迫使團隊維護多�
 <hr>
 <h2 id="一監控時必看的四大關鍵指標">一、監控時必看的四大關鍵指標</h2>
 <figure>
-<img src="/images/2026/January/ubuntu-gpu-monitor-triage.svg" alt="Ubuntu GPU 與主機系統效能監控工具診斷架構圖">
+<img src="/images/2026/January/ubuntu-gpu-monitor-triage.svg" alt="Ubuntu GPU 與主機系統效能監控工具診斷架構圖" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">Ubuntu GPU
 與主機系統效能監控工具診斷架構圖</figcaption>
 </figure>
@@ -383,7 +385,7 @@ Cap）導致降頻。</li>
 NVIDIA Management Library（NVML）的官方命令列工具，只要裝好 NVIDIA
 驅動就會內建，是所有伺服器環境最可靠的基準工具。</p>
 <figure>
-<img src="/images/2026/January/gpu/nvidia-smi.png" alt="nvidia-smi">
+<img src="/images/2026/January/gpu/nvidia-smi.webp" alt="nvidia-smi" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">nvidia-smi</figcaption>
 </figure>
 <p><strong>常用指令：</strong></p>
@@ -394,7 +396,7 @@ NVIDIA Management Library（NVML）的官方命令列工具，只要裝好 NVIDI
 狀態檢視工具，會將每張顯卡的溫度、使用率、VRAM
 與使用者行程濃縮成<strong>單行彩色輸出</strong>，特別適合多卡工作站或空間有限的終端機視窗。</p>
 <figure>
-<img src="/images/2026/January/gpu/gpustat.png" alt="gpustat">
+<img src="/images/2026/January/gpu/gpustat.webp" alt="gpustat" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">gpustat</figcaption>
 </figure>
 <p><strong>安裝方式：</strong></p>
@@ -408,7 +410,7 @@ NVIDIA Management Library（NVML）的官方命令列工具，只要裝好 NVIDI
 資訊與歷史趨勢圖外，也會同步呈現主機的 <strong>CPU 與 RAM
 狀態</strong>，並支援像檔案總管一樣用方向鍵選取、終止行程，是目前日常開發最順手的全能工具。</p>
 <figure>
-<img src="/images/2026/January/gpu/nvitop.png" alt="nvitop">
+<img src="/images/2026/January/gpu/nvitop.webp" alt="nvitop" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">nvitop</figcaption>
 </figure>
 <p><strong>安裝方式：</strong></p>
@@ -423,7 +425,7 @@ Linux 經典的
 <code>htop</code>，並提供即時折線圖。它最大的亮點是<strong>跨廠牌支援</strong>，除了
 NVIDIA 外，也支援 AMD 與 Intel GPU。</p>
 <figure>
-<img src="/images/2026/January/gpu/nvtop.png" alt="nvtop">
+<img src="/images/2026/January/gpu/nvtop.webp" alt="nvtop" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">nvtop</figcaption>
 </figure>
 <p><strong>安裝與執行：</strong></p>
@@ -439,7 +441,7 @@ CPU 核心滿載或主機 RAM 耗盡。這時就需要搭配系統級工具交�
 CPU、RAM 與系統負載（Load
 Average）。在無法安裝任何套件的精簡容器（Docker）或救援環境中，它是永遠可用的最後防線。</p>
 <figure>
-<img src="/images/2026/January/gpu/top.png" alt="top">
+<img src="/images/2026/January/gpu/top.webp" alt="top" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">top</figcaption>
 </figure>
 <p><strong>常用快捷鍵（進入 <code>top</code> 後直接按鍵）：</strong></p>
@@ -455,7 +457,7 @@ Average）。在無法安裝任何套件的精簡容器（Docker）或救援環�
 的現代化升級版，透過彩色進度條直覺呈現每顆核心與記憶體的即時負載，並支援滑鼠點擊、關鍵字搜尋（<code>/</code>）、樹狀行程檢視（<code>F5</code>）以及快速終止行程（<code>F9</code>），是
 Ubuntu 監控 CPU 與 RAM 最推薦的工具。</p>
 <figure>
-<img src="/images/2026/January/gpu/htop.png" alt="htop">
+<img src="/images/2026/January/gpu/htop.webp" alt="htop" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">htop</figcaption>
 </figure>
 <p><strong>安裝與執行：</strong></p>
@@ -609,13 +611,13 @@ Repository (<code>Syllo/nvtop</code>)</a></li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">725k</span>
+    <span title="總字數">1.1m</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">21:59</span>
+    <span title="所需總閱讀時間">32:12</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

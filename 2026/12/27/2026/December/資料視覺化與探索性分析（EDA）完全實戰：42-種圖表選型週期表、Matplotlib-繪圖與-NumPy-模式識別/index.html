@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
+  <link rel="preload" href="/css/main.css" as="style">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#ffffff">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="在商業智慧（BI）與資料科學專案中，將原始數據轉化為可執行洞察（Actionable Insights）的關鍵，在於「選對視覺化圖表」與「透過探索性資料分析（EDA）揭露隱藏結構」。本文整合三大實戰核心：首先建立涵蓋六大分析意圖的 42 種資料視覺化圖表選型週期表；其次示範以物件導向 API（fig, ax &#x3D; plt.subplots()）駕馭 Matplotlib 與 NumPy 繪製">
+<meta property="og:type" content="article">
+<meta property="og:title" content="資料視覺化與探索性分析（EDA）完全實戰：42 種圖表選型週期表、Matplotlib 繪圖與 NumPy 模式識別">
+<meta property="og:url" content="https://leonicehot.github.io/2026/12/27/2026/December/%E8%B3%87%E6%96%99%E8%A6%96%E8%A6%BA%E5%8C%96%E8%88%87%E6%8E%A2%E7%B4%A2%E6%80%A7%E5%88%86%E6%9E%90%EF%BC%88EDA%EF%BC%89%E5%AE%8C%E5%85%A8%E5%AF%A6%E6%88%B0%EF%BC%9A42-%E7%A8%AE%E5%9C%96%E8%A1%A8%E9%81%B8%E5%9E%8B%E9%80%B1%E6%9C%9F%E8%A1%A8%E3%80%81Matplotlib-%E7%B9%AA%E5%9C%96%E8%88%87-NumPy-%E6%A8%A1%E5%BC%8F%E8%AD%98%E5%88%A5/index.html">
+<meta property="og:site_name" content="利醬の休憩房">
+<meta property="og:description" content="在商業智慧（BI）與資料科學專案中，將原始數據轉化為可執行洞察（Actionable Insights）的關鍵，在於「選對視覺化圖表」與「透過探索性資料分析（EDA）揭露隱藏結構」。本文整合三大實戰核心：首先建立涵蓋六大分析意圖的 42 種資料視覺化圖表選型週期表；其次示範以物件導向 API（fig, ax &#x3D; plt.subplots()）駕馭 Matplotlib 與 NumPy 繪製">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://leonicehot.github.io/images/2026/December/data-viz-eda-periodic-table.svg">
+<meta property="article:published_time" content="2026-12-27T12:08:00.000Z">
+<meta property="article:modified_time" content="2026-12-27T11:50:52.392Z">
+<meta property="article:author" content="利醬">
+<meta property="article:tag" content="Data Visualization">
+<meta property="article:tag" content="EDA">
+<meta property="article:tag" content="Business Intelligence">
+<meta property="article:tag" content="Matplotlib">
+<meta property="article:tag" content="NumPy">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2026/December/data-viz-eda-periodic-table.svg">
+
+
+<link rel="canonical" href="https://leonicehot.github.io/2026/12/27/2026/December/%E8%B3%87%E6%96%99%E8%A6%96%E8%A6%BA%E5%8C%96%E8%88%87%E6%8E%A2%E7%B4%A2%E6%80%A7%E5%88%86%E6%9E%90%EF%BC%88EDA%EF%BC%89%E5%AE%8C%E5%85%A8%E5%AF%A6%E6%88%B0%EF%BC%9A42-%E7%A8%AE%E5%9C%96%E8%A1%A8%E9%81%B8%E5%9E%8B%E9%80%B1%E6%9C%9F%E8%A1%A8%E3%80%81Matplotlib-%E7%B9%AA%E5%9C%96%E8%88%87-NumPy-%E6%A8%A1%E5%BC%8F%E8%AD%98%E5%88%A5/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2026/12/27/2026/December/%E8%B3%87%E6%96%99%E8%A6%96%E8%A6%BA%E5%8C%96%E8%88%87%E6%8E%A2%E7%B4%A2%E6%80%A7%E5%88%86%E6%9E%90%EF%BC%88EDA%EF%BC%89%E5%AE%8C%E5%85%A8%E5%AF%A6%E6%88%B0%EF%BC%9A42-%E7%A8%AE%E5%9C%96%E8%A1%A8%E9%81%B8%E5%9E%8B%E9%80%B1%E6%9C%9F%E8%A1%A8%E3%80%81Matplotlib-%E7%B9%AA%E5%9C%96%E8%88%87-NumPy-%E6%A8%A1%E5%BC%8F%E8%AD%98%E5%88%A5/","path":"2026/12/27/2026/December/資料視覺化與探索性分析（EDA）完全實戰：42-種圖表選型週期表、Matplotlib-繪圖與-NumPy-模式識別/","title":"資料視覺化與探索性分析（EDA）完全實戰：42 種圖表選型週期表、Matplotlib 繪圖與 NumPy 模式識別"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>資料視覺化與探索性分析（EDA）完全實戰：42 種圖表選型週期表、Matplotlib 繪圖與 NumPy 模式識別 | 利醬の休憩房</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"dark"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.1/mermaid.min.js","integrity":"sha256-BmQmdWDS8X2OTbrwELWK366LV6escyWhHHe0XCTU/Hk="}}</script>
+  <script src="/js/third-party/tags/mermaid.js" defer></script>
+
+
+
+
+
+  
+
+
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.2/quicklink.umd.js" integrity="sha256-Qo2BTvlsBVXIr5fEHp8xlBpUmkbDINr5cQZeSfMTES8=" crossorigin="anonymous" defer></script>
+  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":true,"archive":true,"delay":true,"timeout":3000,"priority":true,"url":"https://leonicehot.github.io/2026/12/27/2026/December/%E8%B3%87%E6%96%99%E8%A6%96%E8%A6%BA%E5%8C%96%E8%88%87%E6%8E%A2%E7%B4%A2%E6%80%A7%E5%88%86%E6%9E%90%EF%BC%88EDA%EF%BC%89%E5%AE%8C%E5%85%A8%E5%AF%A6%E6%88%B0%EF%BC%9A42-%E7%A8%AE%E5%9C%96%E8%A1%A8%E9%81%B8%E5%9E%8B%E9%80%B1%E6%9C%9F%E8%A1%A8%E3%80%81Matplotlib-%E7%B9%AA%E5%9C%96%E8%88%87-NumPy-%E6%A8%A1%E5%BC%8F%E8%AD%98%E5%88%A5/"}</script>
+  <script src="/js/third-party/quicklink.js" defer></script>
+<meta name="color-scheme" content="light dark">
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<script type="speculationrules">
+{
+  "prefetch": [
+    {
+      "tag": "blog-prefetch",
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "selector_matches": "[rel~=nofollow]" } },
+          { "not": { "selector_matches": ".do-not-prefetch" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ]
+}
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜尋" role="button">
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">利醬の休憩房</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切換導航欄" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首頁</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分類</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>歸檔</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>關於</a></li><li class="menu-item menu-item-隱私權政策"><a href="/privacy/" rel="section"><i class="fa fa-shield-alt fa-fw"></i>隱私權政策</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目錄
+        </li>
+        <li class="sidebar-nav-overview">
+          本站概要
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0%E8%88%87%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%B7%B1%E5%BA%A6%E6%8E%A2%E8%A8%8E"><span class="nav-number">1.</span> <span class="nav-text">情境問題描述與痛點分析（深度探討）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E5%AF%A6%E5%8B%99%E6%83%85%E5%A2%83"><span class="nav-number">1.1.</span> <span class="nav-text">常見實務情境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9B%9B%E5%A4%A7%E7%B5%90%E6%A7%8B%E6%80%A7%E7%97%9B%E9%BB%9E%E6%B7%B1%E5%BA%A6%E5%89%96%E6%9E%90"><span class="nav-number">1.2.</span> <span class="nav-text">四大結構性痛點深度剖析</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%A8%AE%E8%B3%87%E6%96%99%E8%A6%96%E8%A6%BA%E5%8C%96%E5%9C%96%E8%A1%A8%E9%81%B8%E5%9E%8B%E9%80%B1%E6%9C%9F%E8%A1%A8"><span class="nav-number">2.</span> <span class="nav-text">42 種資料視覺化圖表選型週期表</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#matplotlib-%E8%88%87-numpy-%E7%89%A9%E4%BB%B6%E5%B0%8E%E5%90%91%E7%B9%AA%E5%9C%96%E5%AF%A6%E6%88%B0"><span class="nav-number">3.</span> <span class="nav-text">Matplotlib 與 NumPy
+物件導向繪圖實戰</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#numpy-%E6%A8%A1%E5%BC%8F%E8%AD%98%E5%88%A5%E8%88%87%E6%8E%A2%E7%B4%A2%E6%80%A7%E5%88%86%E6%9E%90eda%E4%B8%83%E5%A4%A7%E5%AF%A6%E6%88%B0%E6%8A%80%E5%B7%A7"><span class="nav-number">4.</span> <span class="nav-text">NumPy
+模式識別與探索性分析（EDA）七大實戰技巧</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%83%E5%A4%A7-eda-%E6%A8%A1%E5%BC%8F%E8%88%87-numpy-%E6%A0%B8%E5%BF%83%E5%87%BD%E5%BC%8F%E5%B0%8D%E7%85%A7%E8%A1%A8"><span class="nav-number">4.1.</span> <span class="nav-text">七大 EDA 模式與 NumPy
+核心函式對照表</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AF%A6%E5%8B%99%E5%B7%A5%E7%A8%8B%E8%90%BD%E5%9C%B0%E5%BB%BA%E8%AD%B0"><span class="nav-number">5.</span> <span class="nav-text">實務工程落地建議</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">6.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">利醬</p>
+  <div class="site-description" itemprop="description">本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，動手玩科學、品味技術細節，持續探索前沿知識。</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">273</span>
+          <span class="site-state-item-name">文章</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">70</span>
+        <span class="site-state-item-name">分類</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">934</span>
+        <span class="site-state-item-name">標籤</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/leonIceHot" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;leonIceHot" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:chwang128@outlook.com" title="E-Mail → mailto:chwang128@outlook.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://www.cake.me/hj098128" title="Cake → https:&#x2F;&#x2F;www.cake.me&#x2F;hj098128" rel="noopener me" target="_blank"><i class="fa fa-coffee fa-fw"></i>Cake</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://scholar.google.com/citations?user=Wpa0FKAAAAAJ&hl=zh-TW" title="Google Scholar → https:&#x2F;&#x2F;scholar.google.com&#x2F;citations?user&#x3D;Wpa0FKAAAAAJ&amp;hl&#x3D;zh-TW" rel="noopener me" target="_blank"><i class="fa fa-graduation-cap fa-fw"></i>Google Scholar</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://ieeexplore.ieee.org/author/792408471929812" title="IEEE → https:&#x2F;&#x2F;ieeexplore.ieee.org&#x2F;author&#x2F;792408471929812" rel="noopener me" target="_blank"><i class="fa fa-graduation-cap fa-fw"></i>IEEE</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-TW">
+    <link itemprop="mainEntityOfPage" href="https://leonicehot.github.io/2026/12/27/2026/December/%E8%B3%87%E6%96%99%E8%A6%96%E8%A6%BA%E5%8C%96%E8%88%87%E6%8E%A2%E7%B4%A2%E6%80%A7%E5%88%86%E6%9E%90%EF%BC%88EDA%EF%BC%89%E5%AE%8C%E5%85%A8%E5%AF%A6%E6%88%B0%EF%BC%9A42-%E7%A8%AE%E5%9C%96%E8%A1%A8%E9%81%B8%E5%9E%8B%E9%80%B1%E6%9C%9F%E8%A1%A8%E3%80%81Matplotlib-%E7%B9%AA%E5%9C%96%E8%88%87-NumPy-%E6%A8%A1%E5%BC%8F%E8%AD%98%E5%88%A5/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="利醬">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="利醬の休憩房">
+      <meta itemprop="description" content="本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，動手玩科學、品味技術細節，持續探索前沿知識。">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="資料視覺化與探索性分析（EDA）完全實戰：42 種圖表選型週期表、Matplotlib 繪圖與 NumPy 模式識別 | 利醬の休憩房">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          資料視覺化與探索性分析（EDA）完全實戰：42 種圖表選型週期表、Matplotlib 繪圖與 NumPy 模式識別
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">發表於</span>
+      
+
+      <time title="創建時間：2026-12-27 20:08:00 / 修改時間：19:50:52" itemprop="dateCreated datePublished" datetime="2026-12-27T20:08:00+08:00">2026-12-27</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分類於</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Business-Intelligence/" itemprop="url" rel="index"><span itemprop="name">Business Intelligence</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="文章字數">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">文章字數：</span>
+      <span>3.8k</span>
+    </span>
+    <span class="post-meta-item" title="所需閱讀時間">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
+      <span>7 分鐘</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>在商業智慧（BI）與資料科學專案中，將原始數據轉化為可執行洞察（Actionable
+Insights）的關鍵，在於「選對視覺化圖表」與「透過探索性資料分析（EDA）揭露隱藏結構」。本文整合三大實戰核心：首先建立涵蓋六大分析意圖的
+<strong>42 種資料視覺化圖表選型週期表</strong>；其次示範以物件導向
+API（<code>fig, ax = plt.subplots()</code>）駕馭 <strong>Matplotlib 與
+NumPy</strong> 繪製出版級圖表；最後透過純 <strong>NumPy
+演算法實戰七大模式識別技巧</strong>——包含滑動平均趨勢、自相關季節性、正弦波週期擬合、IQR
+離群值、分群、關聯分析與 FFT
+頻譜／時間序列分解，協助團隊打造高信噪比的數據敘事流程。</p>
+<span id="more"></span>
+<h2 id="情境問題描述與痛點分析深度探討">情境問題描述與痛點分析（深度探討）</h2>
+<h3 id="常見實務情境">常見實務情境</h3>
+<p>無論是撰寫營運週報、建立模型特徵工程前的資料探索，或是向管理層匯報產品成長指標，資料團隊常面臨以下典型挑戰：</p>
+<ul>
+<li><strong>面對複雜多維資料卻無從下筆</strong>：手上握有時間序列營收、各區域市佔、用戶留存漏斗與特徵相關矩陣，卻總是反覆使用單調的長條圖與圓餅圖，導致關鍵洞見被埋沒。</li>
+<li><strong>Matplotlib
+語法混亂難以客製化</strong>：初學者習慣使用全域狀態機
+API（<code>plt.plot()</code>），一旦需要繪製多子圖（Subplots）、雙座標軸、自訂註解或高解析度匯出時，便容易陷入版面重疊與樣式失控。</li>
+<li><strong>肉眼看圖誤判雜訊為趨勢</strong>：未經數學分解就直接對充滿雜訊的日活躍用戶（DAU）或感測器訊號下結論，將正常的週末季節性波動誤認為業務下滑，或忽略潛在的極端離群值。</li>
+</ul>
+<h3 id="四大結構性痛點深度剖析">四大結構性痛點深度剖析</h3>
+<ol type="1">
+<li><strong>圖表選型與分析意圖脫節</strong>：例如將超過 8
+個類別的資料塞進圓餅圖，或對非連續類別使用折線圖，反而製造視覺干擾與認知負擔，違背「資料墨水比（Data-Ink
+Ratio）」原則。</li>
+<li><strong>視覺詐欺與刻度陷阱</strong>：截斷 Y
+軸（非從零起算的長條圖）、誤用雙 Y
+軸製造虛假相關性，以及缺乏箱形圖或誤差線揭露變異程度，讓決策者僅看到「被平均掩蓋的假象」。</li>
+<li><strong>重繪圖而輕量化探索（EDA
+缺失）</strong>：只畫出原始折線圖卻未計算自相關係數（ACF）、四分位距（IQR）或進行傅立葉轉換（FFT），無法精準定位週期長度與異常點索引。</li>
+<li><strong>開發環境與正式報告產出斷裂</strong>：Notebook
+中看起來正常的圖表，匯出至簡報或網頁時字體過小、邊界裁切或色彩對比度不足，缺乏標準化的
+<code>rcParams</code> 與 <code>savefig</code> 規範。</li>
+</ol>
+<figure>
+<img src="/images/2026/December/data-viz-eda-periodic-table.svg" alt="資料視覺化 42 種圖表選型與 NumPy 探索性分析（EDA）地圖" loading="lazy" decoding="async">
+<figcaption aria-hidden="true">資料視覺化 42 種圖表選型與 NumPy
+探索性分析（EDA）地圖</figcaption>
+</figure>
+<h2 id="種資料視覺化圖表選型週期表">42 種資料視覺化圖表選型週期表</h2>
+<p>優秀的視覺化始於明確的「分析意圖」。下表將業界最完整的 <strong>42
+種視覺化方法</strong> 依六大核心目的分類，協助團隊快速對號入座：</p>
+<table>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">分析目的</th>
+<th style="text-align: left;">核心回答問題</th>
+<th style="text-align: left;">對應視覺化圖表方法（共 42 種）</th>
+<th style="text-align: left;">選型關鍵注意事項</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>一、比較（Comparison）</strong>（7
+種）</td>
+<td style="text-align: left;">誰高誰低？各類別差距多大？</td>
+<td style="text-align: left;">1. 垂直長條圖（Bar Chart）<br>2.
+水平長條圖（Horizontal Bar）<br>3. 分組長條圖（Grouped Bar）<br>4.
+堆疊長條圖（Stacked Bar）<br>5. 雷達圖（Radar / Spider Chart）<br>6.
+子彈圖（Bullet Chart）<br>7. 啞鈴圖／棒棒糖圖（Dumbbell /
+Lollipop）</td>
+<td style="text-align: left;">長條圖 Y 軸務必從 0
+開始；類別名稱過長時優先改用水平長條圖。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>二、趨勢（Trend / Over
+Time）</strong>（7 種）</td>
+<td style="text-align: left;">隨時間如何演變？有無週期？</td>
+<td style="text-align: left;">8. 折線圖（Line Chart）<br>9. 面積圖（Area
+Chart）<br>10. 堆疊面積圖（Stacked Area）<br>11.
+河流圖（Streamgraph）<br>12. K 線圖（Candlestick Chart）<br>13.
+階梯圖（Step Chart）<br>14. 斜率圖（Slope Chart）</td>
+<td style="text-align: left;">超過 5 條折線建議改用小倍數圖（Small
+Multiples）避免「義大利麵條圖」。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>三、分布（Distribution）</strong>（7
+種）</td>
+<td style="text-align: left;">資料集中在哪？有無偏態與極端值？</td>
+<td style="text-align: left;">15. 直方圖（Histogram）<br>16.
+核密度估計圖（KDE Plot）<br>17. 箱形圖（Box Plot）<br>18.
+小提琴圖（Violin Plot）<br>19. 蜂群圖／條帶圖（Swarm / Strip
+Plot）<br>20. 脊線圖（Ridgeline / Joy Plot）<br>21. Q-Q
+圖（Quantile-Quantile Plot）</td>
+<td style="text-align: left;">搭配箱形圖與小提琴圖可同時看見中位數、四分位距與雙峰分布結構。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>四、關聯（Relationship）</strong>（7
+種）</td>
+<td style="text-align: left;">兩個以上變數是否相關？如何聚類？</td>
+<td style="text-align: left;">22. 散佈圖（Scatter Plot）<br>23.
+氣泡圖（Bubble Chart）<br>24. 相關矩陣熱力圖（Correlation
+Heatmap）<br>25. 六邊形分箱圖（Hexbin Plot）<br>26. 平行座標圖（Parallel
+Coordinates）<br>27. 聯合分布圖（Joint Plot）<br>28. 等高線圖（Contour
+Plot）</td>
+<td style="text-align: left;">資料點過多造成重疊（Overplotting）時，調低透明度
+<code>alpha</code> 或改用 Hexbin。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>五、階層與比例（Hierarchy &amp;
+Part-to-Whole）</strong>（7 種）</td>
+<td style="text-align: left;">整體如何拆解？各層佔比為何？</td>
+<td style="text-align: left;">29. 圓餅圖（Pie Chart）<br>30.
+甜甜圈圖（Donut Chart）<br>31. 樹狀圖（Treemap）<br>32. 旭日圖（Sunburst
+Chart）<br>33. 冰柱圖（Icicle Chart）<br>34. 圓形堆疊圖（Circle
+Packing）<br>35. 樹狀聚類圖（Dendrogram）</td>
+<td style="text-align: left;">圓餅圖類別不超過 5 項；多層級佔比首選
+Treemap 或 Sunburst。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>六、流程、網路與架構（Flow,
+Network &amp; Structure）</strong>（7 種）</td>
+<td style="text-align: left;">流量如何轉換？節點如何相連？排程為何？</td>
+<td style="text-align: left;">36. 桑基圖（Sankey Diagram）<br>37.
+和弦圖（Chord Diagram）<br>38. 漏斗圖（Funnel Chart）<br>39.
+瀑布圖（Waterfall Chart）<br>40. 網路拓撲圖（Network Graph）<br>41.
+甘特圖（Gantt Chart）<br>42. 地理分區統計圖（Choropleth Map）</td>
+<td style="text-align: left;">漏斗圖聚焦轉換流失，瀑布圖適合呈現財務正負增減拆解。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="matplotlib-與-numpy-物件導向繪圖實戰">Matplotlib 與 NumPy
+物件導向繪圖實戰</h2>
+<p>實務開發強烈建議全面採用 Matplotlib 的<strong>物件導向
+API（<code>fig, ax = plt.subplots()</code>）</strong>，將畫布（<code>Figure</code>）與座標軸（<code>Axes</code>）明確分離，便於多子圖排版與精準樣式控制。以下示範整合五大基礎圖表（折線、散佈、長條、直方、圓餅）與高品質匯出規範：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</span><br><span class="line"><span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt</span><br><span class="line"></span><br><span class="line"><span class="comment"># 設定全域字體與高解析度樣式</span></span><br><span class="line">plt.rcParams.update(&#123;<span class="string">&quot;figure.dpi&quot;</span>: <span class="number">120</span>, <span class="string">&quot;axes.grid&quot;</span>: <span class="literal">True</span>, <span class="string">&quot;grid.alpha&quot;</span>: <span class="number">0.3</span>&#125;)</span><br><span class="line"></span><br><span class="line">rng = np.random.default_rng(<span class="number">42</span>)</span><br><span class="line">x = np.linspace(<span class="number">0</span>, <span class="number">10</span>, <span class="number">50</span>)</span><br><span class="line">y_line = np.sin(x) + <span class="number">0.15</span> * x</span><br><span class="line">y_scatter = y_line + rng.normal(<span class="number">0</span>, <span class="number">0.25</span>, size=x.size)</span><br><span class="line">categories = [<span class="string">&quot;A&quot;</span>, <span class="string">&quot;B&quot;</span>, <span class="string">&quot;C&quot;</span>, <span class="string">&quot;D&quot;</span>]</span><br><span class="line">values = [<span class="number">34</span>, <span class="number">52</span>, <span class="number">28</span>, <span class="number">45</span>]</span><br><span class="line">hist_data = rng.normal(loc=<span class="number">100</span>, scale=<span class="number">15</span>, size=<span class="number">500</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 建立 2x3 多子圖版面（constrained_layout 自動避免標籤重疊）</span></span><br><span class="line">fig, axes = plt.subplots(<span class="number">2</span>, <span class="number">3</span>, figsize=(<span class="number">14</span>, <span class="number">8</span>), constrained_layout=<span class="literal">True</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 1. Line Plot（趨勢）</span></span><br><span class="line">axes[<span class="number">0</span>, <span class="number">0</span>].plot(x, y_line, color=<span class="string">&quot;#0284c7&quot;</span>, linewidth=<span class="number">2</span>, label=<span class="string">&quot;Trend&quot;</span>)</span><br><span class="line">axes[<span class="number">0</span>, <span class="number">0</span>].<span class="built_in">set</span>(title=<span class="string">&quot;Line Plot&quot;</span>, xlabel=<span class="string">&quot;Time&quot;</span>, ylabel=<span class="string">&quot;Value&quot;</span>)</span><br><span class="line">axes[<span class="number">0</span>, <span class="number">0</span>].legend()</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. Scatter Plot（關聯）</span></span><br><span class="line">axes[<span class="number">0</span>, <span class="number">1</span>].scatter(x, y_scatter, c=y_scatter, cmap=<span class="string">&quot;viridis&quot;</span>, alpha=<span class="number">0.8</span>)</span><br><span class="line">axes[<span class="number">0</span>, <span class="number">1</span>].<span class="built_in">set</span>(title=<span class="string">&quot;Scatter Plot&quot;</span>, xlabel=<span class="string">&quot;X&quot;</span>, ylabel=<span class="string">&quot;Y&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 3. Bar Chart（比較）</span></span><br><span class="line">axes[<span class="number">0</span>, <span class="number">2</span>].bar(categories, values, color=[<span class="string">&quot;#0ea5e9&quot;</span>, <span class="string">&quot;#10b981&quot;</span>, <span class="string">&quot;#f59e0b&quot;</span>, <span class="string">&quot;#6366f1&quot;</span>])</span><br><span class="line">axes[<span class="number">0</span>, <span class="number">2</span>].<span class="built_in">set</span>(title=<span class="string">&quot;Bar Chart&quot;</span>, ylabel=<span class="string">&quot;Count&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 4. Histogram（分布）</span></span><br><span class="line">axes[<span class="number">1</span>, <span class="number">0</span>].hist(hist_data, bins=<span class="number">25</span>, color=<span class="string">&quot;#8b5cf6&quot;</span>, edgecolor=<span class="string">&quot;white&quot;</span>, alpha=<span class="number">0.85</span>)</span><br><span class="line">axes[<span class="number">1</span>, <span class="number">0</span>].<span class="built_in">set</span>(title=<span class="string">&quot;Histogram&quot;</span>, xlabel=<span class="string">&quot;Score&quot;</span>, ylabel=<span class="string">&quot;Frequency&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 5. Pie Chart（比例）</span></span><br><span class="line">axes[<span class="number">1</span>, <span class="number">1</span>].pie(values, labels=categories, autopct=<span class="string">&quot;%1.1f%%&quot;</span>, startangle=<span class="number">90</span>)</span><br><span class="line">axes[<span class="number">1</span>, <span class="number">1</span>].set_title(<span class="string">&quot;Pie Chart&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 關閉多餘的空白子圖</span></span><br><span class="line">axes[<span class="number">1</span>, <span class="number">2</span>].axis(<span class="string">&quot;off&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 匯出高解析度無白邊圖檔</span></span><br><span class="line">fig.suptitle(<span class="string">&quot;Matplotlib OO API + NumPy Core Charts&quot;</span>, fontsize=<span class="number">14</span>, fontweight=<span class="string">&quot;bold&quot;</span>)</span><br><span class="line">fig.savefig(<span class="string">&quot;eda_overview.png&quot;</span>, dpi=<span class="number">300</span>, bbox_inches=<span class="string">&quot;tight&quot;</span>)</span><br></pre></td></tr></table></figure>
+<h2 id="numpy-模式識別與探索性分析eda七大實戰技巧">NumPy
+模式識別與探索性分析（EDA）七大實戰技巧</h2>
+<p>僅靠視覺觀察容易受主觀偏見干擾；透過純 <strong>NumPy</strong>
+向量化運算，即可在毫秒內對資料進行量化模式識別，涵蓋時間序列與非時間序列七大核心模式：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</span><br><span class="line"></span><br><span class="line">rng = np.random.default_rng(<span class="number">2026</span>)</span><br><span class="line">t = np.arange(<span class="number">0</span>, <span class="number">120</span>)</span><br><span class="line"><span class="comment"># 合成包含線性趨勢 + 12 期季節性 + 雜訊 + 離群值的時間序列</span></span><br><span class="line">series = <span class="number">0.4</span> * t + <span class="number">10</span> * np.sin(<span class="number">2</span> * np.pi * t / <span class="number">12</span>) + rng.normal(<span class="number">0</span>, <span class="number">1.5</span>, size=t.size)</span><br><span class="line">series[<span class="number">45</span>] += <span class="number">28.0</span>  <span class="comment"># 注入異常尖峰</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 1. Trend（趨勢識別）：滑動平均（Moving Average）</span></span><br><span class="line">window = <span class="number">12</span></span><br><span class="line">kernel = np.ones(window) / window</span><br><span class="line">trend_ma = np.convolve(series, kernel, mode=<span class="string">&quot;valid&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. Seasonality（季節性偵測）：自相關函數（Autocorrelation, ACF）</span></span><br><span class="line">centered = series - np.mean(series)</span><br><span class="line">acf_full = np.correlate(centered, centered, mode=<span class="string">&quot;full&quot;</span>)</span><br><span class="line">acf = acf_full[t.size - <span class="number">1</span>:] / acf_full[t.size - <span class="number">1</span>]</span><br><span class="line">dominant_lag = np.argmax(acf[<span class="number">1</span>:<span class="number">30</span>]) + <span class="number">1</span>  <span class="comment"># 預期偵測到 lag ≈ 12</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 3. Cyclic（週期訊號擬合）：最小平方正弦波擬合（Sine Fit）</span></span><br><span class="line">omega = <span class="number">2</span> * np.pi / dominant_lag</span><br><span class="line">X_design = np.column_stack([np.ones_like(t), t, np.sin(omega * t), np.cos(omega * t)])</span><br><span class="line">beta, *_ = np.linalg.lstsq(X_design, series, rcond=<span class="literal">None</span>)</span><br><span class="line">fitted_cycle = X_design @ beta</span><br><span class="line"></span><br><span class="line"><span class="comment"># 4. Outlier（離群值偵測）：四分位距法（IQR）</span></span><br><span class="line">residuals = series - fitted_cycle</span><br><span class="line">q1, q3 = np.percentile(residuals, [<span class="number">25</span>, <span class="number">75</span>])</span><br><span class="line">iqr = q3 - q1</span><br><span class="line">outlier_idx = np.where((residuals &lt; q1 - <span class="number">1.5</span> * iqr) | (residuals &gt; q3 + <span class="number">1.5</span> * iqr))[<span class="number">0</span>]</span><br><span class="line"></span><br><span class="line"><span class="comment"># 5. FFT 與時間序列分解（頻譜分析）</span></span><br><span class="line">detrended = series - (beta[<span class="number">0</span>] + beta[<span class="number">1</span>] * t)</span><br><span class="line">fft_vals = np.fft.rfft(detrended)</span><br><span class="line">fft_freqs = np.fft.rfftfreq(t.size, d=<span class="number">1.0</span>)</span><br><span class="line">peak_period = <span class="number">1.0</span> / fft_freqs[np.argmax(np.<span class="built_in">abs</span>(fft_vals)[<span class="number">1</span>:]) + <span class="number">1</span>]</span><br><span class="line"></span><br><span class="line"><span class="comment"># 6. Association（變數關聯）：皮爾森相關係數矩陣</span></span><br><span class="line">x1 = rng.normal(size=<span class="number">200</span>)</span><br><span class="line">x2 = <span class="number">0.85</span> * x1 + rng.normal(<span class="number">0</span>, <span class="number">0.3</span>, size=<span class="number">200</span>)</span><br><span class="line">corr_matrix = np.corrcoef(x1, x2)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 7. Cluster（簡易分群）：純 NumPy 2-Means 迭代</span></span><br><span class="line">pts = np.vstack([rng.normal(<span class="number">0</span>, <span class="number">0.6</span>, (<span class="number">50</span>, <span class="number">2</span>)), rng.normal(<span class="number">4</span>, <span class="number">0.6</span>, (<span class="number">50</span>, <span class="number">2</span>))])</span><br><span class="line">centroids = pts[:<span class="number">2</span>].copy()</span><br><span class="line"><span class="keyword">for</span> _ <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">10</span>):</span><br><span class="line">    dists = np.linalg.norm(pts[:, <span class="literal">None</span>, :] - centroids[<span class="literal">None</span>, :, :], axis=<span class="number">2</span>)</span><br><span class="line">    labels = np.argmin(dists, axis=<span class="number">1</span>)</span><br><span class="line">    centroids = np.array([pts[labels == k].mean(axis=<span class="number">0</span>) <span class="keyword">for</span> k <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">2</span>)])</span><br></pre></td></tr></table></figure>
+<h3 id="七大-eda-模式與-numpy-核心函式對照表">七大 EDA 模式與 NumPy
+核心函式對照表</h3>
+<table>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">模式類型</th>
+<th style="text-align: left;">實務分析目標</th>
+<th style="text-align: left;">NumPy 核心函式／數學方法</th>
+<th style="text-align: left;">視覺化最佳搭配</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>趨勢（Trend）</strong></td>
+<td style="text-align: left;">過濾短期波動，掌握長期升降方向</td>
+<td style="text-align: left;"><code>np.convolve</code>
+滑動平均、<code>np.polyfit</code> 線性回歸</td>
+<td style="text-align: left;">折線圖疊加平滑趨勢線</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>季節性（Seasonality）</strong></td>
+<td style="text-align: left;">驗證固定週期（如週、月、季）重複模式</td>
+<td style="text-align: left;"><code>np.correlate</code>
+自相關函數（ACF）</td>
+<td style="text-align: left;">ACF 棒棒糖圖、週期熱力圖</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>週期性（Cyclic）</strong></td>
+<td style="text-align: left;">量化振幅與相位，進行基準值預測</td>
+<td style="text-align: left;"><code>np.linalg.lstsq</code>
+正弦／餘弦最小平方擬合</td>
+<td style="text-align: left;">原始序列＋擬合曲線對照圖</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>離群值（Outlier）</strong></td>
+<td style="text-align: left;">精準標記異常尖峰或感測器故障點</td>
+<td style="text-align: left;"><code>np.percentile</code> 計算 IQR（<span class="math inline">\(Q_1 - 1.5\text{IQR}, Q_3 +
+1.5\text{IQR}\)</span>）</td>
+<td style="text-align: left;">箱形圖、殘差散佈圖標紅點</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>頻譜與分解（FFT）</strong></td>
+<td style="text-align: left;">從混合訊號拆解主頻率與殘差</td>
+<td style="text-align: left;"><code>np.fft.rfft</code>、<code>np.fft.rfftfreq</code></td>
+<td style="text-align: left;">功率頻譜圖、四層分解子圖</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>關聯性（Association）</strong></td>
+<td style="text-align: left;">找出高度線性相關或共線性特徵</td>
+<td style="text-align: left;"><code>np.corrcoef</code>、<code>np.cov</code></td>
+<td style="text-align: left;">散佈圖、相關矩陣熱力圖</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>分群結構（Cluster）</strong></td>
+<td style="text-align: left;">辨識客群自然聚類與多模態結構</td>
+<td style="text-align: left;"><code>np.linalg.norm</code>
+廣播距離矩陣（K-Means）</td>
+<td style="text-align: left;">彩色散佈圖、小提琴圖</td>
+</tr>
+</tbody>
+</table>
+<h2 id="實務工程落地建議">實務工程落地建議</h2>
+<ol type="1">
+<li><strong>建立「先量化、後視覺、再敘事」的 EDA
+SOP</strong>：拿到資料集時，先跑一遍缺失率、IQR
+離群值、偏態與相關矩陣，再從 42 種圖表週期表中挑選最能凸顯核心發現的 2
+至 3 張圖表，避免把探索過程的所有草圖直接貼進決策簡報。</li>
+<li><strong>將圖表樣式抽象為共用模組</strong>：在團隊專案中統一維護一份
+Matplotlib
+<code>stylelib</code>（<code>.mplstyle</code>）設定檔，規範品牌色盤（優先採用色盲友善的
+<code>viridis</code>／<code>Okabe-Ito</code>
+配色）、字體階層與網格透明度，確保所有分析師產出的圖表具備一致的專業質感。</li>
+<li><strong>時間序列異常偵測務必先「去趨勢與去季節性」</strong>：直接對原始序列套用
+IQR 或 <span class="math inline">\(3\sigma\)</span>
+規則，會把正常旺季誤判為異常；先透過滑動平均或正弦擬合取出殘差（Residuals），再對殘差執行
+IQR 偵測，準確率將大幅提升。</li>
+</ol>
+<h2 id="參考文獻">參考文獻</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://matplotlib.org/stable/users/explain/quick_start.html">Matplotlib
+Official Documentation - Quick Start Guide &amp; Object-Oriented
+API</a></li>
+<li><a target="_blank" rel="noopener" href="https://numpy.org/doc/stable/reference/routines.fft.html">NumPy
+Official Documentation - Discrete Fourier Transform
+(<code>numpy.fft</code>)</a></li>
+<li><a target="_blank" rel="noopener" href="https://numpy.org/doc/stable/reference/routines.statistics.html">NumPy
+Official Documentation - Statistics &amp; Linear Algebra</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/Financial-Times/chart-doctor/tree/main/visual-vocabulary">Financial
+Times Visual Vocabulary - Chart Selection Guide</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.data-to-viz.com/">From Data to Viz - Decision
+Tree for Data Visualization</a></li>
+</ul>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Data-Visualization/" rel="tag"># Data Visualization</a>
+              <a href="/tags/EDA/" rel="tag"># EDA</a>
+              <a href="/tags/Business-Intelligence/" rel="tag"># Business Intelligence</a>
+              <a href="/tags/Matplotlib/" rel="tag"># Matplotlib</a>
+              <a href="/tags/NumPy/" rel="tag"># NumPy</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/12/27/2026/December/%E6%A9%9F%E7%8E%87%E8%88%87%E7%B5%B1%E8%A8%88-12-%E5%A4%A7%E6%A0%B8%E5%BF%83%E6%A9%9F%E7%8E%87%E5%88%86%E5%B8%83%E5%AE%8C%E5%85%A8%E5%9C%96%E8%A7%A3%EF%BC%9A%E5%85%AC%E5%BC%8F%E3%80%81%E5%8F%83%E6%95%B8%E7%89%B9%E6%80%A7%E8%88%87-AI%EF%BC%8F%E5%95%86%E6%A5%AD%E6%87%89%E7%94%A8%E5%A0%B4%E6%99%AF/" rel="prev" title="機率與統計 12 大核心機率分布完全圖解：公式、參數特性與 AI／商業應用場景">
+                  <i class="fa fa-angle-left"></i> 機率與統計 12 大核心機率分布完全圖解：公式、參數特性與 AI／商業應用場景
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2026/12/27/2026/December/%E7%8F%BE%E4%BB%A3-CSS-%E6%A0%B8%E5%BF%83%E4%BD%88%E5%B1%80%E8%88%87%E5%88%87%E7%89%88%E5%AE%8C%E5%85%A8%E5%AF%A6%E6%88%B0%E6%8C%87%E5%8D%97%EF%BC%9ABox-Model%E3%80%81Flexbox%E3%80%81Grid%E3%80%81RWD-%E6%96%B7%E9%BB%9E%E3%80%81%E9%81%B8%E6%93%87%E5%99%A8%E8%88%87-25-%E5%80%8B%E9%80%B2%E9%9A%8E%E6%8A%80%E5%B7%A7/" rel="next" title="現代 CSS 核心佈局與切版完全實戰指南：Box Model、Flexbox、Grid、RWD 斷點、選擇器與 25 個進階技巧">
+                  現代 CSS 核心佈局與切版完全實戰指南：Box Model、Flexbox、Grid、RWD 斷點、選擇器與 25 個進階技巧 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">利醬</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="總字數">1.1m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="所需總閱讀時間">32:12</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="回到頂端">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<div class="mwg-scroll-progress" aria-hidden="true"></div>
+
+</body>
+</html>

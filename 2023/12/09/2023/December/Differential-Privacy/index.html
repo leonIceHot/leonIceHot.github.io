@@ -17,9 +17,8 @@
 
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
     <meta name="description" content="當醫療機構想發布臨床統計報告，或科技公司想利用使用者行為資料訓練 AI 模型時，單純刪除姓名與身分證字號等直接識別欄位，早已無法抵禦現代背景知識連結與成員推斷攻擊。差分隱私（Differential Privacy，簡稱 DP）提供了一套具備嚴格數學證明的隱私保護框架，本文深入解析 -差分隱私的數學定義、Local／Central DP 與 DP-SGD 的運作機制，並介紹如何運用 Met">
 <meta property="og:type" content="article">
@@ -34,8 +33,8 @@
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="PyTorch">
 <meta property="article:tag" content="Differential Privacy">
-<meta property="article:tag" content="Trustworthy AI">
 <meta property="article:tag" content="Privacy-Preserving Computing">
+<meta property="article:tag" content="Trustworthy AI">
 <meta property="article:tag" content="Opacus">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://leonicehot.github.io/images/2023/December/differential-privacy-mechanism.svg">
@@ -61,7 +60,7 @@
 
 
   
-<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   
 
@@ -77,6 +76,9 @@
 
 
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.2/quicklink.umd.js" integrity="sha256-Qo2BTvlsBVXIr5fEHp8xlBpUmkbDINr5cQZeSfMTES8=" crossorigin="anonymous" defer></script>
+  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":true,"archive":true,"delay":true,"timeout":3000,"priority":true,"url":"https://leonicehot.github.io/2023/12/09/2023/December/Differential-Privacy/"}</script>
+  <script src="/js/third-party/quicklink.js" defer></script>
 <meta name="color-scheme" content="light dark">
 <link rel="dns-prefetch" href="https://www.googletagmanager.com">
 <script type="speculationrules">
@@ -214,7 +216,7 @@ mjx-container[display="true"] + br {
 }
 </style></head>
 
-<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+<body itemscope itemtype="http://schema.org/WebPage">
   <div class="headband"></div>
 
   <main class="main">
@@ -279,7 +281,7 @@ Opacus</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">215</span>
+          <span class="site-state-item-count">273</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -290,7 +292,7 @@ Opacus</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">752</span>
+        <span class="site-state-item-count">934</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -450,7 +452,7 @@ Inference Attack）判斷特定個體是否出現在訓練資料集中。</li>
 </ol>
 <h2 id="一差分隱私的核心概念與數學定義">一、差分隱私的核心概念與數學定義</h2>
 <figure>
-<img src="/images/2023/December/differential-privacy-mechanism.svg" alt="差分隱私加噪與隱私預算追蹤流程">
+<img src="/images/2023/December/differential-privacy-mechanism.svg" alt="差分隱私加噪與隱私預算追蹤流程" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">差分隱私加噪與隱私預算追蹤流程</figcaption>
 </figure>
 <p>差分隱私的核心思想在於：<strong>確保資料分析或查詢的輸出結果，不會因為單一個體的加入或移除而產生顯著變化</strong>。換言之，即使攻擊者掌握了資料集中除了某個特定個體之外的所有資訊，也無法從分析結果中推斷出該個體的敏感資料。</p>
@@ -543,8 +545,8 @@ Docs</a> / <a target="_blank" rel="noopener" href="https://github.com/pytorch/op
           <div class="post-tags">
               <a href="/tags/PyTorch/" rel="tag"># PyTorch</a>
               <a href="/tags/Differential-Privacy/" rel="tag"># Differential Privacy</a>
-              <a href="/tags/Trustworthy-AI/" rel="tag"># Trustworthy AI</a>
               <a href="/tags/Privacy-Preserving-Computing/" rel="tag"># Privacy-Preserving Computing</a>
+              <a href="/tags/Trustworthy-AI/" rel="tag"># Trustworthy AI</a>
               <a href="/tags/Opacus/" rel="tag"># Opacus</a>
           </div>
 
@@ -590,13 +592,13 @@ Docs</a> / <a target="_blank" rel="noopener" href="https://github.com/pytorch/op
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">725k</span>
+    <span title="總字數">1.1m</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">21:59</span>
+    <span title="所需總閱讀時間">32:12</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

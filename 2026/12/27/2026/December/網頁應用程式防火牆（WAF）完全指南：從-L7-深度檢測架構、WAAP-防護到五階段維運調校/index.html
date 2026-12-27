@@ -17,9 +17,8 @@
 
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
     <meta name="description" content="在 Web 應用與微服務 API 成為企業核心服務入口的今天，僅靠傳統網路防火牆（NGFW）管制 IP 與連接埠，已無法防禦藏匿於合法 HTTPS 流量中的 SQL 隱碼攻擊、跨站腳本（XSS）與 API 邏輯濫用。網頁應用程式防火牆（Web Application Firewall, WAF）專注於 OSI 第七層（應用層）深度檢測，透過 TLS 解密、請求解析、特徵碼比對與正向／負向">
 <meta property="og:type" content="article">
@@ -33,10 +32,10 @@
 <meta property="article:modified_time" content="2026-12-27T10:02:57.127Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="CyberSecurity">
+<meta property="article:tag" content="API Security">
 <meta property="article:tag" content="WAF">
 <meta property="article:tag" content="WAAP">
 <meta property="article:tag" content="OWASP Top 10">
-<meta property="article:tag" content="API Security">
 <meta property="article:tag" content="Virtual Patching">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://leonicehot.github.io/images/2026/December/waf-architecture.svg">
@@ -62,7 +61,7 @@
 
 
   
-<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   
 
@@ -78,6 +77,9 @@
 
 
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.2/quicklink.umd.js" integrity="sha256-Qo2BTvlsBVXIr5fEHp8xlBpUmkbDINr5cQZeSfMTES8=" crossorigin="anonymous" defer></script>
+  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":true,"archive":true,"delay":true,"timeout":3000,"priority":true,"url":"https://leonicehot.github.io/2026/12/27/2026/December/%E7%B6%B2%E9%A0%81%E6%87%89%E7%94%A8%E7%A8%8B%E5%BC%8F%E9%98%B2%E7%81%AB%E7%89%86%EF%BC%88WAF%EF%BC%89%E5%AE%8C%E5%85%A8%E6%8C%87%E5%8D%97%EF%BC%9A%E5%BE%9E-L7-%E6%B7%B1%E5%BA%A6%E6%AA%A2%E6%B8%AC%E6%9E%B6%E6%A7%8B%E3%80%81WAAP-%E9%98%B2%E8%AD%B7%E5%88%B0%E4%BA%94%E9%9A%8E%E6%AE%B5%E7%B6%AD%E9%81%8B%E8%AA%BF%E6%A0%A1/"}</script>
+  <script src="/js/third-party/quicklink.js" defer></script>
 <meta name="color-scheme" content="light dark">
 <link rel="dns-prefetch" href="https://www.googletagmanager.com">
 <script type="speculationrules">
@@ -103,7 +105,7 @@
   </noscript>
 </head>
 
-<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+<body itemscope itemtype="http://schema.org/WebPage">
   <div class="headband"></div>
 
   <main class="main">
@@ -172,7 +174,7 @@ vs. 網路防火牆（NGFW）vs. IPS 差異比較</span></a></li><li class="na
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">215</span>
+          <span class="site-state-item-count">273</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -183,7 +185,7 @@ vs. 網路防火牆（NGFW）vs. IPS 差異比較</span></a></li><li class="na
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">752</span>
+        <span class="site-state-item-count">934</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -344,7 +346,7 @@ Patching）」能力以爭取修復時間。</li>
 <h2 id="一什麼是-waf核心架構與流量路徑">一、什麼是
 WAF？核心架構與流量路徑</h2>
 <figure>
-<img src="/images/2026/December/waf-architecture.svg" alt="網頁應用程式防火牆 WAF 完整架構圖">
+<img src="/images/2026/December/waf-architecture.svg" alt="網頁應用程式防火牆 WAF 完整架構圖" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">網頁應用程式防火牆 WAF
 完整架構圖</figcaption>
 </figure>
@@ -546,10 +548,10 @@ Learning Center - What is a Web Application Firewall (WAF)?</a></li>
     <footer class="post-footer">
           <div class="post-tags">
               <a href="/tags/CyberSecurity/" rel="tag"># CyberSecurity</a>
+              <a href="/tags/API-Security/" rel="tag"># API Security</a>
               <a href="/tags/WAF/" rel="tag"># WAF</a>
               <a href="/tags/WAAP/" rel="tag"># WAAP</a>
               <a href="/tags/OWASP-Top-10/" rel="tag"># OWASP Top 10</a>
-              <a href="/tags/API-Security/" rel="tag"># API Security</a>
               <a href="/tags/Virtual-Patching/" rel="tag"># Virtual Patching</a>
           </div>
 
@@ -595,13 +597,13 @@ Learning Center - What is a Web Application Firewall (WAF)?</a></li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">725k</span>
+    <span title="總字數">1.1m</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">21:59</span>
+    <span title="所需總閱讀時間">32:12</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

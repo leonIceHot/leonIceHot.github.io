@@ -17,9 +17,8 @@
 
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
     <meta name="description" content="Supabase 近期啟動開源 Postgres 作業系統 Multigres 的私有 Alpha 測試，正式為雲端 Postgres 導入跨可用區三節點叢集、自動故障轉移與統一連線池等企業級高可用性（HA）能力。本文深入剖析傳統主從複製架構在主節點失效時面臨的資料遺失與連線報錯難題，完整解析 Multigres 如何透過寫入協同確認、故障轉移共識與閘道請求暫留三大核心機制，在兼顧強一致性">
 <meta property="og:type" content="article">
@@ -28,10 +27,10 @@
 <meta property="og:site_name" content="利醬の休憩房">
 <meta property="og:description" content="Supabase 近期啟動開源 Postgres 作業系統 Multigres 的私有 Alpha 測試，正式為雲端 Postgres 導入跨可用區三節點叢集、自動故障轉移與統一連線池等企業級高可用性（HA）能力。本文深入剖析傳統主從複製架構在主節點失效時面臨的資料遺失與連線報錯難題，完整解析 Multigres 如何透過寫入協同確認、故障轉移共識與閘道請求暫留三大核心機制，在兼顧強一致性">
 <meta property="og:locale" content="zh_TW">
-<meta property="og:image" content="https://leonicehot.github.io/images/2026/December/multigres.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2026/December/multigres.webp">
 <meta property="og:image" content="https://leonicehot.github.io/images/2026/December/supabase-multigres-ha-architecture.svg">
 <meta property="article:published_time" content="2026-12-19T02:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-21T05:22:30.079Z">
+<meta property="article:modified_time" content="2026-12-27T12:05:11.068Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="Database">
 <meta property="article:tag" content="Supabase">
@@ -39,7 +38,7 @@
 <meta property="article:tag" content="Multigres">
 <meta property="article:tag" content="High Availability">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://leonicehot.github.io/images/2026/December/multigres.png">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2026/December/multigres.webp">
 
 
 <link rel="canonical" href="https://leonicehot.github.io/2026/12/19/2026/December/Supabase-%E6%8E%A8%E5%87%BA-Multigres-%E9%AB%98%E5%8F%AF%E7%94%A8%E6%80%A7%E5%8A%9F%E8%83%BD%EF%BC%9A%E6%B7%B1%E5%85%A5%E8%A7%A3%E6%9E%90%E9%9B%B6%E8%B3%87%E6%96%99%E9%81%BA%E5%A4%B1%E7%9A%84-Postgres-%E8%87%AA%E5%8B%95%E6%95%85%E9%9A%9C%E8%BD%89%E7%A7%BB/">
@@ -62,7 +61,7 @@
 
 
   
-<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   
 
@@ -78,6 +77,9 @@
 
 
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.2/quicklink.umd.js" integrity="sha256-Qo2BTvlsBVXIr5fEHp8xlBpUmkbDINr5cQZeSfMTES8=" crossorigin="anonymous" defer></script>
+  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":true,"archive":true,"delay":true,"timeout":3000,"priority":true,"url":"https://leonicehot.github.io/2026/12/19/2026/December/Supabase-%E6%8E%A8%E5%87%BA-Multigres-%E9%AB%98%E5%8F%AF%E7%94%A8%E6%80%A7%E5%8A%9F%E8%83%BD%EF%BC%9A%E6%B7%B1%E5%85%A5%E8%A7%A3%E6%9E%90%E9%9B%B6%E8%B3%87%E6%96%99%E9%81%BA%E5%A4%B1%E7%9A%84-Postgres-%E8%87%AA%E5%8B%95%E6%95%85%E9%9A%9C%E8%BD%89%E7%A7%BB/"}</script>
+  <script src="/js/third-party/quicklink.js" defer></script>
 <meta name="color-scheme" content="light dark">
 <link rel="dns-prefetch" href="https://www.googletagmanager.com">
 <script type="speculationrules">
@@ -103,7 +105,7 @@
   </noscript>
 </head>
 
-<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+<body itemscope itemtype="http://schema.org/WebPage">
   <div class="headband"></div>
 
   <main class="main">
@@ -170,7 +172,7 @@ HA 與 Multigres 核心流程比較</span></a></li><li class="nav-item nav-level
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">215</span>
+          <span class="site-state-item-count">273</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -181,7 +183,7 @@ HA 與 Multigres 核心流程比較</span></a></li><li class="nav-item nav-level
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">752</span>
+        <span class="site-state-item-count">934</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -261,7 +263,7 @@ HA 與 Multigres 核心流程比較</span></a></li><li class="nav-item nav-level
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-21 13:22:30" itemprop="dateModified" datetime="2026-12-21T13:22:30+08:00">2026-12-21</time>
+      <time title="修改時間：2026-12-27 20:05:11" itemprop="dateModified" datetime="2026-12-27T20:05:11+08:00">2026-12-27</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -347,7 +349,7 @@ Supavisor），但不同連線池模式在效能與協定相容性上存在結�
 <hr>
 <h2 id="一什麼是-multigres">一、什麼是 Multigres？</h2>
 <figure>
-<img src="/images/2026/December/multigres.png" alt="Supabase Multigres">
+<img src="/images/2026/December/multigres.webp" alt="Supabase Multigres" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">Supabase Multigres</figcaption>
 </figure>
 <blockquote>
@@ -408,7 +410,7 @@ Plan）之組織方可申請參與。</td>
 <h2 id="三multigres-高可用性的關鍵機制">三、Multigres
 高可用性的關鍵機制</h2>
 <figure>
-<img src="/images/2026/December/supabase-multigres-ha-architecture.svg" alt="Supabase Multigres 零資料遺失三節點高可用架構圖">
+<img src="/images/2026/December/supabase-multigres-ha-architecture.svg" alt="Supabase Multigres 零資料遺失三節點高可用架構圖" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">Supabase Multigres
 零資料遺失三節點高可用架構圖</figcaption>
 </figure>
@@ -542,13 +544,13 @@ Architecture Overview - Multigres Docs</a></li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">725k</span>
+    <span title="總字數">1.1m</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">21:59</span>
+    <span title="所需總閱讀時間">32:12</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

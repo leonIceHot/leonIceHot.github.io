@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
+  <link rel="preload" href="/css/main.css" as="style">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#ffffff">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="機率分布（Probability Distribution）是資料科學、機器學習演算法與量化決策的數學底座——無論是 A&#x2F;B 測試的顯著性檢定、電商轉換率的貝氏推論，還是大型系統的 API 延遲建模與硬體故障預測，本質上都是在選擇最貼近資料生成機制的機率模型。本文系統性整理 12 大核心機率分布，涵蓋 4 種離散型分布（白努利、二項、卜瓦松、幾何）與 8 種連續型分布（常態、指數、均勻">
+<meta property="og:type" content="article">
+<meta property="og:title" content="機率與統計 12 大核心機率分布完全圖解：公式、參數特性與 AI／商業應用場景">
+<meta property="og:url" content="https://leonicehot.github.io/2026/12/27/2026/December/%E6%A9%9F%E7%8E%87%E8%88%87%E7%B5%B1%E8%A8%88-12-%E5%A4%A7%E6%A0%B8%E5%BF%83%E6%A9%9F%E7%8E%87%E5%88%86%E5%B8%83%E5%AE%8C%E5%85%A8%E5%9C%96%E8%A7%A3%EF%BC%9A%E5%85%AC%E5%BC%8F%E3%80%81%E5%8F%83%E6%95%B8%E7%89%B9%E6%80%A7%E8%88%87-AI%EF%BC%8F%E5%95%86%E6%A5%AD%E6%87%89%E7%94%A8%E5%A0%B4%E6%99%AF/index.html">
+<meta property="og:site_name" content="利醬の休憩房">
+<meta property="og:description" content="機率分布（Probability Distribution）是資料科學、機器學習演算法與量化決策的數學底座——無論是 A&#x2F;B 測試的顯著性檢定、電商轉換率的貝氏推論，還是大型系統的 API 延遲建模與硬體故障預測，本質上都是在選擇最貼近資料生成機制的機率模型。本文系統性整理 12 大核心機率分布，涵蓋 4 種離散型分布（白努利、二項、卜瓦松、幾何）與 8 種連續型分布（常態、指數、均勻">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://leonicehot.github.io/images/2026/December/12-probability-distributions.svg">
+<meta property="article:published_time" content="2026-12-27T12:07:00.000Z">
+<meta property="article:modified_time" content="2026-12-27T11:50:52.362Z">
+<meta property="article:author" content="利醬">
+<meta property="article:tag" content="Machine Learning">
+<meta property="article:tag" content="Data Science">
+<meta property="article:tag" content="Probability">
+<meta property="article:tag" content="Statistics">
+<meta property="article:tag" content="Math">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2026/December/12-probability-distributions.svg">
+
+
+<link rel="canonical" href="https://leonicehot.github.io/2026/12/27/2026/December/%E6%A9%9F%E7%8E%87%E8%88%87%E7%B5%B1%E8%A8%88-12-%E5%A4%A7%E6%A0%B8%E5%BF%83%E6%A9%9F%E7%8E%87%E5%88%86%E5%B8%83%E5%AE%8C%E5%85%A8%E5%9C%96%E8%A7%A3%EF%BC%9A%E5%85%AC%E5%BC%8F%E3%80%81%E5%8F%83%E6%95%B8%E7%89%B9%E6%80%A7%E8%88%87-AI%EF%BC%8F%E5%95%86%E6%A5%AD%E6%87%89%E7%94%A8%E5%A0%B4%E6%99%AF/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2026/12/27/2026/December/%E6%A9%9F%E7%8E%87%E8%88%87%E7%B5%B1%E8%A8%88-12-%E5%A4%A7%E6%A0%B8%E5%BF%83%E6%A9%9F%E7%8E%87%E5%88%86%E5%B8%83%E5%AE%8C%E5%85%A8%E5%9C%96%E8%A7%A3%EF%BC%9A%E5%85%AC%E5%BC%8F%E3%80%81%E5%8F%83%E6%95%B8%E7%89%B9%E6%80%A7%E8%88%87-AI%EF%BC%8F%E5%95%86%E6%A5%AD%E6%87%89%E7%94%A8%E5%A0%B4%E6%99%AF/","path":"2026/12/27/2026/December/機率與統計-12-大核心機率分布完全圖解：公式、參數特性與-AI／商業應用場景/","title":"機率與統計 12 大核心機率分布完全圖解：公式、參數特性與 AI／商業應用場景"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>機率與統計 12 大核心機率分布完全圖解：公式、參數特性與 AI／商業應用場景 | 利醬の休憩房</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"dark"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.1/mermaid.min.js","integrity":"sha256-BmQmdWDS8X2OTbrwELWK366LV6escyWhHHe0XCTU/Hk="}}</script>
+  <script src="/js/third-party/tags/mermaid.js" defer></script>
+
+
+
+
+
+  
+
+
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.2/quicklink.umd.js" integrity="sha256-Qo2BTvlsBVXIr5fEHp8xlBpUmkbDINr5cQZeSfMTES8=" crossorigin="anonymous" defer></script>
+  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":true,"archive":true,"delay":true,"timeout":3000,"priority":true,"url":"https://leonicehot.github.io/2026/12/27/2026/December/%E6%A9%9F%E7%8E%87%E8%88%87%E7%B5%B1%E8%A8%88-12-%E5%A4%A7%E6%A0%B8%E5%BF%83%E6%A9%9F%E7%8E%87%E5%88%86%E5%B8%83%E5%AE%8C%E5%85%A8%E5%9C%96%E8%A7%A3%EF%BC%9A%E5%85%AC%E5%BC%8F%E3%80%81%E5%8F%83%E6%95%B8%E7%89%B9%E6%80%A7%E8%88%87-AI%EF%BC%8F%E5%95%86%E6%A5%AD%E6%87%89%E7%94%A8%E5%A0%B4%E6%99%AF/"}</script>
+  <script src="/js/third-party/quicklink.js" defer></script>
+<meta name="color-scheme" content="light dark">
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<script type="speculationrules">
+{
+  "prefetch": [
+    {
+      "tag": "blog-prefetch",
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "selector_matches": "[rel~=nofollow]" } },
+          { "not": { "selector_matches": ".do-not-prefetch" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ]
+}
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜尋" role="button">
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">利醬の休憩房</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切換導航欄" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首頁</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分類</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>歸檔</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>關於</a></li><li class="menu-item menu-item-隱私權政策"><a href="/privacy/" rel="section"><i class="fa fa-shield-alt fa-fw"></i>隱私權政策</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目錄
+        </li>
+        <li class="sidebar-nav-overview">
+          本站概要
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0%E8%88%87%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%B7%B1%E5%BA%A6%E6%8E%A2%E8%A8%8E"><span class="nav-number">1.</span> <span class="nav-text">情境問題描述與痛點分析（深度探討）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E5%AF%A6%E5%8B%99%E6%83%85%E5%A2%83"><span class="nav-number">1.1.</span> <span class="nav-text">常見實務情境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9B%9B%E5%A4%A7%E7%B5%90%E6%A7%8B%E6%80%A7%E7%97%9B%E9%BB%9E%E6%B7%B1%E5%BA%A6%E5%89%96%E6%9E%90"><span class="nav-number">1.2.</span> <span class="nav-text">四大結構性痛點深度剖析</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%9B%A2%E6%95%A3%E5%9E%8B%E6%A9%9F%E7%8E%87%E5%88%86%E5%B8%83discrete-distributions-pmf"><span class="nav-number">2.</span> <span class="nav-text">離散型機率分布（Discrete
+Distributions, PMF）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%99%BD%E5%8A%AA%E5%88%A9%E5%88%86%E5%B8%83bernoulli-distribution"><span class="nav-number">2.1.</span> <span class="nav-text">1. 白努利分布（Bernoulli
+Distribution）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%8C%E9%A0%85%E5%88%86%E5%B8%83binomial-distribution"><span class="nav-number">2.2.</span> <span class="nav-text">2. 二項分布（Binomial
+Distribution）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8D%9C%E7%93%A6%E6%9D%BE%E5%88%86%E5%B8%83poisson-distribution"><span class="nav-number">2.3.</span> <span class="nav-text">3. 卜瓦松分布（Poisson
+Distribution）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B9%BE%E4%BD%95%E5%88%86%E5%B8%83geometric-distribution"><span class="nav-number">2.4.</span> <span class="nav-text">7. 幾何分布（Geometric
+Distribution）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%80%A3%E7%BA%8C%E5%9E%8B%E6%A9%9F%E7%8E%87%E5%88%86%E5%B8%83continuous-distributions-pdf"><span class="nav-number">3.</span> <span class="nav-text">連續型機率分布（Continuous
+Distributions, PDF）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E6%85%8B%E9%AB%98%E6%96%AF%E5%88%86%E5%B8%83normal-gaussian-distribution"><span class="nav-number">3.1.</span> <span class="nav-text">4.
+常態／高斯分布（Normal &#x2F; Gaussian Distribution）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8C%87%E6%95%B8%E5%88%86%E5%B8%83exponential-distribution"><span class="nav-number">3.2.</span> <span class="nav-text">5. 指數分布（Exponential
+Distribution）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9D%87%E5%8B%BB%E5%88%86%E5%B8%83uniform-distribution"><span class="nav-number">3.3.</span> <span class="nav-text">6. 均勻分布（Uniform
+Distribution）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B0%8D%E6%95%B8%E5%B8%B8%E6%85%8B%E5%88%86%E5%B8%83log-normal-distribution"><span class="nav-number">3.4.</span> <span class="nav-text">8. 對數常態分布（Log-Normal
+Distribution）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%9F%8B%E4%BC%AF%E5%88%86%E5%B8%83weibull-distribution"><span class="nav-number">3.5.</span> <span class="nav-text">9. 韋伯分布（Weibull
+Distribution）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B2%9D%E5%A1%94%E5%88%86%E5%B8%83beta-distribution"><span class="nav-number">3.6.</span> <span class="nav-text">10. 貝塔分布（Beta
+Distribution）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BC%BD%E7%91%AA%E5%88%86%E5%B8%83gamma-distribution"><span class="nav-number">3.7.</span> <span class="nav-text">11. 伽瑪分布（Gamma
+Distribution）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8D%A1%E6%96%B9%E5%88%86%E5%B8%83chi-square-distribution"><span class="nav-number">3.8.</span> <span class="nav-text">12. 卡方分布（Chi-Square
+Distribution）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%A4%A7%E6%A9%9F%E7%8E%87%E5%88%86%E5%B8%83%E9%80%9F%E6%9F%A5%E7%B8%BD%E8%A1%A8"><span class="nav-number">4.</span> <span class="nav-text">12 大機率分布速查總表</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AF%A6%E5%8B%99%E5%B7%A5%E7%A8%8B%E8%90%BD%E5%9C%B0%E5%BB%BA%E8%AD%B0"><span class="nav-number">5.</span> <span class="nav-text">實務工程落地建議</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">6.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">利醬</p>
+  <div class="site-description" itemprop="description">本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，動手玩科學、品味技術細節，持續探索前沿知識。</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">273</span>
+          <span class="site-state-item-name">文章</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">70</span>
+        <span class="site-state-item-name">分類</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">934</span>
+        <span class="site-state-item-name">標籤</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/leonIceHot" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;leonIceHot" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:chwang128@outlook.com" title="E-Mail → mailto:chwang128@outlook.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://www.cake.me/hj098128" title="Cake → https:&#x2F;&#x2F;www.cake.me&#x2F;hj098128" rel="noopener me" target="_blank"><i class="fa fa-coffee fa-fw"></i>Cake</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://scholar.google.com/citations?user=Wpa0FKAAAAAJ&hl=zh-TW" title="Google Scholar → https:&#x2F;&#x2F;scholar.google.com&#x2F;citations?user&#x3D;Wpa0FKAAAAAJ&amp;hl&#x3D;zh-TW" rel="noopener me" target="_blank"><i class="fa fa-graduation-cap fa-fw"></i>Google Scholar</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://ieeexplore.ieee.org/author/792408471929812" title="IEEE → https:&#x2F;&#x2F;ieeexplore.ieee.org&#x2F;author&#x2F;792408471929812" rel="noopener me" target="_blank"><i class="fa fa-graduation-cap fa-fw"></i>IEEE</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-TW">
+    <link itemprop="mainEntityOfPage" href="https://leonicehot.github.io/2026/12/27/2026/December/%E6%A9%9F%E7%8E%87%E8%88%87%E7%B5%B1%E8%A8%88-12-%E5%A4%A7%E6%A0%B8%E5%BF%83%E6%A9%9F%E7%8E%87%E5%88%86%E5%B8%83%E5%AE%8C%E5%85%A8%E5%9C%96%E8%A7%A3%EF%BC%9A%E5%85%AC%E5%BC%8F%E3%80%81%E5%8F%83%E6%95%B8%E7%89%B9%E6%80%A7%E8%88%87-AI%EF%BC%8F%E5%95%86%E6%A5%AD%E6%87%89%E7%94%A8%E5%A0%B4%E6%99%AF/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="利醬">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="利醬の休憩房">
+      <meta itemprop="description" content="本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，動手玩科學、品味技術細節，持續探索前沿知識。">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="機率與統計 12 大核心機率分布完全圖解：公式、參數特性與 AI／商業應用場景 | 利醬の休憩房">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          機率與統計 12 大核心機率分布完全圖解：公式、參數特性與 AI／商業應用場景
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">發表於</span>
+      
+
+      <time title="創建時間：2026-12-27 20:07:00 / 修改時間：19:50:52" itemprop="dateCreated datePublished" datetime="2026-12-27T20:07:00+08:00">2026-12-27</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分類於</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Science/" itemprop="url" rel="index"><span itemprop="name">Science</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Science/Math/" itemprop="url" rel="index"><span itemprop="name">Math</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="文章字數">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">文章字數：</span>
+      <span>6.8k</span>
+    </span>
+    <span class="post-meta-item" title="所需閱讀時間">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
+      <span>12 分鐘</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>機率分布（Probability
+Distribution）是資料科學、機器學習演算法與量化決策的數學底座——無論是 A/B
+測試的顯著性檢定、電商轉換率的貝氏推論，還是大型系統的 API
+延遲建模與硬體故障預測，本質上都是在選擇最貼近資料生成機制的機率模型。本文系統性整理
+<strong>12 大核心機率分布</strong>，涵蓋 <strong>4
+種離散型分布</strong>（白努利、二項、卜瓦松、幾何）與 <strong>8
+種連續型分布</strong>（常態、指數、均勻、對數常態、韋伯、貝塔、伽瑪、卡方），完整列出其
+PMF／PDF 數學公式、參數意義、期望值與變異數，並對照真實世界的 AI
+與商業工程應用場景。</p>
+<span id="more"></span>
+<h2 id="情境問題描述與痛點分析深度探討">情境問題描述與痛點分析（深度探討）</h2>
+<h3 id="常見實務情境">常見實務情境</h3>
+<p>在機器學習建模、系統容量規劃與商業分析的日常工作中，工程師與分析師經常面臨以下決策場景：</p>
+<ul>
+<li><strong>線上 A/B
+測試與轉換率評估</strong>：電商頁面改版後，新舊版本的點擊率（CTR）出現微幅差異，需要透過統計模型判斷差異究竟源自真實效果還是隨機抽樣雜訊。</li>
+<li><strong>系統流量與延遲 SLA
+估算</strong>：微服務在尖峰時段每秒湧入的請求次數與單次請求的回應延遲（P95／P99）呈現顯著右偏（Right-Skewed），直接套用平均值與標準差往往嚴重低估尾端風險。</li>
+<li><strong>硬體壽命與異常偵測</strong>：資料中心 SSD 與 GPU
+的故障率隨使用時間變化，必須建立可靠的存活分析模型以規劃預防性替換週期。</li>
+</ul>
+<h3 id="四大結構性痛點深度剖析">四大結構性痛點深度剖析</h3>
+<ol type="1">
+<li><strong>萬物皆套常態分布的誤區</strong>：許多團隊無視資料的偏態（Skewness）與非負性限制，對
+API
+延遲、使用者消費金額或檔案大小一律假設為常態分布，導致信賴區間出現不合理的負值且錯失極端長尾風險。</li>
+<li><strong>混淆「計數事件」與「等待時間」模型</strong>：未能區分離散計數（例如「一分鐘內收到幾筆請求」，應採卜瓦松分布）與連續間隔（例如「相鄰兩筆請求間隔幾秒」，應採指數分布），導致模擬與排隊理論（Queueing
+Theory）參數錯置。</li>
+<li><strong>忽略分布之間的數學演化關聯</strong>：孤立地背誦各分布公式，卻不理解「白努利加總成二項」、「二項極限趨近卜瓦松」、「指數加總成伽瑪」等內在結構，面對複合問題時無法推導共軛先驗（Conjugate
+Prior）或簡化計算。</li>
+<li><strong>母數假設未經適合度檢定驗證</strong>：直接假設模型殘差或類別特徵符合特定分布，卻未搭配卡方檢定（Chi-Square
+Test）或 Q-Q Plot 檢驗假設是否成立，使後續假設檢定的 <span class="math inline">\(p\)</span>-value 失去統計效力。</li>
+</ol>
+<figure>
+<img src="/images/2026/December/12-probability-distributions.svg" alt="機率與統計 12 大核心機率分布分類樹" loading="lazy" decoding="async">
+<figcaption aria-hidden="true">機率與統計 12
+大核心機率分布分類樹</figcaption>
+</figure>
+<h2 id="離散型機率分布discrete-distributions-pmf">離散型機率分布（Discrete
+Distributions, PMF）</h2>
+<p>離散型分布用於描述可數結果的隨機變數，透過機率質量函數（Probability
+Mass Function, PMF）計算每個特定數值發生的機率。</p>
+<h3 id="白努利分布bernoulli-distribution">1. 白努利分布（Bernoulli
+Distribution）</h3>
+<p>白努利分布描述<strong>單次二元試驗</strong>的結果（成功 <span class="math inline">\(k=1\)</span> 的機率為 <span class="math inline">\(p\)</span>，失敗 <span class="math inline">\(k=0\)</span> 的機率為 <span class="math inline">\(1-p\)</span>），是一切二元分類問題的起點。</p>
+<ul>
+<li><strong>PMF 公式</strong>：<span class="math inline">\(P(X = k) =
+p^k (1 - p)^{1 - k}, \quad k \in \{0, 1\}\)</span></li>
+<li><strong>期望值與變異數</strong>：<span class="math inline">\(E[X] =
+p\)</span>，<span class="math inline">\(\text{Var}(X) = p(1 -
+p)\)</span></li>
+<li><strong>AI／商業應用</strong>：邏輯迴歸（Logistic
+Regression）的輸出層假設、單次廣告曝光是否被點擊、單筆交易是否為詐欺。</li>
+</ul>
+<h3 id="二項分布binomial-distribution">2. 二項分布（Binomial
+Distribution）</h3>
+<p>將 <span class="math inline">\(n\)</span>
+次獨立且同分布（i.i.d.）的白努利試驗加總，描述「在 <span class="math inline">\(n\)</span> 次試驗中恰好成功 <span class="math inline">\(k\)</span> 次」的機率。</p>
+<ul>
+<li><strong>PMF 公式</strong>：<span class="math inline">\(P(X = k) =
+\binom{n}{k} p^k (1 - p)^{n - k}, \quad k = 0, 1, \dots, n\)</span></li>
+<li><strong>期望值與變異數</strong>：<span class="math inline">\(E[X] =
+np\)</span>，<span class="math inline">\(\text{Var}(X) = np(1 -
+p)\)</span></li>
+<li><strong>AI／商業應用</strong>：A/B 測試中 <span class="math inline">\(n\)</span>
+位訪客的總轉換人數、批次製造產品的良品數抽檢、郵件行銷的總開信次數。</li>
+</ul>
+<h3 id="卜瓦松分布poisson-distribution">3. 卜瓦松分布（Poisson
+Distribution）</h3>
+<p>當二項分布的試驗次數 <span class="math inline">\(n \to
+\infty\)</span> 且成功機率 <span class="math inline">\(p \to
+0\)</span>，而平均發生率 <span class="math inline">\(\lambda =
+np\)</span>
+維持常數時，即收斂為卜瓦松分布。它描述在<strong>固定時間或空間區間內，獨立稀有事件發生的次數</strong>。</p>
+<ul>
+<li><strong>PMF 公式</strong>：<span class="math inline">\(P(X = k) =
+\frac{\lambda^k e^{-\lambda}}{k!}, \quad k = 0, 1, 2,
+\dots\)</span></li>
+<li><strong>期望值與變異數</strong>：<span class="math inline">\(E[X] =
+\lambda\)</span>，<span class="math inline">\(\text{Var}(X) =
+\lambda\)</span>（均值與變異數相等是其重要辨識特徵）</li>
+<li><strong>AI／商業應用</strong>：每秒到達 API
+閘道的請求數（QPS）、客服中心每小時接聽來電數、網站每千次請求的 5xx
+錯誤數。</li>
+</ul>
+<h3 id="幾何分布geometric-distribution">7. 幾何分布（Geometric
+Distribution）</h3>
+<p>描述在獨立重複的白努利試驗中，<strong>「直到第一次成功」所需的試驗次數</strong>
+<span class="math inline">\(k\)</span>（亦有以「首次成功前的失敗次數」定義的版本）。幾何分布具備離散版本的無記憶性（Memorylessness）。</p>
+<ul>
+<li><strong>PMF 公式</strong>：<span class="math inline">\(P(X = k) = (1
+- p)^{k - 1} p, \quad k = 1, 2, 3, \dots\)</span></li>
+<li><strong>期望值與變異數</strong>：<span class="math inline">\(E[X] =
+\frac{1}{p}\)</span>，<span class="math inline">\(\text{Var}(X) =
+\frac{1 - p}{p^2}\)</span></li>
+<li><strong>AI／商業應用</strong>：網路封包重傳直到成功送達的嘗試次數、業務團隊聯繫潛在客戶直到首筆成交的拜訪次數、推薦系統中用戶瀏覽幾個項目才點擊。</li>
+</ul>
+<h2 id="連續型機率分布continuous-distributions-pdf">連續型機率分布（Continuous
+Distributions, PDF）</h2>
+<p>連續型分布描述不可數實數區間上的隨機變數，透過機率密度函數（Probability
+Density Function, PDF）在區間上的積分求得機率。</p>
+<h3 id="常態高斯分布normal-gaussian-distribution">4.
+常態／高斯分布（Normal / Gaussian Distribution）</h3>
+<p>自然界與統計學中最核心的對稱鐘形分布。根據<strong>中央極限定理（Central
+Limit Theorem,
+CLT）</strong>，大量獨立隨機變數的樣本平均數，無論原始分布為何，最終都會趨近常態分布。</p>
+<ul>
+<li><strong>PDF 公式</strong>：<span class="math inline">\(f(x) =
+\frac{1}{\sigma \sqrt{2\pi}} \exp\!\left(-\frac{(x -
+\mu)^2}{2\sigma^2}\right)\)</span></li>
+<li><strong>期望值與變異數</strong>：<span class="math inline">\(E[X] =
+\mu\)</span>，<span class="math inline">\(\text{Var}(X) =
+\sigma^2\)</span></li>
+<li><strong>AI／商業應用</strong>：線性迴歸的誤差項假設、深度學習權重初始化（Xavier／He
+Init）、生成模型（VAE 與 Diffusion Model）的潛在空間雜訊、<span class="math inline">\(Z\)</span>-test 與信賴區間推估。</li>
+</ul>
+<h3 id="指數分布exponential-distribution">5. 指數分布（Exponential
+Distribution）</h3>
+<p>卜瓦松過程（Poisson
+Process）的對偶分布，描述<strong>相鄰兩次獨立事件之間的時間間隔</strong>，具備嚴格的連續無記憶性：<span class="math inline">\(P(X &gt; s + t \mid X &gt; s) = P(X &gt;
+t)\)</span>。</p>
+<ul>
+<li><strong>PDF 公式</strong>：<span class="math inline">\(f(x) =
+\lambda e^{-\lambda x}, \quad x \ge 0\)</span></li>
+<li><strong>期望值與變異數</strong>：<span class="math inline">\(E[X] =
+\frac{1}{\lambda}\)</span>，<span class="math inline">\(\text{Var}(X) =
+\frac{1}{\lambda^2}\)</span></li>
+<li><strong>AI／商業應用</strong>：伺服器兩次請求到達的間隔時間、無老化效應之電子元件的首次故障時間、客戶進線等待時間模擬。</li>
+</ul>
+<h3 id="均勻分布uniform-distribution">6. 均勻分布（Uniform
+Distribution）</h3>
+<p>在閉區間 <span class="math inline">\([a, b]\)</span>
+上每個數值出現的機率密度完全相等，代表「除了上下界之外毫無先驗資訊」的最大熵狀態。</p>
+<ul>
+<li><strong>PDF 公式</strong>：<span class="math inline">\(f(x) =
+\frac{1}{b - a}, \quad a \le x \le b\)</span></li>
+<li><strong>期望值與變異數</strong>：<span class="math inline">\(E[X] =
+\frac{a + b}{2}\)</span>，<span class="math inline">\(\text{Var}(X) =
+\frac{(b - a)^2}{12}\)</span></li>
+<li><strong>AI／商業應用</strong>：偽隨機數生成器（PRNG）的底層來源、超參數隨機搜尋（Random
+Search）、蒙地卡羅模擬與逆變換抽樣（Inverse Transform Sampling）。</li>
+</ul>
+<h3 id="對數常態分布log-normal-distribution">8. 對數常態分布（Log-Normal
+Distribution）</h3>
+<p>若隨機變數 <span class="math inline">\(X\)</span> 取自然對數後 <span class="math inline">\(\ln(X) \sim \mathcal{N}(\mu,
+\sigma^2)\)</span>，則 <span class="math inline">\(X\)</span>
+服從對數常態分布。當系統結果源自<strong>多個正值隨機因子的「乘積」</strong>而非加總時，便自然呈現顯著右偏的對數常態分布。</p>
+<ul>
+<li><strong>PDF 公式</strong>：<span class="math inline">\(f(x) =
+\frac{1}{x \sigma \sqrt{2\pi}} \exp\!\left(-\frac{(\ln x -
+\mu)^2}{2\sigma^2}\right), \quad x &gt; 0\)</span></li>
+<li><strong>期望值與變異數</strong>：<span class="math inline">\(E[X] =
+e^{\mu + \sigma^2 / 2}\)</span>，<span class="math inline">\(\text{Var}(X) = (e^{\sigma^2} - 1) e^{2\mu +
+\sigma^2}\)</span></li>
+<li><strong>AI／商業應用</strong>：API
+回應延遲分布、股票價格（幾何布朗運動與 Black-Scholes
+定價模型）、電商客單價與社群貼文瀏覽量。</li>
+</ul>
+<h3 id="韋伯分布weibull-distribution">9. 韋伯分布（Weibull
+Distribution）</h3>
+<p>可靠度工程與存活分析的王牌分布，透過形狀參數 <span class="math inline">\(k\)</span> 靈活刻畫失效率隨時間的變化：<span class="math inline">\(k &lt; 1\)</span> 代表早期夭折率高（Infant
+Mortality），<span class="math inline">\(k = 1\)</span>
+退化為失效率恆定的指數分布，<span class="math inline">\(k &gt;
+1\)</span> 代表老化磨損（Wear-out）。</p>
+<ul>
+<li><strong>PDF 公式</strong>：<span class="math inline">\(f(x) =
+\frac{k}{\lambda} \left(\frac{x}{\lambda}\right)^{k - 1}
+\exp\!\left(-\left(\frac{x}{\lambda}\right)^k\right), \quad x \ge
+0\)</span></li>
+<li><strong>期望值與變異數</strong>：<span class="math inline">\(E[X] =
+\lambda \Gamma\!\left(1 + \frac{1}{k}\right)\)</span>，<span class="math inline">\(\text{Var}(X) = \lambda^2 \left[\Gamma\!\left(1 +
+\frac{2}{k}\right) - \left(\Gamma\!\left(1 +
+\frac{1}{k}\right)\right)^2\right]\)</span></li>
+<li><strong>AI／商業應用</strong>：資料中心硬碟／GPU 預測性維護、SaaS
+訂閱用戶流失（Churn）存活分析、風力發電風速建模。</li>
+</ul>
+<h3 id="貝塔分布beta-distribution">10. 貝塔分布（Beta
+Distribution）</h3>
+<p>定義於區間 <span class="math inline">\([0, 1]\)</span>
+上的彈性連續分布，常用來描述<strong>「機率的機率分布」</strong>。它更是白努利與二項分布的<strong>共軛先驗（Conjugate
+Prior）</strong>：觀測到 <span class="math inline">\(s\)</span> 次成功與
+<span class="math inline">\(f\)</span> 次失敗後，後驗分布直接更新為
+<span class="math inline">\(\text{Beta}(\alpha + s, \beta +
+f)\)</span>，無須複雜數值積分。</p>
+<ul>
+<li><strong>PDF 公式</strong>：<span class="math inline">\(f(x) =
+\frac{x^{\alpha - 1}(1 - x)^{\beta - 1}}{B(\alpha, \beta)}, \quad x \in
+[0, 1]\)</span></li>
+<li><strong>期望值與變異數</strong>：<span class="math inline">\(E[X] =
+\frac{\alpha}{\alpha + \beta}\)</span>，<span class="math inline">\(\text{Var}(X) = \frac{\alpha \beta}{(\alpha +
+\beta)^2 (\alpha + \beta + 1)}\)</span></li>
+<li><strong>AI／商業應用</strong>：貝氏 A/B
+測試、強化學習多臂吃角子老虎機（Thompson
+Sampling）、電商商品評分平滑估計。</li>
+</ul>
+<h3 id="伽瑪分布gamma-distribution">11. 伽瑪分布（Gamma
+Distribution）</h3>
+<p>指數分布的推廣版本，描述在卜瓦松過程中<strong>「等待第 <span class="math inline">\(\alpha\)</span>
+次事件發生」的總累積時間</strong>（參數為形狀 <span class="math inline">\(\alpha &gt; 0\)</span> 與速率 <span class="math inline">\(\beta &gt;
+0\)</span>）。同時也是卜瓦松與指數分布的共軛先驗。</p>
+<ul>
+<li><strong>PDF 公式</strong>：<span class="math inline">\(f(x) =
+\frac{\beta^\alpha}{\Gamma(\alpha)} x^{\alpha - 1} e^{-\beta x}, \quad x
+&gt; 0\)</span></li>
+<li><strong>期望值與變異數</strong>：<span class="math inline">\(E[X] =
+\frac{\alpha}{\beta}\)</span>，<span class="math inline">\(\text{Var}(X)
+= \frac{\alpha}{\beta^2}\)</span></li>
+<li><strong>AI／商業應用</strong>：保險理賠總金額建模、多步驟微服務鏈路的總累積延遲、降雨量與商品庫存補貨前置時間預測。</li>
+</ul>
+<h3 id="卡方分布chi-square-distribution">12. 卡方分布（Chi-Square
+Distribution）</h3>
+<p>由 <span class="math inline">\(k\)</span> 個獨立標準常態隨機變數
+<span class="math inline">\(Z_1, \dots, Z_k \sim \mathcal{N}(0,
+1)\)</span> 的平方和 <span class="math inline">\(\sum_{i=1}^k
+Z_i^2\)</span> 所構成，屬於伽瑪分布的特例（<span class="math inline">\(\alpha = k/2, \beta = 1/2\)</span>），其中 <span class="math inline">\(k\)</span> 為自由度（Degrees of Freedom）。</p>
+<ul>
+<li><strong>PDF 公式</strong>：<span class="math inline">\(f(x) =
+\frac{1}{2^{k/2} \Gamma(k/2)} x^{k/2 - 1} e^{-x/2}, \quad x &gt;
+0\)</span></li>
+<li><strong>期望值與變異數</strong>：<span class="math inline">\(E[X] =
+k\)</span>，<span class="math inline">\(\text{Var}(X) = 2k\)</span></li>
+<li><strong>AI／商業應用</strong>：類別變數特徵篩選（<code>SelectKBest(chi2)</code>）、列聯表獨立性檢定、模型預測分布與實際觀測分布的適合度檢定（Goodness-of-Fit）、樣本變異數信賴區間推估。</li>
+</ul>
+<h2 id="大機率分布速查總表">12 大機率分布速查總表</h2>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">編號</th>
+<th style="text-align: left;">分布名稱</th>
+<th style="text-align: left;">類型</th>
+<th style="text-align: left;">核心參數</th>
+<th style="text-align: left;">期望值 <span class="math inline">\(E[X]\)</span></th>
+<th style="text-align: left;">變異數 <span class="math inline">\(\text{Var}(X)\)</span></th>
+<th style="text-align: left;">典型工程與 AI 應用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1</strong></td>
+<td style="text-align: left;">白努利 Bernoulli</td>
+<td style="text-align: left;">離散</td>
+<td style="text-align: left;"><span class="math inline">\(p\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(p\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(p(1-p)\)</span></td>
+<td style="text-align: left;">二元分類、單次點擊／詐欺</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2</strong></td>
+<td style="text-align: left;">二項 Binomial</td>
+<td style="text-align: left;">離散</td>
+<td style="text-align: left;"><span class="math inline">\(n,
+p\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(np\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(np(1-p)\)</span></td>
+<td style="text-align: left;">A/B 測試轉換數、良品抽檢</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3</strong></td>
+<td style="text-align: left;">卜瓦松 Poisson</td>
+<td style="text-align: left;">離散</td>
+<td style="text-align: left;"><span class="math inline">\(\lambda\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\lambda\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\lambda\)</span></td>
+<td style="text-align: left;">API QPS、單位時間錯誤數</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4</strong></td>
+<td style="text-align: left;">常態 Normal</td>
+<td style="text-align: left;">連續</td>
+<td style="text-align: left;"><span class="math inline">\(\mu,
+\sigma^2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mu\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\sigma^2\)</span></td>
+<td style="text-align: left;">迴歸誤差、權重初始化、CLT</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>5</strong></td>
+<td style="text-align: left;">指數 Exponential</td>
+<td style="text-align: left;">連續</td>
+<td style="text-align: left;"><span class="math inline">\(\lambda\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1/\lambda\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1/\lambda^2\)</span></td>
+<td style="text-align: left;">請求到達間隔、無記憶等待</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>6</strong></td>
+<td style="text-align: left;">均勻 Uniform</td>
+<td style="text-align: left;">連續</td>
+<td style="text-align: left;"><span class="math inline">\(a,
+b\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((a+b)/2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((b-a)^2/12\)</span></td>
+<td style="text-align: left;">隨機數生成、超參數隨機搜尋</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>7</strong></td>
+<td style="text-align: left;">幾何 Geometric</td>
+<td style="text-align: left;">離散</td>
+<td style="text-align: left;"><span class="math inline">\(p\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1/p\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((1-p)/p^2\)</span></td>
+<td style="text-align: left;">封包重傳次數、首次點擊步數</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>8</strong></td>
+<td style="text-align: left;">對數常態 Log-Normal</td>
+<td style="text-align: left;">連續</td>
+<td style="text-align: left;"><span class="math inline">\(\mu,
+\sigma^2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(e^{\mu+\sigma^2/2}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((e^{\sigma^2}-1)e^{2\mu+\sigma^2}\)</span></td>
+<td style="text-align: left;">API 延遲、股價、客單價</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>9</strong></td>
+<td style="text-align: left;">韋伯 Weibull</td>
+<td style="text-align: left;">連續</td>
+<td style="text-align: left;"><span class="math inline">\(k,
+\lambda\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\lambda\Gamma(1+1/k)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\lambda^2[\Gamma(1+2/k)-\Gamma^2(1+1/k)]\)</span></td>
+<td style="text-align: left;">硬體故障預測、用戶流失存活</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>10</strong></td>
+<td style="text-align: left;">貝塔 Beta</td>
+<td style="text-align: left;">連續</td>
+<td style="text-align: left;"><span class="math inline">\(\alpha,
+\beta\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\frac{\alpha}{\alpha+\beta}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\frac{\alpha\beta}{(\alpha+\beta)^2(\alpha+\beta+1)}\)</span></td>
+<td style="text-align: left;">貝氏 A/B 測試、Thompson Sampling</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>11</strong></td>
+<td style="text-align: left;">伽瑪 Gamma</td>
+<td style="text-align: left;">連續</td>
+<td style="text-align: left;"><span class="math inline">\(\alpha,
+\beta\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\alpha/\beta\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\alpha/\beta^2\)</span></td>
+<td style="text-align: left;">多事件累積等待、保險理賠</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>12</strong></td>
+<td style="text-align: left;">卡方 Chi-Square</td>
+<td style="text-align: left;">連續</td>
+<td style="text-align: left;"><span class="math inline">\(k\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(k\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2k\)</span></td>
+<td style="text-align: left;">類別特徵篩選、適合度檢定</td>
+</tr>
+</tbody>
+</table>
+<h2 id="實務工程落地建議">實務工程落地建議</h2>
+<ol type="1">
+<li><strong>先看資料支撐集（Support）與生成機制再選分布</strong>：值域為
+<span class="math inline">\(\{0, 1, 2, \dots\}\)</span>
+的計數資料優先檢查卜瓦松或負二項分布（處理過度離散
+Overdispersion）；嚴格大於 0 且呈右偏的延遲或金額資料，先做 <span class="math inline">\(\ln(x)\)</span>
+轉換檢驗是否貼近對數常態分布。</li>
+<li><strong>善用共軛先驗加速線上即時推論</strong>：在推薦系統與廣告投放中，利用
+<strong>Beta-Binomial</strong> 或 <strong>Gamma-Poisson</strong>
+共軛對，即可用 <span class="math inline">\(O(1)\)</span>
+的加法運算即時更新每個項目的後驗機率，無須重訓整個模型。</li>
+<li><strong>永遠以視覺化與檢定驗證假設</strong>：使用
+<code>scipy.stats</code> 的 <code>kstest</code>（Kolmogorov-Smirnov
+檢定）、<code>chisquare</code> 與 Q-Q Plot
+檢驗真實資料與理論分布的擬合度，避免錯誤假設污染下游模型。</li>
+</ol>
+<h2 id="參考文獻">參考文獻</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://docs.scipy.org/doc/scipy/reference/stats.html">SciPy
+Documentation - Statistical Functions
+(<code>scipy.stats</code>)</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda366.htm">NIST/SEMATECH
+e-Handbook of Statistical Methods - Gallery of Distributions</a></li>
+<li><a target="_blank" rel="noopener" href="https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/">MIT
+OpenCourseWare 18.05 - Introduction to Probability and
+Statistics</a></li>
+<li><a target="_blank" rel="noopener" href="https://scikit-learn.org/stable/modules/generated/sklearn.feature_selection.chi2.html">scikit-learn
+Documentation - Feature Selection (<code>chi2</code>)</a></li>
+</ul>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Machine-Learning/" rel="tag"># Machine Learning</a>
+              <a href="/tags/Data-Science/" rel="tag"># Data Science</a>
+              <a href="/tags/Probability/" rel="tag"># Probability</a>
+              <a href="/tags/Statistics/" rel="tag"># Statistics</a>
+              <a href="/tags/Math/" rel="tag"># Math</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/12/27/2026/December/2027-AI-%E5%9F%BA%E7%A4%8E%E8%A8%AD%E6%96%BD%E8%88%87-DevOps-%E4%B9%9D%E5%B1%A4%E6%8A%80%E8%A1%93%E6%A3%A7%E8%B7%AF%E7%B7%9A%E5%9C%96%EF%BC%9A%E5%BE%9E-Linux%EF%BC%8FGPU%E3%80%81IaC%E3%80%81K8s-%E5%88%B0-vLLM-%E6%8E%A8%E8%AB%96%E8%88%87%E8%A7%80%E6%B8%AC/" rel="prev" title="2027 AI 基礎設施與 DevOps 九層技術棧路線圖：從 Linux／GPU、IaC、K8s 到 vLLM 推論與觀測">
+                  <i class="fa fa-angle-left"></i> 2027 AI 基礎設施與 DevOps 九層技術棧路線圖：從 Linux／GPU、IaC、K8s 到 vLLM 推論與觀測
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2026/12/27/2026/December/%E8%B3%87%E6%96%99%E8%A6%96%E8%A6%BA%E5%8C%96%E8%88%87%E6%8E%A2%E7%B4%A2%E6%80%A7%E5%88%86%E6%9E%90%EF%BC%88EDA%EF%BC%89%E5%AE%8C%E5%85%A8%E5%AF%A6%E6%88%B0%EF%BC%9A42-%E7%A8%AE%E5%9C%96%E8%A1%A8%E9%81%B8%E5%9E%8B%E9%80%B1%E6%9C%9F%E8%A1%A8%E3%80%81Matplotlib-%E7%B9%AA%E5%9C%96%E8%88%87-NumPy-%E6%A8%A1%E5%BC%8F%E8%AD%98%E5%88%A5/" rel="next" title="資料視覺化與探索性分析（EDA）完全實戰：42 種圖表選型週期表、Matplotlib 繪圖與 NumPy 模式識別">
+                  資料視覺化與探索性分析（EDA）完全實戰：42 種圖表選型週期表、Matplotlib 繪圖與 NumPy 模式識別 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">利醬</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="總字數">1.1m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="所需總閱讀時間">32:12</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="回到頂端">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<div class="mwg-scroll-progress" aria-hidden="true"></div>
+
+</body>
+</html>

@@ -17,9 +17,8 @@
 
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
     <meta name="description" content="面對行動應用程式（App）專案急需兼顧跨平台開發效率與原生等級渲染效能時，Google 推出的 Flutter 往往是相較於舊式 WebView 框架（如 Apache Cordova）更理想的技術選型。本文完整紀錄在 Windows 平台上搭配 Android Studio 建置 Flutter 開發環境的實戰流程，涵蓋 Android SDK、AVD 虛擬裝置模擬器、Dart 與 Fl">
 <meta property="og:type" content="article">
@@ -41,11 +40,11 @@
 <meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/Flutter-%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%9D%2FDart.jpg?alt=media&amp;token=50ffc6b2-5941-4a18-b66c-4addc26acca6">
 <meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/Flutter-%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%9D%2FFlutter.jpg?alt=media&amp;token=382f8ae2-7026-4555-8989-cb55b9717f2c">
 <meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/Flutter-%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%9D%2FFlutter%20Path.jpg?alt=media&amp;token=bbe3658c-7d9b-4854-9c40-4e3a8572eacc">
-<meta property="og:image" content="https://leonicehot.github.io/images/2022/Flutter-%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%9D/dartsdk.png">
-<meta property="og:image" content="https://leonicehot.github.io/images/2022/Flutter-%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%9D/Environment%20Variable.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/Flutter-%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%9D/dartsdk.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/Flutter-%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%9D/Environment%20Variable.webp">
 <meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/Flutter-%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%9D%2FFlutter%20App.png?alt=media&amp;token=95a60af2-26e9-4d72-9c32-cd3978a5fac4">
 <meta property="article:published_time" content="2022-01-29T00:08:59.000Z">
-<meta property="article:modified_time" content="2026-12-21T05:29:56.251Z">
+<meta property="article:modified_time" content="2026-12-27T12:05:10.841Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="Flutter">
 <meta property="article:tag" content="Dart">
@@ -76,7 +75,7 @@
 
 
   
-<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   
 
@@ -92,6 +91,9 @@
 
 
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.2/quicklink.umd.js" integrity="sha256-Qo2BTvlsBVXIr5fEHp8xlBpUmkbDINr5cQZeSfMTES8=" crossorigin="anonymous" defer></script>
+  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":true,"archive":true,"delay":true,"timeout":3000,"priority":true,"url":"https://leonicehot.github.io/2022/01/29/2022/January/Flutter-%E7%92%B0%E5%A2%83%E5%AE%89%E8%A3%9D/"}</script>
+  <script src="/js/third-party/quicklink.js" defer></script>
 <meta name="color-scheme" content="light dark">
 <link rel="dns-prefetch" href="https://www.googletagmanager.com">
 <script type="speculationrules">
@@ -117,7 +119,7 @@
   </noscript>
 </head>
 
-<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+<body itemscope itemtype="http://schema.org/WebPage">
   <div class="headband"></div>
 
   <main class="main">
@@ -186,7 +188,7 @@ App</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">215</span>
+          <span class="site-state-item-count">273</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -197,7 +199,7 @@ App</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">752</span>
+        <span class="site-state-item-count">934</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -277,7 +279,7 @@ App</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-21 13:29:56" itemprop="dateModified" datetime="2026-12-21T13:29:56+08:00">2026-12-21</time>
+      <time title="修改時間：2026-12-27 20:05:10" itemprop="dateModified" datetime="2026-12-27T20:05:10+08:00">2026-12-27</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -359,7 +361,7 @@ Image）是否完整匹配，任一缺漏都會導致無法部署測試。</li>
 <h2 id="一安裝-android-studio-與模擬器">一、安裝 Android Studio
 與模擬器</h2>
 <figure>
-<img src="/images/2022/January/flutter-windows-setup-workflow.svg" alt="Windows 平台 Flutter 與 Android Studio 建置流程圖">
+<img src="/images/2022/January/flutter-windows-setup-workflow.svg" alt="Windows 平台 Flutter 與 Android Studio 建置流程圖" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">Windows 平台 Flutter 與 Android Studio
 建置流程圖</figcaption>
 </figure>
@@ -371,43 +373,43 @@ Image）是否完整匹配，任一缺漏都會導致無法部署測試。</li>
 </ul>
 <p>安裝完成後開啟 Android Studio：</p>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/Flutter-%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%9D%2FAndroid%20Studio.png?alt=media&amp;token=ac6bb2a8-29f2-4bbc-bb14-b309d1b5d995" alt="Android Studio">
+<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/Flutter-%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%9D%2FAndroid%20Studio.png?alt=media&amp;token=ac6bb2a8-29f2-4bbc-bb14-b309d1b5d995" alt="Android Studio" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">Android Studio</figcaption>
 </figure>
 <h3 id="安裝-android-sdk">2. 安裝 Android SDK</h3>
 <p>進入設定畫面安裝所需的 Android SDK 平台與建置工具：</p>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/Flutter-%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%9D%2FAndroid%20SDK-1.png?alt=media&amp;token=cab9fe98-b9a5-474c-8204-dc977d342226" alt="Android SDK-1">
+<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/Flutter-%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%9D%2FAndroid%20SDK-1.png?alt=media&amp;token=cab9fe98-b9a5-474c-8204-dc977d342226" alt="Android SDK-1" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">Android SDK-1</figcaption>
 </figure>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/Flutter-%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%9D%2FAndroid%20SDK-2.png?alt=media&amp;token=f8fdd773-f398-438e-8f58-202e39b53a86" alt="Android SDK-2">
+<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/Flutter-%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%9D%2FAndroid%20SDK-2.png?alt=media&amp;token=f8fdd773-f398-438e-8f58-202e39b53a86" alt="Android SDK-2" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">Android SDK-2</figcaption>
 </figure>
 <h3 id="安裝與設定-android-emulator">3. 安裝與設定 Android Emulator</h3>
 <p>開啟 Device Manager 建立虛擬裝置（Android Virtual Device）：</p>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/Flutter-%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%9D%2FAndroid%20Emulator.png?alt=media&amp;token=37159a7d-34dc-4c57-8cc0-bf9541b90321" alt="Android Emulator">
+<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/Flutter-%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%9D%2FAndroid%20Emulator.png?alt=media&amp;token=37159a7d-34dc-4c57-8cc0-bf9541b90321" alt="Android Emulator" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">Android Emulator</figcaption>
 </figure>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/Flutter-%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%9D%2FDevice%20Manager.png?alt=media&amp;token=81656c1c-7b29-41ff-a5e6-ed9ab3ff2185" alt="Device Manager">
+<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/Flutter-%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%9D%2FDevice%20Manager.png?alt=media&amp;token=81656c1c-7b29-41ff-a5e6-ed9ab3ff2185" alt="Device Manager" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">Device Manager</figcaption>
 </figure>
 <p>依照開發需求自行選擇喜好的硬體裝置規格：</p>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/Flutter-%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%9D%2FAndroid%20Emulator%20Select%20Hardware.png?alt=media&amp;token=0ed91e98-6a0d-42cb-bbbf-831edf93a820" alt="Android Emulator Select Hardware">
+<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/Flutter-%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%9D%2FAndroid%20Emulator%20Select%20Hardware.png?alt=media&amp;token=0ed91e98-6a0d-42cb-bbbf-831edf93a820" alt="Android Emulator Select Hardware" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">Android Emulator Select
 Hardware</figcaption>
 </figure>
 <p>選擇並下載對應的系統映像檔（System Image），完成虛擬裝置建立：</p>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/Flutter-%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%9D%2FAndroid%20Emulator%20System%20Image.png?alt=media&amp;token=66833b25-7ae2-4d59-8b04-d6ebc66ceffd" alt="Android Emulator System Image">
+<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/Flutter-%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%9D%2FAndroid%20Emulator%20System%20Image.png?alt=media&amp;token=66833b25-7ae2-4d59-8b04-d6ebc66ceffd" alt="Android Emulator System Image" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">Android Emulator System
 Image</figcaption>
 </figure>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/Flutter-%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%9D%2FAndroid%20Emulator%20Android%20Virtual%20Device.png?alt=media&amp;token=bb8610da-6aff-4a09-9749-4dc1cc4fd4c7" alt="Android Emulator Android Virtual Device">
+<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/Flutter-%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%9D%2FAndroid%20Emulator%20Android%20Virtual%20Device.png?alt=media&amp;token=bb8610da-6aff-4a09-9749-4dc1cc4fd4c7" alt="Android Emulator Android Virtual Device" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">Android Emulator Android Virtual
 Device</figcaption>
 </figure>
@@ -420,15 +422,15 @@ Studio 中安裝 Flutter 與 Dart 外掛</h3>
 <p>透過 Android Studio 的 Plugins 介面直接安裝 Dart 與 Flutter
 外掛，能大幅簡化初期設定流程：</p>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/Flutter-%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%9D%2FDev.jpg?alt=media&amp;token=33587125-8289-4e75-9fdc-1efc5e53ceee" alt="Dev">
+<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/Flutter-%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%9D%2FDev.jpg?alt=media&amp;token=33587125-8289-4e75-9fdc-1efc5e53ceee" alt="Dev" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">Dev</figcaption>
 </figure>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/Flutter-%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%9D%2FDart.jpg?alt=media&amp;token=50ffc6b2-5941-4a18-b66c-4addc26acca6" alt="Dart">
+<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/Flutter-%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%9D%2FDart.jpg?alt=media&amp;token=50ffc6b2-5941-4a18-b66c-4addc26acca6" alt="Dart" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">Dart</figcaption>
 </figure>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/Flutter-%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%9D%2FFlutter.jpg?alt=media&amp;token=382f8ae2-7026-4555-8989-cb55b9717f2c" alt="Flutter">
+<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/Flutter-%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%9D%2FFlutter.jpg?alt=media&amp;token=382f8ae2-7026-4555-8989-cb55b9717f2c" alt="Flutter" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">Flutter</figcaption>
 </figure>
 <h3 id="安裝-flutter-sdk">2. 安裝 Flutter SDK</h3>
@@ -438,7 +440,7 @@ Studio 中安裝 Flutter 與 Dart 外掛</h3>
 <p>解壓縮後取得 <code>flutter</code> 資料夾，於 Android Studio 設定中將
 Flutter SDK 路徑指向該資料夾：</p>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/Flutter-%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%9D%2FFlutter%20Path.jpg?alt=media&amp;token=bbe3658c-7d9b-4854-9c40-4e3a8572eacc" alt="Flutter Path">
+<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/Flutter-%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%9D%2FFlutter%20Path.jpg?alt=media&amp;token=bbe3658c-7d9b-4854-9c40-4e3a8572eacc" alt="Flutter Path" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">Flutter Path</figcaption>
 </figure>
 <h3 id="安裝-dart-sdk">3. 安裝 Dart SDK</h3>
@@ -446,7 +448,7 @@ Flutter SDK 路徑指向該資料夾：</p>
 <li>Dart 官方下載頁面：<a target="_blank" rel="noopener" href="https://dart.dev/get-dart">https://dart.dev/get-dart</a></li>
 </ul>
 <figure>
-<img src="/images/2022/Flutter-快速安裝/dartsdk.png" alt="dartsdk">
+<img src="/images/2022/Flutter-快速安裝/dartsdk.webp" alt="dartsdk" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">dartsdk</figcaption>
 </figure>
 <hr>
@@ -457,7 +459,7 @@ App</h2>
 <code>bin</code>
 路徑加入系統環境變數（<code>Path</code>），方便後續在終端機直接執行指令：</p>
 <figure>
-<img src="/images/2022/Flutter-快速安裝/Environment%20Variable.png" alt="Environment Variable">
+<img src="/images/2022/Flutter-快速安裝/Environment%20Variable.webp" alt="Environment Variable" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">Environment Variable</figcaption>
 </figure>
 <h3 id="啟動模擬器並執行-flutter-app">2. 啟動模擬器並執行 Flutter
@@ -465,7 +467,7 @@ App</h3>
 <p>確認模擬器啟動後，點擊執行按鈕即可看到預設的 Flutter 範例 App
 成功運行：</p>
 <figure>
-<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/Flutter-%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%9D%2FFlutter%20App.png?alt=media&amp;token=95a60af2-26e9-4d72-9c32-cd3978a5fac4" alt="Flutter App">
+<img src="https://firebasestorage.googleapis.com/v0/b/blog-d001b.appspot.com/o/Flutter-%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%9D%2FFlutter%20App.png?alt=media&amp;token=95a60af2-26e9-4d72-9c32-cd3978a5fac4" alt="Flutter App" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">Flutter App</figcaption>
 </figure>
 <h2 id="參考文獻">參考文獻</h2>
@@ -537,13 +539,13 @@ SDK</a></li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">725k</span>
+    <span title="總字數">1.1m</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">21:59</span>
+    <span title="所需總閱讀時間">32:12</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

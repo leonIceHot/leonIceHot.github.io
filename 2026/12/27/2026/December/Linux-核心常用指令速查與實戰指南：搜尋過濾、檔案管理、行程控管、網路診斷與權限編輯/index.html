@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
+  <link rel="preload" href="/css/main.css" as="style">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#ffffff">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="在雲端伺服器、容器（Docker／Kubernetes）與自動化 CI&#x2F;CD 全面普及的 2026 年，精準掌握 Linux 命令列介面（CLI）依然是軟體工程師與 SRE 不可替代的基本功。本文系統化歸納 5 大核心領域、30 個最高頻必備指令——涵蓋搜尋過濾、檔案目錄管理、行程控管、網路診斷以及檔案檢視與權限編輯——並結合真實線上故障排查的管線組合（Pipeline Combos）與防">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Linux 核心常用指令速查與實戰指南：搜尋過濾、檔案管理、行程控管、網路診斷與權限編輯">
+<meta property="og:url" content="https://leonicehot.github.io/2026/12/27/2026/December/Linux-%E6%A0%B8%E5%BF%83%E5%B8%B8%E7%94%A8%E6%8C%87%E4%BB%A4%E9%80%9F%E6%9F%A5%E8%88%87%E5%AF%A6%E6%88%B0%E6%8C%87%E5%8D%97%EF%BC%9A%E6%90%9C%E5%B0%8B%E9%81%8E%E6%BF%BE%E3%80%81%E6%AA%94%E6%A1%88%E7%AE%A1%E7%90%86%E3%80%81%E8%A1%8C%E7%A8%8B%E6%8E%A7%E7%AE%A1%E3%80%81%E7%B6%B2%E8%B7%AF%E8%A8%BA%E6%96%B7%E8%88%87%E6%AC%8A%E9%99%90%E7%B7%A8%E8%BC%AF/index.html">
+<meta property="og:site_name" content="利醬の休憩房">
+<meta property="og:description" content="在雲端伺服器、容器（Docker／Kubernetes）與自動化 CI&#x2F;CD 全面普及的 2026 年，精準掌握 Linux 命令列介面（CLI）依然是軟體工程師與 SRE 不可替代的基本功。本文系統化歸納 5 大核心領域、30 個最高頻必備指令——涵蓋搜尋過濾、檔案目錄管理、行程控管、網路診斷以及檔案檢視與權限編輯——並結合真實線上故障排查的管線組合（Pipeline Combos）與防">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://leonicehot.github.io/images/2026/December/linux-commands-essentials.svg">
+<meta property="article:published_time" content="2026-12-27T12:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-27T11:48:12.245Z">
+<meta property="article:author" content="利醬">
+<meta property="article:tag" content="Linux">
+<meta property="article:tag" content="CLI">
+<meta property="article:tag" content="Bash">
+<meta property="article:tag" content="System Administration">
+<meta property="article:tag" content="維運實戰">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2026/December/linux-commands-essentials.svg">
+
+
+<link rel="canonical" href="https://leonicehot.github.io/2026/12/27/2026/December/Linux-%E6%A0%B8%E5%BF%83%E5%B8%B8%E7%94%A8%E6%8C%87%E4%BB%A4%E9%80%9F%E6%9F%A5%E8%88%87%E5%AF%A6%E6%88%B0%E6%8C%87%E5%8D%97%EF%BC%9A%E6%90%9C%E5%B0%8B%E9%81%8E%E6%BF%BE%E3%80%81%E6%AA%94%E6%A1%88%E7%AE%A1%E7%90%86%E3%80%81%E8%A1%8C%E7%A8%8B%E6%8E%A7%E7%AE%A1%E3%80%81%E7%B6%B2%E8%B7%AF%E8%A8%BA%E6%96%B7%E8%88%87%E6%AC%8A%E9%99%90%E7%B7%A8%E8%BC%AF/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2026/12/27/2026/December/Linux-%E6%A0%B8%E5%BF%83%E5%B8%B8%E7%94%A8%E6%8C%87%E4%BB%A4%E9%80%9F%E6%9F%A5%E8%88%87%E5%AF%A6%E6%88%B0%E6%8C%87%E5%8D%97%EF%BC%9A%E6%90%9C%E5%B0%8B%E9%81%8E%E6%BF%BE%E3%80%81%E6%AA%94%E6%A1%88%E7%AE%A1%E7%90%86%E3%80%81%E8%A1%8C%E7%A8%8B%E6%8E%A7%E7%AE%A1%E3%80%81%E7%B6%B2%E8%B7%AF%E8%A8%BA%E6%96%B7%E8%88%87%E6%AC%8A%E9%99%90%E7%B7%A8%E8%BC%AF/","path":"2026/12/27/2026/December/Linux-核心常用指令速查與實戰指南：搜尋過濾、檔案管理、行程控管、網路診斷與權限編輯/","title":"Linux 核心常用指令速查與實戰指南：搜尋過濾、檔案管理、行程控管、網路診斷與權限編輯"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>Linux 核心常用指令速查與實戰指南：搜尋過濾、檔案管理、行程控管、網路診斷與權限編輯 | 利醬の休憩房</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"dark"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.1/mermaid.min.js","integrity":"sha256-BmQmdWDS8X2OTbrwELWK366LV6escyWhHHe0XCTU/Hk="}}</script>
+  <script src="/js/third-party/tags/mermaid.js" defer></script>
+
+
+
+
+
+  
+
+
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.2/quicklink.umd.js" integrity="sha256-Qo2BTvlsBVXIr5fEHp8xlBpUmkbDINr5cQZeSfMTES8=" crossorigin="anonymous" defer></script>
+  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":true,"archive":true,"delay":true,"timeout":3000,"priority":true,"url":"https://leonicehot.github.io/2026/12/27/2026/December/Linux-%E6%A0%B8%E5%BF%83%E5%B8%B8%E7%94%A8%E6%8C%87%E4%BB%A4%E9%80%9F%E6%9F%A5%E8%88%87%E5%AF%A6%E6%88%B0%E6%8C%87%E5%8D%97%EF%BC%9A%E6%90%9C%E5%B0%8B%E9%81%8E%E6%BF%BE%E3%80%81%E6%AA%94%E6%A1%88%E7%AE%A1%E7%90%86%E3%80%81%E8%A1%8C%E7%A8%8B%E6%8E%A7%E7%AE%A1%E3%80%81%E7%B6%B2%E8%B7%AF%E8%A8%BA%E6%96%B7%E8%88%87%E6%AC%8A%E9%99%90%E7%B7%A8%E8%BC%AF/"}</script>
+  <script src="/js/third-party/quicklink.js" defer></script>
+<meta name="color-scheme" content="light dark">
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<script type="speculationrules">
+{
+  "prefetch": [
+    {
+      "tag": "blog-prefetch",
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "selector_matches": "[rel~=nofollow]" } },
+          { "not": { "selector_matches": ".do-not-prefetch" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ]
+}
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜尋" role="button">
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">利醬の休憩房</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切換導航欄" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首頁</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分類</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>歸檔</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>關於</a></li><li class="menu-item menu-item-隱私權政策"><a href="/privacy/" rel="section"><i class="fa fa-shield-alt fa-fw"></i>隱私權政策</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目錄
+        </li>
+        <li class="sidebar-nav-overview">
+          本站概要
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0%E8%88%87%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%B7%B1%E5%BA%A6%E6%8E%A2%E8%A8%8E"><span class="nav-number">1.</span> <span class="nav-text">情境問題描述與痛點分析（深度探討）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E5%AF%A6%E5%8B%99%E6%83%85%E5%A2%83"><span class="nav-number">1.1.</span> <span class="nav-text">常見實務情境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9B%9B%E5%A4%A7%E7%B5%90%E6%A7%8B%E6%80%A7%E7%97%9B%E9%BB%9E%E6%B7%B1%E5%BA%A6%E5%89%96%E6%9E%90"><span class="nav-number">1.2.</span> <span class="nav-text">四大結構性痛點深度剖析</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E6%90%9C%E5%B0%8B%E8%88%87%E9%81%8E%E6%BF%BEsearching-filtering"><span class="nav-number">2.</span> <span class="nav-text">一、搜尋與過濾（Searching &amp;
+Filtering）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E6%AA%94%E6%A1%88%E8%88%87%E7%9B%AE%E9%8C%84%E7%AE%A1%E7%90%86file-directory-management"><span class="nav-number">3.</span> <span class="nav-text">二、檔案與目錄管理（File
+&amp; Directory Management）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E8%A1%8C%E7%A8%8B%E6%8E%A7%E7%AE%A1process-management"><span class="nav-number">4.</span> <span class="nav-text">三、行程控管（Process
+Management）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E7%B6%B2%E8%B7%AF%E8%A8%BA%E6%96%B7%E8%88%87%E5%82%B3%E8%BC%B8networking-diagnostics"><span class="nav-number">5.</span> <span class="nav-text">四、網路診斷與傳輸（Networking
+&amp; Diagnostics）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E6%AA%94%E6%A1%88%E6%AA%A2%E8%A6%96%E9%80%A3%E7%B5%90%E8%88%87%E6%AC%8A%E9%99%90%E7%B7%A8%E8%BC%AFfile-viewing-editing"><span class="nav-number">6.</span> <span class="nav-text">五、檔案檢視、連結與權限編輯（File
+Viewing &amp; Editing）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AF%A6%E6%88%B0%E7%AE%A1%E7%B7%9A%E7%B5%84%E5%90%88real-world-pipeline-combos"><span class="nav-number">7.</span> <span class="nav-text">實戰管線組合（Real-World
+Pipeline Combos）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B7%A5%E7%A8%8B%E5%AE%89%E5%85%A8%E5%AE%88%E5%89%87production-safety-checklist"><span class="nav-number">8.</span> <span class="nav-text">工程安全守則（Production
+Safety Checklist）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">9.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">利醬</p>
+  <div class="site-description" itemprop="description">本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，動手玩科學、品味技術細節，持續探索前沿知識。</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">273</span>
+          <span class="site-state-item-name">文章</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">70</span>
+        <span class="site-state-item-name">分類</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">934</span>
+        <span class="site-state-item-name">標籤</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/leonIceHot" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;leonIceHot" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:chwang128@outlook.com" title="E-Mail → mailto:chwang128@outlook.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://www.cake.me/hj098128" title="Cake → https:&#x2F;&#x2F;www.cake.me&#x2F;hj098128" rel="noopener me" target="_blank"><i class="fa fa-coffee fa-fw"></i>Cake</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://scholar.google.com/citations?user=Wpa0FKAAAAAJ&hl=zh-TW" title="Google Scholar → https:&#x2F;&#x2F;scholar.google.com&#x2F;citations?user&#x3D;Wpa0FKAAAAAJ&amp;hl&#x3D;zh-TW" rel="noopener me" target="_blank"><i class="fa fa-graduation-cap fa-fw"></i>Google Scholar</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://ieeexplore.ieee.org/author/792408471929812" title="IEEE → https:&#x2F;&#x2F;ieeexplore.ieee.org&#x2F;author&#x2F;792408471929812" rel="noopener me" target="_blank"><i class="fa fa-graduation-cap fa-fw"></i>IEEE</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-TW">
+    <link itemprop="mainEntityOfPage" href="https://leonicehot.github.io/2026/12/27/2026/December/Linux-%E6%A0%B8%E5%BF%83%E5%B8%B8%E7%94%A8%E6%8C%87%E4%BB%A4%E9%80%9F%E6%9F%A5%E8%88%87%E5%AF%A6%E6%88%B0%E6%8C%87%E5%8D%97%EF%BC%9A%E6%90%9C%E5%B0%8B%E9%81%8E%E6%BF%BE%E3%80%81%E6%AA%94%E6%A1%88%E7%AE%A1%E7%90%86%E3%80%81%E8%A1%8C%E7%A8%8B%E6%8E%A7%E7%AE%A1%E3%80%81%E7%B6%B2%E8%B7%AF%E8%A8%BA%E6%96%B7%E8%88%87%E6%AC%8A%E9%99%90%E7%B7%A8%E8%BC%AF/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="利醬">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="利醬の休憩房">
+      <meta itemprop="description" content="本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，動手玩科學、品味技術細節，持續探索前沿知識。">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="Linux 核心常用指令速查與實戰指南：搜尋過濾、檔案管理、行程控管、網路診斷與權限編輯 | 利醬の休憩房">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          Linux 核心常用指令速查與實戰指南：搜尋過濾、檔案管理、行程控管、網路診斷與權限編輯
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">發表於</span>
+      
+
+      <time title="創建時間：2026-12-27 20:00:00 / 修改時間：19:48:12" itemprop="dateCreated datePublished" datetime="2026-12-27T20:00:00+08:00">2026-12-27</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分類於</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/" itemprop="url" rel="index"><span itemprop="name">Computer Science</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/Operating-System/" itemprop="url" rel="index"><span itemprop="name">Operating System</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/Operating-System/Linux/" itemprop="url" rel="index"><span itemprop="name">Linux</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="文章字數">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">文章字數：</span>
+      <span>4k</span>
+    </span>
+    <span class="post-meta-item" title="所需閱讀時間">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
+      <span>7 分鐘</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>在雲端伺服器、容器（Docker／Kubernetes）與自動化 CI/CD 全面普及的
+2026 年，精準掌握 Linux 命令列介面（CLI）依然是軟體工程師與 SRE
+不可替代的基本功。本文系統化歸納 <strong>5 大核心領域、30
+個最高頻必備指令</strong>——涵蓋搜尋過濾、檔案目錄管理、行程控管、網路診斷以及檔案檢視與權限編輯——並結合真實線上故障排查的管線組合（Pipeline
+Combos）與防呆安全守則，協助你從「會背指令」進階到「秒級定位線上問題」。</p>
+<span id="more"></span>
+<h2 id="情境問題描述與痛點分析深度探討">情境問題描述與痛點分析（深度探討）</h2>
+<h3 id="常見實務情境">常見實務情境</h3>
+<p>凌晨兩點，線上監控系統發出 P0 告警：API
+伺服器回應延遲飆升且磁碟空間瀕臨耗盡。你透過 SSH
+連入一台沒有圖形介面（GUI）的精簡版 Linux
+容器或雲端主機，必須在數分鐘內完成日誌過濾、找出吃光 CPU
+或磁碟空間的異常行程、驗證 DNS 解析與外部 API
+連通性，並安全清理過期檔案與修正設定檔權限。在這種高壓戰情下，零碎記憶零星指令遠遠不夠，必須依靠一套清晰的指令心智模型。</p>
+<h3 id="四大結構性痛點深度剖析">四大結構性痛點深度剖析</h3>
+<ol type="1">
+<li><strong>高風險破壞性操作缺乏防呆意識</strong>：<code>rm -rf</code>、<code>chmod -R 777</code>
+與無條件 <code>kill -9</code>
+是維運史上最常見的三大災難來源。未經確認路徑變數就執行遞迴刪除，或直接用
+<code>SIGKILL</code>
+強制終止正在寫入資料的資料庫行程，往往會將輕微故障擴大為不可逆的資料損毀。</li>
+<li><strong>大檔案檢視與搜尋造成的記憶體／I/O 風暴</strong>：在面對數十
+GB 的 Nginx 或應用程式日誌時，直接使用 <code>cat</code>
+傾倒全檔或在根目錄執行未加過濾的
+<code>grep -r</code>、<code>find /</code>，不僅會洗爆終端機緩衝區，更會觸發大量磁碟隨機
+I/O，導致原本就吃緊的線上服務雪上加霜。</li>
+<li><strong>只會單點指令，缺乏管線（Pipe）組合思維</strong>：單獨執行
+<code>ps aux</code>、<code>grep</code> 或 <code>tail</code>
+只能看到雜亂無章的原始輸出；若不懂得善用 UNIX
+哲學的標準輸入／輸出重導向（<code>|</code>、<code>&gt;</code>、<code>2&gt;&amp;1</code>），排查效率會落後資深工程師數倍。</li>
+<li><strong>網路故障層級混淆（ICMP vs. DNS
+vs. HTTP）</strong>：當外部服務呼叫失敗時，許多開發者只會用
+<code>ping</code> 測試，卻忽略現代雲端防火牆經常封鎖 ICMP
+封包，或者沒有區分「DNS
+解析異常（<code>dig</code>）」、「路由黑洞（<code>traceroute</code>）」與「TLS／應用層回應錯誤（<code>curl -v</code>）」，導致排錯方向完全偏離。</li>
+</ol>
+<figure>
+<img src="/images/2026/December/linux-commands-essentials.svg" alt="Linux 五大核心常用指令分類與體系架構圖" loading="lazy" decoding="async">
+<figcaption aria-hidden="true">Linux
+五大核心常用指令分類與體系架構圖</figcaption>
+</figure>
+<h2 id="一搜尋與過濾searching-filtering">一、搜尋與過濾（Searching &amp;
+Filtering）</h2>
+<p>面對龐大的程式碼庫與滾動日誌，快速鎖定目標檔案與關鍵錯誤行是排查的第一步。</p>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">指令語法</th>
+<th style="text-align: left;">核心用途</th>
+<th style="text-align: left;">實戰高頻參數與工程提示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>grep pattern file</code></td>
+<td style="text-align: left;">在指定檔案中搜尋符合正規表達式的行</td>
+<td style="text-align: left;">搭配 <code>-n</code>
+顯示行號、<code>-i</code> 忽略大小寫、<code>-C 3</code> 顯示前後 3
+行上下文。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>grep -r pattern dir</code></td>
+<td style="text-align: left;">遞迴搜尋目錄下所有檔案內容</td>
+<td style="text-align: left;">建議加上
+<code>--exclude-dir=.git --exclude-dir=node_modules</code>
+避免無效掃描。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>find dir -name file</code></td>
+<td style="text-align: left;">即時遍歷檔案系統搜尋檔案或目錄</td>
+<td style="text-align: left;">支援
+<code>-type f</code>（僅檔案）、<code>-mtime +7</code>（7
+天前修改）、<code>-size +100M</code>（大於 100 MB）。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>locate filename</code></td>
+<td style="text-align: left;">透過系統預建索引資料庫極速找檔</td>
+<td style="text-align: left;">速度比 <code>find</code>
+快上百倍，但非即時；新增檔案後需執行 <code>sudo updatedb</code>
+更新索引。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>less file</code></td>
+<td style="text-align: left;">分頁檢視大檔案（不一次載入全部內容）</td>
+<td style="text-align: left;">內建 <code>/</code>
+向下搜尋、<code>?</code> 向上搜尋、<code>G</code>
+跳至檔尾、<code>q</code> 離開，遠比 <code>cat</code> 安全。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>tail file</code> /
+<code>tail -f</code></td>
+<td style="text-align: left;">輸出檔案最後 10 行／即時追蹤新增內容</td>
+<td style="text-align: left;"><code>tail -n 100 -F app.log</code>（大寫
+<code>-F</code> 可在 logrotate 切檔後自動重新追蹤）。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="二檔案與目錄管理file-directory-management">二、檔案與目錄管理（File
+&amp; Directory Management）</h2>
+<p>掌控工作目錄結構與安全操作檔案系統，是所有腳本與自動化部署的基礎。</p>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">指令語法</th>
+<th style="text-align: left;">核心用途</th>
+<th style="text-align: left;">實戰高頻參數與工程提示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>pwd</code></td>
+<td style="text-align: left;">顯示目前所在工作目錄的完整絕對路徑</td>
+<td style="text-align: left;">執行任何破壞性操作前，養成先看
+<code>pwd</code> 確認位置的習慣。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ls -al</code></td>
+<td style="text-align: left;">列出目錄下所有檔案（含隱藏檔）與詳細權限</td>
+<td style="text-align: left;">推薦改用
+<code>ls -alh</code>（人性化檔案大小）或
+<code>ls -altr</code>（依修改時間倒序排列）。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>cd</code></td>
+<td style="text-align: left;">切換工作目錄</td>
+<td style="text-align: left;"><code>cd -</code>
+快速切回上一個目錄；<code>cd ~</code> 回到家目錄。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>mkdir</code></td>
+<td style="text-align: left;">建立新目錄</td>
+<td style="text-align: left;">加上 <code>-p</code>（如
+<code>mkdir -p a/b/c</code>）可一次建立多層巢狀目錄且已存在時不報錯。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>rm</code></td>
+<td style="text-align: left;">刪除檔案或目錄</td>
+<td style="text-align: left;"><strong>高危指令</strong>：刪目錄需
+<code>-r</code>；線上環境強烈建議先用 <code>ls</code>
+驗證萬用字元，或加上 <code>-i</code> 互動確認。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>cp</code></td>
+<td style="text-align: left;">複製檔案或目錄</td>
+<td style="text-align: left;">複製目錄務必使用
+<code>cp -a src dst</code>（等同
+<code>-dR --preserve=all</code>），完整保留權限、時間戳與軟連結。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>mv</code></td>
+<td style="text-align: left;">移動檔案／目錄，或重新命名</td>
+<td style="text-align: left;">同檔案系統內的 <code>mv</code>
+是原子操作（Atomic），僅更新 inode 目錄項，幾乎不耗費 I/O。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="三行程控管process-management">三、行程控管（Process
+Management）</h2>
+<p>當伺服器負載飆高或背景任務卡死時，必須精準掌握行程狀態與訊號（Signal）機制。</p>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">指令語法</th>
+<th style="text-align: left;">核心用途</th>
+<th style="text-align: left;">實戰高頻參數與工程提示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>ps aux</code></td>
+<td style="text-align: left;">拍攝系統當下所有行程的完整快照</td>
+<td style="text-align: left;">常搭配
+<code>ps aux --sort=-%mem \| head -n 15</code> 快速抓出吃最多記憶體的前
+15 個行程。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>top</code></td>
+<td style="text-align: left;">即時動態監控 CPU、記憶體與系統負載（Load
+Average）</td>
+<td style="text-align: left;">互動鍵 <code>P</code> 依 CPU
+排序、<code>M</code> 依記憶體排序、<code>1</code>
+展開各核心使用率、<code>q</code> 退出。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>jobs</code></td>
+<td style="text-align: left;">列出目前 Shell 會話中的背景／暫停工作</td>
+<td style="text-align: left;">顯示工作編號
+<code>[1]</code>、<code>[2]</code>，方便後續切換回前景控制。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>fg</code></td>
+<td style="text-align: left;">將背景或暫停的工作切回前景執行</td>
+<td style="text-align: left;"><code>fg %1</code> 指定將 1
+號工作拉回前景（在前景可按 <code>Ctrl+Z</code> 暫停）。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>bg</code></td>
+<td style="text-align: left;">讓已暫停的工作在背景繼續執行</td>
+<td style="text-align: left;">搭配 <code>Ctrl+Z</code> → <code>bg</code>
+可把誤開在前景的長耗時任務轉入背景。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>kill PID</code></td>
+<td style="text-align: left;">向指定行程發送終止訊號</td>
+<td style="text-align: left;"><strong>安全順序</strong>：預設發送
+<code>SIGTERM (15)</code> 讓程式優雅關閉；僅在無回應時才用
+<code>kill -9 PID</code>（<code>SIGKILL</code>）。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="四網路診斷與傳輸networking-diagnostics">四、網路診斷與傳輸（Networking
+&amp; Diagnostics）</h2>
+<p>現代微服務架構高度依賴網路通訊，逐層排查（L3 連通 → DNS → 路由 → L7
+HTTP）能迅速定位斷點。</p>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">指令語法</th>
+<th style="text-align: left;">核心用途</th>
+<th style="text-align: left;">實戰高頻參數與工程提示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>ping host</code></td>
+<td style="text-align: left;">發送 ICMP Echo 測試主機連通性與 RTT
+延遲</td>
+<td style="text-align: left;">建議加上 <code>-c 4</code> 限制發送 4
+次封包；若逾時需留意目標防火牆是否禁 ping。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>nslookup domain</code></td>
+<td style="text-align: left;">查詢網域的 DNS 解析紀錄</td>
+<td style="text-align: left;">可指定查詢伺服器，如
+<code>nslookup example.com 8.8.8.8</code>，跨平台（含
+Windows）通用。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>dig domain</code></td>
+<td style="text-align: left;">專業級 DNS
+除錯工具，顯示完整權威查詢細節</td>
+<td style="text-align: left;"><code>dig +short example.com A</code>
+取得純 IP；<code>dig +trace example.com</code> 追蹤完整遞迴解析鏈。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>wget url</code></td>
+<td style="text-align: left;">非互動式命令列檔案下載工具</td>
+<td style="text-align: left;">支援斷點續傳 <code>wget -c url</code>
+與背景下載 <code>-b</code>，適合自動化腳本拉取封裝包。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>curl url</code></td>
+<td style="text-align: left;">全能資料傳輸與 HTTP API 除錯神器</td>
+<td style="text-align: left;"><code>curl -I</code>
+僅看回應標頭；<code>curl -v</code> 檢視 TLS
+交握與請求細節；<code>curl -sS -X POST</code> 呼叫 API。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>traceroute host</code></td>
+<td style="text-align: left;">追蹤封包抵達目標主機所經過的每一跳（Hop）路由器</td>
+<td style="text-align: left;">用於定位跨國線路高延遲或封包丟失發生在哪一段
+ISP 骨幹；若 UDP 被擋可試 <code>-T</code>（TCP 模式）。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="五檔案檢視連結與權限編輯file-viewing-editing">五、檔案檢視、連結與權限編輯（File
+Viewing &amp; Editing）</h2>
+<p>最後一類指令負責快速檢視設定檔、建立版本切換軟連結與落實最小權限原則（Principle
+of Least Privilege）。</p>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">指令語法</th>
+<th style="text-align: left;">核心用途</th>
+<th style="text-align: left;">實戰高頻參數與工程提示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>cat file</code></td>
+<td style="text-align: left;">串聯並輸出檔案全部內容至標準輸出</td>
+<td style="text-align: left;">僅適合短設定檔（如
+<code>/etc/hosts</code>）；大檔案請改用 <code>less</code>。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>head file</code></td>
+<td style="text-align: left;">輸出檔案前 10 行內容</td>
+<td style="text-align: left;"><code>head -n 20 data.csv</code>
+常用於快速檢查大型 CSV／JSONL 檔案的欄位格式。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>touch file</code></td>
+<td style="text-align: left;">建立空檔案，或更新既有檔案的存取與修改時間戳</td>
+<td style="text-align: left;">常用於自動化測試建檔或觸發檔案監聽器（File
+Watcher）重新載入。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ln -s target link</code></td>
+<td style="text-align: left;">建立符號連結（Symbolic Link /
+軟連結）</td>
+<td style="text-align: left;"><strong>必學慣例</strong>：目標路徑建議使用絕對路徑，常用於
+Nginx 站點啟用與版本無縫切換。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>nano file</code></td>
+<td style="text-align: left;">友善直覺的終端機文字編輯器</td>
+<td style="text-align: left;">底部直接提示快捷鍵（<code>Ctrl+O</code>
+存檔、<code>Ctrl+X</code> 離開、<code>Ctrl+W</code> 搜尋），比 Vim
+零門檻。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>chmod</code></td>
+<td style="text-align: left;">修改檔案或目錄的存取權限（r=4, w=2,
+x=1）</td>
+<td style="text-align: left;"><code>chmod 600 ~/.ssh/id_rsa</code>
+保護私鑰；<code>chmod +x deploy.sh</code>
+賦予腳本執行權限。<strong>切忌濫用 <code>777</code></strong>。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="實戰管線組合real-world-pipeline-combos">實戰管線組合（Real-World
+Pipeline Combos）</h2>
+<p>真正能大幅提升維運效率的，是將上述 30
+個基礎指令透過管線（<code>|</code>）串聯成精準的診斷武器：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 1. 即時追蹤線上日誌，過濾出 5xx 錯誤或 Timeout（忽略大小寫）</span></span><br><span class="line"><span class="built_in">tail</span> -F /var/log/nginx/access.log | grep -iE <span class="string">&quot; 50[0-4] |timeout&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. 找出 /var/log 下大於 500 MB 的巨型日誌檔，並列出詳細大小排序</span></span><br><span class="line">find /var/log -<span class="built_in">type</span> f -size +500M -<span class="built_in">exec</span> <span class="built_in">ls</span> -lh &#123;&#125; +</span><br><span class="line"></span><br><span class="line"><span class="comment"># 3. 檢查指定服務行程狀態（排除 grep 自身），確認 PID 後優雅重啟</span></span><br><span class="line">ps aux | grep <span class="string">&quot;[n]ginx&quot;</span></span><br><span class="line"><span class="built_in">kill</span> -15 &lt;PID&gt;</span><br><span class="line"></span><br><span class="line"><span class="comment"># 4. 一次驗證 API 的 DNS 解析時間、TLS 交握時間與首字節延遲（TTFB）</span></span><br><span class="line">curl -o /dev/null -s -w <span class="string">&quot;DNS: %&#123;time_namelookup&#125;s | Connect: %&#123;time_connect&#125;s | TLS: %&#123;time_appconnect&#125;s | TTFB: %&#123;time_starttransfer&#125;s | Total: %&#123;time_total&#125;s\n&quot;</span> https://api.example.com/health</span><br></pre></td></tr></table></figure>
+<h2 id="工程安全守則production-safety-checklist">工程安全守則（Production
+Safety Checklist）</h2>
+<ol type="1">
+<li><strong>優雅終止優先</strong>：永遠先執行
+<code>kill &lt;PID&gt;</code>（<code>SIGTERM</code>），給應用程式機會釋放資料庫連線與刷寫緩衝區；等待數秒確認無回應後，再動用
+<code>kill -9 &lt;PID&gt;</code>。</li>
+<li><strong>權限最小化</strong>：設定檔與金鑰嚴格落實
+<code>600</code>（僅擁有者讀寫）或 <code>640</code>；一般程式碼檔案為
+<code>644</code>，可執行目錄為
+<code>755</code>。在任何情況下都不應為了圖方便對線上目錄執行
+<code>chmod -R 777</code>。</li>
+<li><strong>驗證再刪除</strong>：執行批次刪除腳本前，先將
+<code>rm</code> 替換為 <code>echo</code> 或 <code>ls</code>
+預覽實際命中的檔案清單；在 Bash 腳本中務必開啟
+<code>set -euo pipefail</code>，避免未定義變數展開成根目錄
+<code>/</code> 造成災難。</li>
+</ol>
+<h2 id="參考文獻">參考文獻</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.gnu.org/software/coreutils/manual/">GNU
+Coreutils Official Manual (ls, cp, mv, rm, chmod, head, tail, ln,
+touch)</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.gnu.org/software/grep/manual/grep.html">GNU
+Grep Official Manual</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.gnu.org/software/findutils/manual/html_mono/find.html">GNU
+Findutils Official Manual (find, locate)</a></li>
+<li><a target="_blank" rel="noopener" href="https://curl.se/docs/manpage.html">curl Documentation &amp;
+Everything curl</a></li>
+<li><a target="_blank" rel="noopener" href="https://man7.org/linux/man-pages/index.html">Linux
+man-pages project (ps, top, kill, dig, traceroute)</a></li>
+</ul>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Linux/" rel="tag"># Linux</a>
+              <a href="/tags/CLI/" rel="tag"># CLI</a>
+              <a href="/tags/Bash/" rel="tag"># Bash</a>
+              <a href="/tags/System-Administration/" rel="tag"># System Administration</a>
+              <a href="/tags/%E7%B6%AD%E9%81%8B%E5%AF%A6%E6%88%B0/" rel="tag"># 維運實戰</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/12/27/2026/December/%E8%A1%8C%E5%8B%95%E9%80%9A%E8%A8%8A%E5%9F%BA%E5%9C%B0%E5%8F%B0%EF%BC%88Mobile-Network-Tower%EF%BC%89%E9%81%8B%E4%BD%9C%E5%8E%9F%E7%90%86%E5%AE%8C%E5%85%A8%E5%9C%96%E8%A7%A3%EF%BC%9A%E5%BE%9E%E5%A4%A9%E7%B7%9A%E3%80%81RRU%EF%BC%8FBBU-%E5%88%B0%E6%A0%B8%E5%BF%83%E7%B6%B2%E8%B7%AF%E7%9A%84%E7%AB%AF%E5%88%B0%E7%AB%AF%E6%9E%B6%E6%A7%8B/" rel="prev" title="行動通訊基地台（Mobile Network Tower）運作原理完全圖解：從天線、RRU／BBU 到核心網路的端到端架構">
+                  <i class="fa fa-angle-left"></i> 行動通訊基地台（Mobile Network Tower）運作原理完全圖解：從天線、RRU／BBU 到核心網路的端到端架構
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2026/12/27/2026/December/%E7%B6%B2%E8%B7%AF%E3%80%81%E8%B3%87%E5%AE%89%E8%88%87%E9%9B%B2%E7%AB%AF%E4%B8%89%E5%A4%A7%E5%9F%BA%E7%A4%8E%E8%A8%AD%E6%96%BD%E5%B7%A5%E7%A8%8B%E5%B8%AB%E8%81%B7%E8%83%BD%E5%85%A8%E5%B0%8D%E7%85%A7%EF%BC%9A%E6%A0%B8%E5%BF%83%E6%8A%80%E8%A1%93%E6%A3%A7%E8%88%87%E8%81%B7%E6%B6%AF%E9%81%B8%E5%9E%8B%E6%8C%87%E5%8D%97/" rel="next" title="網路、資安與雲端三大基礎設施工程師職能全對照：核心技術棧與職涯選型指南">
+                  網路、資安與雲端三大基礎設施工程師職能全對照：核心技術棧與職涯選型指南 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">利醬</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="總字數">1.1m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="所需總閱讀時間">32:12</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="回到頂端">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<div class="mwg-scroll-progress" aria-hidden="true"></div>
+
+</body>
+</html>

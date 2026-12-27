@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
+  <link rel="preload" href="/css/main.css" as="style">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#ffffff">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="在導入機器學習解決實務問題時，團隊常面臨演算法名詞繁多卻不知從何下手的困境。本文系統性拆解機器學習的四大核心典範——監督式學習（Supervised Learning）、非監督式學習（Unsupervised Learning）、半監督式學習（Semi-Supervised Learning）與強化學習（Reinforcement Learning），完整涵蓋分類、迴歸、分群、降維、關聯規">
+<meta property="og:type" content="article">
+<meta property="og:title" content="機器學習四大典範全景解析：監督式、非監督式、半監督式與強化學習演算法選型指南">
+<meta property="og:url" content="https://leonicehot.github.io/2026/12/27/2026/December/%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E5%9B%9B%E5%A4%A7%E5%85%B8%E7%AF%84%E5%85%A8%E6%99%AF%E8%A7%A3%E6%9E%90%EF%BC%9A%E7%9B%A3%E7%9D%A3%E5%BC%8F%E3%80%81%E9%9D%9E%E7%9B%A3%E7%9D%A3%E5%BC%8F%E3%80%81%E5%8D%8A%E7%9B%A3%E7%9D%A3%E5%BC%8F%E8%88%87%E5%BC%B7%E5%8C%96%E5%AD%B8%E7%BF%92%E6%BC%94%E7%AE%97%E6%B3%95%E9%81%B8%E5%9E%8B%E6%8C%87%E5%8D%97/index.html">
+<meta property="og:site_name" content="利醬の休憩房">
+<meta property="og:description" content="在導入機器學習解決實務問題時，團隊常面臨演算法名詞繁多卻不知從何下手的困境。本文系統性拆解機器學習的四大核心典範——監督式學習（Supervised Learning）、非監督式學習（Unsupervised Learning）、半監督式學習（Semi-Supervised Learning）與強化學習（Reinforcement Learning），完整涵蓋分類、迴歸、分群、降維、關聯規">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://leonicehot.github.io/images/2026/December/ml-taxonomy-tree.svg">
+<meta property="article:published_time" content="2026-12-27T10:50:00.000Z">
+<meta property="article:modified_time" content="2026-12-27T11:50:00.000Z">
+<meta property="article:author" content="利醬">
+<meta property="article:tag" content="Machine Learning">
+<meta property="article:tag" content="Reinforcement Learning">
+<meta property="article:tag" content="Supervised Learning">
+<meta property="article:tag" content="Unsupervised Learning">
+<meta property="article:tag" content="Semi-Supervised Learning">
+<meta property="article:tag" content="演算法選型">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2026/December/ml-taxonomy-tree.svg">
+
+
+<link rel="canonical" href="https://leonicehot.github.io/2026/12/27/2026/December/%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E5%9B%9B%E5%A4%A7%E5%85%B8%E7%AF%84%E5%85%A8%E6%99%AF%E8%A7%A3%E6%9E%90%EF%BC%9A%E7%9B%A3%E7%9D%A3%E5%BC%8F%E3%80%81%E9%9D%9E%E7%9B%A3%E7%9D%A3%E5%BC%8F%E3%80%81%E5%8D%8A%E7%9B%A3%E7%9D%A3%E5%BC%8F%E8%88%87%E5%BC%B7%E5%8C%96%E5%AD%B8%E7%BF%92%E6%BC%94%E7%AE%97%E6%B3%95%E9%81%B8%E5%9E%8B%E6%8C%87%E5%8D%97/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2026/12/27/2026/December/%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E5%9B%9B%E5%A4%A7%E5%85%B8%E7%AF%84%E5%85%A8%E6%99%AF%E8%A7%A3%E6%9E%90%EF%BC%9A%E7%9B%A3%E7%9D%A3%E5%BC%8F%E3%80%81%E9%9D%9E%E7%9B%A3%E7%9D%A3%E5%BC%8F%E3%80%81%E5%8D%8A%E7%9B%A3%E7%9D%A3%E5%BC%8F%E8%88%87%E5%BC%B7%E5%8C%96%E5%AD%B8%E7%BF%92%E6%BC%94%E7%AE%97%E6%B3%95%E9%81%B8%E5%9E%8B%E6%8C%87%E5%8D%97/","path":"2026/12/27/2026/December/機器學習四大典範全景解析：監督式、非監督式、半監督式與強化學習演算法選型指南/","title":"機器學習四大典範全景解析：監督式、非監督式、半監督式與強化學習演算法選型指南"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>機器學習四大典範全景解析：監督式、非監督式、半監督式與強化學習演算法選型指南 | 利醬の休憩房</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"dark"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.1/mermaid.min.js","integrity":"sha256-BmQmdWDS8X2OTbrwELWK366LV6escyWhHHe0XCTU/Hk="}}</script>
+  <script src="/js/third-party/tags/mermaid.js" defer></script>
+
+
+
+
+
+  
+
+
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.2/quicklink.umd.js" integrity="sha256-Qo2BTvlsBVXIr5fEHp8xlBpUmkbDINr5cQZeSfMTES8=" crossorigin="anonymous" defer></script>
+  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":true,"archive":true,"delay":true,"timeout":3000,"priority":true,"url":"https://leonicehot.github.io/2026/12/27/2026/December/%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E5%9B%9B%E5%A4%A7%E5%85%B8%E7%AF%84%E5%85%A8%E6%99%AF%E8%A7%A3%E6%9E%90%EF%BC%9A%E7%9B%A3%E7%9D%A3%E5%BC%8F%E3%80%81%E9%9D%9E%E7%9B%A3%E7%9D%A3%E5%BC%8F%E3%80%81%E5%8D%8A%E7%9B%A3%E7%9D%A3%E5%BC%8F%E8%88%87%E5%BC%B7%E5%8C%96%E5%AD%B8%E7%BF%92%E6%BC%94%E7%AE%97%E6%B3%95%E9%81%B8%E5%9E%8B%E6%8C%87%E5%8D%97/"}</script>
+  <script src="/js/third-party/quicklink.js" defer></script>
+<meta name="color-scheme" content="light dark">
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<script type="speculationrules">
+{
+  "prefetch": [
+    {
+      "tag": "blog-prefetch",
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "selector_matches": "[rel~=nofollow]" } },
+          { "not": { "selector_matches": ".do-not-prefetch" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ]
+}
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜尋" role="button">
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">利醬の休憩房</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切換導航欄" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首頁</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分類</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>歸檔</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>關於</a></li><li class="menu-item menu-item-隱私權政策"><a href="/privacy/" rel="section"><i class="fa fa-shield-alt fa-fw"></i>隱私權政策</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目錄
+        </li>
+        <li class="sidebar-nav-overview">
+          本站概要
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0%E8%88%87%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%B7%B1%E5%BA%A6%E6%8E%A2%E8%A8%8E"><span class="nav-number">1.</span> <span class="nav-text">情境問題描述與痛點分析（深度探討）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E5%AF%A6%E5%8B%99%E6%83%85%E5%A2%83"><span class="nav-number">1.1.</span> <span class="nav-text">常見實務情境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9B%9B%E5%A4%A7%E7%B5%90%E6%A7%8B%E6%80%A7%E7%97%9B%E9%BB%9E%E6%B7%B1%E5%BA%A6%E5%89%96%E6%9E%90"><span class="nav-number">1.2.</span> <span class="nav-text">四大結構性痛點深度剖析</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E5%9B%9B%E5%A4%A7%E5%85%B8%E7%AF%84%E5%88%86%E9%A1%9E%E5%85%A8%E6%99%AF%E5%9C%96"><span class="nav-number">2.</span> <span class="nav-text">機器學習四大典範分類全景圖</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E7%9B%A3%E7%9D%A3%E5%BC%8F%E5%AD%B8%E7%BF%92supervised-learning%E5%BE%9E%E5%B7%B2%E6%A8%99%E8%A8%BB%E8%B3%87%E6%96%99%E5%AD%B8%E7%BF%92"><span class="nav-number">3.</span> <span class="nav-text">一、監督式學習（Supervised
+Learning）：從已標註資料學習</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%88%86%E9%A1%9Eclassification%E9%A0%90%E6%B8%AC%E9%9B%A2%E6%95%A3%E9%A1%9E%E5%88%A5"><span class="nav-number">3.1.</span> <span class="nav-text">1.
+分類（Classification）：預測離散類別</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%BF%B4%E6%AD%B8regression%E9%A0%90%E6%B8%AC%E9%80%A3%E7%BA%8C%E6%95%B8%E5%80%BC"><span class="nav-number">3.2.</span> <span class="nav-text">2.
+迴歸（Regression）：預測連續數值</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E9%9D%9E%E7%9B%A3%E7%9D%A3%E5%BC%8F%E5%AD%B8%E7%BF%92unsupervised-learning%E6%8E%A2%E7%B4%A2%E7%84%A1%E6%A8%99%E8%A8%BB%E8%B3%87%E6%96%99%E7%B5%90%E6%A7%8B"><span class="nav-number">4.</span> <span class="nav-text">二、非監督式學習（Unsupervised
+Learning）：探索無標註資料結構</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%88%86%E7%BE%A4clustering"><span class="nav-number">4.1.</span> <span class="nav-text">1. 分群（Clustering）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%99%8D%E7%B6%ADdimensionality-reduction"><span class="nav-number">4.2.</span> <span class="nav-text">2. 降維（Dimensionality
+Reduction）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%97%9C%E8%81%AF%E8%A6%8F%E5%89%87%E6%8E%A2%E5%8B%98association-rule-mining"><span class="nav-number">4.3.</span> <span class="nav-text">3.
+關聯規則探勘（Association Rule Mining）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%95%B0%E5%B8%B8%E5%81%B5%E6%B8%ACanomaly-detection"><span class="nav-number">4.4.</span> <span class="nav-text">4. 異常偵測（Anomaly Detection）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E5%8D%8A%E7%9B%A3%E7%9D%A3%E5%BC%8F%E5%AD%B8%E7%BF%92semi-supervised-learning%E5%96%84%E7%94%A8%E5%A4%A7%E9%87%8F%E6%9C%AA%E6%A8%99%E8%A8%BB%E8%B3%87%E6%96%99"><span class="nav-number">5.</span> <span class="nav-text">三、半監督式學習（Semi-Supervised
+Learning）：善用大量未標註資料</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E5%BC%B7%E5%8C%96%E5%AD%B8%E7%BF%92reinforcement-learning%E5%9C%A8%E7%92%B0%E5%A2%83%E4%BA%92%E5%8B%95%E4%B8%AD%E5%AD%B8%E7%BF%92%E6%B1%BA%E7%AD%96"><span class="nav-number">6.</span> <span class="nav-text">四、強化學習（Reinforcement
+Learning）：在環境互動中學習決策</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%84%A1%E6%A8%A1%E5%9E%8B%E5%BC%B7%E5%8C%96%E5%AD%B8%E7%BF%92model-free-rl"><span class="nav-number">6.1.</span> <span class="nav-text">1. 無模型強化學習（Model-Free
+RL）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9F%BA%E6%96%BC%E6%A8%A1%E5%9E%8B%E5%BC%B7%E5%8C%96%E5%AD%B8%E7%BF%92model-based-rl"><span class="nav-number">6.2.</span> <span class="nav-text">2. 基於模型強化學習（Model-Based
+RL）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%80%B2%E9%9A%8E%E6%93%B4%E5%85%8526-%E7%A8%AE%E7%B6%93%E5%85%B8-ml-%E6%BC%94%E7%AE%97%E6%B3%95%E5%85%A8%E6%99%AF%E5%B0%8D%E7%85%A7%E5%90%AB%E9%9B%86%E6%88%90%E5%AD%B8%E7%BF%92%E8%88%87%E6%B7%B1%E5%BA%A6%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B"><span class="nav-number">7.</span> <span class="nav-text">進階擴充：26
+種經典 ML 演算法全景對照（含集成學習與深度生成模型）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%95%B4%E6%A3%B5%E6%BC%94%E7%AE%97%E6%B3%95%E6%A8%B9%E7%9A%84%E5%94%AF%E4%B8%80%E6%A0%B9%E5%9F%BAdatacollect-clean-split-scale"><span class="nav-number">7.1.</span> <span class="nav-text">整棵演算法樹的唯一根基：Data（Collect,
+Clean, Split, Scale）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%A8%AE%E9%80%B2%E9%9A%8E%E8%88%87%E6%B7%B1%E5%BA%A6%E5%AD%B8%E7%BF%92%E6%BC%94%E7%AE%97%E6%B3%95%E6%93%B4%E5%85%85%E5%B0%8D%E7%85%A7%E8%A1%A8"><span class="nav-number">7.2.</span> <span class="nav-text">13
+種進階與深度學習演算法擴充對照表</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E5%AF%A6%E5%8B%99%E9%81%B8%E5%9E%8B%E5%BF%AB%E9%80%9F%E6%B1%BA%E7%AD%96%E8%A1%A8"><span class="nav-number">8.</span> <span class="nav-text">五、實務選型快速決策表</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">9.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">利醬</p>
+  <div class="site-description" itemprop="description">本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，動手玩科學、品味技術細節，持續探索前沿知識。</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">273</span>
+          <span class="site-state-item-name">文章</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">70</span>
+        <span class="site-state-item-name">分類</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">934</span>
+        <span class="site-state-item-name">標籤</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/leonIceHot" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;leonIceHot" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:chwang128@outlook.com" title="E-Mail → mailto:chwang128@outlook.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://www.cake.me/hj098128" title="Cake → https:&#x2F;&#x2F;www.cake.me&#x2F;hj098128" rel="noopener me" target="_blank"><i class="fa fa-coffee fa-fw"></i>Cake</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://scholar.google.com/citations?user=Wpa0FKAAAAAJ&hl=zh-TW" title="Google Scholar → https:&#x2F;&#x2F;scholar.google.com&#x2F;citations?user&#x3D;Wpa0FKAAAAAJ&amp;hl&#x3D;zh-TW" rel="noopener me" target="_blank"><i class="fa fa-graduation-cap fa-fw"></i>Google Scholar</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://ieeexplore.ieee.org/author/792408471929812" title="IEEE → https:&#x2F;&#x2F;ieeexplore.ieee.org&#x2F;author&#x2F;792408471929812" rel="noopener me" target="_blank"><i class="fa fa-graduation-cap fa-fw"></i>IEEE</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-TW">
+    <link itemprop="mainEntityOfPage" href="https://leonicehot.github.io/2026/12/27/2026/December/%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E5%9B%9B%E5%A4%A7%E5%85%B8%E7%AF%84%E5%85%A8%E6%99%AF%E8%A7%A3%E6%9E%90%EF%BC%9A%E7%9B%A3%E7%9D%A3%E5%BC%8F%E3%80%81%E9%9D%9E%E7%9B%A3%E7%9D%A3%E5%BC%8F%E3%80%81%E5%8D%8A%E7%9B%A3%E7%9D%A3%E5%BC%8F%E8%88%87%E5%BC%B7%E5%8C%96%E5%AD%B8%E7%BF%92%E6%BC%94%E7%AE%97%E6%B3%95%E9%81%B8%E5%9E%8B%E6%8C%87%E5%8D%97/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="利醬">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="利醬の休憩房">
+      <meta itemprop="description" content="本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，動手玩科學、品味技術細節，持續探索前沿知識。">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="機器學習四大典範全景解析：監督式、非監督式、半監督式與強化學習演算法選型指南 | 利醬の休憩房">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          機器學習四大典範全景解析：監督式、非監督式、半監督式與強化學習演算法選型指南
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">發表於</span>
+      
+
+      <time title="創建時間：2026-12-27 18:50:00 / 修改時間：19:50:00" itemprop="dateCreated datePublished" datetime="2026-12-27T18:50:00+08:00">2026-12-27</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分類於</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/" itemprop="url" rel="index"><span itemprop="name">Computer Science</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/Artificial-Intelligence/" itemprop="url" rel="index"><span itemprop="name">Artificial Intelligence</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/Artificial-Intelligence/Machine-Learning/" itemprop="url" rel="index"><span itemprop="name">Machine Learning</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="文章字數">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">文章字數：</span>
+      <span>7k</span>
+    </span>
+    <span class="post-meta-item" title="所需閱讀時間">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
+      <span>13 分鐘</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>在導入機器學習解決實務問題時，團隊常面臨演算法名詞繁多卻不知從何下手的困境。本文系統性拆解機器學習的四大核心典範——<strong>監督式學習（Supervised
+Learning）</strong>、<strong>非監督式學習（Unsupervised
+Learning）</strong>、<strong>半監督式學習（Semi-Supervised
+Learning）</strong>與<strong>強化學習（Reinforcement
+Learning）</strong>，完整涵蓋分類、迴歸、分群、降維、關聯規則、異常偵測、偽標籤協作，以及無模型／基於模型強化學習等
+18 種經典演算法。文中同時釐清坊間資訊圖常見的「PCA／ICA
+與關聯規則混用」觀念盲點，並提供依據標註成本與問題型態的實務選型決策框架。</p>
+<span id="more"></span>
+<h2 id="情境問題描述與痛點分析深度探討">情境問題描述與痛點分析（深度探討）</h2>
+<h3 id="常見實務情境">常見實務情境</h3>
+<ol type="1">
+<li><strong>剛拿到企業資料卻不知道該套哪種模型</strong>：手上有一批電商交易紀錄、感測器時序資料或醫療影像，團隊還沒釐清「目標變數是否已標註」、「預測的是類別還是連續數值」，就直接套用深度學習或隨機森林，導致模型效果遠不如預期。</li>
+<li><strong>標註成本過高，卡在資料準備階段</strong>：在瑕疵檢測、醫學影像或專業文件分類場景中，標註一筆資料需要領域專家耗時審核，手邊往往只有
+5% 已標註資料與 95%
+未標註資料，若硬跑監督式學習極易過擬合（Overfitting）。</li>
+<li><strong>誤用強化學習解決靜態預測問題</strong>：看到強化學習在圍棋與機器人控制大放異彩，便試圖用來做一般銷售額預測或客戶流失分類，結果陷入獎勵函數（Reward
+Shaping）難以收斂與訓練成本暴增的泥淖。</li>
+</ol>
+<h3 id="四大結構性痛點深度剖析">四大結構性痛點深度剖析</h3>
+<ol type="1">
+<li><strong>只背演算法名稱，忽略「資料型態與回饋機制」</strong>：選擇機器學習典範的本質不在追逐最新模型，而在於回答三個問題——有沒有標準答案（Label）？標註比例高不高？系統是否需要透過多步動作影響環境狀態？</li>
+<li><strong>坊間速查圖表的分類混淆（PCA / ICA ≠
+關聯規則）</strong>：社群流傳的機器學習樹狀圖常將主成分分析（PCA）與獨立成分分析（ICA）歸類在「關聯規則（Association）」底下；實務上
+<strong>PCA／ICA 屬於降維（Dimensionality
+Reduction）</strong>，用於特徵壓縮與去噪，而 <strong>Apriori／FP-Growth
+才是關聯規則探勘（Association Rule
+Mining）</strong>，用於發掘「買啤酒常同時買尿布」的共現規則。</li>
+<li><strong>忽略異常偵測與一般二元分類的本質差異</strong>：在金融詐欺或設備故障場景中，異常樣本往往不到
+0.1%
+且新型異常不斷變種；若硬套監督式分類容易因極度類別不平衡失效，反而不如非監督式的
+<strong>Isolation Forest</strong> 或統計法 <strong>Z-score</strong>
+穩健。</li>
+<li><strong>半監督學習的確認偏誤（Confirmation Bias）風險</strong>：使用
+Self-Training
+產生偽標籤（Pseudo-Labels）時，若初期分類器本身準確度不足或信心門檻設得太低，錯誤預測會被反覆寫回訓練集，造成誤差滾雪球放大。</li>
+</ol>
+<hr>
+<h2 id="機器學習四大典範分類全景圖">機器學習四大典範分類全景圖</h2>
+<figure>
+<img src="/images/2026/December/ml-taxonomy-tree.svg" alt="機器學習四大典範與核心演算法分類樹" loading="lazy" decoding="async">
+<figcaption aria-hidden="true">機器學習四大典範與核心演算法分類樹</figcaption>
+</figure>
+<hr>
+<h2 id="一監督式學習supervised-learning從已標註資料學習">一、監督式學習（Supervised
+Learning）：從已標註資料學習</h2>
+<p>監督式學習的每筆訓練資料都包含特徵輸入 <span class="math inline">\(X\)</span> 與對應標準答案 <span class="math inline">\(y\)</span>，模型透過最小化預測值與真實標籤之間的損失函數來學習映射關係。</p>
+<h3 id="分類classification預測離散類別">1.
+分類（Classification）：預測離散類別</h3>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">演算法</th>
+<th style="text-align: left;">核心運作原理</th>
+<th style="text-align: left;">適用場景與實務特性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Naive
+Bayes（單純貝氏）</strong></td>
+<td style="text-align: left;">基於貝氏定理並假設各特徵條件獨立，計算各類別的後驗機率</td>
+<td style="text-align: left;">垃圾郵件過濾、基礎文本分類；訓練極快、對小樣本與高維稀疏特徵友善</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Logistic
+Regression（邏輯迴歸）</strong></td>
+<td style="text-align: left;">以 Sigmoid／Softmax 函數將線性組合映射到
+<span class="math inline">\((0, 1)\)</span> 機率區間</td>
+<td style="text-align: left;">信用違約預測、點擊率（CTR）預估；可解釋性極高，常作為基準模型（Baseline）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>K-Nearest
+Neighbor（KNN）</strong></td>
+<td style="text-align: left;">懶惰學習（Lazy Learning），依距離最近的
+<span class="math inline">\(K\)</span> 個鄰居多數決分類</td>
+<td style="text-align: left;">低維度小型資料集；對特徵縮放（Scaling）敏感，資料量大時推論速度慢</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Decision
+Tree（決策樹）</strong></td>
+<td style="text-align: left;">依資訊增益（Entropy）或 Gini
+不純度遞迴切分特徵空間</td>
+<td style="text-align: left;">商業規則萃取；直觀易解釋，但單棵樹極易過擬合</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Random
+Forest（隨機森林）</strong></td>
+<td style="text-align: left;">透過 Bagging
+與特徵隨機抽樣整合多棵決策樹投票</td>
+<td style="text-align: left;">表格型資料（Tabular
+Data）萬用強基準；抗雜訊、不易過擬合且可評估特徵重要性</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Support Vector
+Machine（SVM）</strong></td>
+<td style="text-align: left;">尋找最大化類別邊界（Margin）的超平面，搭配
+Kernel 處理非線性邊界</td>
+<td style="text-align: left;">中小型高維度資料（如基因表現、傳統影像特徵）；大規模樣本訓練成本較高</td>
+</tr>
+</tbody>
+</table>
+<h3 id="迴歸regression預測連續數值">2.
+迴歸（Regression）：預測連續數值</h3>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">演算法</th>
+<th style="text-align: left;">核心運作原理</th>
+<th style="text-align: left;">適用場景與實務特性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Simple Linear
+Regression（簡單線性迴歸）</strong></td>
+<td style="text-align: left;">以單一自變數建立直線方程式 <span class="math inline">\(\hat{y} = w x + b\)</span> 最小化殘差平方和</td>
+<td style="text-align: left;">探索單一因子線性趨勢（如廣告預算與營收的初步關聯）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Multivariate
+Regression（多元線性迴歸）</strong></td>
+<td style="text-align: left;">同時納入多個特徵變數預測連續目標值</td>
+<td style="text-align: left;">房價預估、多因子銷量建模；須留意特徵間的多重共線性（Multicollinearity）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Lasso Regression（L1
+正則化迴歸）</strong></td>
+<td style="text-align: left;">在損失函數中加入權重 L1 懲罰項 <span class="math inline">\(\lambda \sum
+\|w_i\|\)</span>，將不重要特徵係數壓縮為 0</td>
+<td style="text-align: left;">高維特徵篩選（Feature
+Selection）與防止過擬合</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="二非監督式學習unsupervised-learning探索無標註資料結構">二、非監督式學習（Unsupervised
+Learning）：探索無標註資料結構</h2>
+<p>當資料完全沒有標準答案 <span class="math inline">\(y\)</span>
+時，非監督式學習負責自動發掘樣本間的群聚結構、低維流形、共現規律或離群異常點。</p>
+<h3 id="分群clustering">1. 分群（Clustering）</h3>
+<ul>
+<li><strong>K-Means Clustering</strong>：預先指定群數 <span class="math inline">\(K\)</span>，透過迭代指派最近質心並更新中心點進行分群；適合球狀分布且規模較大的客戶分群，但對初始中心與離群值敏感。</li>
+<li><strong>DBSCAN</strong>：基於密度的空間分群演算法（需設定半徑 <span class="math inline">\(\varepsilon\)</span> 與最小點數
+<code>MinPts</code>）；<strong>無須預先指定群數</strong>，能發掘任意形狀群集並自動標記雜訊點。</li>
+</ul>
+<h3 id="降維dimensionality-reduction">2. 降維（Dimensionality
+Reduction）</h3>
+<ul>
+<li><strong>Principal Component
+Analysis（PCA，主成分分析）</strong>：透過正交線性轉換找出資料變異數最大的正交軸，在保留最多資訊的前提下壓縮維度、去除共線性與加速後續建模。</li>
+<li><strong>Independent Component
+Analysis（ICA，獨立成分分析）</strong>：將混合訊號分解為統計上彼此獨立的非高斯子訊號，經典應用為「雞尾酒會問題（盲訊號分離）」與腦電圖（EEG）雜訊分離。</li>
+</ul>
+<h3 id="關聯規則探勘association-rule-mining">3.
+關聯規則探勘（Association Rule Mining）</h3>
+<ul>
+<li><strong>Apriori
+Algorithm</strong>：利用「頻繁項集的子集必為頻繁」的反單調性原則逐層掃描交易紀錄，找出高支持度（Support）與高信賴度（Confidence）的商品組合，但多次掃描資料庫開銷較大。</li>
+<li><strong>Frequent Pattern
+Growth（FP-Growth）</strong>：將交易壓縮建立成 FP-Tree
+樹狀結構，僅需掃描資料庫兩次即可挖掘頻繁樣式，效率遠高於
+Apriori，廣泛用於購物籃分析與推薦系統。</li>
+</ul>
+<h3 id="異常偵測anomaly-detection">4. 異常偵測（Anomaly Detection）</h3>
+<ul>
+<li><strong>Z-score
+Algorithm</strong>：計算資料點距離平均數的標準差倍數（常見門檻 <span class="math inline">\(|Z| &gt;
+3\)</span>）；實作極簡、適合近似常態分布的單變量監控指標。</li>
+<li><strong>Isolation
+Forest（孤立森林）</strong>：透過隨機切分特徵空間建樹——「異常點因為稀少且特徵偏離常態，在樹中會以極短路徑被迅速孤立」；對高維非高斯資料表現極佳，是金融風控與
+AIOps 告警的首選演算法之一。</li>
+</ul>
+<hr>
+<h2 id="三半監督式學習semi-supervised-learning善用大量未標註資料">三、半監督式學習（Semi-Supervised
+Learning）：善用大量未標註資料</h2>
+<p>在標註成本高昂的真實場景中，半監督式學習同時利用「少量已標註資料」與「大量未標註資料」共同訓練（涵蓋分類與迴歸任務）：</p>
+<ul>
+<li><strong>Self-Training（自我訓練）</strong>：先以少量已標註資料訓練初始模型，對未標註資料進行預測後，挑選<strong>預測信心度最高</strong>的樣本賦予偽標籤（Pseudo-Label）併入訓練集，反覆迭代提升效能。實務上須搭配嚴格信心門檻與資料增強，避免早期錯誤被持續放大。</li>
+<li><strong>Co-Training（協同訓練）</strong>：當資料具備兩個互補且條件獨立的「特徵視角（Views）」（例如網頁的「內文文字」與「外部超連結錨點文字」），分別訓練兩個分類器，彼此將自己最具信心的未標註預測結果提供給對方當作新訓練樣本，藉多視角互補大幅降低單一模型偏差。</li>
+</ul>
+<hr>
+<h2 id="四強化學習reinforcement-learning在環境互動中學習決策">四、強化學習（Reinforcement
+Learning）：在環境互動中學習決策</h2>
+<p>強化學習不依賴靜態標註資料集，而是讓代理人（Agent）在環境（Environment）中觀察狀態（State）、執行動作（Action）並獲得獎勵（Reward），目標是學習一套能最大化長期累積回報的策略（Policy）。</p>
+<h3 id="無模型強化學習model-free-rl">1. 無模型強化學習（Model-Free
+RL）</h3>
+<p>不試圖建立環境轉移機率模型，直接從與環境互動的試錯經驗中學習策略或價值函數：
+* <strong>Policy Optimization（策略最佳化）</strong>：直接參數化策略
+<span class="math inline">\(\pi_\theta(a|s)\)</span> 並透過策略梯度（如
+REINFORCE、PPO、TRPO）更新參數；天生支援連續動作空間（如機械手臂控制）與現代
+LLM 的人類回饋強化學習（RLHF）。 *
+<strong>Q-Learning</strong>：學習狀態－動作價值函數 <span class="math inline">\(Q(s, a)\)</span>（如經典表格型 Q-Learning 與深度 Q
+網路 DQN），透過 Bellman
+方程逼近最優動作價值，在離散動作空間表現優異且樣本效率通常高於純策略梯度。</p>
+<h3 id="基於模型強化學習model-based-rl">2. 基於模型強化學習（Model-Based
+RL）</h3>
+<p>透過環境動態模型（預測下一狀態與獎勵）進行前瞻規劃（Planning），大幅減少與真實環境互動的試錯成本：
+* <strong>Learn the
+Model（學習環境模型）</strong>：當環境規則未知時，先從互動資料中學習出環境轉移與獎勵模型（如
+World Models、MuZero），再於內部模擬世界進行規劃與策略優化。 *
+<strong>Given the
+Model（已知環境模型）</strong>：當環境規則完全明確已知（如圍棋、西洋棋等棋類規則），直接利用現成模型搭配蒙地卡羅樹搜尋（MCTS，如
+AlphaZero）推演未來多步走法，選出最優決策。</p>
+<hr>
+<h2 id="進階擴充26-種經典-ml-演算法全景對照含集成學習與深度生成模型">進階擴充：26
+種經典 ML 演算法全景對照（含集成學習與深度生成模型）</h2>
+<p>在實務開發與現代資料科學面試中，除了前述四大典範的 18
+種經典起手演算法之外，還必須向上延伸至<strong>梯度提升集成學習（Boosting
+Ensembles）</strong>、<strong>機率與流形學習</strong>，以及<strong>深度神經網路與生成式模型</strong>，構成完整的「26+
+種經典 ML 演算法全景圖」。</p>
+<h3 id="整棵演算法樹的唯一根基datacollect-clean-split-scale">整棵演算法樹的唯一根基：Data（Collect,
+Clean, Split, Scale）</h3>
+<p>在挑選任何進階模型之前，務必牢記一個黃金法則：<strong>資料（Data）才是整棵演算法樹的根基</strong>。無論上層掛的是線性迴歸、XGBoost
+還是億級參數
+Transformer，若底層的四道資料基本功沒有做好，效能上限都會被徹底鎖死： 1.
+<strong>Collect（收集）</strong>：確保資料來源具有代表性，避免樣本選擇偏誤（Selection
+Bias）。 2.
+<strong>Clean（清洗）</strong>：妥善處理缺漏值、重複紀錄、標籤雜訊與異常極端值。
+3.
+<strong>Split（切分）</strong>：依資料特性採用分層抽樣或時間切分（Time-Based
+Split），嚴格隔離訓練、驗證與測試集，杜絕資料洩漏（Data Leakage）。 4.
+<strong>Scale（縮放）</strong>：對距離敏感或依賴梯度下降的演算法（如
+KNN、SVM、Ridge、神經網路）執行標準化（Standardization）或正規化（Normalization），且縮放參數僅能從訓練集擬合（Fit）。</p>
+<h3 id="種進階與深度學習演算法擴充對照表">13
+種進階與深度學習演算法擴充對照表</h3>
+<p>以下補齊原 18 種演算法之外的 <strong>13
+種高頻核心演算法</strong>，涵蓋正則化迴歸、Boosting
+集成、機率分群、非線性降維與深度生成架構：</p>
+<table>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">所屬類別</th>
+<th style="text-align: left;">演算法名稱</th>
+<th style="text-align: left;">核心運作原理</th>
+<th style="text-align: left;">最佳適用場景與工程優勢</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>正則化迴歸</strong></td>
+<td style="text-align: left;"><strong>Ridge Regression（L2
+迴歸）</strong></td>
+<td style="text-align: left;">在最小平方法損失中加入權重平方和懲罰項
+<span class="math inline">\(\lambda \sum
+w_i^2\)</span>，平滑縮減所有係數</td>
+<td style="text-align: left;">特徵間存在高度<strong>多重共線性</strong>但多數特徵皆有貢獻時，表現比
+Lasso 更穩定</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>集成學習（Boosting）</strong></td>
+<td style="text-align: left;"><strong>AdaBoost</strong></td>
+<td style="text-align: left;">透過序列訓練多個弱分類器，每輪調高上一輪「分錯樣本」的權重，最後加權投票</td>
+<td style="text-align: left;">早期經典 Boosting
+基準，易理解且對中小型乾淨資料集有效，但對離群雜訊較敏感</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>集成學習（Boosting）</strong></td>
+<td style="text-align: left;"><strong>Gradient
+Boosting（梯度提升）</strong></td>
+<td style="text-align: left;">以函數空間梯度下降思維，每棵新決策樹專門擬合前序模型的負梯度（殘差）</td>
+<td style="text-align: left;">結構化表格資料高精度預測的理論核心，可彈性替換各種可微損失函數</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>集成學習（Boosting）</strong></td>
+<td style="text-align: left;"><strong>XGBoost</strong></td>
+<td style="text-align: left;">在 Gradient Boosting
+基礎上引入二階泰勒展開、樹結構 L1/L2
+正則化、稀疏感知分裂與平行化最佳化</td>
+<td style="text-align: left;">表格資料（Tabular
+Data）與金融風控、點擊率預估的工業界王者，精度與訓練速度兼具</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>機率分群</strong></td>
+<td style="text-align: left;"><strong>Gaussian Mixture Models
+(GMM)</strong></td>
+<td style="text-align: left;">假設資料由多個高斯分佈混合生成，透過 EM
+演算法估計參數並輸出「軟分群（Soft Clustering）」機率</td>
+<td style="text-align: left;">群集呈橢圓形或有重疊邊界時，比 K-Means
+更具彈性，並可提供樣本歸屬機率</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>非線性降維</strong></td>
+<td style="text-align: left;"><strong>t-SNE</strong></td>
+<td style="text-align: left;">透過將高維歐氏距離轉為條件機率、並在低維以
+Student-t 分佈最小化 KL 散度，保留局部鄰域結構</td>
+<td style="text-align: left;">高維嵌入向量（Embeddings）的 2D/3D
+<strong>探索性視覺化</strong>；注意其全域距離不可直接解讀，不適合當作一般推論特徵轉換器</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>基礎深度學習</strong></td>
+<td style="text-align: left;"><strong>Neural Network（MLP /
+多層感知器）</strong></td>
+<td style="text-align: left;">由多層全連接神經元、非線性激活函數（ReLU /
+GELU）與反向傳播（Backprop）組成的通用函數逼近器</td>
+<td style="text-align: left;">大規模複雜非線性映射、多任務學習與現代深度架構的基礎元件</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>視覺與空間架構</strong></td>
+<td style="text-align: left;"><strong>CNN（卷積神經網路）</strong></td>
+<td style="text-align: left;">利用局部感受野、權重共享的卷積核與池化層，逐層萃取影像邊緣、紋理至高階語意特徵</td>
+<td style="text-align: left;">影像分類、物件偵測、醫療影像分析與具局部空間相關性的訊號處理</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>序列建模架構</strong></td>
+<td style="text-align: left;"><strong>RNN（循環神經網路）</strong></td>
+<td style="text-align: left;">透過隱藏狀態（Hidden
+State）沿時間軸遞迴傳遞歷史資訊（含改良版 LSTM / GRU 緩解梯度消失）</td>
+<td style="text-align: left;">串流語音、低資源即時感測器時序預測與短中程序列建模</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>注意力基礎架構</strong></td>
+<td style="text-align: left;"><strong>Transformer</strong></td>
+<td style="text-align: left;">全面拋棄循環結構，以<strong>自注意力機制（Self-Attention）</strong>平行捕捉長距離相依性</td>
+<td style="text-align: left;">現代大型語言模型（LLM）、多模態理解（ViT）與程式碼生成的核心骨幹</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>表徵學習</strong></td>
+<td style="text-align: left;"><strong>Autoencoder（自編碼器）</strong></td>
+<td style="text-align: left;">由編碼器壓縮輸入至低維潛空間（Latent
+Space），再由解碼器重建輸入，最小化重建誤差</td>
+<td style="text-align: left;">非線性降維、影像去噪、語意特徵萃取與工業瑕疵異常偵測（高重建誤差即異常）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>深度生成模型</strong></td>
+<td style="text-align: left;"><strong>GAN（生成對抗網路）</strong></td>
+<td style="text-align: left;">由生成器（Generator）與判別器（Discriminator）進行極小極大博弈訓練，逼近真實資料分佈</td>
+<td style="text-align: left;">高解析度影像超解析、風格轉換與合成資料生成（須留意訓練不穩定與模式崩潰）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>深度生成模型</strong></td>
+<td style="text-align: left;"><strong>Diffusion（擴散模型）</strong></td>
+<td style="text-align: left;">前向逐步對資料加噪至純高斯雜訊，反向學習去噪網路逐步還原高品質樣本</td>
+<td style="text-align: left;">當代文生圖（Stable Diffusion /
+FLUX）、影音生成與蛋白質結構設計的主流生成架構</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="五實務選型快速決策表">五、實務選型快速決策表</h2>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">你的資料與問題狀態</th>
+<th style="text-align: left;">推薦典範</th>
+<th style="text-align: left;">建議起手演算法（Baseline）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">有充足標註、預測離散類別（如流失／詐欺）</td>
+<td style="text-align: left;"><strong>監督式 — 分類</strong></td>
+<td style="text-align: left;">Logistic Regression → Random Forest /
+LightGBM</td>
+</tr>
+<tr>
+<td style="text-align: left;">有充足標註、預測連續數值（如營收／房價）</td>
+<td style="text-align: left;"><strong>監督式 — 迴歸</strong></td>
+<td style="text-align: left;">Linear / Lasso Regression →
+梯度提升樹</td>
+</tr>
+<tr>
+<td style="text-align: left;">無標註、想做客群分層或探索資料結構</td>
+<td style="text-align: left;"><strong>非監督式 —
+分群／降維</strong></td>
+<td style="text-align: left;">K-Means / DBSCAN、PCA</td>
+</tr>
+<tr>
+<td style="text-align: left;">無標註、想做商品捆綁推薦或抓系統異常</td>
+<td style="text-align: left;"><strong>非監督式 —
+關聯／異常</strong></td>
+<td style="text-align: left;">FP-Growth、Isolation Forest</td>
+</tr>
+<tr>
+<td style="text-align: left;">僅有少量標註（&lt;
+10%），但有海量未標註資料</td>
+<td style="text-align: left;"><strong>半監督式學習</strong></td>
+<td style="text-align: left;">Self-Training（高信心門檻）或
+Co-Training</td>
+</tr>
+<tr>
+<td style="text-align: left;">需連續多步決策、動作會改變後續環境狀態</td>
+<td style="text-align: left;"><strong>強化學習</strong></td>
+<td style="text-align: left;">規則未知先試 PPO / DQN；規則已知採
+Model-Based + MCTS</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="參考文獻">參考文獻</h2>
+<ol type="1">
+<li><a target="_blank" rel="noopener" href="https://scikit-learn.org/stable/machine_learning_map.html">scikit-learn
+Official Documentation — Choosing the right estimator</a></li>
+<li><a target="_blank" rel="noopener" href="https://scikit-learn.org/stable/user_guide.html">scikit-learn User
+Guide — Supervised, Unsupervised, and Semi-Supervised Learning</a></li>
+<li><a target="_blank" rel="noopener" href="https://spinningup.openai.com/en/latest/spinningup/rl_intro2.html">OpenAI
+Spinning Up in Deep RL — Kinds of RL Algorithms</a></li>
+<li><a target="_blank" rel="noopener" href="https://hastie.su.domains/ElemStatLearn/">Hastie, T.,
+Tibshirani, R., &amp; Friedman, J. <em>The Elements of Statistical
+Learning</em> (2nd ed.)</a></li>
+<li><a target="_blank" rel="noopener" href="http://incompleteideas.net/book/the-book-2nd.html">Sutton,
+R. S., &amp; Barto, A. G. <em>Reinforcement Learning: An
+Introduction</em> (2nd ed.)</a></li>
+<li><a target="_blank" rel="noopener" href="https://xgboost.readthedocs.io/en/stable/">XGBoost Official
+Documentation</a></li>
+<li><a target="_blank" rel="noopener" href="https://pytorch.org/docs/stable/nn.html">PyTorch Official
+Documentation — Neural Networks &amp; Deep Learning</a></li>
+</ol>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Machine-Learning/" rel="tag"># Machine Learning</a>
+              <a href="/tags/Reinforcement-Learning/" rel="tag"># Reinforcement Learning</a>
+              <a href="/tags/Supervised-Learning/" rel="tag"># Supervised Learning</a>
+              <a href="/tags/Unsupervised-Learning/" rel="tag"># Unsupervised Learning</a>
+              <a href="/tags/Semi-Supervised-Learning/" rel="tag"># Semi-Supervised Learning</a>
+              <a href="/tags/%E6%BC%94%E7%AE%97%E6%B3%95%E9%81%B8%E5%9E%8B/" rel="tag"># 演算法選型</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/12/27/2026/December/%E5%8F%B0%E7%81%A3%E3%80%8A%E7%94%9F%E6%88%90%E5%BC%8F%E4%BA%BA%E5%B7%A5%E6%99%BA%E6%85%A7%E8%91%97%E4%BD%9C%E6%AC%8A%E6%8C%87%E5%BC%95-1.0-%E7%89%88%E3%80%8B%E5%AE%8C%E5%85%A8%E8%A7%A3%E6%9E%90%EF%BC%9AAI-%E8%A8%93%E7%B7%B4%E3%80%81RAG%E3%80%81%E5%95%86%E7%94%A8%E6%8E%88%E6%AC%8A%E8%88%87%E8%88%89%E8%AD%89%E5%AF%A6%E6%88%B0%E6%8C%87%E5%8D%97/" rel="prev" title="台灣《生成式人工智慧著作權指引 1.0 版》完全解析：AI 訓練、RAG、商用授權與舉證實戰指南">
+                  <i class="fa fa-angle-left"></i> 台灣《生成式人工智慧著作權指引 1.0 版》完全解析：AI 訓練、RAG、商用授權與舉證實戰指南
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2026/12/27/2026/December/%E5%BE%9E%E9%9B%B6%E6%89%93%E9%80%A0-RAG-%E7%B3%BB%E7%B5%B1%E5%AE%8C%E5%85%A8%E6%8C%87%E5%8D%97%EF%BC%9A%E9%9B%A2%E7%B7%9A%E8%B3%87%E6%96%99%E6%BA%96%E5%82%99%E3%80%81%E5%8D%B3%E6%99%82%E5%90%91%E9%87%8F%E6%AA%A2%E7%B4%A2%E8%88%87%E9%98%B2%E5%B9%BB%E8%A6%BA%E7%94%9F%E6%88%90%E7%AE%A1%E7%B7%9A/" rel="next" title="從零打造 RAG 系統完全指南：離線資料準備、即時向量檢索與防幻覺生成管線">
+                  從零打造 RAG 系統完全指南：離線資料準備、即時向量檢索與防幻覺生成管線 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">利醬</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="總字數">1.1m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="所需總閱讀時間">32:12</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="回到頂端">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<div class="mwg-scroll-progress" aria-hidden="true"></div>
+
+</body>
+</html>

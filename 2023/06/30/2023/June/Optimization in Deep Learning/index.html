@@ -17,9 +17,8 @@
 
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
     <meta name="description" content="訓練深度學習模型遠非僅將資料輸入神經網路即可奏效，實務上常面臨缺失值與類別不平衡、梯度消失與震盪、過擬合以及部署環境雜訊干擾等難題。深度學習最佳化涵蓋資料預處理與正規化（BN&#x2F;LN&#x2F;GN&#x2F;IN）、超參數與學習率排程、SGD&#x2F;Adam&#x2F;AdamW 等主流最佳化演算法，以及評估指標、Grokking 泛化現象與模型穩健性設計。本文系統梳理模型調優的完整生命週期與核心對策，提供研究與工程團隊可直接落">
 <meta property="og:type" content="article">
@@ -29,16 +28,16 @@
 <meta property="og:description" content="訓練深度學習模型遠非僅將資料輸入神經網路即可奏效，實務上常面臨缺失值與類別不平衡、梯度消失與震盪、過擬合以及部署環境雜訊干擾等難題。深度學習最佳化涵蓋資料預處理與正規化（BN&#x2F;LN&#x2F;GN&#x2F;IN）、超參數與學習率排程、SGD&#x2F;Adam&#x2F;AdamW 等主流最佳化演算法，以及評估指標、Grokking 泛化現象與模型穩健性設計。本文系統梳理模型調優的完整生命週期與核心對策，提供研究與工程團隊可直接落">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="https://leonicehot.github.io/images/2023/June/dl-optimization-lifecycle.svg">
-<meta property="og:image" content="https://leonicehot.github.io/images/2023/Deep-Learning-Optimization/generalization.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2023/Deep-Learning-Optimization/generalization.webp">
 <meta property="article:published_time" content="2023-06-30T01:54:33.000Z">
-<meta property="article:modified_time" content="2026-12-21T05:45:55.591Z">
+<meta property="article:modified_time" content="2026-12-27T12:05:10.934Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="Deep Learning">
-<meta property="article:tag" content="Generalization">
 <meta property="article:tag" content="Optimization">
 <meta property="article:tag" content="Data Preprocessing">
 <meta property="article:tag" content="Normalization">
 <meta property="article:tag" content="Optimizers">
+<meta property="article:tag" content="Generalization">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://leonicehot.github.io/images/2023/June/dl-optimization-lifecycle.svg">
 
@@ -63,7 +62,7 @@
 
 
   
-<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   
 
@@ -79,6 +78,9 @@
 
 
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.2/quicklink.umd.js" integrity="sha256-Qo2BTvlsBVXIr5fEHp8xlBpUmkbDINr5cQZeSfMTES8=" crossorigin="anonymous" defer></script>
+  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":true,"archive":true,"delay":true,"timeout":3000,"priority":true,"url":"https://leonicehot.github.io/2023/06/30/2023/June/Optimization%20in%20Deep%20Learning/"}</script>
+  <script src="/js/third-party/quicklink.js" defer></script>
 <meta name="color-scheme" content="light dark">
 <link rel="dns-prefetch" href="https://www.googletagmanager.com">
 <script type="speculationrules">
@@ -216,7 +218,7 @@ mjx-container[display="true"] + br {
 }
 </style></head>
 
-<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+<body itemscope itemtype="http://schema.org/WebPage">
   <div class="headband"></div>
 
   <main class="main">
@@ -289,7 +291,7 @@ Rate）與排程器（Schedulers）</span></a></li><li class="nav-item nav-level
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">215</span>
+          <span class="site-state-item-count">273</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -300,7 +302,7 @@ Rate）與排程器（Schedulers）</span></a></li><li class="nav-item nav-level
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">752</span>
+        <span class="site-state-item-count">934</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -380,7 +382,7 @@ Rate）與排程器（Schedulers）</span></a></li><li class="nav-item nav-level
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-21 13:45:55" itemprop="dateModified" datetime="2026-12-21T13:45:55+08:00">2026-12-21</time>
+      <time title="修改時間：2026-12-27 20:05:10" itemprop="dateModified" datetime="2026-12-27T20:05:10+08:00">2026-12-27</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -460,7 +462,7 @@ SGD、Adam、AdamW、RMSprop、L-BFGS
 </ol>
 <h2 id="一模型最佳化的核心目標">一、模型最佳化的核心目標</h2>
 <figure>
-<img src="/images/2023/June/dl-optimization-lifecycle.svg" alt="深度學習模型最佳化完整生命週期">
+<img src="/images/2023/June/dl-optimization-lifecycle.svg" alt="深度學習模型最佳化完整生命週期" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">深度學習模型最佳化完整生命週期</figcaption>
 </figure>
 <p>在進行模型最佳化時，我們主要圍繞三大核心目標尋找最佳平衡點：</p>
@@ -761,7 +763,7 @@ Dropout、交叉驗證、早停（Early Stopping）</td>
 等人（2022）在著名的 <em>Grokking</em>
 研究中指出，神經網路在特定演算法資料集上的學習過程可類比為三個階段：</p>
 <figure>
-<img src="/images/2023/Deep-Learning-Optimization/generalization.png" alt="generalization">
+<img src="/images/2023/Deep-Learning-Optimization/generalization.webp" alt="generalization" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">generalization</figcaption>
 </figure>
 <ol type="1">
@@ -806,11 +808,11 @@ Official Documentation - torch.optim</a></li>
     <footer class="post-footer">
           <div class="post-tags">
               <a href="/tags/Deep-Learning/" rel="tag"># Deep Learning</a>
-              <a href="/tags/Generalization/" rel="tag"># Generalization</a>
               <a href="/tags/Optimization/" rel="tag"># Optimization</a>
               <a href="/tags/Data-Preprocessing/" rel="tag"># Data Preprocessing</a>
               <a href="/tags/Normalization/" rel="tag"># Normalization</a>
               <a href="/tags/Optimizers/" rel="tag"># Optimizers</a>
+              <a href="/tags/Generalization/" rel="tag"># Generalization</a>
           </div>
 
         
@@ -855,13 +857,13 @@ Official Documentation - torch.optim</a></li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">725k</span>
+    <span title="總字數">1.1m</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">21:59</span>
+    <span title="所需總閱讀時間">32:12</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

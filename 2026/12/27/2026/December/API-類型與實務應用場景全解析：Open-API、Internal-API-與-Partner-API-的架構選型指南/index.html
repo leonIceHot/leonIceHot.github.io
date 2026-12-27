@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
+  <link rel="preload" href="/css/main.css" as="style">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#ffffff">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="在現代分散式系統與雲端原生架構中，應用程式介面（API）早已超越單純的資料傳輸管道，成為決定系統擴展性、資安邊界與商業生態系整合效率的核心骨架。然而，許多開發團隊在設計介面時，常混淆「存取邊界分類（Open、Internal、Partner）」與「通訊協定風格（REST、SOAP、GraphQL）」，導致對外 API 缺乏限流與版本治理、內部微服務過度暴露敏感欄位，或與企業夥伴串接時陷入無止盡">
+<meta property="og:type" content="article">
+<meta property="og:title" content="API 類型與實務應用場景全解析：Open API、Internal API 與 Partner API 的架構選型指南">
+<meta property="og:url" content="https://leonicehot.github.io/2026/12/27/2026/December/API-%E9%A1%9E%E5%9E%8B%E8%88%87%E5%AF%A6%E5%8B%99%E6%87%89%E7%94%A8%E5%A0%B4%E6%99%AF%E5%85%A8%E8%A7%A3%E6%9E%90%EF%BC%9AOpen-API%E3%80%81Internal-API-%E8%88%87-Partner-API-%E7%9A%84%E6%9E%B6%E6%A7%8B%E9%81%B8%E5%9E%8B%E6%8C%87%E5%8D%97/index.html">
+<meta property="og:site_name" content="利醬の休憩房">
+<meta property="og:description" content="在現代分散式系統與雲端原生架構中，應用程式介面（API）早已超越單純的資料傳輸管道，成為決定系統擴展性、資安邊界與商業生態系整合效率的核心骨架。然而，許多開發團隊在設計介面時，常混淆「存取邊界分類（Open、Internal、Partner）」與「通訊協定風格（REST、SOAP、GraphQL）」，導致對外 API 缺乏限流與版本治理、內部微服務過度暴露敏感欄位，或與企業夥伴串接時陷入無止盡">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://leonicehot.github.io/images/2026/December/api-types-use-cases.svg">
+<meta property="article:published_time" content="2026-12-27T11:42:00.000Z">
+<meta property="article:modified_time" content="2026-12-27T11:40:52.187Z">
+<meta property="article:author" content="利醬">
+<meta property="article:tag" content="Software Architecture">
+<meta property="article:tag" content="REST">
+<meta property="article:tag" content="Backend">
+<meta property="article:tag" content="API">
+<meta property="article:tag" content="GraphQL">
+<meta property="article:tag" content="SOAP">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2026/December/api-types-use-cases.svg">
+
+
+<link rel="canonical" href="https://leonicehot.github.io/2026/12/27/2026/December/API-%E9%A1%9E%E5%9E%8B%E8%88%87%E5%AF%A6%E5%8B%99%E6%87%89%E7%94%A8%E5%A0%B4%E6%99%AF%E5%85%A8%E8%A7%A3%E6%9E%90%EF%BC%9AOpen-API%E3%80%81Internal-API-%E8%88%87-Partner-API-%E7%9A%84%E6%9E%B6%E6%A7%8B%E9%81%B8%E5%9E%8B%E6%8C%87%E5%8D%97/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2026/12/27/2026/December/API-%E9%A1%9E%E5%9E%8B%E8%88%87%E5%AF%A6%E5%8B%99%E6%87%89%E7%94%A8%E5%A0%B4%E6%99%AF%E5%85%A8%E8%A7%A3%E6%9E%90%EF%BC%9AOpen-API%E3%80%81Internal-API-%E8%88%87-Partner-API-%E7%9A%84%E6%9E%B6%E6%A7%8B%E9%81%B8%E5%9E%8B%E6%8C%87%E5%8D%97/","path":"2026/12/27/2026/December/API-類型與實務應用場景全解析：Open-API、Internal-API-與-Partner-API-的架構選型指南/","title":"API 類型與實務應用場景全解析：Open API、Internal API 與 Partner API 的架構選型指南"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>API 類型與實務應用場景全解析：Open API、Internal API 與 Partner API 的架構選型指南 | 利醬の休憩房</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"dark"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.1/mermaid.min.js","integrity":"sha256-BmQmdWDS8X2OTbrwELWK366LV6escyWhHHe0XCTU/Hk="}}</script>
+  <script src="/js/third-party/tags/mermaid.js" defer></script>
+
+
+
+
+
+  
+
+
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.2/quicklink.umd.js" integrity="sha256-Qo2BTvlsBVXIr5fEHp8xlBpUmkbDINr5cQZeSfMTES8=" crossorigin="anonymous" defer></script>
+  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":true,"archive":true,"delay":true,"timeout":3000,"priority":true,"url":"https://leonicehot.github.io/2026/12/27/2026/December/API-%E9%A1%9E%E5%9E%8B%E8%88%87%E5%AF%A6%E5%8B%99%E6%87%89%E7%94%A8%E5%A0%B4%E6%99%AF%E5%85%A8%E8%A7%A3%E6%9E%90%EF%BC%9AOpen-API%E3%80%81Internal-API-%E8%88%87-Partner-API-%E7%9A%84%E6%9E%B6%E6%A7%8B%E9%81%B8%E5%9E%8B%E6%8C%87%E5%8D%97/"}</script>
+  <script src="/js/third-party/quicklink.js" defer></script>
+<meta name="color-scheme" content="light dark">
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<script type="speculationrules">
+{
+  "prefetch": [
+    {
+      "tag": "blog-prefetch",
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "selector_matches": "[rel~=nofollow]" } },
+          { "not": { "selector_matches": ".do-not-prefetch" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ]
+}
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜尋" role="button">
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">利醬の休憩房</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切換導航欄" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首頁</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分類</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>歸檔</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>關於</a></li><li class="menu-item menu-item-隱私權政策"><a href="/privacy/" rel="section"><i class="fa fa-shield-alt fa-fw"></i>隱私權政策</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目錄
+        </li>
+        <li class="sidebar-nav-overview">
+          本站概要
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0%E8%88%87%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%B7%B1%E5%BA%A6%E6%8E%A2%E8%A8%8E"><span class="nav-number">1.</span> <span class="nav-text">情境問題描述與痛點分析（深度探討）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E5%AF%A6%E5%8B%99%E6%83%85%E5%A2%83"><span class="nav-number">1.1.</span> <span class="nav-text">常見實務情境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9B%9B%E5%A4%A7%E7%B5%90%E6%A7%8B%E6%80%A7%E7%97%9B%E9%BB%9E%E6%B7%B1%E5%BA%A6%E5%89%96%E6%9E%90"><span class="nav-number">1.2.</span> <span class="nav-text">四大結構性痛點深度剖析</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#open-api%E5%85%AC%E9%96%8B-api%E6%89%93%E9%80%A0%E9%96%8B%E7%99%BC%E8%80%85%E7%94%9F%E6%85%8B%E7%B3%BB%E7%9A%84%E6%A8%99%E6%BA%96%E5%8C%96%E5%85%A5%E5%8F%A3"><span class="nav-number">2.</span> <span class="nav-text">1. Open API（公開
+API）：打造開發者生態系的標準化入口</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#rest-apirepresentational-state-transfer"><span class="nav-number">2.1.</span> <span class="nav-text">REST
+API（Representational State Transfer）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#soap-apisimple-object-access-protocol"><span class="nav-number">2.2.</span> <span class="nav-text">SOAP API（Simple Object
+Access Protocol）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#graphql-api"><span class="nav-number">2.3.</span> <span class="nav-text">GraphQL API</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#internal-api%E5%85%A7%E9%83%A8%E7%A7%81%E6%9C%89-api%E9%AB%98%E5%85%A7%E8%81%9A%E8%88%87%E4%BD%8E%E5%BB%B6%E9%81%B2%E7%9A%84%E7%B3%BB%E7%B5%B1%E7%A5%9E%E7%B6%93%E7%B6%B2"><span class="nav-number">3.</span> <span class="nav-text">2. Internal
+API（內部私有 API）：高內聚與低延遲的系統神經網</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#backend-to-backend%E5%BE%8C%E7%AB%AF%E5%B0%8D%E5%BE%8C%E7%AB%AF"><span class="nav-number">3.1.</span> <span class="nav-text">Backend-to-Backend（後端對後端）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#frontend-to-backend%E5%89%8D%E7%AB%AF%E5%B0%8D%E5%BE%8C%E7%AB%AF"><span class="nav-number">3.2.</span> <span class="nav-text">Frontend-to-Backend（前端對後端）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#service-to-database%E6%9C%8D%E5%8B%99%E5%B0%8D%E8%B3%87%E6%96%99%E5%BA%AB"><span class="nav-number">3.3.</span> <span class="nav-text">Service-to-Database（服務對資料庫）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#partner-api%E5%90%88%E4%BD%9C%E5%A4%A5%E4%BC%B4-api%E9%AB%98%E4%BF%A1%E4%BB%BB%E8%88%87%E5%95%86%E6%A5%AD-sla-%E9%A9%85%E5%8B%95%E7%9A%84-b2b-%E6%A9%8B%E6%A2%81"><span class="nav-number">4.</span> <span class="nav-text">3.
+Partner API（合作夥伴 API）：高信任與商業 SLA 驅動的 B2B 橋梁</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#b2b-%E4%BC%81%E6%A5%AD%E6%95%B4%E5%90%88b2b-integration"><span class="nav-number">4.1.</span> <span class="nav-text">B2B 企業整合（B2B
+Integration）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%81%AF%E7%9B%9F%E8%A1%8C%E9%8A%B7%E6%95%B4%E5%90%88affiliate-integration"><span class="nav-number">4.2.</span> <span class="nav-text">聯盟行銷整合（Affiliate
+Integration）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B3%87%E6%96%99%E5%85%B1%E4%BA%AB-apidata-sharing-api"><span class="nav-number">4.3.</span> <span class="nav-text">資料共享 API（Data Sharing
+API）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E5%A4%A7-api-%E9%A1%9E%E5%9E%8B%E7%B6%9C%E5%90%88%E6%AF%94%E8%BC%83%E8%88%87%E6%9E%B6%E6%A7%8B%E9%81%B8%E5%9E%8B%E7%9F%A9%E9%99%A3"><span class="nav-number">5.</span> <span class="nav-text">三大 API
+類型綜合比較與架構選型矩陣</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B7%A5%E7%A8%8B%E8%90%BD%E5%9C%B0%E5%BB%BA%E8%AD%B0%E5%BE%9E%E8%A8%AD%E8%A8%88%E5%88%B0%E4%B8%8A%E7%B7%9A%E7%9A%84%E5%9B%9B%E9%A0%85%E9%BB%83%E9%87%91%E5%AE%88%E5%89%87"><span class="nav-number">6.</span> <span class="nav-text">工程落地建議：從設計到上線的四項黃金守則</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">7.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">利醬</p>
+  <div class="site-description" itemprop="description">本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，動手玩科學、品味技術細節，持續探索前沿知識。</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">273</span>
+          <span class="site-state-item-name">文章</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">70</span>
+        <span class="site-state-item-name">分類</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">934</span>
+        <span class="site-state-item-name">標籤</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/leonIceHot" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;leonIceHot" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:chwang128@outlook.com" title="E-Mail → mailto:chwang128@outlook.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://www.cake.me/hj098128" title="Cake → https:&#x2F;&#x2F;www.cake.me&#x2F;hj098128" rel="noopener me" target="_blank"><i class="fa fa-coffee fa-fw"></i>Cake</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://scholar.google.com/citations?user=Wpa0FKAAAAAJ&hl=zh-TW" title="Google Scholar → https:&#x2F;&#x2F;scholar.google.com&#x2F;citations?user&#x3D;Wpa0FKAAAAAJ&amp;hl&#x3D;zh-TW" rel="noopener me" target="_blank"><i class="fa fa-graduation-cap fa-fw"></i>Google Scholar</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://ieeexplore.ieee.org/author/792408471929812" title="IEEE → https:&#x2F;&#x2F;ieeexplore.ieee.org&#x2F;author&#x2F;792408471929812" rel="noopener me" target="_blank"><i class="fa fa-graduation-cap fa-fw"></i>IEEE</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-TW">
+    <link itemprop="mainEntityOfPage" href="https://leonicehot.github.io/2026/12/27/2026/December/API-%E9%A1%9E%E5%9E%8B%E8%88%87%E5%AF%A6%E5%8B%99%E6%87%89%E7%94%A8%E5%A0%B4%E6%99%AF%E5%85%A8%E8%A7%A3%E6%9E%90%EF%BC%9AOpen-API%E3%80%81Internal-API-%E8%88%87-Partner-API-%E7%9A%84%E6%9E%B6%E6%A7%8B%E9%81%B8%E5%9E%8B%E6%8C%87%E5%8D%97/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="利醬">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="利醬の休憩房">
+      <meta itemprop="description" content="本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，動手玩科學、品味技術細節，持續探索前沿知識。">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="API 類型與實務應用場景全解析：Open API、Internal API 與 Partner API 的架構選型指南 | 利醬の休憩房">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          API 類型與實務應用場景全解析：Open API、Internal API 與 Partner API 的架構選型指南
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">發表於</span>
+      
+
+      <time title="創建時間：2026-12-27 19:42:00 / 修改時間：19:40:52" itemprop="dateCreated datePublished" datetime="2026-12-27T19:42:00+08:00">2026-12-27</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分類於</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Software-Engineering/" itemprop="url" rel="index"><span itemprop="name">Software Engineering</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Software-Engineering/Web-Development/" itemprop="url" rel="index"><span itemprop="name">Web Development</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Software-Engineering/Web-Development/Backend/" itemprop="url" rel="index"><span itemprop="name">Backend</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="文章字數">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">文章字數：</span>
+      <span>5.4k</span>
+    </span>
+    <span class="post-meta-item" title="所需閱讀時間">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
+      <span>10 分鐘</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>在現代分散式系統與雲端原生架構中，<strong>應用程式介面（API）</strong>早已超越單純的資料傳輸管道，成為決定系統擴展性、資安邊界與商業生態系整合效率的核心骨架。然而，許多開發團隊在設計介面時，常混淆「存取邊界分類（Open、Internal、Partner）」與「通訊協定風格（REST、SOAP、GraphQL）」，導致對外
+API
+缺乏限流與版本治理、內部微服務過度暴露敏感欄位，或與企業夥伴串接時陷入無止盡的客製化泥淖。本文從存取邊界與實務場景切入，完整剖析
+<strong>Open API（公開）</strong>、<strong>Internal API（內部）</strong>
+與 <strong>Partner API（夥伴）</strong>
+三大體系及其底層應用模式，提供一套可落地於生產環境的 API
+架構選型與治理指南。</p>
+<span id="more"></span>
+<h2 id="情境問題描述與痛點分析深度探討">情境問題描述與痛點分析（深度探討）</h2>
+<h3 id="常見實務情境">常見實務情境</h3>
+<p>隨著企業業務從單體式應用（Monolith）演進至多端點（Web、iOS、Android、第三方開發者與企業合作夥伴），後端團隊幾乎都會面臨同樣的架構裂變：早期為了求快，前端呼叫的登入與個人資料介面直接對外暴露，日後當商業開發團隊想開放資料給外部合作夥伴（例如飯店訂房平台、物流追蹤或聯盟行銷分潤系統）時，工程師往往直接把既有內部端點加上簡易
+Token 就上線。結果短短半年內，系統便出現內部 Schema
+變更導致合作夥伴服務大面積中斷、公開介面被惡意爬蟲打爆資料庫，或是前端頁面為了拼湊一個畫面而發起十幾次冗餘請求等嚴重問題。</p>
+<h3 id="四大結構性痛點深度剖析">四大結構性痛點深度剖析</h3>
+<ol type="1">
+<li><strong>存取邊界模糊導致的資安風險</strong>：將 Internal API 與 Open
+API 混置於同一個閘道與認證體系下，缺乏獨立的零信任隔離（如內部採
+mTLS、外部採 OAuth 2.0／API
+Key），一旦單一端點出現物件層級權限漏洞（BOLA／IDOR），攻擊者即可直接橫向探測核心資料庫介面。</li>
+<li><strong>協定選型與業務場景錯配</strong>：在不需複雜查詢的公開氣象或商品端點強推
+GraphQL，增加了快取失效與查詢深度攻擊（Query Depth
+DoS）的防禦成本；反觀在高度複雜的社群動態牆或跨實體報表場景硬套細碎的
+REST 端點，則引發嚴重的 Over-fetching（過度擷取）與 N+1
+網路往返延遲。</li>
+<li><strong>契約耦合與向後相容失控</strong>：內部服務對資料庫（Service-to-Database）或後端對後端（Backend-to-Backend）追求高頻迭代，但
+Partner API 與 Open API 則要求嚴格的向後相容（Backward
+Compatibility）與棄用公告週期。若未依類型拆分版本治理策略，團隊將陷入「改不動內部架構」或「頻繁弄壞外部整合」的兩難。</li>
+<li><strong>可觀測性與計費限流機制缺失</strong>：Open API 與 Partner API
+承載著商業 SLA 與計量計費需求，需要精細的 Rate Limiting、Quota
+管理與分潤歸因追蹤；而 Internal API 更看重分散式追蹤（Distributed
+Tracing）、熔斷重試（Circuit Breaker）與尾延遲（P99
+Latency）最佳化，兩者不可混為一談。</li>
+</ol>
+<figure>
+<img src="/images/2026/December/api-types-use-cases.svg" alt="API 類型與實務應用場景架構圖（Open / Internal / Partner）" loading="lazy" decoding="async">
+<figcaption aria-hidden="true">API 類型與實務應用場景架構圖（Open /
+Internal / Partner）</figcaption>
+</figure>
+<h2 id="open-api公開-api打造開發者生態系的標準化入口">1. Open API（公開
+API）：打造開發者生態系的標準化入口</h2>
+<p><strong>Open API</strong>（又稱 Public
+API）面向外部第三方開發者與大眾開放，設計核心在於<strong>低門檻接入、清晰文件（如
+OpenAPI
+Specification）、嚴格限流保護與高向後相容性</strong>。依資料結構與合規嚴格度不同，實務上主要分為三大協定風格：</p>
+<h3 id="rest-apirepresentational-state-transfer">REST
+API（Representational State Transfer）</h3>
+<p>REST 以 HTTP
+語意（<code>GET</code>、<code>POST</code>、<code>PUT</code>、<code>DELETE</code>）與無狀態資源（Resource）為基礎，具備極佳的
+CDN 快取親和力與生態支援度，是公開 API 的絕對主流。</p>
+<ul>
+<li><strong>典型應用場景</strong>：
+<ul>
+<li><strong>氣象資料（Weather
+Data）</strong>：高讀取、可快取的公開資料查詢，搭配地理座標參數快速回傳
+JSON 預報。</li>
+<li><strong>登入驗證系統（Login System）</strong>：基於 OAuth 2.0／OIDC
+標準的授權端點與 Token 換發介面。</li>
+<li><strong>商品查詢（Product
+Fetch）</strong>：電商目錄、庫存狀態與分頁列表查詢，天然契合 HTTP
+快取標頭（<code>ETag</code>、<code>Cache-Control</code>）。</li>
+</ul></li>
+</ul>
+<h3 id="soap-apisimple-object-access-protocol">SOAP API（Simple Object
+Access Protocol）</h3>
+<p>SOAP 是高度標準化的 XML 通訊協定，內建
+WS-Security（訊息層加密與數位簽章）、WS-ReliableMessaging 與嚴格的 WSDL
+契約驗證。雖然負載較重，但在講求法規稽核與交易不可否認性的產業依然無可取代。</p>
+<ul>
+<li><strong>典型應用場景</strong>：
+<ul>
+<li><strong>銀行轉帳（Bank
+Transfer）</strong>：跨行匯款與金融清算，要求強型別 XML Schema
+驗證與交易原子性。</li>
+<li><strong>保險理賠（Insurance
+Claim）</strong>：跨機構保單核保與理賠單據交換，需符合嚴格的法規簽章與稽核標準。</li>
+<li><strong>政府紀錄（Government
+Records）</strong>：戶政、稅務與公共衛生資料介接，重視長期穩定契約與企業級安全規範。</li>
+</ul></li>
+</ul>
+<h3 id="graphql-api">GraphQL API</h3>
+<p>GraphQL 由客戶端主導資料需求，透過單一端點與強型別 Schema
+讓呼叫端精確宣告所需欄位，徹底解決多裝置（行動端
+vs. 網頁端）的資料形狀差異。</p>
+<ul>
+<li><strong>典型應用場景</strong>：
+<ul>
+<li><strong>社群動態牆（Facebook
+Feed）</strong>：單次請求即可巢狀聚合貼文、作者、按讚數與前兩則留言，大幅減少行動網路往返次數。</li>
+<li><strong>GitHub 統計分析（GitHub Stats）</strong>：開發者儀表板需跨
+Repository、Commit、Issue 與 PR 聚合指標，GraphQL 避免撰寫數十次 REST
+串接。</li>
+<li><strong>自訂彈性查詢（Custom
+Queries）</strong>：開放平台讓外部開發者依自身 UI
+需求自由組合欄位，降低後端維護客製化端點的負擔。</li>
+</ul></li>
+</ul>
+<h2 id="internal-api內部私有-api高內聚與低延遲的系統神經網">2. Internal
+API（內部私有 API）：高內聚與低延遲的系統神經網</h2>
+<p><strong>Internal API</strong>（又稱 Private
+API）僅限企業內部網路與受信任系統間呼叫，不對公網暴露。其設計重點在於<strong>極致效能、資料一致性、零信任內部認證（如
+mTLS、Service Mesh）以及快速重構的彈性</strong>。</p>
+<h3 id="backend-to-backend後端對後端">Backend-to-Backend（後端對後端）</h3>
+<p>在微服務架構下，各領域服務透過內部 API（常見 REST、gRPC
+或非同步事件匯流排）完成跨服務業務流程編排。</p>
+<ul>
+<li><strong>典型應用場景</strong>：
+<ul>
+<li><strong>付款同步（Payment
+Sync）</strong>：訂單服務呼叫金流服務完成扣款對帳與狀態機同步，需搭配冪等鍵（Idempotency
+Key）防止重複扣款。</li>
+<li><strong>Token 驗證（Token Verify）</strong>：API Gateway
+或各業務服務向認證中心驗證 JWT 簽章、撤銷清單或即時權限範圍。</li>
+<li><strong>庫存更新（Stock
+Update）</strong>：結帳流程觸發倉儲服務進行悲觀鎖或分散式庫存扣減，對延遲與一致性要求極高。</li>
+</ul></li>
+</ul>
+<h3 id="frontend-to-backend前端對後端">Frontend-to-Backend（前端對後端）</h3>
+<p>專為自家 Web、iOS、Android 客戶端量身打造的介面層，實務上常結合
+<strong>BFF（Backend for Frontend）</strong>
+模式，避免將底層微服務的複雜度直接洩漏給前端。</p>
+<ul>
+<li><strong>典型應用場景</strong>：
+<ul>
+<li><strong>登入請求（Login Request）</strong>：處理帳密驗證、MFA
+多因子認證、Session Cookie 簽發與 CSRF 防護。</li>
+<li><strong>個人檔案擷取（Profile
+Fetch）</strong>：聚合使用者基本資料、會員等級、偏好設定與未讀通知數，一次性回傳供畫面渲染。</li>
+<li><strong>即時搜尋（Live Search）</strong>：搭配 Debounce
+與全文檢索引擎（如
+Elasticsearch／OpenSearch），在數十毫秒內提供自動補全與關鍵字高亮結果。</li>
+</ul></li>
+</ul>
+<h3 id="service-to-database服務對資料庫">Service-to-Database（服務對資料庫）</h3>
+<p>透過資料存取層（DAL）或專責 Data Service
+封裝底層儲存引擎，避免各業務團隊直接直連資料庫導致 Schema 緊密耦合。</p>
+<ul>
+<li><strong>典型應用場景</strong>：
+<ul>
+<li><strong>新增使用者（User
+Insert）</strong>：統一處理密碼雜湊（Argon2／bcrypt）、唯一性約束檢查與稽核欄位寫入。</li>
+<li><strong>更新檔案（Profile
+Update）</strong>：封裝樂觀鎖版本號檢查、欄位白名單過濾與快取失效（Cache
+Invalidation）邏輯。</li>
+<li><strong>報表查詢（Report Query）</strong>：將重型聚合分析導流至 Read
+Replica 或資料倉儲（OLAP），避免拖垮線上交易型資料庫（OLTP）。</li>
+</ul></li>
+</ul>
+<h2 id="partner-api合作夥伴-api高信任與商業-sla-驅動的-b2b-橋梁">3.
+Partner API（合作夥伴 API）：高信任與商業 SLA 驅動的 B2B 橋梁</h2>
+<p><strong>Partner API</strong> 介於 Open 與 Internal
+之間，僅開放給經過商業簽約、技術審核與專屬憑證授權的特定企業夥伴。除了技術規格外，更強調<strong>商業合約
+SLA、獨立沙盒測試環境（Sandbox）、Webhook
+事件回呼與嚴格的資料合規邊界</strong>。</p>
+<h3 id="b2b-企業整合b2b-integration">B2B 企業整合（B2B
+Integration）</h3>
+<p>打通跨企業核心交易流程，讓雙方平台能在背景即時完成庫存鎖定與訂單清算。</p>
+<ul>
+<li><strong>典型應用場景</strong>：
+<ul>
+<li><strong>飯店訂房（Hotel
+Booking）</strong>：線上旅遊平台（OTA）即時串接飯店集團房態系統（PMS），同步房價、空房數與取消政策。</li>
+<li><strong>航空資料（Airline
+Data）</strong>：串接全球分銷系統（GDS）查詢即時航班時刻、艙等餘位與電子機票開立。</li>
+<li><strong>金流閘道（Payment Gateway）</strong>：電商平台串接
+Stripe、Adyen 或本地收單行完成刷卡授權、3DS 驗證與退款對帳。</li>
+</ul></li>
+</ul>
+<h3 id="聯盟行銷整合affiliate-integration">聯盟行銷整合（Affiliate
+Integration）</h3>
+<p>支援內容創作者、比價網站與行銷夥伴進行精準導流與自動化分潤結算。</p>
+<ul>
+<li><strong>典型應用場景</strong>：
+<ul>
+<li><strong>商品追蹤連結（Product
+Links）</strong>：動態生成內含夥伴識別碼與活動參數的深層連結（Deep
+Link）與即時報價卡片。</li>
+<li><strong>分潤追蹤（Commission
+Tracking）</strong>：訂單完成且過鑑賞期後，透過 Server-to-Server
+Postback 或 Webhook 回報有效轉換與分潤金額。</li>
+<li><strong>點擊分析（Click
+Analytics）</strong>：提供夥伴即時的曝光、點擊、轉換率與反作弊異常流量報表查詢。</li>
+</ul></li>
+</ul>
+<h3 id="資料共享-apidata-sharing-api">資料共享 API（Data Sharing
+API）</h3>
+<p>在高度受監管或跨供應鏈協作的產業中，透過標準化安全介面安全交換高價值結構化資料。</p>
+<ul>
+<li><strong>典型應用場景</strong>：
+<ul>
+<li><strong>健康醫療紀錄（Health Records）</strong>：依循 HL7 FHIR
+標準與
+HIPAA／個資法規範，在病患授權下於醫療院所與保險系統間交換檢驗報告。</li>
+<li><strong>金融數據（Finance Data）</strong>：開放銀行（Open
+Banking）架構下，經使用者同意授權第三方理財應用唯讀存取帳戶餘額與交易明細。</li>
+<li><strong>物流追蹤（Logistics Tracking）</strong>：電商與 ERP
+系統串接快遞業者介面，即時取得包裹攬收、清關、配送中與簽收狀態事件。</li>
+</ul></li>
+</ul>
+<h2 id="三大-api-類型綜合比較與架構選型矩陣">三大 API
+類型綜合比較與架構選型矩陣</h2>
+<p>為了協助架構師在專案初期快速對齊治理標準，下表彙整三大類型在核心工程維度上的差異：</p>
+<table>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">比較維度</th>
+<th style="text-align: left;">Open API（公開）</th>
+<th style="text-align: left;">Internal API（內部）</th>
+<th style="text-align: left;">Partner API（夥伴）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>存取對象</strong></td>
+<td style="text-align: left;">不特定外部開發者與公眾</td>
+<td style="text-align: left;">企業內部微服務與自家前端</td>
+<td style="text-align: left;">經簽約審核之特定 B2B 合作企業</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>主流協定</strong></td>
+<td style="text-align: left;">REST、GraphQL、SOAP</td>
+<td style="text-align: left;">REST、gRPC、GraphQL（BFF）</td>
+<td style="text-align: left;">REST、Webhook、SOAP（金融／醫療）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>認證與授權</strong></td>
+<td style="text-align: left;">API Key、OAuth 2.0、PKCE</td>
+<td style="text-align: left;">mTLS、Service Mesh、內部 JWT</td>
+<td style="text-align: left;">OAuth 2.0 Client Credentials、mTLS、IP
+白名單</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>安全治理重點</strong></td>
+<td style="text-align: left;">嚴格 Rate Limit、WAF、防爬蟲</td>
+<td style="text-align: left;">零信任網路分段、最小權限 IAM</td>
+<td style="text-align: left;">資料最小化原則、稽核軌跡、簽章防偽</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>版本與相容性</strong></td>
+<td style="text-align: left;">極高（長期支援與明確棄用期）</td>
+<td style="text-align: left;">彈性高（可搭配 CI 同步升級）</td>
+<td style="text-align: left;">高（依商業合約 SLA 預告與雙軌並行）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>典型商業價值</strong></td>
+<td style="text-align: left;">擴大平台生態系與開發者採用</td>
+<td style="text-align: left;">提升內部研發效率與系統解耦</td>
+<td style="text-align: left;">驅動 B2B 營收、供應鏈整合與策略聯盟</td>
+</tr>
+</tbody>
+</table>
+<h2 id="工程落地建議從設計到上線的四項黃金守則">工程落地建議：從設計到上線的四項黃金守則</h2>
+<ol type="1">
+<li><strong>先劃分邊界，再挑選協定</strong>：永遠先決定端點屬於
+Open、Internal 還是 Partner，並在 API Gateway
+層為三者配置獨立的路由前綴、限流策略與認證管線，切忌將內部管理端點與公開端點暴露於同一網域與權限集合。</li>
+<li><strong>實踐契約優先（Contract-First）開發</strong>：對外與夥伴介面務必以
+OpenAPI 3.1、GraphQL SDL 或 WSDL 作為單一事實來源（Single Source of
+Truth），搭配 CI 自動化比對破壞性變更（Breaking Change
+Detection），避免程式碼改動無意間破壞外部串接。</li>
+<li><strong>為非同步與重試做好冪等設計</strong>：無論是內部的付款同步還是夥伴的訂房／金流閘道，凡涉及狀態變更的寫入操作都必須要求
+<code>Idempotency-Key</code>，並搭配明確的 HTTP
+狀態碼與標準化錯誤格式（如 RFC 9457 Problem Details）。</li>
+<li><strong>區分開發者體驗（DX）與維運可觀測性</strong>：Open／Partner
+API 應提供互動式沙盒環境、SDK 與清晰的變更日誌；Internal API
+則應強制注入 OpenTelemetry Trace ID，確保單一前端請求能一路貫穿
+BFF、微服務至資料庫查詢層。</li>
+</ol>
+<h2 id="參考文獻">參考文獻</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://spec.openapis.org/oas/latest.html">OpenAPI
+Initiative — OpenAPI Specification v3.1.0</a></li>
+<li><a target="_blank" rel="noopener" href="https://spec.graphql.org/">GraphQL Foundation — Official
+GraphQL Specification</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.w3.org/TR/soap12/">W3C — SOAP Version 1.2
+Specification</a></li>
+<li><a target="_blank" rel="noopener" href="https://owasp.org/API-Security/editions/2023/en/0x00-header/">OWASP
+— API Security Top 10 (2023)</a></li>
+<li><a target="_blank" rel="noopener" href="https://datatracker.ietf.org/doc/html/rfc9457">IETF — RFC
+9457: Problem Details for HTTP APIs</a></li>
+</ul>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Software-Architecture/" rel="tag"># Software Architecture</a>
+              <a href="/tags/REST/" rel="tag"># REST</a>
+              <a href="/tags/Backend/" rel="tag"># Backend</a>
+              <a href="/tags/API/" rel="tag"># API</a>
+              <a href="/tags/GraphQL/" rel="tag"># GraphQL</a>
+              <a href="/tags/SOAP/" rel="tag"># SOAP</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/12/27/2026/December/Claude-Code-%E5%AE%8C%E6%95%B4%E6%8C%87%E4%BB%A4%E9%80%9F%E6%9F%A5%E8%88%87%E5%AF%A6%E6%88%B0%E6%8C%87%E5%8D%97%EF%BC%882026-%E6%9C%80%E6%96%B0%E7%89%88%EF%BC%89%EF%BC%9A%E6%B6%B5%E8%93%8B%E5%B0%88%E6%A1%88%E8%A8%AD%E5%AE%9A%E3%80%81%E6%9C%83%E8%A9%B1%E6%8E%A7%E5%88%B6%E3%80%81%E5%A4%9A%E4%BB%A3%E7%90%86%E5%B9%B3%E8%A1%8C%E8%88%87%E9%9B%B2%E7%AB%AF%E6%8E%92%E7%A8%8B%E7%9A%84-10-%E5%A4%A7%E5%88%86%E9%A1%9E%E6%8C%87%E4%BB%A4/" rel="prev" title="Claude Code 完整指令速查與實戰指南（2026 最新版）：涵蓋專案設定、會話控制、多代理平行與雲端排程的 10 大分類指令">
+                  <i class="fa fa-angle-left"></i> Claude Code 完整指令速查與實戰指南（2026 最新版）：涵蓋專案設定、會話控制、多代理平行與雲端排程的 10 大分類指令
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2026/12/27/2026/December/%E4%BF%A1%E7%94%A8%E5%8D%A1%E5%AE%89%E5%85%A8%E7%B5%90%E6%A7%8B%E8%88%87%E6%94%AF%E4%BB%98%E5%8E%9F%E7%90%86%E5%AE%8C%E5%85%A8%E5%9C%96%E8%A7%A3%EF%BC%9AEMV-%E6%99%B6%E7%89%87%E3%80%81PAN%EF%BC%8FBIN%E3%80%81Luhn-%E6%A0%A1%E9%A9%97%E3%80%81NFC-%E6%84%9F%E6%87%89%E8%88%87-PCI-DSS-%E5%90%88%E8%A6%8F%E8%A7%A3%E6%9E%90/" rel="next" title="信用卡安全結構與支付原理完全圖解：EMV 晶片、PAN／BIN、Luhn 校驗、NFC 感應與 PCI DSS 合規解析">
+                  信用卡安全結構與支付原理完全圖解：EMV 晶片、PAN／BIN、Luhn 校驗、NFC 感應與 PCI DSS 合規解析 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">利醬</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="總字數">1.1m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="所需總閱讀時間">32:12</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="回到頂端">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<div class="mwg-scroll-progress" aria-hidden="true"></div>
+
+</body>
+</html>

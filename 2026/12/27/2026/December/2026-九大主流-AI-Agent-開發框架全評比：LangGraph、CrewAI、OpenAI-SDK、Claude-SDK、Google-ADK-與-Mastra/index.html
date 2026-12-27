@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
+  <link rel="preload" href="/css/main.css" as="style">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#ffffff">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="2026 年的 AI Agent 開發已徹底告別早期玩具式的「While 迴圈 + Prompt 拼接」，進入強調耐用執行（Durable Execution）、檢查點恢復（Checkpoints）、人類介入審核（Human-in-the-Loop）、型別安全與標準化協定（MCP &#x2F; A2A）的生產級工程時代。本文深入評比 2026 年最值得掌握的 9 大主流 AI Agent 框架——L">
+<meta property="og:type" content="article">
+<meta property="og:title" content="2026 九大主流 AI Agent 開發框架全評比：LangGraph、CrewAI、OpenAI SDK、Claude SDK、Google ADK 與 Mastra">
+<meta property="og:url" content="https://leonicehot.github.io/2026/12/27/2026/December/2026-%E4%B9%9D%E5%A4%A7%E4%B8%BB%E6%B5%81-AI-Agent-%E9%96%8B%E7%99%BC%E6%A1%86%E6%9E%B6%E5%85%A8%E8%A9%95%E6%AF%94%EF%BC%9ALangGraph%E3%80%81CrewAI%E3%80%81OpenAI-SDK%E3%80%81Claude-SDK%E3%80%81Google-ADK-%E8%88%87-Mastra/index.html">
+<meta property="og:site_name" content="利醬の休憩房">
+<meta property="og:description" content="2026 年的 AI Agent 開發已徹底告別早期玩具式的「While 迴圈 + Prompt 拼接」，進入強調耐用執行（Durable Execution）、檢查點恢復（Checkpoints）、人類介入審核（Human-in-the-Loop）、型別安全與標準化協定（MCP &#x2F; A2A）的生產級工程時代。本文深入評比 2026 年最值得掌握的 9 大主流 AI Agent 框架——L">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://leonicehot.github.io/images/2026/December/ai-agent-frameworks-2026.svg">
+<meta property="article:published_time" content="2026-12-27T11:12:00.000Z">
+<meta property="article:modified_time" content="2026-12-27T11:01:07.984Z">
+<meta property="article:author" content="利醬">
+<meta property="article:tag" content="AI Agent">
+<meta property="article:tag" content="LangGraph">
+<meta property="article:tag" content="CrewAI">
+<meta property="article:tag" content="OpenAI Agents SDK">
+<meta property="article:tag" content="Claude Agent SDK">
+<meta property="article:tag" content="Google ADK">
+<meta property="article:tag" content="Mastra">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2026/December/ai-agent-frameworks-2026.svg">
+
+
+<link rel="canonical" href="https://leonicehot.github.io/2026/12/27/2026/December/2026-%E4%B9%9D%E5%A4%A7%E4%B8%BB%E6%B5%81-AI-Agent-%E9%96%8B%E7%99%BC%E6%A1%86%E6%9E%B6%E5%85%A8%E8%A9%95%E6%AF%94%EF%BC%9ALangGraph%E3%80%81CrewAI%E3%80%81OpenAI-SDK%E3%80%81Claude-SDK%E3%80%81Google-ADK-%E8%88%87-Mastra/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2026/12/27/2026/December/2026-%E4%B9%9D%E5%A4%A7%E4%B8%BB%E6%B5%81-AI-Agent-%E9%96%8B%E7%99%BC%E6%A1%86%E6%9E%B6%E5%85%A8%E8%A9%95%E6%AF%94%EF%BC%9ALangGraph%E3%80%81CrewAI%E3%80%81OpenAI-SDK%E3%80%81Claude-SDK%E3%80%81Google-ADK-%E8%88%87-Mastra/","path":"2026/12/27/2026/December/2026-九大主流-AI-Agent-開發框架全評比：LangGraph、CrewAI、OpenAI-SDK、Claude-SDK、Google-ADK-與-Mastra/","title":"2026 九大主流 AI Agent 開發框架全評比：LangGraph、CrewAI、OpenAI SDK、Claude SDK、Google ADK 與 Mastra"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>2026 九大主流 AI Agent 開發框架全評比：LangGraph、CrewAI、OpenAI SDK、Claude SDK、Google ADK 與 Mastra | 利醬の休憩房</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"dark"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.1/mermaid.min.js","integrity":"sha256-BmQmdWDS8X2OTbrwELWK366LV6escyWhHHe0XCTU/Hk="}}</script>
+  <script src="/js/third-party/tags/mermaid.js" defer></script>
+
+
+
+
+
+  
+
+
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.2/quicklink.umd.js" integrity="sha256-Qo2BTvlsBVXIr5fEHp8xlBpUmkbDINr5cQZeSfMTES8=" crossorigin="anonymous" defer></script>
+  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":true,"archive":true,"delay":true,"timeout":3000,"priority":true,"url":"https://leonicehot.github.io/2026/12/27/2026/December/2026-%E4%B9%9D%E5%A4%A7%E4%B8%BB%E6%B5%81-AI-Agent-%E9%96%8B%E7%99%BC%E6%A1%86%E6%9E%B6%E5%85%A8%E8%A9%95%E6%AF%94%EF%BC%9ALangGraph%E3%80%81CrewAI%E3%80%81OpenAI-SDK%E3%80%81Claude-SDK%E3%80%81Google-ADK-%E8%88%87-Mastra/"}</script>
+  <script src="/js/third-party/quicklink.js" defer></script>
+<meta name="color-scheme" content="light dark">
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<script type="speculationrules">
+{
+  "prefetch": [
+    {
+      "tag": "blog-prefetch",
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "selector_matches": "[rel~=nofollow]" } },
+          { "not": { "selector_matches": ".do-not-prefetch" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ]
+}
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜尋" role="button">
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">利醬の休憩房</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切換導航欄" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首頁</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分類</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>歸檔</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>關於</a></li><li class="menu-item menu-item-隱私權政策"><a href="/privacy/" rel="section"><i class="fa fa-shield-alt fa-fw"></i>隱私權政策</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目錄
+        </li>
+        <li class="sidebar-nav-overview">
+          本站概要
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0%E8%88%87%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%B7%B1%E5%BA%A6%E6%8E%A2%E8%A8%8E"><span class="nav-number">1.</span> <span class="nav-text">情境問題描述與痛點分析（深度探討）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E5%AF%A6%E5%8B%99%E6%83%85%E5%A2%83"><span class="nav-number">1.1.</span> <span class="nav-text">常見實務情境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9B%9B%E5%A4%A7%E7%B5%90%E6%A7%8B%E6%80%A7%E7%97%9B%E9%BB%9E%E6%B7%B1%E5%BA%A6%E5%89%96%E6%9E%90"><span class="nav-number">1.2.</span> <span class="nav-text">四大結構性痛點深度剖析</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B9%9D%E5%A4%A7%E4%B8%BB%E6%B5%81-ai-agent-%E9%96%8B%E7%99%BC%E6%A1%86%E6%9E%B6%E6%B7%B1%E5%BA%A6%E8%A9%95%E6%AF%94"><span class="nav-number">2.</span> <span class="nav-text">九大主流 AI Agent
+開發框架深度評比</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%80%E5%9C%96%E5%BD%A2%E8%88%87%E7%8B%80%E6%85%8B%E7%B7%A8%E6%8E%92%E6%B5%81%E6%B4%BEstateful-orchestration-autonomous-loop"><span class="nav-number">2.1.</span> <span class="nav-text">一、圖形與狀態編排流派（Stateful
+Orchestration &amp; Autonomous Loop）</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#langgraph"><span class="nav-number">2.1.1.</span> <span class="nav-text">1. LangGraph</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#claude-agent-sdk"><span class="nav-number">2.1.2.</span> <span class="nav-text">2. Claude Agent SDK</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#microsoft-agent-framework"><span class="nav-number">2.1.3.</span> <span class="nav-text">3. Microsoft Agent Framework</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%8C%E5%A4%9A%E4%BB%A3%E7%90%86%E5%8D%94%E4%BD%9C%E8%88%87%E5%B9%B3%E5%8F%B0%E7%94%9F%E6%85%8B%E6%B5%81%E6%B4%BEmulti-agent-cloud-ecosystems"><span class="nav-number">2.2.</span> <span class="nav-text">二、多代理協作與平台生態流派（Multi-Agent
+&amp; Cloud Ecosystems）</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#crewai"><span class="nav-number">2.2.1.</span> <span class="nav-text">4. CrewAI</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#openai-agents-sdk"><span class="nav-number">2.2.2.</span> <span class="nav-text">5. OpenAI Agents SDK</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#google-adkagent-development-kit"><span class="nav-number">2.2.3.</span> <span class="nav-text">6. Google ADK（Agent
+Development Kit）</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%89%E5%9E%8B%E5%88%A5%E5%AE%89%E5%85%A8typescript-%E5%8E%9F%E7%94%9F%E8%88%87%E6%96%87%E4%BB%B6%E5%B7%A5%E4%BD%9C%E6%B5%81%E6%B5%81%E6%B4%BE"><span class="nav-number">2.3.</span> <span class="nav-text">三、型別安全、TypeScript
+原生與文件工作流流派</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#pydantic-ai"><span class="nav-number">2.3.1.</span> <span class="nav-text">7. Pydantic AI</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#mastra"><span class="nav-number">2.3.2.</span> <span class="nav-text">8. Mastra</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#llamaindex-workflows"><span class="nav-number">2.3.3.</span> <span class="nav-text">9. LlamaIndex Workflows</span></a></li></ol></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B9%9D%E5%A4%A7-ai-agent-%E6%A1%86%E6%9E%B6%E5%85%A8%E6%99%AF%E6%AF%94%E8%BC%83%E8%A1%A8"><span class="nav-number">3.</span> <span class="nav-text">2026 九大 AI Agent
+框架全景比較表</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AF%A6%E6%88%B0%E9%81%B8%E5%9E%8B%E6%B1%BA%E7%AD%96%E6%A8%B9engineering-decision-guide"><span class="nav-number">4.</span> <span class="nav-text">2026
+實戰選型決策樹（Engineering Decision Guide）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%B5%90%E8%AA%9E"><span class="nav-number">5.</span> <span class="nav-text">結語</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">6.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">利醬</p>
+  <div class="site-description" itemprop="description">本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，動手玩科學、品味技術細節，持續探索前沿知識。</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">273</span>
+          <span class="site-state-item-name">文章</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">70</span>
+        <span class="site-state-item-name">分類</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">934</span>
+        <span class="site-state-item-name">標籤</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/leonIceHot" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;leonIceHot" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:chwang128@outlook.com" title="E-Mail → mailto:chwang128@outlook.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://www.cake.me/hj098128" title="Cake → https:&#x2F;&#x2F;www.cake.me&#x2F;hj098128" rel="noopener me" target="_blank"><i class="fa fa-coffee fa-fw"></i>Cake</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://scholar.google.com/citations?user=Wpa0FKAAAAAJ&hl=zh-TW" title="Google Scholar → https:&#x2F;&#x2F;scholar.google.com&#x2F;citations?user&#x3D;Wpa0FKAAAAAJ&amp;hl&#x3D;zh-TW" rel="noopener me" target="_blank"><i class="fa fa-graduation-cap fa-fw"></i>Google Scholar</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://ieeexplore.ieee.org/author/792408471929812" title="IEEE → https:&#x2F;&#x2F;ieeexplore.ieee.org&#x2F;author&#x2F;792408471929812" rel="noopener me" target="_blank"><i class="fa fa-graduation-cap fa-fw"></i>IEEE</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-TW">
+    <link itemprop="mainEntityOfPage" href="https://leonicehot.github.io/2026/12/27/2026/December/2026-%E4%B9%9D%E5%A4%A7%E4%B8%BB%E6%B5%81-AI-Agent-%E9%96%8B%E7%99%BC%E6%A1%86%E6%9E%B6%E5%85%A8%E8%A9%95%E6%AF%94%EF%BC%9ALangGraph%E3%80%81CrewAI%E3%80%81OpenAI-SDK%E3%80%81Claude-SDK%E3%80%81Google-ADK-%E8%88%87-Mastra/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="利醬">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="利醬の休憩房">
+      <meta itemprop="description" content="本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，動手玩科學、品味技術細節，持續探索前沿知識。">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="2026 九大主流 AI Agent 開發框架全評比：LangGraph、CrewAI、OpenAI SDK、Claude SDK、Google ADK 與 Mastra | 利醬の休憩房">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          2026 九大主流 AI Agent 開發框架全評比：LangGraph、CrewAI、OpenAI SDK、Claude SDK、Google ADK 與 Mastra
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">發表於</span>
+      
+
+      <time title="創建時間：2026-12-27 19:12:00 / 修改時間：19:01:07" itemprop="dateCreated datePublished" datetime="2026-12-27T19:12:00+08:00">2026-12-27</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分類於</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/" itemprop="url" rel="index"><span itemprop="name">Computer Science</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/Artificial-Intelligence/" itemprop="url" rel="index"><span itemprop="name">Artificial Intelligence</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/Artificial-Intelligence/AI-Agent/" itemprop="url" rel="index"><span itemprop="name">AI Agent</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="文章字數">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">文章字數：</span>
+      <span>5.3k</span>
+    </span>
+    <span class="post-meta-item" title="所需閱讀時間">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
+      <span>10 分鐘</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>2026 年的 AI Agent 開發已徹底告別早期玩具式的「While 迴圈 + Prompt
+拼接」，進入強調<strong>耐用執行（Durable
+Execution）、檢查點恢復（Checkpoints）、人類介入審核（Human-in-the-Loop）、型別安全與標準化協定（MCP
+/ A2A）</strong>的生產級工程時代。本文深入評比 2026 年最值得掌握的 9
+大主流 AI Agent 框架——LangGraph、CrewAI、OpenAI Agents SDK、Claude Agent
+SDK、Google ADK、Microsoft Agent Framework、Pydantic AI、Mastra 與
+LlamaIndex
+Workflows——從架構典範、語言生態、可觀測性與最佳適用場景四個面向，協助團隊做出精準的技術選型決策。</p>
+<span id="more"></span>
+<h2 id="情境問題描述與痛點分析深度探討">情境問題描述與痛點分析（深度探討）</h2>
+<h3 id="常見實務情境">常見實務情境</h3>
+<p>當企業準備將 AI Agent
+導入實際業務——無論是跨系統的財務核銷流程、自動化程式碼重構、全天候客服工單派發，還是數千頁法務合約的結構化擷取——技術團隊在開工第一週就會陷入「框架選型癱瘓」。開源社群與雲端巨頭在過去兩年推出了數十種
+Agent
+SDK：有的主打視覺化角色協作、有的強調圖形狀態機、有的直接內建終端機與檔案操作能力、還有的專為
+TypeScript 全端應用或 <code>.NET</code>
+企業環境而生。若僅憑社群熱度盲目選型，往往在 PoC
+階段跑得飛快，進入生產環境卻面臨無法中斷續跑、錯誤難以追蹤或與既有技術棧格格不入的窘境。</p>
+<h3 id="四大結構性痛點深度剖析">四大結構性痛點深度剖析</h3>
+<ol type="1">
+<li><strong>長執行期任務斷裂，缺乏狀態持久化與 HITL
+機制</strong>：真實企業流程動輒橫跨數小時甚至數天（例如等待主管核准採購單或外部
+Webhook 回呼）。若框架不支援 Durable Execution、Checkpoints 與
+<code>interrupt / suspend-resume</code>，任何容器重啟或網路逾時都會讓整個代理流程前功盡棄。</li>
+<li><strong>黑箱抽象過度，除錯與評測（Evals）成本極高</strong>：早期部分
+Agent
+框架過度包裝提示詞與控制流，導致代理陷入無限迴圈或呼叫錯誤工具時，開發者完全看不到底層送出的
+Prompt 與狀態轉換，也難以整合 OpenTelemetry、LangSmith 或 Logfire
+進行系統化評測。</li>
+<li><strong>語言與企業基礎設施斷層</strong>：Python 雖是 AI
+生態大本營，但大量現代 Web 產品建構在 TypeScript / Next.js
+之上，而大型金融與製造業的核心系統則深度綁定
+<code>.NET / Java / Go</code> 與 Azure / GCP
+治理體系。硬塞跨語言微服務只會增加序列化延遲與維運複雜度。</li>
+<li><strong>工具介面與跨代理通訊碎片化</strong>：隨著單一代理演化為多代理協作，若框架未原生擁抱
+<strong>MCP（Model Context Protocol）</strong> 與
+<strong>A2A（Agent-to-Agent Protocol）</strong>
+等開放標準，團隊將被迫為每個外部系統重複撰寫客製化連接器，陷入嚴重的供應商鎖定。</li>
+</ol>
+<figure>
+<img src="/images/2026/December/ai-agent-frameworks-2026.svg" alt="2026 九大主流 AI Agent 開發框架分類全景樹" loading="lazy" decoding="async">
+<figcaption aria-hidden="true">2026 九大主流 AI Agent
+開發框架分類全景樹</figcaption>
+</figure>
+<h2 id="九大主流-ai-agent-開發框架深度評比">九大主流 AI Agent
+開發框架深度評比</h2>
+<p>為了釐清各框架的設計哲學與適用邊界，以下將 9
+大框架歸納為三大核心流派：<strong>圖形與狀態編排</strong>、<strong>多代理協作與平台生態</strong>，以及<strong>型別安全、TypeScript
+原生與文件工作流</strong>。</p>
+<h3 id="一圖形與狀態編排流派stateful-orchestration-autonomous-loop">一、圖形與狀態編排流派（Stateful
+Orchestration &amp; Autonomous Loop）</h3>
+<h4 id="langgraph">1. LangGraph</h4>
+<ul>
+<li><strong>支援語言</strong>：Python / TypeScript</li>
+<li><strong>核心特性</strong>：以有向狀態圖（Stateful
+Graph）為核心，提供生產級的 <strong>Durable
+Execution（耐用執行）</strong>、自動
+<strong>Checkpoints（狀態檢查點）</strong>、精細的
+<strong>HITL（Human-in-the-Loop）中斷與恢復機制</strong>，並原生深度整合
+<strong>LangSmith</strong> 進行全鏈路追蹤與線上評測。</li>
+<li><strong>最佳適用場景</strong>：<strong>長執行期、有嚴格狀態轉換與合規審核需求的複雜狀態代理</strong>（如跨天數審批、高風險金融交易工作流）。</li>
+</ul>
+<h4 id="claude-agent-sdk">2. Claude Agent SDK</h4>
+<ul>
+<li><strong>支援語言</strong>：Python / TypeScript</li>
+<li><strong>核心特性</strong>：直接開放驅動 <strong>Claude Code</strong>
+的核心代理執行框架（Harness），內建成熟的自主 <strong>Agent
+Loop</strong>、<strong>Subagents（子代理委派）</strong>、生命週期
+<strong>Hooks</strong>、可插拔的 <strong>Skills + MCP</strong>
+整合，以及可隨時中斷續跑的 <strong>Resumable Sessions</strong>。</li>
+<li><strong>最佳適用場景</strong>：<strong>自主編碼、檔案系統操作、Bash
+命令執行與深度研究型代理</strong>，需要開箱即用的安全工具循環與上下文管理能力。</li>
+</ul>
+<h4 id="microsoft-agent-framework">3. Microsoft Agent Framework</h4>
+<ul>
+<li><strong>支援語言</strong>：Python / .NET（C#）</li>
+<li><strong>核心特性</strong>：微軟在 2026 年將既有的 <strong>Semantic
+Kernel</strong> 與 <strong>AutoGen</strong>
+深度融合的次世代統一框架，結合了圖形工作流（Graph Workflows）、檢查點與
+HITL 審核，並以 <strong>OpenTelemetry</strong>
+作為一等公民的可觀測性標準。</li>
+<li><strong>最佳適用場景</strong>：<strong>企業級 <code>.NET</code> /
+Azure
+技術棧團隊</strong>，需要在嚴格資安、身分驗證與既有企業系統中導入可控的多代理工作流。</li>
+</ul>
+<h3 id="二多代理協作與平台生態流派multi-agent-cloud-ecosystems">二、多代理協作與平台生態流派（Multi-Agent
+&amp; Cloud Ecosystems）</h3>
+<h4 id="crewai">4. CrewAI</h4>
+<ul>
+<li><strong>支援語言</strong>：Python</li>
+<li><strong>核心特性</strong>：獨創 <strong>Crews（角色自主協作）+
+Flows（決定性事件編排）</strong>
+雙層架構，支援循序（Sequential）與階層式（Hierarchical，含 Manager Agent
+派工）協作模式，並內建短期、長期與實體記憶（Built-in Memory）機制。</li>
+<li><strong>最佳適用場景</strong>：<strong>以角色分工為核心的多代理內容生成、市場研究與業務流程自動化團隊</strong>，追求極快的原型驗證與直覺式抽象。</li>
+</ul>
+<h4 id="openai-agents-sdk">5. OpenAI Agents SDK</h4>
+<ul>
+<li><strong>支援語言</strong>：Python / TypeScript</li>
+<li><strong>核心特性</strong>：採極簡、輕量且
+<strong>Handoffs-first（代理交接優先）</strong>
+的設計哲學，原生內建輸入／輸出
+<strong>Guardrails（安全護欄）</strong>、會話狀態管理（Sessions）、內建
+<strong>Tracing</strong> 追蹤，以及專為安全程式碼與任務執行設計的
+<strong>Sandbox Agents</strong>。</li>
+<li><strong>最佳適用場景</strong>：<strong>追求極速上線的輕量級多代理應用</strong>（如客服分流、銷售助理交接），偏好低樣板程式碼與清晰控制流。</li>
+</ul>
+<h4 id="google-adkagent-development-kit">6. Google ADK（Agent
+Development Kit）</h4>
+<ul>
+<li><strong>支援語言</strong>：Python / TypeScript / Go / Java /
+Kotlin（多語言覆蓋最廣）</li>
+<li><strong>核心特性</strong>：原生提供決定性的 <strong>Sequential /
+Parallel / Loop Workflow Agents</strong> 與 LLM
+動態代理混合編排，率先全面支援 <strong>A2A（Agent-to-Agent）協定 +
+MCP</strong>，並附帶開箱即用的 <strong>Eval 評測套件與本地視覺化 Dev
+UI</strong>。</li>
+<li><strong>最佳適用場景</strong>：<strong>多語言工程團隊（特別是 Go /
+Java / Kotlin）以及深度整合 Gemini 模型與 Google Cloud（Vertex
+AI）的企業系統</strong>。</li>
+</ul>
+<h3 id="三型別安全typescript-原生與文件工作流流派">三、型別安全、TypeScript
+原生與文件工作流流派</h3>
+<h4 id="pydantic-ai">7. Pydantic AI</h4>
+<ul>
+<li><strong>支援語言</strong>：Python</li>
+<li><strong>核心特性</strong>：由 Pydantic 團隊打造的 v1
+穩定版框架，主打<strong>端到端型別安全（Type-Safe）</strong>、嚴格驗證的
+<strong>Typed Outputs</strong>、優雅的 <strong>Dependency
+Injection（相依注入）</strong>、原生整合 <strong>Logfire</strong>（基於
+OpenTelemetry），並補齊了狀態圖（Graphs）與評測（Evals）模組。</li>
+<li><strong>最佳適用場景</strong>：<strong>對資料結構正確性要求極高的結構化資料擷取、金融分析與後端微服務代理</strong>，特別受
+FastAPI 開發者青睞。</li>
+</ul>
+<h4 id="mastra">8. Mastra</h4>
+<ul>
+<li><strong>支援語言</strong>：TypeScript 原生（TypeScript-native）</li>
+<li><strong>核心特性</strong>：專為現代前端與 Node.js 工程師打造的
+TypeScript 代理框架，提供極具表現力的鏈式工作流語法
+<code>.then().branch().parallel()</code>、原生 <strong>Suspend +
+Resume</strong>、多層記憶系統，以及媲美 IDE 體驗的 <strong>Mastra
+Studio</strong> 本地除錯介面。</li>
+<li><strong>最佳適用場景</strong>：<strong>Next.js、Node.js 與全端
+TypeScript 產品團隊</strong>，無需額外維護 Python AI
+微服務即可在既有程式碼庫中建構生產級 Agent。</li>
+</ul>
+<h4 id="llamaindex-workflows">9. LlamaIndex Workflows</h4>
+<ul>
+<li><strong>支援語言</strong>：Python / TypeScript</li>
+<li><strong>核心特性</strong>：採用純粹的<strong>事件驅動步驟（Event-Driven
+Steps）</strong>架構，透過強型別事件（Events）串聯非同步節點，無縫結合
+<strong>LlamaParse</strong> 複雜版面解析引擎與 HITL 人工介入機制。</li>
+<li><strong>最佳適用場景</strong>：<strong>以大量非結構化文件（PDF、財報表格、合約、掃描件）為核心的解析、結構化擷取與深度
+RAG 管線</strong>。</li>
+</ul>
+<h2 id="九大-ai-agent-框架全景比較表">2026 九大 AI Agent
+框架全景比較表</h2>
+<table>
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">框架名稱</th>
+<th style="text-align: left;">支援語言</th>
+<th style="text-align: left;">核心架構典範</th>
+<th style="text-align: left;">關鍵亮點與生態整合</th>
+<th style="text-align: left;">最佳適用場景（Sweet Spot）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>LangGraph</strong></td>
+<td style="text-align: left;">Python / TS</td>
+<td style="text-align: left;">有向狀態圖</td>
+<td style="text-align: left;">Durable
+Execution、Checkpoints、HITL、LangSmith</td>
+<td style="text-align: left;">長執行期、需嚴格狀態追蹤與審核的複雜代理</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>CrewAI</strong></td>
+<td style="text-align: left;">Python</td>
+<td style="text-align: left;">Crews + Flows</td>
+<td style="text-align: left;">循序／階層式角色協作、內建多層記憶</td>
+<td style="text-align: left;">角色分工明確的協作團隊與快速業務自動化</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>OpenAI Agents SDK</strong></td>
+<td style="text-align: left;">Python / TS</td>
+<td style="text-align: left;">Handoffs 優先</td>
+<td style="text-align: left;">輕量交接、Guardrails、Sessions、Tracing、Sandbox</td>
+<td style="text-align: left;">快速開發多代理分流與對話型應用</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Claude Agent SDK</strong></td>
+<td style="text-align: left;">Python / TS</td>
+<td style="text-align: left;">自主 Agent Loop</td>
+<td style="text-align: left;">Claude Code
+Harness、Subagents、Hooks、Skills + MCP</td>
+<td style="text-align: left;">自主編碼、檔案／Bash
+操作與深度研究代理</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Google ADK</strong></td>
+<td style="text-align: left;">Py / TS / Go / Java / Kt</td>
+<td style="text-align: left;">Workflow + LLM 混合</td>
+<td style="text-align: left;">Seq/Par/Loop 編排、A2A + MCP、Eval + Dev
+UI</td>
+<td style="text-align: left;">多語言後端團隊與 Gemini / GCP
+雲端生態</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Microsoft Agent FW</strong></td>
+<td style="text-align: left;">Python / .NET</td>
+<td style="text-align: left;">圖形工作流</td>
+<td style="text-align: left;">整合 Semantic Kernel +
+AutoGen、Checkpoints、OTel</td>
+<td style="text-align: left;">企業級 <code>.NET</code> / Azure
+系統與合規多代理</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Pydantic AI</strong></td>
+<td style="text-align: left;">Python</td>
+<td style="text-align: left;">型別安全 + DI</td>
+<td style="text-align: left;">v1 型別驗證輸出、相依注入、Logfire、Graphs
++ Evals</td>
+<td style="text-align: left;">嚴格結構化資料代理與 FastAPI 生態</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Mastra</strong></td>
+<td style="text-align: left;">TypeScript 原生</td>
+<td style="text-align: left;">鏈式工作流</td>
+<td style="text-align: left;"><code>.then().branch().parallel()</code>、Suspend/Resume、Studio</td>
+<td style="text-align: left;">Next.js / Node.js 全端產品直接內嵌
+Agent</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>LlamaIndex Workflows</strong></td>
+<td style="text-align: left;">Python / TS</td>
+<td style="text-align: left;">事件驅動步驟</td>
+<td style="text-align: left;">非同步 Event 串聯、LlamaParse、HITL</td>
+<td style="text-align: left;">文件密集型解析、資料擷取與複雜 RAG
+管線</td>
+</tr>
+</tbody>
+</table>
+<h2 id="實戰選型決策樹engineering-decision-guide">2026
+實戰選型決策樹（Engineering Decision Guide）</h2>
+<p>在實際專案啟動前，建議依據以下五個問題快速收斂候選框架，避免過度設計：</p>
+<ol type="1">
+<li><strong>團隊主力技術棧是什麼？</strong>
+<ul>
+<li>純 TypeScript / Next.js 全端團隊 → 優先選
+<strong>Mastra</strong>。</li>
+<li>企業 <code>.NET</code> / Azure 團隊 → 優先選 <strong>Microsoft Agent
+Framework</strong>。</li>
+<li>Go / Java / Kotlin 多語言團隊 → 優先選 <strong>Google
+ADK</strong>。</li>
+</ul></li>
+<li><strong>任務是否以「讀寫檔案、執行命令、寫程式」為核心？</strong>
+<ul>
+<li>是 → 直接採用 <strong>Claude Agent SDK</strong>，無需重寫底層 Agent
+Loop 與沙盒 Hooks。</li>
+</ul></li>
+<li><strong>任務是否以「大量複雜 PDF / 表格文件解析與
+RAG」為核心？</strong>
+<ul>
+<li>是 → 優先選 <strong>LlamaIndex Workflows</strong> 搭配
+LlamaParse。</li>
+</ul></li>
+<li><strong>是否需要跨小時／跨天數的狀態持久保存與嚴格人工簽核（HITL）？</strong>
+<ul>
+<li>是 → 優先選 <strong>LangGraph</strong>（或企業環境選 Microsoft Agent
+Framework）。</li>
+</ul></li>
+<li><strong>追求極致型別安全、快速分流或角色協作？</strong>
+<ul>
+<li>嚴格 Schema 與相依注入 → <strong>Pydantic
+AI</strong>；極速多代理交接 → <strong>OpenAI Agents
+SDK</strong>；角色導向協作 → <strong>CrewAI</strong>。</li>
+</ul></li>
+</ol>
+<h2 id="結語">結語</h2>
+<p>2026 年沒有「唯一最強」的 AI Agent
+框架，只有「最契合團隊語言、控制粒度與部署環境」的務實選擇。值得慶幸的是，隨著
+<strong>MCP</strong> 統一了工具介面、<strong>A2A</strong>
+打開了跨框架代理協作、<strong>OpenTelemetry</strong>
+成為共同的觀測語言，框架之間的遷移與混用成本正大幅下降。先鎖定業務最痛的確定性瓶頸（狀態恢復、型別安全、文件解析或安全沙盒），再挑選對應的專精框架，才是
+2026 年打造可靠 AI 代理系統的最佳工程實踐。</p>
+<h2 id="參考文獻">參考文獻</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://langchain-ai.github.io/langgraph/">LangGraph
+Official Documentation</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.crewai.com/">CrewAI Official
+Documentation</a></li>
+<li><a target="_blank" rel="noopener" href="https://openai.github.io/openai-agents-python/">OpenAI
+Agents SDK Documentation</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.anthropic.com/en/docs/claude-code/sdk">Anthropic
+Claude Agent SDK Documentation</a></li>
+<li><a target="_blank" rel="noopener" href="https://google.github.io/adk-docs/">Google Agent
+Development Kit (ADK) Documentation</a></li>
+<li><a target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/agent-framework/">Microsoft
+Agent Framework (Semantic Kernel &amp; AutoGen Unified)</a></li>
+<li><a target="_blank" rel="noopener" href="https://ai.pydantic.dev/">Pydantic AI Official
+Documentation</a></li>
+<li><a target="_blank" rel="noopener" href="https://mastra.ai/docs">Mastra — The TypeScript AI Agent
+Framework</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.llamaindex.ai/en/stable/understanding/workflows/">LlamaIndex
+Workflows Documentation</a></li>
+</ul>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/AI-Agent/" rel="tag"># AI Agent</a>
+              <a href="/tags/LangGraph/" rel="tag"># LangGraph</a>
+              <a href="/tags/CrewAI/" rel="tag"># CrewAI</a>
+              <a href="/tags/OpenAI-Agents-SDK/" rel="tag"># OpenAI Agents SDK</a>
+              <a href="/tags/Claude-Agent-SDK/" rel="tag"># Claude Agent SDK</a>
+              <a href="/tags/Google-ADK/" rel="tag"># Google ADK</a>
+              <a href="/tags/Mastra/" rel="tag"># Mastra</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/12/27/2026/December/%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E5%A4%A7%E5%B8%AB%E8%B7%AF%E7%B7%9A%E5%9C%96%EF%BC%88ML-Master-Tree%EF%BC%89%EF%BC%9A%E5%BE%9E%E6%95%B8%E5%AD%B8%E5%9F%BA%E7%A4%8E%E3%80%81%E6%B7%B1%E5%BA%A6%E5%AD%B8%E7%BF%92%E3%80%81MLOps-%E5%88%B0%E7%94%9F%E6%88%90%E5%BC%8F-AI-%E7%9A%84-10-%E5%A4%A7%E4%BF%AE%E7%85%89%E9%9A%8E%E6%AE%B5/" rel="prev" title="機器學習大師路線圖（ML Master Tree）：從數學基礎、深度學習、MLOps 到生成式 AI 的 10 大修煉階段">
+                  <i class="fa fa-angle-left"></i> 機器學習大師路線圖（ML Master Tree）：從數學基礎、深度學習、MLOps 到生成式 AI 的 10 大修煉階段
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2026/12/27/2026/December/%E5%BE%9E-PM-%E8%BD%89%E5%9E%8B-AI-%E7%94%A2%E5%93%81%E7%B6%93%E7%90%86%EF%BC%88AI-PM%EF%BC%89%E7%9A%84-12-%E9%9A%8E%E8%81%B7%E6%B6%AF%E9%80%B2%E9%9A%8E%E5%9C%B0%E5%9C%96%EF%BC%9A%E5%9F%BA%E7%A4%8E%E7%B4%A0%E9%A4%8A%E3%80%81%E8%A9%95%E4%BC%B0%E5%AF%A6%E9%A9%97%E5%88%B0%E4%BB%A3%E7%90%86%E7%94%A2%E5%93%81%E7%AD%96%E7%95%A5/" rel="next" title="從 PM 轉型 AI 產品經理（AI PM）的 12 階職涯進階地圖：基礎素養、評估實驗到代理產品策略">
+                  從 PM 轉型 AI 產品經理（AI PM）的 12 階職涯進階地圖：基礎素養、評估實驗到代理產品策略 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">利醬</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="總字數">1.1m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="所需總閱讀時間">32:12</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="回到頂端">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<div class="mwg-scroll-progress" aria-hidden="true"></div>
+
+</body>
+</html>

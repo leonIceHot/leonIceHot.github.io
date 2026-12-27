@@ -17,9 +17,8 @@
 
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
     <meta name="description" content="物體追蹤（Object Tracking）與多物體追蹤（Multi-Object Tracking, MOT）是電腦視覺領域的關鍵任務，目標是在連續影格中穩定定位並關聯單一或多個目標的運動軌跡，廣泛應用於自動駕駛、智慧監控與交通流量分析。本文系統梳理 MOT 五大核心處理流程與權威理論課程資源，並詳實記錄 YOLOv5 + StrongSORT + OSNet 在 Windows 環境下克服">
 <meta property="og:type" content="article">
@@ -29,11 +28,11 @@
 <meta property="og:description" content="物體追蹤（Object Tracking）與多物體追蹤（Multi-Object Tracking, MOT）是電腦視覺領域的關鍵任務，目標是在連續影格中穩定定位並關聯單一或多個目標的運動軌跡，廣泛應用於自動駕駛、智慧監控與交通流量分析。本文系統梳理 MOT 五大核心處理流程與權威理論課程資源，並詳實記錄 YOLOv5 + StrongSORT + OSNet 在 Windows 環境下克服">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="https://leonicehot.github.io/images/2022/November/mot-yolov5-strongsort-workflow.svg">
-<meta property="og:image" content="https://leonicehot.github.io/images/2022/%E7%89%A9%E9%AB%94%E8%BF%BD%E8%B9%A4%E7%B4%80%E9%8C%84/%E5%AE%89%E8%A3%9D%E7%AF%87.png">
-<meta property="og:image" content="https://leonicehot.github.io/images/2022/%E7%89%A9%E9%AB%94%E8%BF%BD%E8%B9%A4%E7%B4%80%E9%8C%84/cython_bbox.png">
-<meta property="og:image" content="https://leonicehot.github.io/images/2022/%E7%89%A9%E9%AB%94%E8%BF%BD%E8%B9%A4%E7%B4%80%E9%8C%84/%E7%89%A9%E9%AB%94%E8%BF%BD%E8%B9%A4.png">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/%E7%89%A9%E9%AB%94%E8%BF%BD%E8%B9%A4%E7%B4%80%E9%8C%84/%E5%AE%89%E8%A3%9D%E7%AF%87.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/%E7%89%A9%E9%AB%94%E8%BF%BD%E8%B9%A4%E7%B4%80%E9%8C%84/cython_bbox.webp">
+<meta property="og:image" content="https://leonicehot.github.io/images/2022/%E7%89%A9%E9%AB%94%E8%BF%BD%E8%B9%A4%E7%B4%80%E9%8C%84/%E7%89%A9%E9%AB%94%E8%BF%BD%E8%B9%A4.webp">
 <meta property="article:published_time" content="2022-11-20T11:26:11.000Z">
-<meta property="article:modified_time" content="2026-12-21T05:29:39.615Z">
+<meta property="article:modified_time" content="2026-12-27T12:05:10.863Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="Computer Vision">
 <meta property="article:tag" content="Object Tracking">
@@ -65,7 +64,7 @@
 
 
   
-<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   
 
@@ -81,6 +80,9 @@
 
 
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.2/quicklink.umd.js" integrity="sha256-Qo2BTvlsBVXIr5fEHp8xlBpUmkbDINr5cQZeSfMTES8=" crossorigin="anonymous" defer></script>
+  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":true,"archive":true,"delay":true,"timeout":3000,"priority":true,"url":"https://leonicehot.github.io/2022/11/20/2022/November/Object%20Tracking/"}</script>
+  <script src="/js/third-party/quicklink.js" defer></script>
 <meta name="color-scheme" content="light dark">
 <link rel="dns-prefetch" href="https://www.googletagmanager.com">
 <script type="speculationrules">
@@ -106,7 +108,7 @@
   </noscript>
 </head>
 
-<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+<body itemscope itemtype="http://schema.org/WebPage">
   <div class="headband"></div>
 
   <main class="main">
@@ -172,7 +174,7 @@ with OSNet 建置教學</span></a><ol class="nav-child"><li class="nav-item nav-
   <nav class="site-state">
       <div class="site-state-item site-state-posts">
         <a href="/archives/">
-          <span class="site-state-item-count">215</span>
+          <span class="site-state-item-count">273</span>
           <span class="site-state-item-name">文章</span>
         </a>
       </div>
@@ -183,7 +185,7 @@ with OSNet 建置教學</span></a><ol class="nav-child"><li class="nav-item nav-
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">752</span>
+        <span class="site-state-item-count">934</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -263,7 +265,7 @@ with OSNet 建置教學</span></a><ol class="nav-child"><li class="nav-item nav-
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新於</span>
-      <time title="修改時間：2026-12-21 13:29:39" itemprop="dateModified" datetime="2026-12-21T13:29:39+08:00">2026-12-21</time>
+      <time title="修改時間：2026-12-27 20:05:10" itemprop="dateModified" datetime="2026-12-27T20:05:10+08:00">2026-12-27</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -344,7 +346,7 @@ ROI，許多演算法選項在實際版本與複雜背景下亦難以穩定運�
 </ol>
 <h2 id="一物體追蹤與多物體追蹤核心概念">一、物體追蹤與多物體追蹤核心概念</h2>
 <figure>
-<img src="/images/2022/November/mot-yolov5-strongsort-workflow.svg" alt="多物體追蹤 YOLOv5 與 StrongSORT 處理流程">
+<img src="/images/2022/November/mot-yolov5-strongsort-workflow.svg" alt="多物體追蹤 YOLOv5 與 StrongSORT 處理流程" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">多物體追蹤 YOLOv5 與 StrongSORT
 處理流程</figcaption>
 </figure>
@@ -454,12 +456,12 @@ commit）</a>。</li>
 <li>建立 <strong>Python 3.7.15</strong> 環境。</li>
 <li>安裝基礎相依套件： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">pip install numpy</span><br><span class="line">pip install Cython</span><br></pre></td></tr></table></figure></li>
 <li>安裝 <strong>Visual Studio</strong>（勾選 C++
-桌面開發工具），安裝完成後<strong>務必重新開機</strong>： <img src="/images/2022/物體追蹤紀錄/安裝篇.png" alt="安裝篇"></li>
+桌面開發工具），安裝完成後<strong>務必重新開機</strong>： <img src="/images/2022/物體追蹤紀錄/安裝篇.webp" alt="安裝篇" loading="lazy" decoding="async"></li>
 <li>安裝專案需求套件： <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pip install -r requirements.txt</span><br></pre></td></tr></table></figure></li>
 </ol>
 <blockquote>
 <p><strong>排錯提醒</strong>：若安裝過程出現 <code>cython_bbox</code>
-相關編譯錯誤，請確認編譯環境後重新安裝： <img src="/images/2022/物體追蹤紀錄/cython_bbox.png" alt="cython_bbox"></p>
+相關編譯錯誤，請確認編譯環境後重新安裝： <img src="/images/2022/物體追蹤紀錄/cython_bbox.webp" alt="cython_bbox" loading="lazy" decoding="async"></p>
 </blockquote>
 <h4 id="步驟三常用執行與參數調整指令">步驟三：常用執行與參數調整指令</h4>
 <ul>
@@ -478,7 +480,7 @@ commit）</a>。</li>
 </ul>
 <h4 id="步驟四客製化程式修改參考">步驟四：客製化程式修改參考</h4>
 <figure>
-<img src="/images/2022/物體追蹤紀錄/物體追蹤.png" alt="物體追蹤">
+<img src="/images/2022/物體追蹤紀錄/物體追蹤.webp" alt="物體追蹤" loading="lazy" decoding="async">
 <figcaption aria-hidden="true">物體追蹤</figcaption>
 </figure>
 <h2 id="參考文獻">參考文獻</h2>
@@ -554,13 +556,13 @@ Tracking with OpenCV（Medium）</a></li>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="總字數">725k</span>
+    <span title="總字數">1.1m</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">21:59</span>
+    <span title="所需總閱讀時間">32:12</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

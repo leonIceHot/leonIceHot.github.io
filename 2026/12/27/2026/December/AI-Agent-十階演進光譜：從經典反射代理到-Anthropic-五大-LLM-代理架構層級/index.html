@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
+  <link rel="preload" href="/css/main.css" as="style">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#ffffff">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="在代理型人工智慧（Agentic AI）百花齊放的當下，工程團隊最常犯的架構失誤就是「殺雞用牛刀」——動輒為簡單的自動化任務部署昂貴且難以預測的多代理（Multi-Agent）自主系統。本文完整梳理 AI Agent 的「十階演進光譜」，前半段回顧經典人工智慧理論（IBM 分類法）的五種代理層級（從簡單反射到學習代理），後半段深度解析以大型語言模型（LLM）為核心的 Anthropic">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI Agent 十階演進光譜：從經典反射代理到 Anthropic 五大 LLM 代理架構層級">
+<meta property="og:url" content="https://leonicehot.github.io/2026/12/27/2026/December/AI-Agent-%E5%8D%81%E9%9A%8E%E6%BC%94%E9%80%B2%E5%85%89%E8%AD%9C%EF%BC%9A%E5%BE%9E%E7%B6%93%E5%85%B8%E5%8F%8D%E5%B0%84%E4%BB%A3%E7%90%86%E5%88%B0-Anthropic-%E4%BA%94%E5%A4%A7-LLM-%E4%BB%A3%E7%90%86%E6%9E%B6%E6%A7%8B%E5%B1%A4%E7%B4%9A/index.html">
+<meta property="og:site_name" content="利醬の休憩房">
+<meta property="og:description" content="在代理型人工智慧（Agentic AI）百花齊放的當下，工程團隊最常犯的架構失誤就是「殺雞用牛刀」——動輒為簡單的自動化任務部署昂貴且難以預測的多代理（Multi-Agent）自主系統。本文完整梳理 AI Agent 的「十階演進光譜」，前半段回顧經典人工智慧理論（IBM 分類法）的五種代理層級（從簡單反射到學習代理），後半段深度解析以大型語言模型（LLM）為核心的 Anthropic">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://leonicehot.github.io/images/2026/December/10-tiers-of-ai-agents.svg">
+<meta property="article:published_time" content="2026-12-27T11:46:00.000Z">
+<meta property="article:modified_time" content="2026-12-27T11:40:28.201Z">
+<meta property="article:author" content="利醬">
+<meta property="article:tag" content="AI Agent">
+<meta property="article:tag" content="Agentic AI">
+<meta property="article:tag" content="Anthropic">
+<meta property="article:tag" content="Workflow">
+<meta property="article:tag" content="Orchestrator">
+<meta property="article:tag" content="系統架構">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2026/December/10-tiers-of-ai-agents.svg">
+
+
+<link rel="canonical" href="https://leonicehot.github.io/2026/12/27/2026/December/AI-Agent-%E5%8D%81%E9%9A%8E%E6%BC%94%E9%80%B2%E5%85%89%E8%AD%9C%EF%BC%9A%E5%BE%9E%E7%B6%93%E5%85%B8%E5%8F%8D%E5%B0%84%E4%BB%A3%E7%90%86%E5%88%B0-Anthropic-%E4%BA%94%E5%A4%A7-LLM-%E4%BB%A3%E7%90%86%E6%9E%B6%E6%A7%8B%E5%B1%A4%E7%B4%9A/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2026/12/27/2026/December/AI-Agent-%E5%8D%81%E9%9A%8E%E6%BC%94%E9%80%B2%E5%85%89%E8%AD%9C%EF%BC%9A%E5%BE%9E%E7%B6%93%E5%85%B8%E5%8F%8D%E5%B0%84%E4%BB%A3%E7%90%86%E5%88%B0-Anthropic-%E4%BA%94%E5%A4%A7-LLM-%E4%BB%A3%E7%90%86%E6%9E%B6%E6%A7%8B%E5%B1%A4%E7%B4%9A/","path":"2026/12/27/2026/December/AI-Agent-十階演進光譜：從經典反射代理到-Anthropic-五大-LLM-代理架構層級/","title":"AI Agent 十階演進光譜：從經典反射代理到 Anthropic 五大 LLM 代理架構層級"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>AI Agent 十階演進光譜：從經典反射代理到 Anthropic 五大 LLM 代理架構層級 | 利醬の休憩房</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"dark"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.1/mermaid.min.js","integrity":"sha256-BmQmdWDS8X2OTbrwELWK366LV6escyWhHHe0XCTU/Hk="}}</script>
+  <script src="/js/third-party/tags/mermaid.js" defer></script>
+
+
+
+
+
+  
+
+
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.2/quicklink.umd.js" integrity="sha256-Qo2BTvlsBVXIr5fEHp8xlBpUmkbDINr5cQZeSfMTES8=" crossorigin="anonymous" defer></script>
+  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":true,"archive":true,"delay":true,"timeout":3000,"priority":true,"url":"https://leonicehot.github.io/2026/12/27/2026/December/AI-Agent-%E5%8D%81%E9%9A%8E%E6%BC%94%E9%80%B2%E5%85%89%E8%AD%9C%EF%BC%9A%E5%BE%9E%E7%B6%93%E5%85%B8%E5%8F%8D%E5%B0%84%E4%BB%A3%E7%90%86%E5%88%B0-Anthropic-%E4%BA%94%E5%A4%A7-LLM-%E4%BB%A3%E7%90%86%E6%9E%B6%E6%A7%8B%E5%B1%A4%E7%B4%9A/"}</script>
+  <script src="/js/third-party/quicklink.js" defer></script>
+<meta name="color-scheme" content="light dark">
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<script type="speculationrules">
+{
+  "prefetch": [
+    {
+      "tag": "blog-prefetch",
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "selector_matches": "[rel~=nofollow]" } },
+          { "not": { "selector_matches": ".do-not-prefetch" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ]
+}
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜尋" role="button">
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">利醬の休憩房</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切換導航欄" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首頁</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分類</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>歸檔</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>關於</a></li><li class="menu-item menu-item-隱私權政策"><a href="/privacy/" rel="section"><i class="fa fa-shield-alt fa-fw"></i>隱私權政策</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目錄
+        </li>
+        <li class="sidebar-nav-overview">
+          本站概要
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0%E8%88%87%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%B7%B1%E5%BA%A6%E6%8E%A2%E8%A8%8E"><span class="nav-number">1.</span> <span class="nav-text">情境問題描述與痛點分析（深度探討）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E5%AF%A6%E5%8B%99%E6%83%85%E5%A2%83"><span class="nav-number">1.1.</span> <span class="nav-text">常見實務情境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9B%9B%E5%A4%A7%E7%B5%90%E6%A7%8B%E6%80%A7%E7%97%9B%E9%BB%9E%E6%B7%B1%E5%BA%A6%E5%89%96%E6%9E%90"><span class="nav-number">1.2.</span> <span class="nav-text">四大結構性痛點深度剖析</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%B6%93%E5%85%B8%E4%BA%94%E9%9A%8E%E4%BB%A3%E7%90%86the-classic-five-ibm-%E5%88%86%E9%A1%9E%E6%B3%95"><span class="nav-number">2.</span> <span class="nav-text">經典五階代理（The
+Classic Five — IBM 分類法）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#tier-1%E7%B0%A1%E5%96%AE%E5%8F%8D%E5%B0%84%E4%BB%A3%E7%90%86simple-reflex-agent"><span class="nav-number">2.1.</span> <span class="nav-text">Tier
+1：簡單反射代理（Simple Reflex Agent）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#tier-2%E6%A8%A1%E5%9E%8B%E5%8F%8D%E5%B0%84%E4%BB%A3%E7%90%86model-based-reflex-agent"><span class="nav-number">2.2.</span> <span class="nav-text">Tier
+2：模型反射代理（Model-Based Reflex Agent）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#tier-3%E7%9B%AE%E6%A8%99%E5%B0%8E%E5%90%91%E4%BB%A3%E7%90%86goal-based-agent"><span class="nav-number">2.3.</span> <span class="nav-text">Tier
+3：目標導向代理（Goal-Based Agent）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#tier-4%E6%95%88%E7%94%A8%E5%B0%8E%E5%90%91%E4%BB%A3%E7%90%86utility-based-agent"><span class="nav-number">2.4.</span> <span class="nav-text">Tier
+4：效用導向代理（Utility-Based Agent）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#tier-5%E5%AD%B8%E7%BF%92%E4%BB%A3%E7%90%86learning-agent"><span class="nav-number">2.5.</span> <span class="nav-text">Tier 5：學習代理（Learning
+Agent）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%8F%BE%E4%BB%A3-llm-%E4%BA%94%E9%9A%8E%E6%9E%B6%E6%A7%8Bthe-language-model-tiers-anthropic-%E5%BB%BA%E6%A7%8B%E6%A8%A1%E7%B5%84"><span class="nav-number">3.</span> <span class="nav-text">現代
+LLM 五階架構（The Language Model Tiers — Anthropic 建構模組）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#tier-6%E5%A2%9E%E5%BC%B7%E6%A8%A1%E5%9E%8Baugmented-model"><span class="nav-number">3.1.</span> <span class="nav-text">Tier 6：增強模型（Augmented
+Model）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#tier-7%E7%A2%BA%E5%AE%9A%E6%80%A7%E5%B7%A5%E4%BD%9C%E6%B5%81workflow"><span class="nav-number">3.2.</span> <span class="nav-text">Tier
+7：確定性工作流（Workflow）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#tier-8%E8%87%AA%E4%B8%BB%E4%BB%A3%E7%90%86autonomous-agent"><span class="nav-number">3.3.</span> <span class="nav-text">Tier 8：自主代理（Autonomous
+Agent）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#tier-9%E7%B7%A8%E6%8E%92%E8%80%85%E8%88%87%E5%B7%A5%E4%BD%9C%E8%80%85orchestrator-workers"><span class="nav-number">3.4.</span> <span class="nav-text">Tier
+9：編排者與工作者（Orchestrator &amp; Workers）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#tier-10%E7%94%9F%E6%88%90%E8%80%85%E8%88%87%E8%A9%95%E4%BC%B0%E8%80%85generator-evaluator"><span class="nav-number">3.5.</span> <span class="nav-text">Tier
+10：生成者與評估者（Generator &amp; Evaluator）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#ai-agent-%E5%8D%81%E9%9A%8E%E6%BC%94%E9%80%B2%E5%85%89%E8%AD%9C%E5%AE%8C%E6%95%B4%E6%AF%94%E8%BC%83%E8%A1%A8"><span class="nav-number">4.</span> <span class="nav-text">AI Agent
+十階演進光譜完整比較表</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%9E%B6%E6%A7%8B%E9%81%B8%E5%9E%8B%E9%BB%83%E9%87%91%E5%8E%9F%E5%89%87%E8%88%87%E5%B7%A5%E7%A8%8B%E5%AF%A6%E8%B8%90%E5%BB%BA%E8%AD%B0"><span class="nav-number">5.</span> <span class="nav-text">架構選型黃金原則與工程實踐建議</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">6.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">利醬</p>
+  <div class="site-description" itemprop="description">本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，動手玩科學、品味技術細節，持續探索前沿知識。</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">273</span>
+          <span class="site-state-item-name">文章</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">70</span>
+        <span class="site-state-item-name">分類</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">934</span>
+        <span class="site-state-item-name">標籤</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/leonIceHot" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;leonIceHot" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:chwang128@outlook.com" title="E-Mail → mailto:chwang128@outlook.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://www.cake.me/hj098128" title="Cake → https:&#x2F;&#x2F;www.cake.me&#x2F;hj098128" rel="noopener me" target="_blank"><i class="fa fa-coffee fa-fw"></i>Cake</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://scholar.google.com/citations?user=Wpa0FKAAAAAJ&hl=zh-TW" title="Google Scholar → https:&#x2F;&#x2F;scholar.google.com&#x2F;citations?user&#x3D;Wpa0FKAAAAAJ&amp;hl&#x3D;zh-TW" rel="noopener me" target="_blank"><i class="fa fa-graduation-cap fa-fw"></i>Google Scholar</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://ieeexplore.ieee.org/author/792408471929812" title="IEEE → https:&#x2F;&#x2F;ieeexplore.ieee.org&#x2F;author&#x2F;792408471929812" rel="noopener me" target="_blank"><i class="fa fa-graduation-cap fa-fw"></i>IEEE</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-TW">
+    <link itemprop="mainEntityOfPage" href="https://leonicehot.github.io/2026/12/27/2026/December/AI-Agent-%E5%8D%81%E9%9A%8E%E6%BC%94%E9%80%B2%E5%85%89%E8%AD%9C%EF%BC%9A%E5%BE%9E%E7%B6%93%E5%85%B8%E5%8F%8D%E5%B0%84%E4%BB%A3%E7%90%86%E5%88%B0-Anthropic-%E4%BA%94%E5%A4%A7-LLM-%E4%BB%A3%E7%90%86%E6%9E%B6%E6%A7%8B%E5%B1%A4%E7%B4%9A/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="利醬">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="利醬の休憩房">
+      <meta itemprop="description" content="本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，動手玩科學、品味技術細節，持續探索前沿知識。">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="AI Agent 十階演進光譜：從經典反射代理到 Anthropic 五大 LLM 代理架構層級 | 利醬の休憩房">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          AI Agent 十階演進光譜：從經典反射代理到 Anthropic 五大 LLM 代理架構層級
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">發表於</span>
+      
+
+      <time title="創建時間：2026-12-27 19:46:00 / 修改時間：19:40:28" itemprop="dateCreated datePublished" datetime="2026-12-27T19:46:00+08:00">2026-12-27</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分類於</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/" itemprop="url" rel="index"><span itemprop="name">Computer Science</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/Artificial-Intelligence/" itemprop="url" rel="index"><span itemprop="name">Artificial Intelligence</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/Artificial-Intelligence/AI-Agent/" itemprop="url" rel="index"><span itemprop="name">AI Agent</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="文章字數">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">文章字數：</span>
+      <span>4.8k</span>
+    </span>
+    <span class="post-meta-item" title="所需閱讀時間">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
+      <span>9 分鐘</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>在代理型人工智慧（Agentic
+AI）百花齊放的當下，工程團隊最常犯的架構失誤就是「殺雞用牛刀」——動輒為簡單的自動化任務部署昂貴且難以預測的多代理（Multi-Agent）自主系統。本文完整梳理
+AI Agent 的「十階演進光譜」，前半段回顧經典人工智慧理論（IBM
+分類法）的五種代理層級（從簡單反射到學習代理），後半段深度解析以大型語言模型（LLM）為核心的
+Anthropic
+五大現代建構模組（從增強模型、確定工作流到編排工作者與生成評估迴圈），協助系統架構師堅守「採用能解決問題的最簡層級」黃金原則，在準確度、延遲與算力成本之間取得最佳平衡。</p>
+<span id="more"></span>
+<h2 id="情境問題描述與痛點分析深度探討">情境問題描述與痛點分析（深度探討）</h2>
+<h3 id="常見實務情境">常見實務情境</h3>
+<p>隨著各類 Agent 框架（LangGraph、CrewAI、OpenAI Agents SDK、Google ADK
+等）大幅降低開發門檻，許多團隊在設計企業內部系統時，往往直接跳過需求邊界分析，將原本只需三步驟確定性腳本就能完成的報表整理或工單分類，強行包裝成「多代理自主協作架構」。結果上線後不僅單次請求延遲從
+1 秒飆升至 45 秒、Token
+帳單暴增數十倍，更因為模型在開放式迴圈中頻繁跑偏，導致系統可靠度遠不如傳統軟體。</p>
+<h3 id="四大結構性痛點深度剖析">四大結構性痛點深度剖析</h3>
+<ol type="1">
+<li><strong>詞彙濫用與架構分級模糊（Agent
+Washing）</strong>：業界習慣將所有串接 LLM 的應用程式統稱為「AI
+Agent」，導致團隊無法在設計評審時精準區分「單純的增強模型呼叫」、「預定義路徑的確定性工作流（Workflow）」與「由模型自主掌控迴圈的代理（Autonomous
+Agent）」。</li>
+<li><strong>自主性與可控性的必然權衡（Autonomy vs. Determinism
+Trade-off）</strong>：每向上提升一個代理層級，系統處理開放式難題的能力確實會增強，但同時也必須付出更高的推論延遲、API
+成本以及非預期行為（Non-deterministic Behavior）的測試與維運代價。</li>
+<li><strong>經典 AI 理論與現代 LLM
+架構的知識斷層</strong>：許多新進開發者誤以為「狀態維護」、「效用權衡」與「回饋評估」是
+LLM 時代才出現的新概念，忽略了經典 AI
+代理分類法早已奠定的控制論基礎，導致在設計停止條件、狀態持久化與評估指標時重蹈覆轍。</li>
+<li><strong>過度設計導致的除錯黑盒化（Over-engineering
+Opacity）</strong>：當問題尚未釐清便直接導入多代理編排，一旦輸出品質下降，工程師難以判斷究竟是提示詞設計不良、工具介面模糊，還是代理間的任務交接出現資訊遺失，大幅拉長迭代週期。</li>
+</ol>
+<figure>
+<img src="/images/2026/December/10-tiers-of-ai-agents.svg" alt="AI Agent 十階演進光譜" loading="lazy" decoding="async">
+<figcaption aria-hidden="true">AI Agent 十階演進光譜</figcaption>
+</figure>
+<h2 id="經典五階代理the-classic-five-ibm-分類法">經典五階代理（The
+Classic Five — IBM 分類法）</h2>
+<p>在大型語言模型問世之前，電腦科學與人工智慧教科書（以及 IBM 的經典 AI
+代理分類架構）早已依「感知、狀態、規劃、權衡、學習」五個維度，將智慧代理劃分為五個明確的演進層級。</p>
+<h3 id="tier-1簡單反射代理simple-reflex-agent">Tier
+1：簡單反射代理（Simple Reflex Agent）</h3>
+<p>最基礎的代理形態，完全依據「當下感知到的環境輸入」套用固定條件規則（<code>if-then</code>）直接輸出動作，<strong>不具備任何記憶或歷史狀態</strong>。典型範例為室內恆溫器（溫度低於
+22°C 即啟動暖氣）。其優點是延遲趨近於零、行為 100%
+可預測；缺點是無法處理資訊不完全或需要上下文判斷的環境。</p>
+<h3 id="tier-2模型反射代理model-based-reflex-agent">Tier
+2：模型反射代理（Model-Based Reflex Agent）</h3>
+<p>為解決環境「部分可觀測（Partially
+Observable）」的限制，第二階代理在內部維護一份<strong>世界狀態模型（Internal
+State）</strong>，用來記錄環境如何隨時間演變以及自身過去的動作影響。典型範例為現代掃地機器人，它會透過感測器持續更新室內地圖與已清掃區域，避免在同一個角落無限打轉。</p>
+<h3 id="tier-3目標導向代理goal-based-agent">Tier
+3：目標導向代理（Goal-Based Agent）</h3>
+<p>僅知道當前狀態往往不足以決定下一步，第三階代理進一步引入明確的<strong>目標狀態（Goal）</strong>，並搭配搜尋與規劃演算法，提前推演「一連串行動序列」以抵達終點。典型範例為
+GPS
+導航系統：它會根據起點、終點與路網拓撲計算出最快抵達的完整路徑，而非只看下一個路口做反應。</p>
+<h3 id="tier-4效用導向代理utility-based-agent">Tier
+4：效用導向代理（Utility-Based Agent）</h3>
+<p>現實世界中，達成同一個目標通常有多條可行路徑，且伴隨不同代價。第四階代理引入<strong>效用函數（Utility
+Function）</strong>，將多個相互衝突的指標量化並進行最佳化權衡。同樣以導航為例，效用導向代理不再只追求「最快」，而是同時計算<strong>油耗成本、即時塞車風險、過路費與道路安全</strong>，挑選出綜合滿意度最高的路線。</p>
+<h3 id="tier-5學習代理learning-agent">Tier 5：學習代理（Learning
+Agent）</h3>
+<p>前四階代理的規則、模型與效用函數多半由人類預先寫死；第五階學習代理則引入<strong>評論者（Critic）回饋迴圈</strong>，能根據環境的真實獎懲訊號持續修正自身的決策元件，隨時間推移不斷提升在未知環境中的表現。這正是強化學習（RL）與現代自我改進系統的理論原型。</p>
+<h2 id="現代-llm-五階架構the-language-model-tiers-anthropic-建構模組">現代
+LLM 五階架構（The Language Model Tiers — Anthropic 建構模組）</h2>
+<p>當核心大腦換成具備通用語意理解與推理能力的大型語言模型後，Anthropic
+在《Building Effective
+Agents》中提出了高度實用的現代五階建構模組，清楚界定了從「單次增強」到「高階多代理迭代」的演進光譜。</p>
+<h3 id="tier-6增強模型augmented-model">Tier 6：增強模型（Augmented
+Model）</h3>
+<p>現代代理系統的基石：將單純的 LLM
+賦予三大外掛能力——<strong>檢索（Retrieval /
+RAG）</strong>、<strong>外部工具呼叫（Tools /
+APIs）</strong>與<strong>持久化記憶（Memory）</strong>。在這個層級中，人類仍是流程主導者，但模型能主動查閱即時資料或呼叫連接器完成複雜查詢，代表實踐包含
+Claude Connectors 與 Gemini Deep Research。</p>
+<h3 id="tier-7確定性工作流workflow">Tier
+7：確定性工作流（Workflow）</h3>
+<p>當任務步驟可被事先拆解時，應採用由程式碼<strong>預先定義執行路徑（Predefined
+Paths）</strong>的工作流，將 LLM
+作為固定管線中的智慧處理節點。常見設計模式包含： -
+<strong>提示鏈（Prompt
+Chaining）</strong>：將長任務拆成多個順序步驟，前一步輸出經程式驗證後再送入下一步。
+-
+<strong>路由（Routing）</strong>：先由輕量分類器判斷輸入意圖，再導向專屬提示詞或不同規模的模型。
+-
+<strong>並行化（Parallelisation）</strong>：同時執行多個獨立子任務（Sectioning）或多模型投票（Voting）以降低延遲並提升穩健度。</p>
+<p>典型工具如 Zapier 與
+n8n，此層級兼具低延遲、高可控性與易於除錯的優點，足以覆蓋企業 70%
+以上的自動化需求。</p>
+<h3 id="tier-8自主代理autonomous-agent">Tier 8：自主代理（Autonomous
+Agent）</h3>
+<p>當問題的解決步驟無法預先寫死時，系統將控制權正式移交給模型本身。自主代理在一個開放式迴圈中<strong>自行決定下一步要呼叫哪個工具、觀察工具回傳的真實環境結果（Environment
+Feedback）、修正推理方向</strong>，直到滿足明確的停止條件（Stopping
+Conditions）或達到最大步數上限。典型代表包含 Claude Code、OpenAI Codex
+與 Antigravity
+等軟體工程代理，它們能自行讀寫檔案、執行測試並根據錯誤訊息反覆修復程式碼。</p>
+<h3 id="tier-9編排者與工作者orchestrator-workers">Tier
+9：編排者與工作者（Orchestrator &amp; Workers）</h3>
+<p>面對高度複雜且子任務數量無法事先預期的開放式專案（例如同時跨數十個微服務進行架構重構或深度產業盡職調查），單一代理容易發生上下文過載與目標漂移。第九階架構引入一位<strong>中央編排模型（Orchestrator）</strong>，負責動態拆解任務清單並分派給多個專職的<strong>工作者代理（Workers）</strong>平行處理，最後再由編排者彙整結果。代表開發框架包含
+OpenAI Agents SDK、CrewAI 與 LangGraph。</p>
+<h3 id="tier-10生成者與評估者generator-evaluator">Tier
+10：生成者與評估者（Generator &amp; Evaluator）</h3>
+<p>十階光譜的最高層級，與經典第五階的 Critic
+迴圈遙相呼應：系統明確拆分為負責產出內容的<strong>生成者（Generator）</strong>與依據嚴格驗收標準進行審查的<strong>評估者（Evaluator）</strong>。生成者提出草稿或程式碼後，評估者執行自動化測試、規則檢核或品質打分並給出具體修改意見，雙方在受控次數內反覆迭代精煉，直到通過門檻為止。代表框架與實踐包含
+Google ADK 與 Claude Agent SDK 的評估驅動迴圈。</p>
+<h2 id="ai-agent-十階演進光譜完整比較表">AI Agent
+十階演進光譜完整比較表</h2>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">層級</th>
+<th style="text-align: left;">名稱</th>
+<th style="text-align: left;">所屬體系</th>
+<th style="text-align: left;">核心決策機制</th>
+<th style="text-align: left;">控制權與可預測性</th>
+<th style="text-align: left;">典型代表範例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Tier 1</strong></td>
+<td style="text-align: left;">Simple Reflex（簡單反射）</td>
+<td style="text-align: left;">經典五階（IBM）</td>
+<td style="text-align: left;">固定 <code>if-then</code>
+條件規則，無記憶</td>
+<td style="text-align: left;">100% 確定性</td>
+<td style="text-align: left;">室內恆溫器</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tier 2</strong></td>
+<td style="text-align: left;">Model-Based Reflex（模型反射）</td>
+<td style="text-align: left;">經典五階（IBM）</td>
+<td style="text-align: left;">維護內部世界狀態以追蹤歷史</td>
+<td style="text-align: left;">極高確定性</td>
+<td style="text-align: left;">具備建圖能力的掃地機器人</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tier 3</strong></td>
+<td style="text-align: left;">Goal-Based（目標導向）</td>
+<td style="text-align: left;">經典五階（IBM）</td>
+<td style="text-align: left;">搜尋與規劃抵達目標的行動序列</td>
+<td style="text-align: left;">高（演算法可驗證）</td>
+<td style="text-align: left;">GPS 最短路徑導航</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tier 4</strong></td>
+<td style="text-align: left;">Utility-Based（效用導向）</td>
+<td style="text-align: left;">經典五階（IBM）</td>
+<td style="text-align: left;">量化多維度效用函數求綜合最佳解</td>
+<td style="text-align: left;">高（權重可調控）</td>
+<td style="text-align: left;">綜合油耗/路況/過路費導航</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tier 5</strong></td>
+<td style="text-align: left;">Learning（學習代理）</td>
+<td style="text-align: left;">經典五階（IBM）</td>
+<td style="text-align: left;">Critic 回饋迴圈持續改進策略</td>
+<td style="text-align: left;">中（隨經驗動態演進）</td>
+<td style="text-align: left;">強化學習推薦與博弈系統</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tier 6</strong></td>
+<td style="text-align: left;">Augmented Model（增強模型）</td>
+<td style="text-align: left;">LLM 五階（Anthropic）</td>
+<td style="text-align: left;">LLM 結合檢索、工具與記憶外掛</td>
+<td style="text-align: left;">高（單輪或人機主導）</td>
+<td style="text-align: left;">Claude Connectors、Gemini Deep
+Research</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tier 7</strong></td>
+<td style="text-align: left;">Workflow（確定工作流）</td>
+<td style="text-align: left;">LLM 五階（Anthropic）</td>
+<td style="text-align: left;">預定義提示鏈、路由、並行化路徑</td>
+<td style="text-align: left;">高（流程由程式碼鎖死）</td>
+<td style="text-align: left;">Zapier、n8n 自動化管線</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tier 8</strong></td>
+<td style="text-align: left;">Autonomous Agent（自主代理）</td>
+<td style="text-align: left;">LLM 五階（Anthropic）</td>
+<td style="text-align: left;">模型自主迴圈呼叫工具並檢視回饋</td>
+<td style="text-align: left;">中低（須設停止條件）</td>
+<td style="text-align: left;">Claude Code、Codex、Antigravity</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tier 9</strong></td>
+<td style="text-align: left;">Orchestrator &amp;
+Workers（編排與工作者）</td>
+<td style="text-align: left;">LLM 五階（Anthropic）</td>
+<td style="text-align: left;">中央模型動態拆解子任務並派工</td>
+<td style="text-align: left;">低（跨代理狀態複雜）</td>
+<td style="text-align: left;">OpenAI Agents SDK、CrewAI、LangGraph</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tier 10</strong></td>
+<td style="text-align: left;">Generator &amp;
+Evaluator（生成與評估）</td>
+<td style="text-align: left;">LLM 五階（Anthropic）</td>
+<td style="text-align: left;">產出與獨立審查代理反覆迭代精煉</td>
+<td style="text-align: left;">中（受驗收門檻約束）</td>
+<td style="text-align: left;">Google ADK、Claude Agent SDK</td>
+</tr>
+</tbody>
+</table>
+<h2 id="架構選型黃金原則與工程實踐建議">架構選型黃金原則與工程實踐建議</h2>
+<p>在生產環境中設計代理系統時，請務必恪守以下三條工程紀律：</p>
+<ol type="1">
+<li><strong>永遠從「能解決問題的最簡層級」起步</strong>：如果 Tier
+6（增強模型）搭配單次結構化輸出就能達到 95% 準確率，絕不輕易升級至 Tier
+7；若業務流程清晰可畫成狀態機，請優先實作 Tier
+7（確定性工作流），因為每提升一階，延遲、Token
+成本與非預期故障面都會呈指數級上升。</li>
+<li><strong>將「可驗證的環境回饋」視為升級至 Tier 8–10
+的前提</strong>：唯有當任務目標開放、步驟無法窮舉，且系統能提供明確的外部回饋（如單元測試結果、編譯器錯誤、API
+回應碼或可量化的評估標準）時，自主代理與生成評估迴圈才能真正發揮威力；缺乏明確回饋的自主迴圈只會加速放大幻覺。</li>
+<li><strong>混合分層設計（Hybrid
+Architecture）才是企業常態</strong>：成熟的生產系統往往不是單一層級，而是「外層以
+Tier 7
+確定性工作流掌控合規邊界、權限與成本上限，內層僅針對高度不確定的特定節點嵌入
+Tier 8 自主代理或 Tier 10
+評估迴圈」，兼顧企業級穩定性與前沿模型的推理彈性。</li>
+</ol>
+<h2 id="參考文獻">參考文獻</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic
+Engineering: Building Effective Agents</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.ibm.com/think/topics/ai-agents">IBM Think: What
+Are AI Agents? Types and Examples</a></li>
+<li><a target="_blank" rel="noopener" href="https://openai.github.io/openai-agents-python/">OpenAI
+Agents SDK Documentation</a></li>
+<li><a target="_blank" rel="noopener" href="https://langchain-ai.github.io/langgraph/">LangGraph
+Official Documentation</a></li>
+<li><a target="_blank" rel="noopener" href="https://google.github.io/adk-docs/">Google Agent
+Development Kit (ADK) Documentation</a></li>
+</ul>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/AI-Agent/" rel="tag"># AI Agent</a>
+              <a href="/tags/Agentic-AI/" rel="tag"># Agentic AI</a>
+              <a href="/tags/Anthropic/" rel="tag"># Anthropic</a>
+              <a href="/tags/Workflow/" rel="tag"># Workflow</a>
+              <a href="/tags/Orchestrator/" rel="tag"># Orchestrator</a>
+              <a href="/tags/%E7%B3%BB%E7%B5%B1%E6%9E%B6%E6%A7%8B/" rel="tag"># 系統架構</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/12/27/2026/December/%E5%89%8D%E7%B7%9A%E9%83%A8%E7%BD%B2%E5%B7%A5%E7%A8%8B%E5%B8%AB%EF%BC%88FDE%EF%BC%89%E8%A7%92%E8%89%B2%E7%9A%84%E5%85%AD%E9%9A%8E%E6%AE%B5%E6%BC%94%E9%80%B2%EF%BC%9A%E5%BE%9E-Palantir-Delta%E3%80%81AI-Lab-%E8%90%BD%E5%9C%B0%E5%88%B0%E4%BC%81%E6%A5%AD%E5%85%A7%E9%83%A8-FDE-%E4%B8%AD%E5%8F%B0/" rel="prev" title="前線部署工程師（FDE）角色的六階段演進：從 Palantir Delta、AI Lab 落地到企業內部 FDE 中台">
+                  <i class="fa fa-angle-left"></i> 前線部署工程師（FDE）角色的六階段演進：從 Palantir Delta、AI Lab 落地到企業內部 FDE 中台
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2026/12/27/2026/December/AI-Agent-%E6%95%85%E9%9A%9C%E6%80%A5%E8%A8%BA%E5%AE%A4%EF%BC%9A7-%E5%A4%A7%E7%A7%91%E5%88%A5%E3%80%8142-%E7%A8%AE%E4%BB%A3%E7%90%86%E7%B3%BB%E7%B5%B1%E5%B8%B8%E8%A6%8B%E5%A4%B1%E9%9D%88%E6%A8%A1%E5%BC%8F%E8%88%87%E5%B7%A5%E7%A8%8B%E4%BF%AE%E5%BE%A9%E8%99%95%E6%96%B9%E5%85%A8%E9%9B%86/" rel="next" title="AI Agent 故障急診室：7 大科別、42 種代理系統常見失靈模式與工程修復處方全集">
+                  AI Agent 故障急診室：7 大科別、42 種代理系統常見失靈模式與工程修復處方全集 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">利醬</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="總字數">1.1m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="所需總閱讀時間">32:12</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="回到頂端">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<div class="mwg-scroll-progress" aria-hidden="true"></div>
+
+</body>
+</html>

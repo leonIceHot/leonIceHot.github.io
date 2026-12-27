@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
+  <link rel="preload" href="/css/main.css" as="style">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#ffffff">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="隨著 AI 編程代理（AI Coding Agent）全面進駐終端機工作流，Anthropic 推出的 Claude Code 已從單純的命令列程式碼助手，演進為支援多代理平行執行（Subagents）、MCP 外部工具掛載、雲端排程與自動化 PR 修復的企業級工程平台。然而，當系統內建的斜線指令（Slash Commands）擴展至涵蓋 10 大功能領域、共計 70 項指令時，多數開">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Claude Code 完整指令速查與實戰指南（2026 最新版）：涵蓋專案設定、會話控制、多代理平行與雲端排程的 10 大分類指令">
+<meta property="og:url" content="https://leonicehot.github.io/2026/12/27/2026/December/Claude-Code-%E5%AE%8C%E6%95%B4%E6%8C%87%E4%BB%A4%E9%80%9F%E6%9F%A5%E8%88%87%E5%AF%A6%E6%88%B0%E6%8C%87%E5%8D%97%EF%BC%882026-%E6%9C%80%E6%96%B0%E7%89%88%EF%BC%89%EF%BC%9A%E6%B6%B5%E8%93%8B%E5%B0%88%E6%A1%88%E8%A8%AD%E5%AE%9A%E3%80%81%E6%9C%83%E8%A9%B1%E6%8E%A7%E5%88%B6%E3%80%81%E5%A4%9A%E4%BB%A3%E7%90%86%E5%B9%B3%E8%A1%8C%E8%88%87%E9%9B%B2%E7%AB%AF%E6%8E%92%E7%A8%8B%E7%9A%84-10-%E5%A4%A7%E5%88%86%E9%A1%9E%E6%8C%87%E4%BB%A4/index.html">
+<meta property="og:site_name" content="利醬の休憩房">
+<meta property="og:description" content="隨著 AI 編程代理（AI Coding Agent）全面進駐終端機工作流，Anthropic 推出的 Claude Code 已從單純的命令列程式碼助手，演進為支援多代理平行執行（Subagents）、MCP 外部工具掛載、雲端排程與自動化 PR 修復的企業級工程平台。然而，當系統內建的斜線指令（Slash Commands）擴展至涵蓋 10 大功能領域、共計 70 項指令時，多數開">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://leonicehot.github.io/images/2026/December/claude-code-commands-2026.svg">
+<meta property="article:published_time" content="2026-12-27T11:41:00.000Z">
+<meta property="article:modified_time" content="2026-12-27T11:40:52.162Z">
+<meta property="article:author" content="利醬">
+<meta property="article:tag" content="AI Coding">
+<meta property="article:tag" content="Claude Code">
+<meta property="article:tag" content="CLI">
+<meta property="article:tag" content="MCP">
+<meta property="article:tag" content="Subagents">
+<meta property="article:tag" content="開發工具">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2026/December/claude-code-commands-2026.svg">
+
+
+<link rel="canonical" href="https://leonicehot.github.io/2026/12/27/2026/December/Claude-Code-%E5%AE%8C%E6%95%B4%E6%8C%87%E4%BB%A4%E9%80%9F%E6%9F%A5%E8%88%87%E5%AF%A6%E6%88%B0%E6%8C%87%E5%8D%97%EF%BC%882026-%E6%9C%80%E6%96%B0%E7%89%88%EF%BC%89%EF%BC%9A%E6%B6%B5%E8%93%8B%E5%B0%88%E6%A1%88%E8%A8%AD%E5%AE%9A%E3%80%81%E6%9C%83%E8%A9%B1%E6%8E%A7%E5%88%B6%E3%80%81%E5%A4%9A%E4%BB%A3%E7%90%86%E5%B9%B3%E8%A1%8C%E8%88%87%E9%9B%B2%E7%AB%AF%E6%8E%92%E7%A8%8B%E7%9A%84-10-%E5%A4%A7%E5%88%86%E9%A1%9E%E6%8C%87%E4%BB%A4/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2026/12/27/2026/December/Claude-Code-%E5%AE%8C%E6%95%B4%E6%8C%87%E4%BB%A4%E9%80%9F%E6%9F%A5%E8%88%87%E5%AF%A6%E6%88%B0%E6%8C%87%E5%8D%97%EF%BC%882026-%E6%9C%80%E6%96%B0%E7%89%88%EF%BC%89%EF%BC%9A%E6%B6%B5%E8%93%8B%E5%B0%88%E6%A1%88%E8%A8%AD%E5%AE%9A%E3%80%81%E6%9C%83%E8%A9%B1%E6%8E%A7%E5%88%B6%E3%80%81%E5%A4%9A%E4%BB%A3%E7%90%86%E5%B9%B3%E8%A1%8C%E8%88%87%E9%9B%B2%E7%AB%AF%E6%8E%92%E7%A8%8B%E7%9A%84-10-%E5%A4%A7%E5%88%86%E9%A1%9E%E6%8C%87%E4%BB%A4/","path":"2026/12/27/2026/December/Claude-Code-完整指令速查與實戰指南（2026-最新版）：涵蓋專案設定、會話控制、多代理平行與雲端排程的-10-大分類指令/","title":"Claude Code 完整指令速查與實戰指南（2026 最新版）：涵蓋專案設定、會話控制、多代理平行與雲端排程的 10 大分類指令"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>Claude Code 完整指令速查與實戰指南（2026 最新版）：涵蓋專案設定、會話控制、多代理平行與雲端排程的 10 大分類指令 | 利醬の休憩房</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"dark"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.1/mermaid.min.js","integrity":"sha256-BmQmdWDS8X2OTbrwELWK366LV6escyWhHHe0XCTU/Hk="}}</script>
+  <script src="/js/third-party/tags/mermaid.js" defer></script>
+
+
+
+
+
+  
+
+
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.2/quicklink.umd.js" integrity="sha256-Qo2BTvlsBVXIr5fEHp8xlBpUmkbDINr5cQZeSfMTES8=" crossorigin="anonymous" defer></script>
+  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":true,"archive":true,"delay":true,"timeout":3000,"priority":true,"url":"https://leonicehot.github.io/2026/12/27/2026/December/Claude-Code-%E5%AE%8C%E6%95%B4%E6%8C%87%E4%BB%A4%E9%80%9F%E6%9F%A5%E8%88%87%E5%AF%A6%E6%88%B0%E6%8C%87%E5%8D%97%EF%BC%882026-%E6%9C%80%E6%96%B0%E7%89%88%EF%BC%89%EF%BC%9A%E6%B6%B5%E8%93%8B%E5%B0%88%E6%A1%88%E8%A8%AD%E5%AE%9A%E3%80%81%E6%9C%83%E8%A9%B1%E6%8E%A7%E5%88%B6%E3%80%81%E5%A4%9A%E4%BB%A3%E7%90%86%E5%B9%B3%E8%A1%8C%E8%88%87%E9%9B%B2%E7%AB%AF%E6%8E%92%E7%A8%8B%E7%9A%84-10-%E5%A4%A7%E5%88%86%E9%A1%9E%E6%8C%87%E4%BB%A4/"}</script>
+  <script src="/js/third-party/quicklink.js" defer></script>
+<meta name="color-scheme" content="light dark">
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<script type="speculationrules">
+{
+  "prefetch": [
+    {
+      "tag": "blog-prefetch",
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "selector_matches": "[rel~=nofollow]" } },
+          { "not": { "selector_matches": ".do-not-prefetch" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ]
+}
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜尋" role="button">
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">利醬の休憩房</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切換導航欄" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首頁</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分類</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>歸檔</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>關於</a></li><li class="menu-item menu-item-隱私權政策"><a href="/privacy/" rel="section"><i class="fa fa-shield-alt fa-fw"></i>隱私權政策</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目錄
+        </li>
+        <li class="sidebar-nav-overview">
+          本站概要
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0%E8%88%87%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%B7%B1%E5%BA%A6%E6%8E%A2%E8%A8%8E"><span class="nav-number">1.</span> <span class="nav-text">情境問題描述與痛點分析（深度探討）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E5%AF%A6%E5%8B%99%E6%83%85%E5%A2%83"><span class="nav-number">1.1.</span> <span class="nav-text">常見實務情境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9B%9B%E5%A4%A7%E7%B5%90%E6%A7%8B%E6%80%A7%E7%97%9B%E9%BB%9E%E6%B7%B1%E5%BA%A6%E5%89%96%E6%9E%90"><span class="nav-number">1.2.</span> <span class="nav-text">四大結構性痛點深度剖析</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%8C%87%E4%BB%A4%E5%85%A8%E6%99%AF%E8%A7%A3%E6%9E%90%E6%A0%B8%E5%BF%83%E5%B0%88%E6%A1%88%E8%A8%AD%E5%AE%9A%E8%88%87%E6%9C%83%E8%A9%B1%E7%94%9F%E5%91%BD%E9%80%B1%E6%9C%9F%E7%AE%A1%E7%90%86"><span class="nav-number">2.</span> <span class="nav-text">指令全景解析：核心專案設定與會話生命週期管理</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B0%88%E6%A1%88%E8%A8%AD%E5%AE%9Aproject-setup"><span class="nav-number">2.1.</span> <span class="nav-text">1. 專案設定（Project Setup）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9C%83%E8%A9%B1%E6%8E%A7%E5%88%B6session-control"><span class="nav-number">2.2.</span> <span class="nav-text">2. 會話控制（Session Control）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%8A%E4%B8%8B%E6%96%87%E8%88%87%E8%BC%B8%E5%87%BA%E7%AE%A1%E7%90%86context-output"><span class="nav-number">2.3.</span> <span class="nav-text">3. 上下文與輸出管理（Context
+&amp; Output）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A8%A1%E5%9E%8B%E8%88%87%E8%A6%8F%E5%8A%83%E6%8E%A7%E5%88%B6model-planning"><span class="nav-number">2.4.</span> <span class="nav-text">4. 模型與規劃控制（Model &amp;
+Planning）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%80%B2%E9%9A%8E%E5%B7%A5%E7%A8%8B%E5%9F%B7%E8%A1%8C%E5%93%81%E8%B3%AA%E5%AF%A9%E6%9F%A5%E5%A4%9A%E4%BB%A3%E7%90%86%E5%B9%B3%E8%A1%8C%E8%88%87-mcp-%E6%93%B4%E5%85%85"><span class="nav-number">3.</span> <span class="nav-text">進階工程執行：品質審查、多代理平行與
+MCP 擴充</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%A8%8B%E5%BC%8F%E7%A2%BC%E5%AF%A9%E6%9F%A5%E8%88%87%E5%93%81%E8%B3%AA%E4%BF%9D%E8%AD%89code-review-qa"><span class="nav-number">3.1.</span> <span class="nav-text">5.
+程式碼審查與品質保證（Code Review &amp; QA）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A4%9A%E4%BB%A3%E7%90%86%E8%88%87%E5%B9%B3%E8%A1%8C%E5%9F%B7%E8%A1%8Cagents-parallel"><span class="nav-number">3.2.</span> <span class="nav-text">6. 多代理與平行執行（Agents
+&amp; Parallel）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#mcp-%E8%88%87%E5%A4%96%E6%8E%9B%E7%94%9F%E6%85%8Bmcp-plugins"><span class="nav-number">3.3.</span> <span class="nav-text">7. MCP 與外掛生態（MCP &amp;
+Plugins）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BC%81%E6%A5%AD%E7%B4%9A%E7%87%9F%E9%81%8B%E9%9B%B2%E7%AB%AF%E9%81%A0%E7%AB%AF%E6%8E%A5%E5%8A%9B%E7%94%9F%E6%85%8B%E6%95%B4%E5%90%88%E8%88%87%E7%B3%BB%E7%B5%B1%E8%A8%BA%E6%96%B7"><span class="nav-number">4.</span> <span class="nav-text">企業級營運：雲端遠端接力、生態整合與系統診斷</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%9B%B2%E7%AB%AF%E8%88%87%E9%81%A0%E7%AB%AF%E4%BD%9C%E6%A5%ADcloud-remote"><span class="nav-number">4.1.</span> <span class="nav-text">8. 雲端與遠端作業（Cloud &amp;
+Remote）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A4%96%E9%83%A8%E7%B3%BB%E7%B5%B1%E6%95%B4%E5%90%88integrations"><span class="nav-number">4.2.</span> <span class="nav-text">9. 外部系統整合（Integrations）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%A8%BA%E6%96%B7%E5%89%96%E6%9E%90%E8%88%87%E8%AA%AA%E6%98%8Ediagnostics-help"><span class="nav-number">4.3.</span> <span class="nav-text">10.
+診斷、剖析與說明（Diagnostics &amp; Help）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AF%A6%E6%88%B0%E7%B5%84%E5%90%88%E6%8B%B3%E4%B8%89%E5%A4%A7%E9%AB%98%E6%A7%93%E6%A1%BF%E5%B7%A5%E7%A8%8B%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%AF%84%E5%BC%8F"><span class="nav-number">5.</span> <span class="nav-text">實戰組合拳：三大高槓桿工程工作流範式</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%B5%90%E8%AA%9E%E8%88%87%E5%B7%A5%E7%A8%8B%E8%90%BD%E5%9C%B0%E5%BB%BA%E8%AD%B0"><span class="nav-number">6.</span> <span class="nav-text">結語與工程落地建議</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">7.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">利醬</p>
+  <div class="site-description" itemprop="description">本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，動手玩科學、品味技術細節，持續探索前沿知識。</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">273</span>
+          <span class="site-state-item-name">文章</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">70</span>
+        <span class="site-state-item-name">分類</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">934</span>
+        <span class="site-state-item-name">標籤</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/leonIceHot" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;leonIceHot" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:chwang128@outlook.com" title="E-Mail → mailto:chwang128@outlook.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://www.cake.me/hj098128" title="Cake → https:&#x2F;&#x2F;www.cake.me&#x2F;hj098128" rel="noopener me" target="_blank"><i class="fa fa-coffee fa-fw"></i>Cake</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://scholar.google.com/citations?user=Wpa0FKAAAAAJ&hl=zh-TW" title="Google Scholar → https:&#x2F;&#x2F;scholar.google.com&#x2F;citations?user&#x3D;Wpa0FKAAAAAJ&amp;hl&#x3D;zh-TW" rel="noopener me" target="_blank"><i class="fa fa-graduation-cap fa-fw"></i>Google Scholar</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://ieeexplore.ieee.org/author/792408471929812" title="IEEE → https:&#x2F;&#x2F;ieeexplore.ieee.org&#x2F;author&#x2F;792408471929812" rel="noopener me" target="_blank"><i class="fa fa-graduation-cap fa-fw"></i>IEEE</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-TW">
+    <link itemprop="mainEntityOfPage" href="https://leonicehot.github.io/2026/12/27/2026/December/Claude-Code-%E5%AE%8C%E6%95%B4%E6%8C%87%E4%BB%A4%E9%80%9F%E6%9F%A5%E8%88%87%E5%AF%A6%E6%88%B0%E6%8C%87%E5%8D%97%EF%BC%882026-%E6%9C%80%E6%96%B0%E7%89%88%EF%BC%89%EF%BC%9A%E6%B6%B5%E8%93%8B%E5%B0%88%E6%A1%88%E8%A8%AD%E5%AE%9A%E3%80%81%E6%9C%83%E8%A9%B1%E6%8E%A7%E5%88%B6%E3%80%81%E5%A4%9A%E4%BB%A3%E7%90%86%E5%B9%B3%E8%A1%8C%E8%88%87%E9%9B%B2%E7%AB%AF%E6%8E%92%E7%A8%8B%E7%9A%84-10-%E5%A4%A7%E5%88%86%E9%A1%9E%E6%8C%87%E4%BB%A4/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="利醬">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="利醬の休憩房">
+      <meta itemprop="description" content="本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，動手玩科學、品味技術細節，持續探索前沿知識。">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="Claude Code 完整指令速查與實戰指南（2026 最新版）：涵蓋專案設定、會話控制、多代理平行與雲端排程的 10 大分類指令 | 利醬の休憩房">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          Claude Code 完整指令速查與實戰指南（2026 最新版）：涵蓋專案設定、會話控制、多代理平行與雲端排程的 10 大分類指令
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">發表於</span>
+      
+
+      <time title="創建時間：2026-12-27 19:41:00 / 修改時間：19:40:52" itemprop="dateCreated datePublished" datetime="2026-12-27T19:41:00+08:00">2026-12-27</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分類於</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/" itemprop="url" rel="index"><span itemprop="name">Computer Science</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/Artificial-Intelligence/" itemprop="url" rel="index"><span itemprop="name">Artificial Intelligence</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/Artificial-Intelligence/AI-Agent/" itemprop="url" rel="index"><span itemprop="name">AI Agent</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="文章字數">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">文章字數：</span>
+      <span>7.6k</span>
+    </span>
+    <span class="post-meta-item" title="所需閱讀時間">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
+      <span>14 分鐘</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>隨著 AI 編程代理（AI Coding Agent）全面進駐終端機工作流，Anthropic
+推出的 <strong>Claude Code</strong>
+已從單純的命令列程式碼助手，演進為支援多代理平行執行（Subagents）、MCP
+外部工具掛載、雲端排程與自動化 PR
+修復的企業級工程平台。然而，當系統內建的斜線指令（Slash
+Commands）擴展至涵蓋 10 大功能領域、共計 70
+項指令時，多數開發者往往只停留在基礎對話模式，錯失了上下文壓縮、安全審查、批次重構與遠端接力等高槓桿能力。本文完整梳理
+2026 最新版 Claude Code 全套 10
+大分類指令清單，深入拆解各類指令的底層設計與組合拳策略，協助工程團隊建立可重現、低
+Token 消耗且具備高安全邊界的 AI 協作開發規範。</p>
+<span id="more"></span>
+<h2 id="情境問題描述與痛點分析深度探討">情境問題描述與痛點分析（深度探討）</h2>
+<h3 id="常見實務情境">常見實務情境</h3>
+<p>在真實的軟體工程專案中，團隊導入 Claude Code
+後通常會經歷三個階段的瓶頸：第一階段是<strong>單一長會話的上下文腐化</strong>，工程師在同一個終端機視窗連續開發數小時，不斷貼入錯誤日誌與重構需求，導致
+Token
+成本飆升且模型推理精準度顯著下降；第二階段是<strong>跨檔案與跨服務的序列等待</strong>，面對數十個微服務的套件升級或
+API
+遷移，開發者只能逐一輸入提示詞等待單一代理完成，無法釋放平行運算潛力；第三階段則是<strong>權限控管與合規風險</strong>，當代理直接操作本地
+Shell、資料庫連線或 CI/CD
+管線時，若缺乏細粒度的權限白名單（Permissions）、生命週期掛鉤（Hooks）與沙盒隔離（Sandbox），極易在自動化過程中誤刪資料或洩漏憑證。</p>
+<h3 id="四大結構性痛點深度剖析">四大結構性痛點深度剖析</h3>
+<ol type="1">
+<li><strong>指令生態龐雜導致的「低階用法鎖定」</strong>：多數使用者僅依賴自然語言對話與少數基礎指令（如
+<code>/clear</code>、<code>/compact</code>），對於
+<code>/branch</code>、<code>/rewind</code>、<code>/batch</code>、<code>/security-review</code>
+與 <code>/autofix pr</code>
+等進階工程指令缺乏系統性認知，使代理停留在「問答工具」而非「自治執行引擎」。</li>
+<li><strong>上下文視窗膨脹與注意力稀釋</strong>：長任務過程中若未結合
+<code>/context</code> 監控佔用率、未啟用 <code>/autocompact</code>
+自動壓縮，或未在切換子任務時善用 <code>/branch</code> 與
+<code>/fork</code>
+隔離上下文，會導致無關的歷史輸出干擾當前程式碼生成品質，同時造成不必要的
+API 費用支出。</li>
+<li><strong>單執行緒操作難以應對大規模程式碼庫</strong>：大型 Monorepo
+動輒上萬個檔案，單一對話串無法同時處理測試生成、靜態安全掃描與文件更新。若不熟悉
+<code>/agents</code>、<code>/background</code>、<code>/tasks</code> 與
+<code>/batch</code>
+的協作機制，便難以將耗時任務下放至背景或平行子代理。</li>
+<li><strong>本地與雲端環境斷裂、缺乏可觀測性</strong>：當任務需要跨裝置接力（桌機切換至行動端或遠端伺服器）、整合企業內部工具（Slack、Figma、AWS
+Bedrock）或排程巡檢時，若未妥善運用
+<code>/teleport</code>、<code>/remote control</code>、<code>/schedule</code>
+與 <code>/doctor</code>、<code>/heapdump</code>
+進行診斷，自動化管線將淪為難以除錯的黑盒。</li>
+</ol>
+<figure>
+<img src="/images/2026/December/claude-code-commands-2026.svg" alt="Claude Code 2026 完整指令架構圖（10 大分類・70 項指令）" loading="lazy" decoding="async">
+<figcaption aria-hidden="true">Claude Code 2026 完整指令架構圖（10
+大分類・70 項指令）</figcaption>
+</figure>
+<h2 id="指令全景解析核心專案設定與會話生命週期管理">指令全景解析：核心專案設定與會話生命週期管理</h2>
+<p>要讓 Claude Code
+在團隊環境中穩定運作，首要工作是建立清晰的專案基線與會話邊界。下列四大分類構成了日常開發最核心的控制平面。</p>
+<h3 id="專案設定project-setup">1. 專案設定（Project Setup）</h3>
+<p>專案設定指令負責定義代理進入程式碼庫時的「世界觀」、權限邊界與自動化觸發規則，確保團隊成員獲得一致的代理行為。</p>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">指令</th>
+<th style="text-align: left;">核心功能與工程用途</th>
+<th style="text-align: left;">實務應用建議</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>/init</code></td>
+<td style="text-align: left;">掃描專案結構並自動生成或初始化
+<code>CLAUDE.md</code> 專案指引檔</td>
+<td style="text-align: left;">新專案導入第一時間執行，讓代理掌握建置指令與架構規範</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/memory</code></td>
+<td style="text-align: left;">檢視、編輯與管理跨會話持久化的專案記憶與個人偏好</td>
+<td style="text-align: left;">記錄團隊慣用的測試框架、命名慣例與踩坑紀錄</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/config</code></td>
+<td style="text-align: left;">檢視與調整 Claude Code
+全域或專案級別的組態設定</td>
+<td style="text-align: left;">統一配置輸出語系、預設模型、主題與遙測偏好</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/permissions</code></td>
+<td style="text-align: left;">管理工具存取白名單與黑名單（檔案讀寫、Shell
+指令、網路）</td>
+<td style="text-align: left;">生產環境務必鎖定高風險 Shell
+指令，落實最小權限原則</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/hooks</code></td>
+<td style="text-align: left;">設定生命週期事件掛鉤（如工具執行前檢查、完成後自動格式化）</td>
+<td style="text-align: left;">搭配 <code>PreToolUse</code> 與
+<code>PostToolUse</code> 強制執行 ESLint／Prettier</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/import</code></td>
+<td style="text-align: left;">匯入外部規則檔、團隊設定範本或既有的系統提示詞配置</td>
+<td style="text-align: left;">跨團隊同步標準化的安全規則與程式碼風格指引</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/keybindings</code></td>
+<td style="text-align: left;">自訂終端機互動介面中的快捷鍵綁定與操作映射</td>
+<td style="text-align: left;">依照 Vim／Emacs
+習慣加速命令列切換與確認流程</td>
+</tr>
+</tbody>
+</table>
+<h3 id="會話控制session-control">2. 會話控制（Session Control）</h3>
+<p>會話控制指令讓開發者像操作 Git 分支一樣管理 AI
+對話狀態，避免單一錯誤嘗試污染整個工作進度。</p>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">指令</th>
+<th style="text-align: left;">核心功能與工程用途</th>
+<th style="text-align: left;">實務應用建議</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>/clear</code></td>
+<td style="text-align: left;">清空當前會話的對話歷史，從零開始全新上下文</td>
+<td style="text-align: left;">完成一個獨立功能或 PR
+後立即執行，重置注意力</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/resume</code></td>
+<td style="text-align: left;">列出並恢復先前中斷或關閉的歷史會話狀態</td>
+<td style="text-align: left;">隔日繼續開發或終端機意外關閉後無縫接續進度</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/branch</code></td>
+<td style="text-align: left;">從當前對話節點切出獨立的實驗性會話分支</td>
+<td style="text-align: left;">想比較兩種重構演算法（如 Redis
+vs. 本地快取）時使用</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/rewind</code></td>
+<td style="text-align: left;">將對話狀態與檔案變更回滾至先前的指定檢查點（Checkpoint）</td>
+<td style="text-align: left;">當代理修改方向偏離預期時，一鍵撤銷避免手動復原</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/rename</code></td>
+<td style="text-align: left;">為當前會話賦予具備語意的自訂名稱</td>
+<td style="text-align: left;">搭配 Ticket 編號（如
+<code>FEAT-402-oauth</code>）方便日後檢索</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/exit</code></td>
+<td style="text-align: left;">安全結束目前的 Claude Code
+互動式終端機工作階段</td>
+<td style="text-align: left;">結束前系統會自動保存會話紀錄供日後
+<code>/resume</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/cd</code></td>
+<td style="text-align: left;">在不重啟會話的情況下切換當前工作目錄</td>
+<td style="text-align: left;">於 Monorepo
+中快速切換前端與後端套件路徑</td>
+</tr>
+</tbody>
+</table>
+<h3 id="上下文與輸出管理context-output">3. 上下文與輸出管理（Context
+&amp; Output）</h3>
+<p>上下文是大型語言模型最昂貴且最關鍵的資源。妥善管理上下文視窗與輸出格式，能直接提升推論品質並降低延遲。</p>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">指令</th>
+<th style="text-align: left;">核心功能與工程用途</th>
+<th style="text-align: left;">實務應用建議</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>/compact</code></td>
+<td style="text-align: left;">主動將冗長的對話歷史壓縮為高密度摘要，釋放
+Token 空間</td>
+<td style="text-align: left;">可附加保留重點提示，例如
+<code>/compact 保留資料庫 Schema 變更</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/context</code></td>
+<td style="text-align: left;">視覺化檢視當前上下文視窗的 Token
+佔用比例與細項來源</td>
+<td style="text-align: left;">排查是系統提示詞、MCP
+工具定義還是檔案內容吃掉預算</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/autocompact</code></td>
+<td style="text-align: left;">開啟或關閉系統在接近視窗上限時的自動壓縮機制</td>
+<td style="text-align: left;">長時間自動化執行任務時建議常駐開啟，防止觸發溢出錯誤</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/copy</code></td>
+<td style="text-align: left;">將代理最新的回覆或程式碼區塊直接複製到系統剪貼簿</td>
+<td style="text-align: left;">快速貼入 PR
+描述、技術文件或團隊即時通訊軟體</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/export</code></td>
+<td style="text-align: left;">將完整會話紀錄匯出為 Markdown 或 JSON
+檔案存檔</td>
+<td style="text-align: left;">用於架構決策紀錄（ADR）歸檔或事後除錯覆盤</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/recap</code></td>
+<td style="text-align: left;">生成當前會話已完成項目、修改檔案與待辦事項的精簡回顧</td>
+<td style="text-align: left;">交接任務或中場休息回來時，快速重建心智模型</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/focus</code></td>
+<td style="text-align: left;">切換專注顯示模式，隱藏冗餘的工具執行細節僅呈現關鍵輸出</td>
+<td style="text-align: left;">進行高階架構討論或螢幕共享簡報時保持終端機整潔</td>
+</tr>
+</tbody>
+</table>
+<h3 id="模型與規劃控制model-planning">4. 模型與規劃控制（Model &amp;
+Planning）</h3>
+<p>針對不同難度的工程任務動態切換模型等級與思考深度，是兼顧開發速度與推論成本的最佳實踐。</p>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">指令</th>
+<th style="text-align: left;">核心功能與工程用途</th>
+<th style="text-align: left;">實務應用建議</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>/model</code></td>
+<td style="text-align: left;">即時切換底層推論模型（如
+Opus、Sonnet、Haiku 系列）</td>
+<td style="text-align: left;">複雜系統設計切至旗艦推論模型，日常改字切回輕量模型</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/effort</code></td>
+<td style="text-align: left;">動態調整模型的思考深度（Reasoning
+Effort）與推論預算</td>
+<td style="text-align: left;">面對棘手併發臭蟲拉高思考強度，簡單重構則調降加速</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/fast</code></td>
+<td style="text-align: left;">啟用快速回應模式，縮減推論延遲以加速高頻互動</td>
+<td style="text-align: left;">適合快速撰寫單元測試樣板、正則表達式或語法查詢</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/advisor</code></td>
+<td style="text-align: left;">啟動唯讀架構顧問模式，專注於提供權衡分析而非直接改碼</td>
+<td style="text-align: left;">進行技術選型、資料庫分片評估或程式碼設計審查前使用</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/plan</code></td>
+<td style="text-align: left;">強制進入先規劃後執行模式，產出完整變更藍圖待人類核准</td>
+<td style="text-align: left;">跨模組大規模重構前必用，大幅降低改壞既有邏輯的風險</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/goal</code></td>
+<td style="text-align: left;">設定並釘選當前會話的高階最終目標，防止長任務偏離主題</td>
+<td style="text-align: left;">搭配多輪迭代任務使用，讓代理持續校準執行方向</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/btw</code></td>
+<td style="text-align: left;">在不干擾主線任務上下文的情況下，插入一次性的旁白提問</td>
+<td style="text-align: left;">執行重構中途想順便查詢某個 CLI
+旗標用法時極為實用</td>
+</tr>
+</tbody>
+</table>
+<h2 id="進階工程執行品質審查多代理平行與-mcp-擴充">進階工程執行：品質審查、多代理平行與
+MCP 擴充</h2>
+<p>當專案進入實作與交付階段，Claude Code
+的真正威力在於將「審查自動化」、「多代理平行化」與「外部工具標準化」整合進同一套命令列體驗。</p>
+<h3 id="程式碼審查與品質保證code-review-qa">5.
+程式碼審查與品質保證（Code Review &amp; QA）</h3>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">指令</th>
+<th style="text-align: left;">核心功能與工程用途</th>
+<th style="text-align: left;">實務應用建議</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>/code-review</code></td>
+<td style="text-align: left;">針對暫存區變更或指定分支進行深度程式碼品質與架構審查</td>
+<td style="text-align: left;">提交 PR
+前作為第一道防線，提前抓出邊界條件與命名問題</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/security-review</code></td>
+<td style="text-align: left;">專注於資安弱點的靜態掃描（注入攻擊、權限繞過、憑證洩漏）</td>
+<td style="text-align: left;">修改認證、金流或外部 API
+端點後務必強制執行</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/diff</code></td>
+<td style="text-align: left;">在終端機內以結構化視圖檢視代理所做的所有檔案差異</td>
+<td style="text-align: left;">核准變更前逐行確認修改範圍，杜絕非預期副作用</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/dataviz</code></td>
+<td style="text-align: left;">將效能剖析數據、日誌指標或資料集轉化為視覺化圖表輸出</td>
+<td style="text-align: left;">快速檢視壓測延遲分布或資料管線異常趨勢</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/run</code></td>
+<td style="text-align: left;">直接執行指定的建置腳本、測試套件或自訂指令並擷取結果</td>
+<td style="text-align: left;">串接 <code>npm test</code> 或
+<code>pytest</code> 讓代理依據真實錯誤碼修正</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/verify</code></td>
+<td style="text-align: left;">啟動端到端驗證流程，對照驗收條件逐項確認功能與測試通過</td>
+<td style="text-align: left;">任務收尾階段確保型別檢查、Lint
+與整合測試全數綠燈</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/release notes</code></td>
+<td style="text-align: left;">自動彙整近期 Commit 與 PR
+紀錄，產出結構化的版本發行說明</td>
+<td style="text-align: left;">發版前自動分類新功能、修正項目與破壞性變更（Breaking
+Changes）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="多代理與平行執行agents-parallel">6. 多代理與平行執行（Agents
+&amp; Parallel）</h3>
+<p>透過子代理（Subagents）與背景工作佇列，工程師能將原本線性的等待時間轉化為高吞吐的平行運算。</p>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">指令</th>
+<th style="text-align: left;">核心功能與工程用途</th>
+<th style="text-align: left;">實務應用建議</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>/batch</code></td>
+<td style="text-align: left;">將重複性任務（如遷移 30
+個元件）拆分為批次並平行派發執行</td>
+<td style="text-align: left;">大規模框架升級、i18n 字串抽取或 API
+欄位更名的殺手級指令</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/background</code></td>
+<td style="text-align: left;">將耗時長任務移至背景非同步執行，釋放主終端機繼續其他工作</td>
+<td style="text-align: left;">執行大型測試套件、索引建置或長篇程式碼分析時使用</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/fork</code></td>
+<td style="text-align: left;">複製當前會話與上下文狀態，派生出獨立執行的子會話</td>
+<td style="text-align: left;">同時探索多種實作路徑或平行處理前後端聯調</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/tasks</code></td>
+<td style="text-align: left;">檢視、追蹤、暫停或終止所有背景與平行運作中的任務清單</td>
+<td style="text-align: left;">集中監控多執行緒作業進度與資源佔用狀態</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/agents</code></td>
+<td style="text-align: left;">管理、配置與呼叫自訂角色的專責子代理（如
+DBA、QA、資安專家）</td>
+<td style="text-align: left;">依據專案需求建立隔離上下文與專屬工具集的角色代理</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/list agents</code></td>
+<td style="text-align: left;">列出目前專案與全域環境中所有已註冊的可用子代理清單</td>
+<td style="text-align: left;">快速盤點團隊共享的標準化代理角色與其權限範圍</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/loop</code></td>
+<td style="text-align: left;">建立自動化循環執行迴圈，直到滿足特定驗證條件（如測試全過）</td>
+<td style="text-align: left;">搭配單元測試執行「修復 → 測試 →
+驗證」的閉環除錯</td>
+</tr>
+</tbody>
+</table>
+<h3 id="mcp-與外掛生態mcp-plugins">7. MCP 與外掛生態（MCP &amp;
+Plugins）</h3>
+<p>Model Context Protocol（MCP）讓 Claude Code
+得以安全存取資料庫、瀏覽器、設計稿與企業內部
+API，大幅延伸代理的感知與行動半徑。</p>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">指令</th>
+<th style="text-align: left;">核心功能與工程用途</th>
+<th style="text-align: left;">實務應用建議</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>/mcp</code></td>
+<td style="text-align: left;">檢視、新增、驗證或除錯已掛載的 MCP
+伺服器連線狀態</td>
+<td style="text-align: left;">排查外部工具無回應或檢視各 MCP
+伺服器提供的工具清單</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/plugin</code></td>
+<td style="text-align: left;">安裝、升級、啟用或停用官方與社群開發的
+Claude Code 外掛</td>
+<td style="text-align: left;">擴充特定領域工作流（如雲端佈署、特定框架鷹架）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/reload plugins</code></td>
+<td style="text-align: left;">熱重載已安裝的外掛模組，無需關閉當前終端機會話</td>
+<td style="text-align: left;">開發或更新內部自研外掛後即時套用生效</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/reload skills</code></td>
+<td style="text-align: left;">熱重載專案或全域目錄下的
+<code>SKILL.md</code> 技能定義檔</td>
+<td style="text-align: left;">調整團隊標準作業流程技能後立即驗證觸發效果</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/chrome</code></td>
+<td style="text-align: left;">連結本地或無頭 Chrome 瀏覽器進行 DOM
+檢視、截圖與互動測試</td>
+<td style="text-align: left;">前端介面除錯、視覺回歸驗證與自動化操作再現</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/claude api</code></td>
+<td style="text-align: left;">檢視與測試 Anthropic API
+連線設定、配額與原生 SDK 呼叫範本</td>
+<td style="text-align: left;">開發整合 Claude API 的應用程式時快速驗證
+Prompt 與參數</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/sandbox</code></td>
+<td style="text-align: left;">啟用或檢視作業系統層級的沙盒隔離環境，限制檔案與網路存取</td>
+<td style="text-align: left;">審查不受信任的第三方套件或執行高風險自動化腳本時必開</td>
+</tr>
+</tbody>
+</table>
+<h2 id="企業級營運雲端遠端接力生態整合與系統診斷">企業級營運：雲端遠端接力、生態整合與系統診斷</h2>
+<p>現代工程團隊不僅在單一筆電上開發，更需要跨裝置接力、CI/CD
+連動與完善的健康診斷工具。</p>
+<h3 id="雲端與遠端作業cloud-remote">8. 雲端與遠端作業（Cloud &amp;
+Remote）</h3>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">指令</th>
+<th style="text-align: left;">核心功能與工程用途</th>
+<th style="text-align: left;">實務應用建議</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>/remote control</code></td>
+<td style="text-align: left;">允許透過遠端主控台安全接管與監控正在執行的本地代理會話</td>
+<td style="text-align: left;">離開座位時透過安全通道審核權限請求與執行進度</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/remote env</code></td>
+<td style="text-align: left;">連線並管理雲端開發容器、SSH
+主機或遠端沙盒執行環境</td>
+<td style="text-align: left;">在高規格雲端機器上執行大型編譯與資料處理任務</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/teleport</code></td>
+<td style="text-align: left;">將當前本地會話與工作狀態完整轉移至雲端環境或另一台裝置</td>
+<td style="text-align: left;">通勤或切換工作站時無縫接力未完成的開發任務</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/desktop</code></td>
+<td style="text-align: left;">將命令列會話橋接至 Claude Desktop
+桌面應用程式進行圖形化協作</td>
+<td style="text-align: left;">結合桌面端視覺預覽與終端機檔案系統執行能力</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/autofix pr</code></td>
+<td style="text-align: left;">監聽 Pull Request 的 CI
+失敗日誌與審查意見，自動生成修復提交</td>
+<td style="text-align: left;">解決繁瑣的 Lint
+報錯、型別不符與輕微測試回歸</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/schedule</code></td>
+<td style="text-align: left;">設定定時排程任務（Cron），定期觸發代理執行巡檢或報表產出</td>
+<td style="text-align: left;">每日自動檢查相依套件漏洞、過期文件或夜測失敗摘要</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/mobile</code></td>
+<td style="text-align: left;">連結行動端介面以接收關鍵審批推播並進行遠端指令核准</td>
+<td style="text-align: left;">長時間批次重構遇權限確認點時，透過手機即時放行</td>
+</tr>
+</tbody>
+</table>
+<h3 id="外部系統整合integrations">9. 外部系統整合（Integrations）</h3>
+<p>企業級開發往往跨越通訊、設計與雲端基礎設施，此類指令協助打通跨系統協作（註：其中
+<code>/hooks</code>、<code>/import</code>、<code>/keybindings</code>
+同時具備專案設定與外部工作流整合的雙重角色）。</p>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">指令</th>
+<th style="text-align: left;">核心功能與工程用途</th>
+<th style="text-align: left;">實務應用建議</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>/install slack app</code></td>
+<td style="text-align: left;">安裝並綁定 Slack
+應用程式，支援在頻道中直接指派與追蹤代理任務</td>
+<td style="text-align: left;">讓產品經理與工程師在 Slack 討論串直接觸發
+Issue 分析與修復</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/design login</code></td>
+<td style="text-align: left;">登入並授權外部設計工具（如 Figma）的 OAuth
+存取憑證</td>
+<td style="text-align: left;">準備進行設計稿轉程式碼（Design-to-Code）前完成身分認證</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/design sync</code></td>
+<td style="text-align: left;">同步設計系統
+Token、元件規格與最新畫面變更至專案程式碼</td>
+<td style="text-align: left;">減少前端工程師手動比對間距、色票與字體規格的落差</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/setup bedrock</code></td>
+<td style="text-align: left;">引導完成 AWS Bedrock 的 IAM
+權限、區域與企業級模型端點配置</td>
+<td style="text-align: left;">滿足金融與醫療產業資料落地與雲端帳單統一結算需求</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/hooks</code></td>
+<td style="text-align: left;">串接外部 Webhook、CI
+通知或企業內部稽核日誌系統</td>
+<td style="text-align: left;">當代理執行高風險操作時自動推送告警至安全維運頻道</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/import</code></td>
+<td style="text-align: left;">從外部平台（如
+GitHub、Jira、既有設定檔）匯入規則與工作情境</td>
+<td style="text-align: left;">快速對齊跨部門共用的安全政策與開發標準</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/keybindings</code></td>
+<td style="text-align: left;">匯入或整合與外部
+IDE／終端機多工器（tmux）相容的熱鍵設定</td>
+<td style="text-align: left;">避免與既有終端機快捷鍵衝突，打造順手的一體化環境</td>
+</tr>
+</tbody>
+</table>
+<h3 id="診斷剖析與說明diagnostics-help">10.
+診斷、剖析與說明（Diagnostics &amp; Help）</h3>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">指令</th>
+<th style="text-align: left;">核心功能與工程用途</th>
+<th style="text-align: left;">實務應用建議</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>/doctor</code></td>
+<td style="text-align: left;">執行全方位系統健康檢查（認證、網路、MCP、權限、相依套件版本）</td>
+<td style="text-align: left;">遇到任何連線失敗或工具異常時的第一步排查指令</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/debug</code></td>
+<td style="text-align: left;">開啟詳細除錯日誌模式，輸出底層 API
+請求、工具呼叫與錯誤堆疊</td>
+<td style="text-align: left;">定位自訂 Hook、MCP
+協定解析或權限規則未命中原因</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/bug</code></td>
+<td style="text-align: left;">打包脫敏後的環境診斷資訊並快速提交官方臭蟲回報</td>
+<td style="text-align: left;">遭遇 CLI
+崩潰或異常行為時提供完整的重現脈絡</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/feedback</code></td>
+<td style="text-align: left;">直接向產品團隊提交功能建議與使用體驗回饋</td>
+<td style="text-align: left;">回報特定語言生態系或企業整合場景的改進需求</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/heapdump</code></td>
+<td style="text-align: left;">傾印當前執行階段的記憶體快照（Heap
+Snapshot）供效能剖析</td>
+<td style="text-align: left;">排查長時間背景任務或大型專案掃描引發的記憶體洩漏（OOM）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/insights</code></td>
+<td style="text-align: left;">檢視個人或團隊的指令使用統計、Token
+消耗分布與自動化成效報表</td>
+<td style="text-align: left;">量化 AI 輔助開發的
+ROI，找出消耗過高的任務模式</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>/help</code></td>
+<td style="text-align: left;">顯示所有可用斜線指令的即時說明、參數語法與快捷鍵提示</td>
+<td style="text-align: left;">忘記冷門指令參數時隨時查閱，內建於終端機無需切換視窗</td>
+</tr>
+</tbody>
+</table>
+<h2 id="實戰組合拳三大高槓桿工程工作流範式">實戰組合拳：三大高槓桿工程工作流範式</h2>
+<p>單獨記憶 70
+項指令並無意義，關鍵在於將指令組合成可重複執行的標準作業流程（SOP）：</p>
+<ol type="1">
+<li><strong>高可靠功能開發閉環</strong>：進入專案先執行
+<code>/init</code> 確保 <code>CLAUDE.md</code> 為最新 → 以
+<code>/plan</code> 產出架構修改清單並確認 → 開發期間透過
+<code>/context</code> 與 <code>/compact</code> 維持上下文精簡 →
+實作完成依序執行 <code>/diff</code>、<code>/code-review</code> 與
+<code>/security-review</code> → 最後用 <code>/verify</code>
+確認測試全過並提交。</li>
+<li><strong>大型程式碼庫平行遷移</strong>：先用 <code>/branch</code>
+保留主線狀態 → 透過 <code>/agents</code> 定義專責遷移子代理 → 使用
+<code>/batch</code> 搭配 <code>/background</code> 平行處理數十個模組 →
+以 <code>/tasks</code> 監控進度 → 發生編譯錯誤時以 <code>/loop</code>
+自動迭代修正直至全數通過。</li>
+<li><strong>無人值守 CI 與團隊維運</strong>：透過
+<code>/setup bedrock</code> 與 <code>/permissions</code>
+建立企業合規基線 → 以 <code>/install slack app</code> 串接團隊通知 →
+設定 <code>/schedule</code> 進行每日相依套件與安全巡檢 → 遇 PR
+建置失敗時交由 <code>/autofix pr</code> 自動修復，並定期用
+<code>/insights</code> 與 <code>/doctor</code> 維持系統健康。</li>
+</ol>
+<h2 id="結語與工程落地建議">結語與工程落地建議</h2>
+<p>掌握 Claude Code 的 10
+大分類指令，本質上是從「與聊天機器人對話」升級為「編排軟體工程自動化作業系統」。建議工程團隊在導入時，優先將
+<code>/init</code>、<code>/permissions</code>、<code>/hooks</code> 與
+<code>/sandbox</code> 納入專案範本庫（Template
+Repository），建立不可逾越的安全護欄；接著推廣
+<code>/plan</code>、<code>/compact</code>、<code>/code-review</code> 與
+<code>/security-review</code>
+作為日常開發的標準肌肉記憶；最後再視團隊規模逐步導入
+<code>/batch</code>、<code>/agents</code> 與 <code>/schedule</code>
+釋放多代理平行化與雲端排程的倍數生產力。</p>
+<h2 id="參考文獻">參考文獻</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://docs.anthropic.com/en/docs/claude-code/overview">Anthropic
+Official Documentation — Claude Code Overview</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.anthropic.com/en/docs/claude-code/cli-reference">Anthropic
+Official Documentation — Claude Code Slash Commands &amp; CLI
+Reference</a></li>
+<li><a target="_blank" rel="noopener" href="https://modelcontextprotocol.io/introduction">Anthropic
+Official Documentation — Model Context Protocol (MCP)</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.anthropic.com/en/docs/claude-code/security">Anthropic
+Official Documentation — Claude Code Security, Permissions &amp;
+Sandboxing</a></li>
+<li><a target="_blank" rel="noopener" href="https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html">AWS
+Documentation — Amazon Bedrock User Guide</a></li>
+</ul>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/AI-Coding/" rel="tag"># AI Coding</a>
+              <a href="/tags/Claude-Code/" rel="tag"># Claude Code</a>
+              <a href="/tags/CLI/" rel="tag"># CLI</a>
+              <a href="/tags/MCP/" rel="tag"># MCP</a>
+              <a href="/tags/Subagents/" rel="tag"># Subagents</a>
+              <a href="/tags/%E9%96%8B%E7%99%BC%E5%B7%A5%E5%85%B7/" rel="tag"># 開發工具</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/12/27/2026/December/2027-%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E5%AE%8C%E6%95%B4%E5%AD%B8%E7%BF%92%E8%B7%AF%E7%B7%9A%E5%9C%96%EF%BC%88Machine-Learning-Roadmap%EF%BC%89%EF%BC%9A%E5%BE%9E-Python%E3%80%81%E6%95%B8%E5%AD%B8%E3%80%81%E6%B7%B1%E5%BA%A6%E5%AD%B8%E7%BF%92%E3%80%81%E7%94%9F%E6%88%90%E5%BC%8F-AI-%E5%88%B0-MLOps-%E7%9A%84-16-%E5%A4%A7%E9%9A%8E%E6%AE%B5/" rel="prev" title="2027 機器學習完整學習路線圖（Machine Learning Roadmap）：從 Python、數學、深度學習、生成式 AI 到 MLOps 的 16 大階段">
+                  <i class="fa fa-angle-left"></i> 2027 機器學習完整學習路線圖（Machine Learning Roadmap）：從 Python、數學、深度學習、生成式 AI 到 MLOps 的 16 大階段
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2026/12/27/2026/December/API-%E9%A1%9E%E5%9E%8B%E8%88%87%E5%AF%A6%E5%8B%99%E6%87%89%E7%94%A8%E5%A0%B4%E6%99%AF%E5%85%A8%E8%A7%A3%E6%9E%90%EF%BC%9AOpen-API%E3%80%81Internal-API-%E8%88%87-Partner-API-%E7%9A%84%E6%9E%B6%E6%A7%8B%E9%81%B8%E5%9E%8B%E6%8C%87%E5%8D%97/" rel="next" title="API 類型與實務應用場景全解析：Open API、Internal API 與 Partner API 的架構選型指南">
+                  API 類型與實務應用場景全解析：Open API、Internal API 與 Partner API 的架構選型指南 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">利醬</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="總字數">1.1m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="所需總閱讀時間">32:12</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="回到頂端">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<div class="mwg-scroll-progress" aria-hidden="true"></div>
+
+</body>
+</html>

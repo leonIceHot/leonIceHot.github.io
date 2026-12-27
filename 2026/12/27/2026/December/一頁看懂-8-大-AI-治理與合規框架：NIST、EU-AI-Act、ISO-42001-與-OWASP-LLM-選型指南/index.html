@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
+  <link rel="preload" href="/css/main.css" as="style">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#ffffff">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="面對企業大規模導入生成式 AI（Generative AI）與自主代理（AI Agents），技術團隊與法遵部門最常面臨的挑戰並非缺乏規範，而是標準過多且定位重疊。本文以單頁全局視角系統化拆解 2026 年最關鍵的 8 大 AI 治理與合規框架——涵蓋 NIST AI RMF、EU AI Act、ISO&#x2F;IEC 42001、OWASP LLM Top 10（2025）、Model Cards">
+<meta property="og:type" content="article">
+<meta property="og:title" content="一頁看懂 8 大 AI 治理與合規框架：NIST、EU AI Act、ISO 42001 與 OWASP LLM 選型指南">
+<meta property="og:url" content="https://leonicehot.github.io/2026/12/27/2026/December/%E4%B8%80%E9%A0%81%E7%9C%8B%E6%87%82-8-%E5%A4%A7-AI-%E6%B2%BB%E7%90%86%E8%88%87%E5%90%88%E8%A6%8F%E6%A1%86%E6%9E%B6%EF%BC%9ANIST%E3%80%81EU-AI-Act%E3%80%81ISO-42001-%E8%88%87-OWASP-LLM-%E9%81%B8%E5%9E%8B%E6%8C%87%E5%8D%97/index.html">
+<meta property="og:site_name" content="利醬の休憩房">
+<meta property="og:description" content="面對企業大規模導入生成式 AI（Generative AI）與自主代理（AI Agents），技術團隊與法遵部門最常面臨的挑戰並非缺乏規範，而是標準過多且定位重疊。本文以單頁全局視角系統化拆解 2026 年最關鍵的 8 大 AI 治理與合規框架——涵蓋 NIST AI RMF、EU AI Act、ISO&#x2F;IEC 42001、OWASP LLM Top 10（2025）、Model Cards">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://leonicehot.github.io/images/2026/December/8-ai-governance-frameworks.svg">
+<meta property="article:published_time" content="2026-12-27T11:09:00.000Z">
+<meta property="article:modified_time" content="2026-12-27T11:50:00.000Z">
+<meta property="article:author" content="利醬">
+<meta property="article:tag" content="Trustworthy AI">
+<meta property="article:tag" content="AI Governance">
+<meta property="article:tag" content="NIST AI RMF">
+<meta property="article:tag" content="EU AI Act">
+<meta property="article:tag" content="ISO 42001">
+<meta property="article:tag" content="OWASP LLM Top 10">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://leonicehot.github.io/images/2026/December/8-ai-governance-frameworks.svg">
+
+
+<link rel="canonical" href="https://leonicehot.github.io/2026/12/27/2026/December/%E4%B8%80%E9%A0%81%E7%9C%8B%E6%87%82-8-%E5%A4%A7-AI-%E6%B2%BB%E7%90%86%E8%88%87%E5%90%88%E8%A6%8F%E6%A1%86%E6%9E%B6%EF%BC%9ANIST%E3%80%81EU-AI-Act%E3%80%81ISO-42001-%E8%88%87-OWASP-LLM-%E9%81%B8%E5%9E%8B%E6%8C%87%E5%8D%97/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2026/12/27/2026/December/%E4%B8%80%E9%A0%81%E7%9C%8B%E6%87%82-8-%E5%A4%A7-AI-%E6%B2%BB%E7%90%86%E8%88%87%E5%90%88%E8%A6%8F%E6%A1%86%E6%9E%B6%EF%BC%9ANIST%E3%80%81EU-AI-Act%E3%80%81ISO-42001-%E8%88%87-OWASP-LLM-%E9%81%B8%E5%9E%8B%E6%8C%87%E5%8D%97/","path":"2026/12/27/2026/December/一頁看懂-8-大-AI-治理與合規框架：NIST、EU-AI-Act、ISO-42001-與-OWASP-LLM-選型指南/","title":"一頁看懂 8 大 AI 治理與合規框架：NIST、EU AI Act、ISO 42001 與 OWASP LLM 選型指南"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>一頁看懂 8 大 AI 治理與合規框架：NIST、EU AI Act、ISO 42001 與 OWASP LLM 選型指南 | 利醬の休憩房</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"dark"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.1/mermaid.min.js","integrity":"sha256-BmQmdWDS8X2OTbrwELWK366LV6escyWhHHe0XCTU/Hk="}}</script>
+  <script src="/js/third-party/tags/mermaid.js" defer></script>
+
+
+
+
+
+  
+
+
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.2/quicklink.umd.js" integrity="sha256-Qo2BTvlsBVXIr5fEHp8xlBpUmkbDINr5cQZeSfMTES8=" crossorigin="anonymous" defer></script>
+  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":true,"archive":true,"delay":true,"timeout":3000,"priority":true,"url":"https://leonicehot.github.io/2026/12/27/2026/December/%E4%B8%80%E9%A0%81%E7%9C%8B%E6%87%82-8-%E5%A4%A7-AI-%E6%B2%BB%E7%90%86%E8%88%87%E5%90%88%E8%A6%8F%E6%A1%86%E6%9E%B6%EF%BC%9ANIST%E3%80%81EU-AI-Act%E3%80%81ISO-42001-%E8%88%87-OWASP-LLM-%E9%81%B8%E5%9E%8B%E6%8C%87%E5%8D%97/"}</script>
+  <script src="/js/third-party/quicklink.js" defer></script>
+<meta name="color-scheme" content="light dark">
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<script type="speculationrules">
+{
+  "prefetch": [
+    {
+      "tag": "blog-prefetch",
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "selector_matches": "[rel~=nofollow]" } },
+          { "not": { "selector_matches": ".do-not-prefetch" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ]
+}
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜尋" role="button">
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">利醬の休憩房</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切換導航欄" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首頁</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分類</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>歸檔</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>關於</a></li><li class="menu-item menu-item-隱私權政策"><a href="/privacy/" rel="section"><i class="fa fa-shield-alt fa-fw"></i>隱私權政策</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目錄
+        </li>
+        <li class="sidebar-nav-overview">
+          本站概要
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0%E8%88%87%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%B7%B1%E5%BA%A6%E6%8E%A2%E8%A8%8E"><span class="nav-number">1.</span> <span class="nav-text">情境問題描述與痛點分析（深度探討）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A6%8B%E5%AF%A6%E5%8B%99%E6%83%85%E5%A2%83"><span class="nav-number">1.1.</span> <span class="nav-text">常見實務情境</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9B%9B%E5%A4%A7%E7%B5%90%E6%A7%8B%E6%80%A7%E7%97%9B%E9%BB%9E%E6%B7%B1%E5%BA%A6%E5%89%96%E6%9E%90"><span class="nav-number">1.2.</span> <span class="nav-text">四大結構性痛點深度剖析</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AB%E5%A4%A7-ai-%E6%B2%BB%E7%90%86%E8%88%87%E5%90%88%E8%A6%8F%E6%A1%86%E6%9E%B6%E6%B7%B1%E5%BA%A6%E8%A7%A3%E6%9E%90"><span class="nav-number">2.</span> <span class="nav-text">八大 AI
+治理與合規框架深度解析</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#nist-ai-rmf%E7%BE%8E%E5%9C%8B%E5%9C%8B%E5%AE%B6%E6%A8%99%E6%BA%96%E6%9A%A8%E6%8A%80%E8%A1%93%E7%A0%94%E7%A9%B6%E9%99%A2-ai-%E9%A2%A8%E9%9A%AA%E7%AE%A1%E7%90%86%E6%A1%86%E6%9E%B6"><span class="nav-number">2.1.</span> <span class="nav-text">1. NIST AI
+RMF（美國國家標準暨技術研究院 AI 風險管理框架）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#eu-ai-act%E6%AD%90%E7%9B%9F%E4%BA%BA%E5%B7%A5%E6%99%BA%E6%85%A7%E6%B3%95%E6%A1%88regulation-eu-20241689"><span class="nav-number">2.2.</span> <span class="nav-text">2. EU AI
+Act（歐盟人工智慧法案，Regulation (EU) 2024&#x2F;1689）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#isoiec-42001%E4%BA%BA%E5%B7%A5%E6%99%BA%E6%85%A7%E7%AE%A1%E7%90%86%E7%B3%BB%E7%B5%B1%E5%9C%8B%E9%9A%9B%E6%A8%99%E6%BA%96aims"><span class="nav-number">2.3.</span> <span class="nav-text">3. ISO&#x2F;IEC
+42001（人工智慧管理系統國際標準，AIMS）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#owasp-top-10-for-llm-applications2025-%E7%89%88"><span class="nav-number">2.4.</span> <span class="nav-text">4. OWASP Top 10 for
+LLM Applications（2025 版）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#model-cards%E6%A8%A1%E5%9E%8B%E5%8D%A1%E7%89%87mitchell-et-al.-2019"><span class="nav-number">2.5.</span> <span class="nav-text">5. Model
+Cards（模型卡片，Mitchell et al. 2019）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#ai-impact-assessmentisoiec-420052025-%E7%B3%BB%E7%B5%B1%E5%BD%B1%E9%9F%BF%E8%A9%95%E4%BC%B0"><span class="nav-number">2.6.</span> <span class="nav-text">6. AI Impact
+Assessment（ISO&#x2F;IEC 42005:2025 系統影響評估）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#three-lines-modeliia-2020-%E4%B8%89%E9%81%93%E9%98%B2%E7%B7%9A%E7%B5%84%E7%B9%94%E6%B2%BB%E7%90%86%E6%A8%A1%E5%9E%8B"><span class="nav-number">2.7.</span> <span class="nav-text">7. Three Lines
+Model（IIA 2020 三道防線組織治理模型）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#oecd-ai-principles%E7%B6%93%E5%90%88%E7%B5%84%E7%B9%94-ai-%E5%8E%9F%E5%89%872024-%E5%B9%B4-5-%E6%9C%88%E6%9B%B4%E6%96%B0%E7%89%88"><span class="nav-number">2.8.</span> <span class="nav-text">8. OECD AI
+Principles（經合組織 AI 原則，2024 年 5 月更新版）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AB%E5%A4%A7%E6%A1%86%E6%9E%B6%E7%B8%BD%E8%A6%BD%E6%AF%94%E8%BC%83%E8%A1%A8"><span class="nav-number">3.</span> <span class="nav-text">八大框架總覽比較表</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BC%81%E6%A5%AD%E8%90%BD%E5%9C%B0%E5%AF%A6%E6%88%B0%E5%A6%82%E4%BD%95%E7%B5%84%E8%A3%9D%E5%9B%9B%E5%B1%A4%E4%BA%92%E8%A3%9C%E7%9A%84-ai-%E6%B2%BB%E7%90%86%E5%A0%86%E7%96%8A"><span class="nav-number">4.</span> <span class="nav-text">企業落地實戰：如何組裝「四層互補」的
+AI 治理堆疊？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BC%81%E6%A5%AD-ai-%E6%B2%BB%E7%90%86%E5%85%A8%E6%99%AF%E8%B7%A8%E5%9C%8B%E6%B3%95%E8%A6%8Fiso-%E5%AE%B6%E6%97%8F%E5%AE%89%E5%85%A8%E6%A8%99%E6%BA%96%E8%88%87%E7%B5%84%E7%B9%94%E8%A7%92%E8%89%B2"><span class="nav-number">5.</span> <span class="nav-text">企業 AI
+治理全景：跨國法規、ISO 家族、安全標準與組織角色</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%96%B0%E5%89%B5%E8%88%87%E6%88%90%E9%95%B7%E5%9E%8B%E4%BC%81%E6%A5%AD60-%E5%A4%A9-ai-%E6%B2%BB%E7%90%86%E8%90%BD%E5%9C%B0%E8%B7%AF%E7%B7%9A%E5%9C%9624-%E9%A0%85%E9%97%9C%E9%8D%B5%E4%BB%BB%E5%8B%99"><span class="nav-number">6.</span> <span class="nav-text">新創與成長型企業：60
+天 AI 治理落地路線圖（24 項關鍵任務）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%A4%A7%E5%B8%B8%E8%A6%8B-ai-%E6%B2%BB%E7%90%86%E7%97%9B%E9%BB%9E%E8%88%87%E5%B7%A5%E7%A8%8B%E8%A7%A3%E6%96%B9%E5%B0%8D%E7%85%A7%E8%A1%A8"><span class="nav-number">7.</span> <span class="nav-text">8 大常見 AI
+治理痛點與工程解方對照表</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%B5%90%E8%AA%9E"><span class="nav-number">8.</span> <span class="nav-text">結語</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">9.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">利醬</p>
+  <div class="site-description" itemprop="description">本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，動手玩科學、品味技術細節，持續探索前沿知識。</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">273</span>
+          <span class="site-state-item-name">文章</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">70</span>
+        <span class="site-state-item-name">分類</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">934</span>
+        <span class="site-state-item-name">標籤</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/leonIceHot" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;leonIceHot" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:chwang128@outlook.com" title="E-Mail → mailto:chwang128@outlook.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://www.cake.me/hj098128" title="Cake → https:&#x2F;&#x2F;www.cake.me&#x2F;hj098128" rel="noopener me" target="_blank"><i class="fa fa-coffee fa-fw"></i>Cake</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://scholar.google.com/citations?user=Wpa0FKAAAAAJ&hl=zh-TW" title="Google Scholar → https:&#x2F;&#x2F;scholar.google.com&#x2F;citations?user&#x3D;Wpa0FKAAAAAJ&amp;hl&#x3D;zh-TW" rel="noopener me" target="_blank"><i class="fa fa-graduation-cap fa-fw"></i>Google Scholar</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://ieeexplore.ieee.org/author/792408471929812" title="IEEE → https:&#x2F;&#x2F;ieeexplore.ieee.org&#x2F;author&#x2F;792408471929812" rel="noopener me" target="_blank"><i class="fa fa-graduation-cap fa-fw"></i>IEEE</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-TW">
+    <link itemprop="mainEntityOfPage" href="https://leonicehot.github.io/2026/12/27/2026/December/%E4%B8%80%E9%A0%81%E7%9C%8B%E6%87%82-8-%E5%A4%A7-AI-%E6%B2%BB%E7%90%86%E8%88%87%E5%90%88%E8%A6%8F%E6%A1%86%E6%9E%B6%EF%BC%9ANIST%E3%80%81EU-AI-Act%E3%80%81ISO-42001-%E8%88%87-OWASP-LLM-%E9%81%B8%E5%9E%8B%E6%8C%87%E5%8D%97/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="利醬">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="利醬の休憩房">
+      <meta itemprop="description" content="本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，動手玩科學、品味技術細節，持續探索前沿知識。">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="一頁看懂 8 大 AI 治理與合規框架：NIST、EU AI Act、ISO 42001 與 OWASP LLM 選型指南 | 利醬の休憩房">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          一頁看懂 8 大 AI 治理與合規框架：NIST、EU AI Act、ISO 42001 與 OWASP LLM 選型指南
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">發表於</span>
+      
+
+      <time title="創建時間：2026-12-27 19:09:00 / 修改時間：19:50:00" itemprop="dateCreated datePublished" datetime="2026-12-27T19:09:00+08:00">2026-12-27</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分類於</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/" itemprop="url" rel="index"><span itemprop="name">Computer Science</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/Artificial-Intelligence/" itemprop="url" rel="index"><span itemprop="name">Artificial Intelligence</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/Artificial-Intelligence/Trustworthy-AI/" itemprop="url" rel="index"><span itemprop="name">Trustworthy AI</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="文章字數">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">文章字數：</span>
+      <span>11k</span>
+    </span>
+    <span class="post-meta-item" title="所需閱讀時間">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
+      <span>19 分鐘</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>面對企業大規模導入生成式 AI（Generative AI）與自主代理（AI
+Agents），技術團隊與法遵部門最常面臨的挑戰並非缺乏規範，而是標準過多且定位重疊。本文以單頁全局視角系統化拆解
+2026 年最關鍵的 8 大 AI 治理與合規框架——涵蓋 NIST AI RMF、EU AI
+Act、ISO/IEC 42001、OWASP LLM Top 10（2025）、Model Cards、ISO/IEC 42005
+影響評估、IIA 三道防線（Three Lines Model）與 OECD AI
+原則——從法律強制力、技術深度、組織治理與跨框架映射四個維度，協助架構師與風控團隊建立可落地、可稽核且不重複造輪子的企業級
+AI 治理藍圖。</p>
+<span id="more"></span>
+<h2 id="情境問題描述與痛點分析深度探討">情境問題描述與痛點分析（深度探討）</h2>
+<h3 id="常見實務情境">常見實務情境</h3>
+<p>在 2026 年的企業 IT 與 AI
+專案審查現場，我們經常看到這樣的場景：一家跨國金融科技或 SaaS
+企業準備將客服 RAG 系統與內部程式碼輔助 Agent
+推向歐洲與北美市場。產品團隊剛完成紅隊測試，法務部門便提出必須符合歐盟《人工智慧法案》（EU
+AI Act）的風險分級與透明度揭露；資安團隊要求依據 OWASP LLM Top 10
+修補提示詞注入（Prompt
+Injection）與向量資料庫弱點；大客戶的採購盡職調查（Due
+Diligence）則指名索取 ISO/IEC 42001 認證與模型卡片（Model
+Cards）；而董事會風險委員會卻期待一份對齊 NIST AI RMF
+與三道防線的季度報告。團隊在多套文件與檢核表之間疲於奔命，卻始終無法釐清各框架之間的互補關係。</p>
+<h3 id="四大結構性痛點深度剖析">四大結構性痛點深度剖析</h3>
+<ol type="1">
+<li><strong>法規、標準與技術清單混為一談，導致合規資源錯配</strong>：許多組織誤將「法律強制義務」（如
+EU AI Act）、「可認證管理系統」（如 ISO/IEC
+42001）與「應用層安全弱點清單」（如 OWASP LLM Top
+10）放在同一層級比較，結果往往出現「拿資安掃描報告充當法律合規證明」或「只寫政策文件卻缺乏工程護欄」的嚴重落差。</li>
+<li><strong>文件與控制項重複撰寫，稽核成本指數級膨脹</strong>：同一套 AI
+系統在法務、資安、風控與產品團隊手中各自維護一套風險登錄表（Risk
+Register）與模型說明書。由於缺乏統一的控制項映射（Control
+Mapping），每當模型版本升級或更換底層
+LLM，所有合規文件都得重新填寫，拖垮發布節奏。</li>
+<li><strong>治理停留在靜態審查，無法因應生成式 AI
+的動態風險</strong>：傳統軟體合規多半在系統上線前進行一次性審查，但 LLM
+與 Agent 具備非決定性輸出、提示詞漂移（Prompt
+Drift）、外部工具呼叫與向量庫資料污染等持續演變的風險。若缺乏持續監控與重新評估機制，上線三個月後的系統狀態早已偏離當初的核准基準。</li>
+<li><strong>權責邊界模糊，缺乏獨立驗證與問責鏈</strong>：在沒有明確組織治理模型的情況下，開發
+AI
+模型的工程團隊往往同時擔任風險評估者與上線核准者，形成「球員兼裁判」的結構性盲點；一旦發生幻覺誤導客戶或個資外洩事件，組織內部無法追溯決策責任歸屬。</li>
+</ol>
+<figure>
+<img src="/images/2026/December/8-ai-governance-frameworks.svg" alt="8 大 AI 治理與合規框架全景分類樹" loading="lazy" decoding="async">
+<figcaption aria-hidden="true">8 大 AI
+治理與合規框架全景分類樹</figcaption>
+</figure>
+<h2 id="八大-ai-治理與合規框架深度解析">八大 AI
+治理與合規框架深度解析</h2>
+<p>為了讓技術與合規團隊在同一個語境下對話，以下將 8
+大主流框架依其核心定位分為四大面向：<strong>風險管理與強制法源</strong>、<strong>可認證系統與影響評估</strong>、<strong>應用資安與模型透明</strong>，以及<strong>組織防線與國際原則</strong>。</p>
+<h3 id="nist-ai-rmf美國國家標準暨技術研究院-ai-風險管理框架">1. NIST AI
+RMF（美國國家標準暨技術研究院 AI 風險管理框架）</h3>
+<ul>
+<li><strong>定位與性質</strong>：自願性風險管理框架（Voluntary
+Framework），由美國商務部轄下 NIST 主導發布。</li>
+<li><strong>核心架構</strong>：以 <strong>Govern（治理）</strong>
+為核心中樞，貫穿並驅動
+<strong>Map（盤點情境與風險）</strong>、<strong>Measure（量化與評估指標）</strong>、<strong>Manage（緩解、處置與監控）</strong>
+三大運作功能，形成持續回饋循環。</li>
+<li><strong>關鍵演進</strong>：2023 年 1 月正式發布 <strong>AI RMF
+1.0</strong>，奠定企業 AI 風險詞彙與生命週期管理基礎；2024 年 7
+月進一步推出生成式 AI 專屬剖析文件 <strong>NIST AI 600-1（Generative AI
+Profile）</strong>，針對幻覺、資料隱私、供應鏈安全、CBRN
+濫用與資訊完整性等 12 類生成式 AI 獨有風險提供超過 200
+項具體緩解行動。</li>
+<li><strong>適用對象</strong>：希望建立彈性、工程導向 AI
+風險治理語彙的企業，特別適合美國市場或聯邦供應鏈廠商。</li>
+</ul>
+<h3 id="eu-ai-act歐盟人工智慧法案regulation-eu-20241689">2. EU AI
+Act（歐盟人工智慧法案，Regulation (EU) 2024/1689）</h3>
+<ul>
+<li><strong>定位與性質</strong>：全球首部具全面法律強制力（Binding
+Law）的 AI 監管法規，採域外適用原則——只要 AI
+系統的輸出在歐盟境內使用，無論開發商位於何處皆受管轄，違規最高可處全球年營業額
+7% 或 3,500 萬歐元罰鍰。</li>
+<li><strong>四級風險分級</strong>：
+<ul>
+<li><strong>不可接受風險（Unacceptable
+Risk）</strong>：全面禁止，如社會評分、潛意識操縱、職場情緒辨識與無差別臉部資料抓取。</li>
+<li><strong>高風險（High-Risk）</strong>：涵蓋關鍵基礎設施、醫療器材、招募篩選、信用評分與執法等場景，須履行嚴格的風險管理、資料治理、技術文件、人類監督與合規性評估（Conformity
+Assessment）。</li>
+<li><strong>有限風險（Limited
+Risk）</strong>：須履行透明度揭露義務，如聊天機器人須告知使用者正在與 AI
+互動、深偽（Deepfake）內容須標註來源。</li>
+<li><strong>極小風險（Minimal Risk）</strong>：如垃圾郵件過濾或遊戲
+NPC，無額外強制義務，鼓勵遵循自願性行為準則。</li>
+</ul></li>
+<li><strong>關鍵生效時間軸（含 2026 Omnibus 調整動向）</strong>：
+<ul>
+<li><strong>2025 年 2 月</strong>：禁止類 AI 系統規定與 AI 素養（AI
+Literacy）義務生效。</li>
+<li><strong>2025 年 8
+月</strong>：通用人工智慧模型（GPAI）治理規則、透明度義務與罰則生效。</li>
+<li><strong>2027 年 12 月 / 2028 年 8 月</strong>：原訂 2026 年 8
+月全面生效的高風險系統義務，因應歐盟標準化組織（CEN-CENELEC）調和標準（Harmonised
+Standards）制定進度與 2026
+年數位簡化綜合法案（Omnibus）協商，針對獨立高風險系統（Annex
+III）與內嵌於受管制產品之高風險系統（Annex I）分別給予過渡期對齊至 2027
+年底與 2028 年 8 月，讓企業有明確技術標準可依循。</li>
+</ul></li>
+</ul>
+<h3 id="isoiec-42001人工智慧管理系統國際標準aims">3. ISO/IEC
+42001（人工智慧管理系統國際標準，AIMS）</h3>
+<ul>
+<li><strong>定位與性質</strong>：全球首部可由第三方驗證機構進行正式稽核與發證（Certifiable
+Standard）的 AI 管理系統（Artificial Intelligence Management System,
+AIMS）標準，結構與 ISO 27001（資安）高度一致。</li>
+<li><strong>核心架構</strong>：採用經典的
+<strong>PDCA（Plan-Do-Check-Act）</strong> 持續改進循環，條文第 4 至 10
+章定義組織背景、領導力、規劃、支援、營運與績效評估；<strong>附錄
+A（Annex A）</strong> 則涵蓋 9 大領域共 <strong>38
+項具體控制措施</strong>，從 AI
+政策、角色職責、資料品質、系統生命週期到第三方供應商管理皆有明確要求。</li>
+<li><strong>實務價值</strong>：當企業需要向 B2B
+大客戶或監管機構證明自身具備「可驗證的 AI 治理成熟度」時，ISO/IEC 42001
+是最具公信力的第三方稽核通行證。</li>
+</ul>
+<h3 id="owasp-top-10-for-llm-applications2025-版">4. OWASP Top 10 for
+LLM Applications（2025 版）</h3>
+<ul>
+<li><strong>定位與性質</strong>：專注於大型語言模型與生成式 AI
+應用程式的實戰資安風險清單，由全球開源資安社群 OWASP 維護，2025
+版（v2025）大幅反映了 RAG 與 Agent 架構普及後的新型攻擊面。</li>
+<li><strong>十大核心弱點（LLM01 – LLM10）</strong>：
+<ul>
+<li><code>LLM01</code> Prompt Injection（提示詞注入）</li>
+<li><code>LLM02</code> Sensitive Information
+Disclosure（敏感資訊洩漏）</li>
+<li><code>LLM03</code> Supply
+Chain（供應鏈風險，含模型權重與套件投毒）</li>
+<li><code>LLM04</code> Data and Model Poisoning（資料與模型投毒）</li>
+<li><code>LLM05</code> Improper Output Handling（不當輸出處理，如引發
+XSS / SSRF / SQLi）</li>
+<li><code>LLM06</code> Excessive Agency（過度授權，Agent
+擁有過高工具執行權限）</li>
+<li><code>LLM07</code> <strong>System Prompt
+Leakage（系統提示詞洩漏，2025 新增）</strong></li>
+<li><code>LLM08</code> <strong>Vector and Embedding
+Weaknesses（向量與嵌入弱點，2025 新增，直指 RAG
+跨租戶存取控制與檢索投毒）</strong></li>
+<li><code>LLM09</code> Misinformation（不實資訊與幻覺風險）</li>
+<li><code>LLM10</code> Unbounded Consumption（無限制資源消耗，涵蓋 DoS
+與 DoW 錢包阻斷攻擊）</li>
+</ul></li>
+<li><strong>實務價值</strong>：直接對應到開發、滲透測試與紅隊演練（Red
+Teaming）的具體修補清單，是工程團隊最容易落地執行的技術基線。</li>
+</ul>
+<h3 id="model-cards模型卡片mitchell-et-al.-2019">5. Model
+Cards（模型卡片，Mitchell et al. 2019）</h3>
+<ul>
+<li><strong>定位與性質</strong>：模型層級的標準化透明度與揭露文件（Model
+Reporting Artifact），由 Margaret Mitchell 等學者於 2019
+年提出，如今已被 Hugging Face、Google、OpenAI 與 EU AI Act
+技術文件要求廣泛採納。</li>
+<li><strong>九大標準區塊</strong>：
+<ol type="1">
+<li>Model Details（模型基本資訊、版本、授權與聯絡方式）</li>
+<li>Intended Use（預期用途、目標使用者與明確不適用場景）</li>
+<li>Factors（可能影響效能的群體、儀器與環境變數）</li>
+<li>Metrics（評估指標、決策閾值與統計變異）</li>
+<li>Evaluation Data（評測資料集來源與前處理）</li>
+<li>Training Data（訓練資料分佈與代表性說明）</li>
+<li>Quantitative Analyses（分群效能與交集偏見量化結果）</li>
+<li>Ethical Considerations（倫理考量與潛在濫用風險）</li>
+<li>Caveats and Recommendations（已知限制與部署建議）</li>
+</ol></li>
+<li><strong>核心受眾</strong>：同時服務終端使用者、內部稽核員與外部監管機構，消除黑箱部署的資訊不對稱。</li>
+</ul>
+<h3 id="ai-impact-assessmentisoiec-420052025-系統影響評估">6. AI Impact
+Assessment（ISO/IEC 42005:2025 系統影響評估）</h3>
+<ul>
+<li><strong>定位與性質</strong>：針對特定 AI
+系統在真實社會與組織情境中可能產生的正負面衝擊進行事前與持續評估的標準化方法論，於
+2025 年正式發布為 <strong>ISO/IEC 42005:2025</strong>，可無縫銜接
+ISO/IEC 42001 的風險管理流程，並滿足 EU AI Act
+的基本人權影響評估（FRIA）需求。</li>
+<li><strong>六步驟評估循環</strong>：
+<ol type="1">
+<li><strong>Describe
+Context（界定情境）</strong>：釐清系統目標、部署環境、資料流與法規邊界。</li>
+<li><strong>Identify
+Affected（辨識利害關係人）</strong>：盤點直接使用者、間接受影響群體與弱勢族群。</li>
+<li><strong>Assess Benefits &amp;
+Harms（評估效益與潛在傷害）</strong>：量化公平性、隱私、安全與人權衝擊的嚴重度與可能性。</li>
+<li><strong>Mitigate &amp;
+Decide（緩解與決策）</strong>：設計技術與流程控制措施，並決定是否核准上線（Go
+/ No-Go）。</li>
+<li><strong>Document（留存紀錄）</strong>：產出可追溯的評估報告供內部審查與監管查核。</li>
+<li><strong>Monitor &amp;
+Re-assess（持續監控與重評）</strong>：當模型微調、資料分佈漂移或用途變更時觸發重新評估。</li>
+</ol></li>
+</ul>
+<h3 id="three-lines-modeliia-2020-三道防線組織治理模型">7. Three Lines
+Model（IIA 2020 三道防線組織治理模型）</h3>
+<ul>
+<li><strong>定位與性質</strong>：由國際內部稽核師協會（IIA）於 2020
+年更新的企業治理與問責架構，解決「誰來做、誰來管、誰來查」的組織分工問題。</li>
+<li><strong>四層問責結構</strong>：
+<ul>
+<li><strong>治理機構（Governing Body /
+董事會）</strong>：設定風險胃納（Risk Appetite）、批准 AI
+政策並對利害關係人負最終責任。</li>
+<li><strong>第一道防線（1st
+Line：產品與工程交付團隊）</strong>：負責設計、開發、部署 AI
+系統並直接落實日常風險控制（如套用護欄、撰寫 Model Card）。</li>
+<li><strong>第二道防線（2nd
+Line：風控、法遵與資安團隊）</strong>：制定標準、提供專業諮詢、監督第一道防線合規狀況並主持影響評估審查。</li>
+<li><strong>第三道防線（3rd Line：內部稽核）＋外部確信（External
+Assurance）</strong>：獨立於營運之外，客觀評估治理與控制措施的有效性，並與第三方
+ISO 稽核員或外部監管單位銜接。</li>
+</ul></li>
+</ul>
+<h3 id="oecd-ai-principles經合組織-ai-原則2024-年-5-月更新版">8. OECD AI
+Principles（經合組織 AI 原則，2024 年 5 月更新版）</h3>
+<ul>
+<li><strong>定位與性質</strong>：全球首個政府間（Intergovernmental）AI
+價值準則，於 2019 年首創並於 <strong>2024 年 5 月因應生成式 AI
+浪潮完成重要修訂</strong>，同時也是 <strong>G20 AI 原則</strong>、EU AI
+Act 與 NIST AI RMF 共同錨定的上位價值基準。</li>
+<li><strong>五大價值導向原則</strong>：
+<ol type="1">
+<li>包容性成長、永續發展與福祉（Inclusive growth, sustainable
+development and well-being）</li>
+<li>以人為本的價值觀、公平性與隱私權（Human rights and democratic
+values, including fairness and privacy）</li>
+<li>透明度與可解釋性（Transparency and explainability）</li>
+<li>強健性、資安與安全性（Robustness, security and safety）</li>
+<li>問責制（Accountability）</li>
+</ol></li>
+</ul>
+<h2 id="八大框架總覽比較表">八大框架總覽比較表</h2>
+<table>
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">框架名稱</th>
+<th style="text-align: left;">核心定位</th>
+<th style="text-align: left;">法律強制力</th>
+<th style="text-align: left;">關鍵機制 / 結構</th>
+<th style="text-align: left;">最適合解決的問題</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>NIST AI RMF</strong></td>
+<td style="text-align: left;">風險管理框架</td>
+<td style="text-align: left;">自願性</td>
+<td style="text-align: left;">Govern + Map / Measure / Manage；含 AI
+600-1 生成式指南</td>
+<td style="text-align: left;">建立統一的企業 AI
+風險語言與工程緩解行動</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>EU AI Act</strong></td>
+<td style="text-align: left;">區域性監管法規</td>
+<td style="text-align: left;"><strong>強制法律</strong></td>
+<td style="text-align: left;">4 級風險分類；2025 禁令與 GPAI、2027–2028
+高風險落地</td>
+<td style="text-align: left;">進入歐盟市場的法定合規門檻與罰則避險</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ISO/IEC 42001</strong></td>
+<td style="text-align: left;">AI 管理系統（AIMS）</td>
+<td style="text-align: left;">自願（可認證）</td>
+<td style="text-align: left;">PDCA 循環 + Annex A 38 項控制措施 +
+第三方稽核</td>
+<td style="text-align: left;">向 B2B
+客戶與合作夥伴證明組織治理成熟度</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>OWASP LLM Top 10</strong></td>
+<td style="text-align: left;">應用安全弱點清單</td>
+<td style="text-align: left;">自願（社群標準）</td>
+<td style="text-align: left;">2025 版
+LLM01–LLM10（含系統提示詞洩漏、向量弱點）</td>
+<td style="text-align: left;">指導研發與資安團隊修補 LLM / RAG / Agent
+漏洞</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Model Cards</strong></td>
+<td style="text-align: left;">模型透明度文件</td>
+<td style="text-align: left;">自願（常為法規要件）</td>
+<td style="text-align: left;">9
+大標準區塊（用途、資料、指標、限制、倫理）</td>
+<td style="text-align: left;">消除模型黑箱，對齊使用者、稽核與監管需求</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ISO/IEC 42005</strong></td>
+<td style="text-align: left;">AI 系統影響評估</td>
+<td style="text-align: left;">自願（可對齊法規）</td>
+<td style="text-align: left;">6 步驟循環：情境 → 群體 → 評估 → 緩解 →
+文件 → 重評</td>
+<td style="text-align: left;">系統上線前評估人權與社會衝擊，支援
+Go/No-Go</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Three Lines Model</strong></td>
+<td style="text-align: left;">組織治理與問責</td>
+<td style="text-align: left;">企業治理準則</td>
+<td style="text-align: left;">董事會 → 一線交付 / 二線風控 / 三線內稽 +
+外部確信</td>
+<td style="text-align: left;">釐清跨部門權責，避免開發團隊球員兼裁判</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>OECD AI Principles</strong></td>
+<td style="text-align: left;">國際上位價值原則</td>
+<td style="text-align: left;">軟法 / 政策共識</td>
+<td style="text-align: left;">2024 更新 5 大原則，錨定 G20
+與各國立法</td>
+<td style="text-align: left;">制定跨國企業最高指導方針與倫理憲章</td>
+</tr>
+</tbody>
+</table>
+<h2 id="企業落地實戰如何組裝四層互補的-ai-治理堆疊">企業落地實戰：如何組裝「四層互補」的
+AI 治理堆疊？</h2>
+<p>實務上，企業絕不需要在 8
+套框架中「八選一」，也不應「八套全做、各自為政」。最有效率的做法是依據<strong>組織層級與合規目標</strong>，採用「單一底層控制庫、多框架映射輸出」的四層架構：</p>
+<ol type="1">
+<li><strong>原則與組織層（定調與分工）</strong>：以 <strong>OECD AI
+原則</strong> 撰寫企業一頁式《負責任 AI 憲章》，並用 <strong>IIA
+三道防線</strong>
+明確劃分工程團隊（一線）、法遵資安（二線）與內稽（三線）的核准關卡。</li>
+<li><strong>管理與合規系統層（建立制度）</strong>：若以 B2B
+國際客戶為主，以 <strong>ISO/IEC 42001</strong>
+作為管理系統骨幹（可與既有 ISO 27001 整合）；若偏重工程風險管理，則導入
+<strong>NIST AI RMF + AI 600-1</strong>。所有進入歐盟的產品則以
+<strong>EU AI Act</strong> 的風險分級表作為最高紅線檢查。</li>
+<li><strong>專案審查與文件層（系統上線關卡）</strong>：每個 AI
+專案在設計評審（Design Review）階段必須完成一份 <strong>ISO/IEC 42005
+影響評估</strong>，並在模型上線前於 Model Registry 自動產出標準化的
+<strong>Model Card</strong>。</li>
+<li><strong>工程防禦與持續驗證層（CI/CD 護欄）</strong>：將
+<strong>OWASP LLM Top 10（2025）</strong>
+轉化為自動化安全測試與紅隊評估項目——包含 Prompt Injection 過濾、最小權限
+Tool Calling、RAG 向量庫租戶隔離（Tenant Isolation）與 Token
+用量限流，整合進 CI/CD 管線持續驗證。</li>
+</ol>
+<h2 id="企業-ai-治理全景跨國法規iso-家族安全標準與組織角色">企業 AI
+治理全景：跨國法規、ISO 家族、安全標準與組織角色</h2>
+<p>除了上述 8
+大核心框架之外，跨國企業在實務合規盤點時，必須將視野擴展至<strong>全球區域專法、橫向隱私與資安法規、完整
+ISO
+標準家族、代理型安全威脅框架，以及內部關鍵治理角色</strong>，才能避免掛一漏萬：</p>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">治理構面</th>
+<th style="text-align: left;">核心項目與代表規範</th>
+<th style="text-align: left;">實務影響與對接重點</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>各國 AI 專法與公約</strong></td>
+<td style="text-align: left;"><strong>EU AI Act</strong>、<strong>韓國
+AI 基本法（AI Basic Act）</strong>、<strong>日本 AI 促進法（AI Promotion
+Act）</strong>、<strong>中國《生成式人工智慧服務管理暫行辦法》</strong>、<strong>歐洲委員會
+AI 公約（Council of Europe Framework Convention on AI）</strong></td>
+<td style="text-align: left;">亞太與歐洲市場呈現「風險分級＋創新促進」雙軌並行：在韓國與歐盟須落實高影響力系統揭露與人權保障，在中國則須履行演算法備案與內容安全合規</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>橫向相關法規（隱私與資安）</strong></td>
+<td style="text-align: left;">隱私個資：<strong>GDPR</strong>（歐盟）、<strong>CCPA/CPRA</strong>（加州）、<strong>LGPD</strong>（巴西）、<strong>DPDP</strong>（印度）；網路安全與韌性：<strong>NIS2</strong>、<strong>DORA</strong>（金融數位營運韌性）、<strong>CRA</strong>（網路韌性法案）</td>
+<td style="text-align: left;">AI 訓練資料與推論日誌若含
+PII，直接觸發個資刪除權與跨境傳輸限制；金融與關鍵基礎設施導入 AI
+則須同步符合 DORA / NIS2 的事件通報與營運韌性要求</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ISO/IEC AI 標準家族</strong></td>
+<td style="text-align: left;"><strong>ISO/IEC 42001</strong>（AI
+管理系統 AIMS）、<strong>ISO/IEC 23894</strong>（AI
+風險管理指南）、<strong>ISO/IEC 42005</strong>（AI
+系統影響評估）、<strong>ISO/IEC 22989</strong>（AI 核心概念與術語）</td>
+<td style="text-align: left;">以 22989 統一全公司名詞定義，用 23894 與
+42005 執行風險與衝擊分析，最後收斂進 42001 管理系統取得第三方認證</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>AI 與代理型安全標準</strong></td>
+<td style="text-align: left;"><strong>OWASP Top 10 for
+LLM</strong>、<strong>OWASP Top 10 for Agentic Applications（Agentic Top
+10）</strong>、<strong>MITRE ATLAS</strong>（對抗式威脅矩陣）</td>
+<td style="text-align: left;">當系統具備自主工具呼叫與多代理協作能力時，須從單純提示詞防禦升級為涵蓋目標劫持、工具濫用、記憶投毒與供應鏈攻擊的
+MITRE ATLAS 紅隊威脅建模</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>核心組織治理角色</strong></td>
+<td style="text-align: left;"><strong>AI Governance Board（AI
+治理委員會）</strong>、<strong>CAIO（Chief AI
+Officer，人工智慧長）</strong>、<strong>CISO（資安長）</strong>、<strong>DPO（資料保護官）</strong>、<strong>Model
+Owner（模型負責人）</strong></td>
+<td style="text-align: left;">明確切割「策略與核准（Board /
+CAIO）」、「資安與隱私把關（CISO /
+DPO）」與「單一系統全生命週期問責（Model Owner）」，杜絕三不管地帶</td>
+</tr>
+</tbody>
+</table>
+<h2 id="新創與成長型企業60-天-ai-治理落地路線圖24-項關鍵任務">新創與成長型企業：60
+天 AI 治理落地路線圖（24 項關鍵任務）</h2>
+<p>許多新創與中型企業誤以為導入 AI
+治理動輒需要一年以上與龐大法務編制。事實上，只要抓準優先順序，團隊完全可以在
+<strong>60 天內、分 6 個 10 天衝刺（Sprint）</strong>完成 24
+項高槓桿核心任務，建立足以應付大客戶資安問卷與初步稽核的最小可行治理體系（Minimum
+Viable Governance）：</p>
+<table>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">階段時程</th>
+<th style="text-align: left;">階段主題</th>
+<th style="text-align: left;">4 項關鍵交付任務</th>
+<th style="text-align: left;">階段驗收里程碑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Days 1–10</strong></td>
+<td style="text-align: left;"><strong>Inventory（資產盤點）</strong></td>
+<td style="text-align: left;">1. <strong>AI
+Inventory</strong>（建立全公司 AI 系統清冊）<br>2. <strong>Shadow
+AI</strong>（偵測未授權使用的外部 AI 工具）<br>3. <strong>Data
+Lineage</strong>（盤點訓練與 RAG 資料血緣）<br>4. <strong>System
+Cards</strong>（為核心系統撰寫一頁式系統卡）</td>
+<td style="text-align: left;">徹底掌握「公司到底跑了哪些
+AI、餵了什麼資料」</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Days 11–20</strong></td>
+<td style="text-align: left;"><strong>Risk（風險分級）</strong></td>
+<td style="text-align: left;">5. <strong>Risk
+Tolerance</strong>（明定管理層風險容忍度）<br>6. <strong>Risk
+Tiers</strong>（建立低／中／高風險分級表）<br>7. <strong>Impact
+Assessment</strong>（對高風險系統執行影響評估）<br>8. <strong>Legal
+Mapping</strong>（對應 EU AI Act / GDPR 等法規義務）</td>
+<td style="text-align: left;">依風險等級分配審查資源，不讓低風險工具卡死流程</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Days 21–30</strong></td>
+<td style="text-align: left;"><strong>Owners（權責歸屬）</strong></td>
+<td style="text-align: left;">9. <strong>Executive
+Owner</strong>（指派高階贊助主管）<br>10.
+<strong>RACI</strong>（定義各系統負責／當責／諮詢／知會矩陣）<br>11.
+<strong>Approval Gates</strong>（設立上線前 Go/No-Go 關卡）<br>12.
+<strong>AI Committee</strong>（成立跨部門雙週 AI 治理小組）</td>
+<td style="text-align: left;">每個 AI
+系統都有具名負責人，不再球員兼裁判</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Days 31–40</strong></td>
+<td style="text-align: left;"><strong>Policy（政策與素養）</strong></td>
+<td style="text-align: left;">13. <strong>Acceptable
+Use</strong>（發布員工 AI 可接受使用政策 AUP）<br>14. <strong>Data
+Minimization</strong>（落實提示詞與微調資料最小化）<br>15.
+<strong>Third-Party Risk</strong>（建立模型供應商盡職調查表）<br>16.
+<strong>AI Literacy</strong>（完成全員 AI 素養與資料安全培訓）</td>
+<td style="text-align: left;">員工清楚知道「哪些資料不能貼進公開聊天機器人」</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Days 41–50</strong></td>
+<td style="text-align: left;"><strong>Controls（工程控制）</strong></td>
+<td style="text-align: left;">17.
+<strong>HITL</strong>（高風險動作導入人機協同審批）<br>18. <strong>Bias
+Testing</strong>（建立分群公平性與偏見測試）<br>19.
+<strong>Explainability</strong>（提供引用來源與決策依據說明）<br>20.
+<strong>Audit Logs</strong>（集中留存不可竄改的 Prompt
+與工具稽核日誌）</td>
+<td style="text-align: left;">治理政策真正寫進程式碼與基礎設施，而非停留在
+PDF</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Days 51–60</strong></td>
+<td style="text-align: left;"><strong>Monitor（監控與演練）</strong></td>
+<td style="text-align: left;">21. <strong>Drift
+Monitoring</strong>（部署品質與資料漂移監控告警）<br>22.
+<strong>IR</strong>（將 AI 幻覺與資料外洩納入事件回應演練）<br>23.
+<strong>Kill Switch</strong>（實作一鍵降級或停用 AI
+功能的熔斷開關）<br>24. <strong>Quarterly Governance
+Review</strong>（排定季度治理與法規複審）</td>
+<td style="text-align: left;">具備持續觀測、異常秒級止血與季度滾動修正能力</td>
+</tr>
+</tbody>
+</table>
+<h2 id="大常見-ai-治理痛點與工程解方對照表">8 大常見 AI
+治理痛點與工程解方對照表</h2>
+<p>當治理專案進入實務推行期，團隊幾乎都會撞上以下 8
+類典型瓶頸。下表將每一項抽象治理痛點直接映射為可驗收的工程與契約解方：</p>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">常見 AI 治理痛點</th>
+<th style="text-align: left;">潛在業務與合規衝擊</th>
+<th style="text-align: left;">對應工程與管理解方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1. No Clear
+Ownership（權責不明）</strong></td>
+<td style="text-align: left;">出事無人負責、漏洞修補無限期拖延</td>
+<td style="text-align: left;"><strong>Named Owners +
+RACI</strong>：強制清冊中每個模型與 Agent 皆綁定具名 Model Owner
+與跨部門 RACI 矩陣</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2. Shadow AI（影子 AI
+氾濫）</strong></td>
+<td style="text-align: left;">員工私自將客戶機密與原始碼貼入未授權免費工具</td>
+<td style="text-align: left;"><strong>Discovery + Approved
+Catalog</strong>：透過網路／SaaS
+盤點偵測未授權流量，並提供安全、好用的企業核准工具目錄（Approved
+Catalog）疏導需求</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3. Unknown
+Risk（風險等級不明）</strong></td>
+<td style="text-align: left;">內部摘要工具與外部核貸模型套用同等審查，要嘛過度卡關、要嘛嚴重漏檢</td>
+<td style="text-align: left;"><strong>Risk
+Tiering</strong>：依影響對象、自主權與法規曝險劃分 Tier
+1–3，高風險走完整審查、低風險採自助快速通道</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4. Model
+Drift（模型與品質漂移）</strong></td>
+<td style="text-align: left;">底層模型暗中更新或使用者語料改變，線上準確率靜默下滑</td>
+<td style="text-align: left;"><strong>Drift Monitor + Quarterly
+Re-validation</strong>：建置自動化漂移監控，並強制高風險系統每季重跑
+Golden Dataset 回歸驗證</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>5. No Audit
+Trail（缺乏稽核軌跡）</strong></td>
+<td style="text-align: left;">客訴或監管查核時無法還原「當時 AI
+看到什麼、為何給出此建議」</td>
+<td style="text-align: left;"><strong>Centralized Prompt
+Logs</strong>：透過統一 AI Gateway 集中記錄
+Prompt、檢索片段、工具呼叫、模型版本與回應雜湊值</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>6. Data
+Leakage（機密與個資外洩）</strong></td>
+<td style="text-align: left;">PII、金鑰或商業機密經由 API
+流出至外部模型供應商</td>
+<td style="text-align: left;"><strong>DLP Redaction
+Gateway</strong>：在呼叫外部 LLM
+前強制經過資料外洩防護（DLP）閘道，自動偵測並遮罩（Redact）個資與敏感憑證</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>7. Biased
+Outputs（輸出偏見與歧視）</strong></td>
+<td style="text-align: left;">在招募、核貸或客服場景對特定族群產生系統性不公平</td>
+<td style="text-align: left;"><strong>Fairness Parity
+Testing</strong>：將人口統計均等（Demographic
+Parity）與誤差率切片測試整合進發布前檢核關卡</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>8. Black-Box
+Vendors（黑箱第三方供應商）</strong></td>
+<td style="text-align: left;">無法確認 SaaS
+供應商是否拿客戶資料重訓模型，或發生外洩時遲不通報</td>
+<td style="text-align: left;"><strong>Vendor Reviews + Contract
+Clauses</strong>：採購前執行技術盡職調查，並在合約中明訂三大鐵律：<strong>禁止用於模型訓練（No
+training）</strong>、<strong>稽核權（Audit
+rights）</strong>與<strong>資安事件限時通報（Breach
+notice）</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="結語">結語</h2>
+<p>2026 年的 AI
+治理已經走出「紙上談兵的倫理口號」，進入與軟體工程生命週期深度綁定的實戰階段。理解這
+8 大框架各自扮演的角色——OECD 定價值、Three Lines 定權責、EU AI Act
+定紅線、ISO 42001 與 NIST 定系統、ISO 42005 定評估、Model Cards
+定透明、OWASP LLM
+定攻防——就能讓合規不再是研發速度的絆腳石，而是企業規模化部署 AI
+系統最穩固的信任護城河。</p>
+<h2 id="參考文獻">參考文獻</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.nist.gov/itl/ai-risk-management-framework">NIST
+Artificial Intelligence Risk Management Framework (AI RMF 1.0) &amp;
+Generative AI Profile (NIST AI 600-1)</a></li>
+<li><a target="_blank" rel="noopener" href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj">EU
+Artificial Intelligence Act — Regulation (EU) 2024/1689
+(EUR-Lex)</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.iso.org/standard/81230.html">ISO/IEC 42001:2023
+— Artificial Intelligence Management System</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.iso.org/standard/44546.html">ISO/IEC 42005:2025
+— AI System Impact Assessment</a></li>
+<li><a target="_blank" rel="noopener" href="https://genai.owasp.org/llm-top-10/">OWASP Top 10 for Large
+Language Model Applications (2025)</a></li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/1810.03993">Model Cards for Model
+Reporting — Mitchell et al. (2019, arXiv:1810.03993)</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.theiia.org/en/content/position-papers/2020/the-iias-three-lines-model-an-update-of-the-three-lines-of-defense/">The
+IIA’s Three Lines Model (2020)</a></li>
+<li><a target="_blank" rel="noopener" href="https://oecd.ai/en/ai-principles">OECD AI Principles
+(Updated May 2024)</a></li>
+<li><a target="_blank" rel="noopener" href="https://atlas.mitre.org/">MITRE ATLAS — Adversarial Threat
+Landscape for Artificial-Intelligence Systems</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.iso.org/standard/77304.html">ISO/IEC 23894:2023
+— Guidance on Risk Management for AI</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.iso.org/standard/74296.html">ISO/IEC 22989:2022
+— Artificial Intelligence Concepts and Terminology</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.coe.int/en/web/artificial-intelligence/the-framework-convention-on-artificial-intelligence">Council
+of Europe Framework Convention on Artificial Intelligence</a></li>
+<li><a target="_blank" rel="noopener" href="https://genai.owasp.org/initiatives/#agentic-security-initiative">OWASP
+Agentic Security Initiative</a></li>
+</ul>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Trustworthy-AI/" rel="tag"># Trustworthy AI</a>
+              <a href="/tags/AI-Governance/" rel="tag"># AI Governance</a>
+              <a href="/tags/NIST-AI-RMF/" rel="tag"># NIST AI RMF</a>
+              <a href="/tags/EU-AI-Act/" rel="tag"># EU AI Act</a>
+              <a href="/tags/ISO-42001/" rel="tag"># ISO 42001</a>
+              <a href="/tags/OWASP-LLM-Top-10/" rel="tag"># OWASP LLM Top 10</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/12/27/2026/December/2027-%E5%89%8D%E9%96%8B%E7%99%BC%E8%80%85%E5%BF%85%E6%87%82%E7%9A%84-20-%E5%80%8B-AI-%E5%B7%A5%E7%A8%8B%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%EF%BC%9A%E5%BE%9E%E5%9F%BA%E7%A4%8E%E6%A8%A1%E5%9E%8B%E5%88%B0%E7%94%9F%E7%94%A2%E9%83%A8%E7%BD%B2%E7%9A%84%E4%BA%94%E5%B1%A4%E9%80%B2%E9%9A%8E%E5%9C%B0%E5%9C%96/" rel="prev" title="2027 前開發者必懂的 20 個 AI 工程核心概念：從基礎模型到生產部署的五層進階地圖">
+                  <i class="fa fa-angle-left"></i> 2027 前開發者必懂的 20 個 AI 工程核心概念：從基礎模型到生產部署的五層進階地圖
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2026/12/27/2026/December/2027-%E8%BB%9F%E9%AB%94%E5%B7%A5%E7%A8%8B%E5%B8%AB%E8%81%B7%E6%B6%AF%E6%88%90%E9%95%B7%E8%B7%AF%E7%B7%9A%E5%9C%96%EF%BC%9A%E5%BE%9E-Junior-%E5%88%B0-Staff-Engineer-%E7%9A%84-14-%E5%80%8B%E9%97%9C%E9%8D%B5%E9%87%8C%E7%A8%8B%E7%A2%91%E8%88%87-AI-%E6%99%82%E4%BB%A3%E5%B7%A5%E5%85%B7%E6%A3%A7/" rel="next" title="2027 軟體工程師職涯成長路線圖：從 Junior 到 Staff Engineer 的 14 個關鍵里程碑與 AI 時代工具棧">
+                  2027 軟體工程師職涯成長路線圖：從 Junior 到 Staff Engineer 的 14 個關鍵里程碑與 AI 時代工具棧 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">利醬</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="總字數">1.1m</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="所需總閱讀時間">32:12</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="回到頂端">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<div class="mwg-scroll-progress" aria-hidden="true"></div>
+
+</body>
+</html>
