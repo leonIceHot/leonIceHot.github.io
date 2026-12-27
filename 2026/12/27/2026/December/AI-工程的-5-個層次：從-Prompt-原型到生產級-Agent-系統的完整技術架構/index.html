@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
+  <link rel="preload" href="/css/main.css" as="style">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#ffffff">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="建構真正能上線運作的 AI 系統，遠不只是寫出一段好用的 Prompt。本文以「AI 工程的 5 個層次（5 Layers of AI Engineering）」為架構，由下而上完整拆解 Prompt Engineering（提示詞工程）、Context Engineering（上下文工程）、Harness Engineering（工具與執行框架工程）、Loop Engineering">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 工程的 5 個層次：從 Prompt 原型到生產級 Agent 系統的完整技術架構">
+<meta property="og:url" content="https://leonicehot.github.io/2026/12/27/2026/December/AI-%E5%B7%A5%E7%A8%8B%E7%9A%84-5-%E5%80%8B%E5%B1%A4%E6%AC%A1%EF%BC%9A%E5%BE%9E-Prompt-%E5%8E%9F%E5%9E%8B%E5%88%B0%E7%94%9F%E7%94%A2%E7%B4%9A-Agent-%E7%B3%BB%E7%B5%B1%E7%9A%84%E5%AE%8C%E6%95%B4%E6%8A%80%E8%A1%93%E6%9E%B6%E6%A7%8B/index.html">
+<meta property="og:site_name" content="利醬の休憩房">
+<meta property="og:description" content="建構真正能上線運作的 AI 系統，遠不只是寫出一段好用的 Prompt。本文以「AI 工程的 5 個層次（5 Layers of AI Engineering）」為架構，由下而上完整拆解 Prompt Engineering（提示詞工程）、Context Engineering（上下文工程）、Harness Engineering（工具與執行框架工程）、Loop Engineering">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:published_time" content="2026-12-27T09:30:00.000Z">
+<meta property="article:modified_time" content="2026-12-27T09:38:23.189Z">
+<meta property="article:author" content="利醬">
+<meta property="article:tag" content="Prompt Engineering">
+<meta property="article:tag" content="AI Engineering">
+<meta property="article:tag" content="Context Engineering">
+<meta property="article:tag" content="RAG">
+<meta property="article:tag" content="MCP">
+<meta property="article:tag" content="LangGraph">
+<meta property="article:tag" content="Agent">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://leonicehot.github.io/2026/12/27/2026/December/AI-%E5%B7%A5%E7%A8%8B%E7%9A%84-5-%E5%80%8B%E5%B1%A4%E6%AC%A1%EF%BC%9A%E5%BE%9E-Prompt-%E5%8E%9F%E5%9E%8B%E5%88%B0%E7%94%9F%E7%94%A2%E7%B4%9A-Agent-%E7%B3%BB%E7%B5%B1%E7%9A%84%E5%AE%8C%E6%95%B4%E6%8A%80%E8%A1%93%E6%9E%B6%E6%A7%8B/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-TW","comments":true,"permalink":"https://leonicehot.github.io/2026/12/27/2026/December/AI-%E5%B7%A5%E7%A8%8B%E7%9A%84-5-%E5%80%8B%E5%B1%A4%E6%AC%A1%EF%BC%9A%E5%BE%9E-Prompt-%E5%8E%9F%E5%9E%8B%E5%88%B0%E7%94%9F%E7%94%A2%E7%B4%9A-Agent-%E7%B3%BB%E7%B5%B1%E7%9A%84%E5%AE%8C%E6%95%B4%E6%8A%80%E8%A1%93%E6%9E%B6%E6%A7%8B/","path":"2026/12/27/2026/December/AI-工程的-5-個層次：從-Prompt-原型到生產級-Agent-系統的完整技術架構/","title":"AI 工程的 5 個層次：從 Prompt 原型到生產級 Agent 系統的完整技術架構"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>AI 工程的 5 個層次：從 Prompt 原型到生產級 Agent 系統的完整技術架構 | 利醬の休憩房</title>
+  
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RH9Y0L8S4"></script>
+  <script class="next-config" data-name="google_analytics" type="application/json">{"tracking_id":"G-9RH9Y0L8S4","only_pageview":false,"measure_protocol_api_secret":null}</script>
+  <script src="/js/third-party/analytics/google-analytics.js" defer></script>
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"dark"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.1/mermaid.min.js","integrity":"sha256-BmQmdWDS8X2OTbrwELWK366LV6escyWhHHe0XCTU/Hk="}}</script>
+  <script src="/js/third-party/tags/mermaid.js" defer></script>
+
+
+
+
+
+  
+
+
+
+
+<meta name="color-scheme" content="light dark">
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<script type="speculationrules">
+{
+  "prefetch": [
+    {
+      "tag": "blog-prefetch",
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "selector_matches": "[rel~=nofollow]" } },
+          { "not": { "selector_matches": ".do-not-prefetch" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ]
+}
+</script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜尋" role="button">
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">利醬の休憩房</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切換導航欄" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首頁</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分類</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>歸檔</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>關於</a></li><li class="menu-item menu-item-隱私權政策"><a href="/privacy/" rel="section"><i class="fa fa-shield-alt fa-fw"></i>隱私權政策</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目錄
+        </li>
+        <li class="sidebar-nav-overview">
+          本站概要
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%83%85%E5%A2%83%E5%95%8F%E9%A1%8C%E6%8F%8F%E8%BF%B0%E7%82%BA%E4%BB%80%E9%BA%BC-ai-%E5%B0%88%E6%A1%88%E7%B8%BD%E6%98%AFdemo-%E5%BE%88%E9%A9%9A%E8%B1%94%E4%B8%8A%E7%B7%9A%E5%B0%B1%E7%BF%BB%E8%BB%8A"><span class="nav-number">1.</span> <span class="nav-text">情境問題描述：為什麼
+AI 專案總是「Demo 很驚豔，上線就翻車」？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%97%9B%E9%BB%9E%E5%88%86%E6%9E%90%E6%B7%B1%E5%BA%A6%E6%8E%A2%E8%A8%8E"><span class="nav-number">2.</span> <span class="nav-text">痛點分析（深度探討）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E5%B1%A4%E6%9E%B6%E6%A7%8B%E7%B8%BD%E8%A6%BD%E6%AF%94%E8%BC%83"><span class="nav-number">3.</span> <span class="nav-text">五層架構總覽比較</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E5%A4%A7%E5%B1%A4%E6%AC%A1%E6%B7%B1%E5%BA%A6%E6%8B%86%E8%A7%A3"><span class="nav-number">4.</span> <span class="nav-text">五大層次深度拆解</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#prompt-engineering%E6%8F%90%E7%A4%BA%E8%A9%9E%E5%B7%A5%E7%A8%8B"><span class="nav-number">4.1.</span> <span class="nav-text">1. Prompt
+Engineering（提示詞工程）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#context-engineering%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B"><span class="nav-number">4.2.</span> <span class="nav-text">2. Context
+Engineering（上下文工程）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#harness-engineering%E5%B7%A5%E5%85%B7%E8%88%87%E5%9F%B7%E8%A1%8C%E6%A1%86%E6%9E%B6%E5%B7%A5%E7%A8%8B"><span class="nav-number">4.3.</span> <span class="nav-text">3. Harness
+Engineering（工具與執行框架工程）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#loop-engineering%E8%BF%B4%E5%9C%88%E8%88%87%E5%AE%B9%E9%8C%AF%E5%B7%A5%E7%A8%8B"><span class="nav-number">4.4.</span> <span class="nav-text">4. Loop
+Engineering（迴圈與容錯工程）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#graph-engineering%E5%9C%96%E5%BD%A2%E8%88%87%E6%B5%81%E7%A8%8B%E7%B7%A8%E6%8E%92%E5%B7%A5%E7%A8%8B"><span class="nav-number">4.5.</span> <span class="nav-text">5. Graph
+Engineering（圖形與流程編排工程）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%B5%90%E8%AA%9E%E7%94%B1%E4%B8%8B%E8%80%8C%E4%B8%8A%E7%9A%84-ai-%E5%B7%A5%E7%A8%8B%E7%B4%80%E5%BE%8B"><span class="nav-number">5.</span> <span class="nav-text">結語：由下而上的 AI 工程紀律</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">6.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">利醬</p>
+  <div class="site-description" itemprop="description">本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，動手玩科學、品味技術細節，持續探索前沿知識。</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">212</span>
+          <span class="site-state-item-name">文章</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">70</span>
+        <span class="site-state-item-name">分類</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">740</span>
+        <span class="site-state-item-name">標籤</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/leonIceHot" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;leonIceHot" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:chwang128@outlook.com" title="E-Mail → mailto:chwang128@outlook.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://www.cake.me/hj098128" title="Cake → https:&#x2F;&#x2F;www.cake.me&#x2F;hj098128" rel="noopener me" target="_blank"><i class="fa fa-coffee fa-fw"></i>Cake</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://scholar.google.com/citations?user=Wpa0FKAAAAAJ&hl=zh-TW" title="Google Scholar → https:&#x2F;&#x2F;scholar.google.com&#x2F;citations?user&#x3D;Wpa0FKAAAAAJ&amp;hl&#x3D;zh-TW" rel="noopener me" target="_blank"><i class="fa fa-graduation-cap fa-fw"></i>Google Scholar</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="https://ieeexplore.ieee.org/author/792408471929812" title="IEEE → https:&#x2F;&#x2F;ieeexplore.ieee.org&#x2F;author&#x2F;792408471929812" rel="noopener me" target="_blank"><i class="fa fa-graduation-cap fa-fw"></i>IEEE</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-TW">
+    <link itemprop="mainEntityOfPage" href="https://leonicehot.github.io/2026/12/27/2026/December/AI-%E5%B7%A5%E7%A8%8B%E7%9A%84-5-%E5%80%8B%E5%B1%A4%E6%AC%A1%EF%BC%9A%E5%BE%9E-Prompt-%E5%8E%9F%E5%9E%8B%E5%88%B0%E7%94%9F%E7%94%A2%E7%B4%9A-Agent-%E7%B3%BB%E7%B5%B1%E7%9A%84%E5%AE%8C%E6%95%B4%E6%8A%80%E8%A1%93%E6%9E%B6%E6%A7%8B/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="利醬">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="利醬の休憩房">
+      <meta itemprop="description" content="本部落格記錄電腦科學、科學應用與工程技術的白話筆記，從已知出發，動手玩科學、品味技術細節，持續探索前沿知識。">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="AI 工程的 5 個層次：從 Prompt 原型到生產級 Agent 系統的完整技術架構 | 利醬の休憩房">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          AI 工程的 5 個層次：從 Prompt 原型到生產級 Agent 系統的完整技術架構
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">發表於</span>
+      
+
+      <time title="創建時間：2026-12-27 17:30:00 / 修改時間：17:38:23" itemprop="dateCreated datePublished" datetime="2026-12-27T17:30:00+08:00">2026-12-27</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分類於</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/" itemprop="url" rel="index"><span itemprop="name">Computer Science</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/Artificial-Intelligence/" itemprop="url" rel="index"><span itemprop="name">Artificial Intelligence</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Computer-Science/Artificial-Intelligence/AI-Agentic/" itemprop="url" rel="index"><span itemprop="name">AI Agentic</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="文章字數">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">文章字數：</span>
+      <span>5.3k</span>
+    </span>
+    <span class="post-meta-item" title="所需閱讀時間">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
+      <span>10 分鐘</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>建構真正能上線運作的 AI 系統，遠不只是寫出一段好用的
+Prompt。本文以「AI 工程的 5 個層次（5 Layers of AI
+Engineering）」為架構，由下而上完整拆解 <strong>Prompt
+Engineering（提示詞工程）</strong>、<strong>Context
+Engineering（上下文工程）</strong>、<strong>Harness
+Engineering（工具與執行框架工程）</strong>、<strong>Loop
+Engineering（迴圈與容錯工程）</strong> 與 <strong>Graph
+Engineering（圖形與流程編排工程）</strong>。文章除了剖析各層的核心技術（如
+Pydantic、RAG、MCP、Evals、LangGraph），也深入探討 AI 專案從 Demo
+邁向正式環境時的五大工程痛點與由下而上的架構選型原則，協助開發者建立高可靠度、可維護的生產級
+AI 應用。</p>
+<span id="more"></span>
+<h2 id="情境問題描述為什麼-ai-專案總是demo-很驚豔上線就翻車">情境問題描述：為什麼
+AI 專案總是「Demo 很驚豔，上線就翻車」？</h2>
+<p>多數團隊在導入生成式 AI
+時，都會經歷極為相似的落差：<strong>本地端做出一個令人驚豔的概念驗證（PoC）只需要一個下午，但要讓系統穩定上線服務真實使用者，卻往往卡關數個月。</strong></p>
+<p>在原型階段，開發者只要調整幾句系統提示詞，就能展示出流暢的對話或摘要效果。然而，一旦系統必須對接企業私有知識庫、操作外部
+API
+與資料庫，並面對千奇百怪的真實輸入時，問題便會集中爆發：模型輸出無法解析的格式、引用過時或捏造的資訊、在錯誤時機呼叫工具、偶發性錯誤導致管線中斷，或是多步驟任務陷入死循環。</p>
+<p>這些問題的本質，在於
+<strong>大型語言模型（LLM）天生是機率性（Probabilistic）系統，而生產級軟體工程要求的是確定性（Deterministic）介面與可控的容錯邊界</strong>。</p>
+<hr>
+<h2 id="痛點分析深度探討">痛點分析（深度探討）</h2>
+<p>若缺乏分層架構思維，開發團隊在推進 AI
+系統時，通常會反覆踩到以下五個核心痛點：</p>
+<ol type="1">
+<li><strong>停留在 Layer 1：把提示詞當成萬靈丹（Prompt Bloat）</strong>
+每發現一個邊界錯誤，就在 System Prompt
+裡補上一條新規則，最終累積出數千字的巨型提示詞。不僅指令彼此衝突、Token
+成本飆升，而且底層模型只要改版，原本調好的輸出結構就可能全面崩壞。</li>
+<li><strong>卡關在 Layer 2：做了 RAG 卻依然答非所問</strong>
+將文件暴力切塊後直接塞進向量資料庫，忽略了專有名詞精準比對（BM25）、結果重排（Reranking）與文件結構完整性。當檢索結果塞入過多雜訊，反而會觸發長上下文的「中間遺忘（Lost
+in the Middle）」現象，讓模型回答品質不升反降。</li>
+<li><strong>卡關在 Layer 3：工具串接碎片化與權限失控</strong>
+針對不同模型與內部系統重複撰寫客製化串接碼，導致維護成本居高不下；同時，若將大量工具或具備寫入／刪除權限的
+API
+直接暴露給模型，不僅容易因工具描述過長而選錯函式，更會引發嚴重的資安與誤操作風險。</li>
+<li><strong>忽略 Layer 4：憑體感調參，缺乏量化評估與自我修正</strong>
+缺乏自動化測試集（Evals），每次調整 Prompt
+或更換模型全靠人工試跑幾題「感覺有變好」就上線。執行期一旦出現非預期輸出，要不是直接拋錯中斷，就是進入沒有上限的盲目重試，平白燒光
+API 預算。</li>
+<li><strong>濫用 Layer
+5：過度設計多代理人架構（Over-engineering）</strong>
+在單一節點的提示詞、檢索品質與輸出驗證都還沒穩固之前，就急著導入複雜的多代理人（Multi-Agent）圖形框架，結果造成延遲倍增、狀態難以追蹤除錯，反而拉低系統整體可靠度。</li>
+</ol>
+<hr>
+<h2 id="五層架構總覽比較">五層架構總覽比較</h2>
+<p>在深入每一層細節之前，先透過下表快速對照各層解決的核心瓶頸與工程重點：</p>
+<table>
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">層次</th>
+<th style="text-align: left;">名稱</th>
+<th style="text-align: left;">核心解決問題</th>
+<th style="text-align: left;">代表技術／工具</th>
+<th style="text-align: left;">常見工程地雷</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Layer 1</strong></td>
+<td style="text-align: left;"><strong>Prompt Engineering</strong></td>
+<td style="text-align: left;">控制單次呼叫的輸入與結構化輸出</td>
+<td style="text-align: left;">Prompting、JSON、Pydantic</td>
+<td style="text-align: left;">提示詞過度膨脹、依賴脆弱的 Regex 解析</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Layer 2</strong></td>
+<td style="text-align: left;"><strong>Context Engineering</strong></td>
+<td style="text-align: left;">在有限視窗內動態組裝精準知識</td>
+<td style="text-align: left;">Embeddings、Vector DB、RAG</td>
+<td style="text-align: left;">切塊粒度失當、忽略混合檢索與雜訊過濾</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Layer 3</strong></td>
+<td style="text-align: left;"><strong>Harness Engineering</strong></td>
+<td style="text-align: left;">讓模型安全地與外部系統互動執行</td>
+<td style="text-align: left;">Python、Tool Calling、MCP</td>
+<td style="text-align: left;">工具過多稀釋注意力、缺乏權限隔離與沙盒</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Layer 4</strong></td>
+<td style="text-align: left;"><strong>Loop Engineering</strong></td>
+<td style="text-align: left;">將機率性輸出轉化為可上線的可靠度</td>
+<td style="text-align: left;">Evaluations、Validation、Retry Logic</td>
+<td style="text-align: left;">缺乏量化基準、無窮重試迴圈導致成本失控</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Layer 5</strong></td>
+<td style="text-align: left;"><strong>Graph Engineering</strong></td>
+<td style="text-align: left;">管理複雜狀態、條件分支與多角色協作</td>
+<td style="text-align: left;">LangGraph、State
+Management、Orchestration</td>
+<td style="text-align: left;">簡單任務過度設計、狀態膨脹難以除錯</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="五大層次深度拆解">五大層次深度拆解</h2>
+<h3 id="prompt-engineering提示詞工程">1. Prompt
+Engineering（提示詞工程）</h3>
+<p>這一層的核心目標是<strong>定義單次模型呼叫的輸入規則與輸出邊界</strong>，將不穩定的自然語言轉化為程式可直接銜接的確定性資料結構。</p>
+<ul>
+<li><strong>Prompting</strong>：明確切分系統指令（System
+Prompt）與使用者輸入，設定角色定位、任務邊界與拒絕條件，並視推理難度搭配
+Few-shot（少樣本範例）或 Chain-of-Thought（思維鏈），同時防範 Prompt
+Injection 風險。</li>
+<li><strong>JSON</strong>：善用模型原生的 Structured Outputs 或 JSON
+Mode，強制輸出合法的結構化格式，徹底取代脆弱的字串切割或正規表達式解析。</li>
+<li><strong>Pydantic</strong>：Python
+生態系中宣告資料模型與執行期驗證的代表性工具。開發者透過
+<code>BaseModel</code> 定義欄位型別、限制條件與語意說明，轉為 JSON
+Schema 提供給模型，收到回應後自動完成型別檢查與反序列化。</li>
+</ul>
+<blockquote>
+<p><strong>實務關鍵</strong>：此層只能優化「模型如何組織已知資訊與遵循格式」，無法解決知識過時或跨系統執行的問題。</p>
+</blockquote>
+<hr>
+<h3 id="context-engineering上下文工程">2. Context
+Engineering（上下文工程）</h3>
+<p>這一層的核心目標是<strong>在有限的 Context Window
+內，動態組裝最精準的背景資訊</strong>，決定模型在推論當下「能看到什麼、不該被什麼干擾」。</p>
+<ul>
+<li><strong>Embeddings（向量嵌入）</strong>：將文字、程式碼或多模態內容轉換為高維數值向量，使系統能依語意相似度而非單純字面關鍵字進行比對。</li>
+<li><strong>Vector
+Databases（向量資料庫）</strong>：專門儲存向量並提供高效近似最近鄰（ANN）檢索的資料庫（如
+pgvector、Qdrant、Milvus）。生產環境通常會搭配傳統全文檢索（BM25）執行
+<strong>Hybrid Search（混合檢索）</strong>，並加上 Reranker
+重排以提升精準度。</li>
+<li><strong>RAG（檢索增強生成）</strong>：透過文件切塊（Chunking）、索引建立與動態檢索，將外部私有資料與即時資訊注入
+Prompt，大幅降低幻覺。進階實作會納入 Query
+Rewriting（查詢改寫）、Metadata Filtering（中繼資料過濾）與 Agentic
+RAG。</li>
+</ul>
+<blockquote>
+<p><strong>實務關鍵</strong>：檢索品質直接決定生成上限。文件前處理、切塊策略、過濾低相關雜訊，以及控制
+Token 成本，是這一層的核心戰場。</p>
+</blockquote>
+<hr>
+<h3 id="harness-engineering工具與執行框架工程">3. Harness
+Engineering（工具與執行框架工程）</h3>
+<p>這一層為模型裝上「手腳」與受控的執行環境（Harness），讓 AI
+從純文字對話進化為<strong>能存取外部資源並執行動作的系統組件</strong>。</p>
+<ul>
+<li><strong>Python</strong>：作為 AI
+工程的膠水語言，負責封裝業務邏輯、資料轉換、API
+整合，或在隔離沙盒（Sandbox）中安全執行模型產生的程式碼。</li>
+<li><strong>Tool
+Calling（工具呼叫）</strong>：將函式名稱、用途說明與參數規格提供給模型，由模型自主判斷是否呼叫並產出參數，應用程式執行後再將結果回傳給模型繼續推理。</li>
+<li><strong>MCP（Model Context Protocol）</strong>：統一 AI
+模型與外部工具、資料源互動的開放標準協定。只要將資料庫、API
+或內部服務封裝為標準 MCP Server，就能被不同的 AI
+用戶端與代理框架重複掛載，避免為每個模型重寫客製化串接碼。</li>
+</ul>
+<blockquote>
+<p><strong>實務關鍵</strong>：落實最小權限原則（Least
+Privilege），將唯讀查詢與寫入操作分離；針對高風險動作（如金流、刪檔、寄信）務必導入人工確認機制（Human-in-the-loop）。</p>
+</blockquote>
+<hr>
+<h3 id="loop-engineering迴圈與容錯工程">4. Loop
+Engineering（迴圈與容錯工程）</h3>
+<p>單次 LLM
+呼叫永遠存在失敗機率。這一層透過<strong>離線量測、執行期驗證與帶回饋的自動修正迴圈</strong>，將系統可靠度拉升至可上線水準。</p>
+<ul>
+<li><strong>Evaluations（評估 /
+Evals）</strong>：建立可重複執行的測試資料集與評分標準（結合確定性規則檢查、單元測試、LLM-as-a-Judge
+與端到端任務完成率）。有了量化基準，調整 Prompt、RAG
+參數或更換模型才不會陷入盲改。</li>
+<li><strong>Validation（驗證）</strong>：在執行期設置
+Guardrails，檢查輸出是否符合 Schema、生成的程式碼或 SQL
+是否可通過語法檢查、內容是否違反業務規則或安全政策。</li>
+<li><strong>Retry
+Logic（重試邏輯）</strong>：區分網路層級的退避重試（Exponential
+Backoff）與語意層級的「帶錯誤回饋重試」——將驗證失敗的具體原因（如型別錯誤或
+Traceback）回傳給模型，引導它在下一輪自我修正（Self-correction）。</li>
+</ul>
+<blockquote>
+<p><strong>實務關鍵</strong>：必須明確設定最大重試次數、超時限制與 Token
+預算上限，並設計優雅降級（Fallback）路徑，避免系統卡在無效的修正死循環中。</p>
+</blockquote>
+<hr>
+<h3 id="graph-engineering圖形與流程編排工程">5. Graph
+Engineering（圖形與流程編排工程）</h3>
+<p>當任務涉及多步驟狀態轉移、條件分支、長週期執行或多個專業角色協作時，單純的線性迴圈會難以維護。這一層將系統抽象為<strong>狀態機與有向圖</strong>，在「AI
+自主性」與「軟體可控性」之間取得平衡。</p>
+<ul>
+<li><strong>LangGraph</strong>：以圖論為基礎的代表性編排框架（實務上也可依需求選用其他狀態機框架或純程式碼實作）。它將各步驟封裝為節點（Node），以邊（Edge）定義條件跳轉與循環，並內建
+Checkpointing（斷點存檔），支援長流程中斷與人工介入後續跑。</li>
+<li><strong>State
+Management（狀態管理）</strong>：定義跨節點共享的結構化
+State（涵蓋對話紀錄、檢索結果、中間產物、重試計數與審核旗標），確保資料讀寫一致，並支援持久化與狀態回溯除錯（Time-travel
+debugging）。</li>
+<li><strong>Orchestration（工作流編排）</strong>：設計整體系統的協作拓撲，劃分哪些環節由確定性程式碼控制、哪些交給
+Agent 自主決策，並選擇合適的協作模式（如 Router 分流、Supervisor
+派工、Parallel 平行處理後彙整）。</li>
+</ul>
+<blockquote>
+<p><strong>實務關鍵</strong>：架構複雜度必須與問題複雜度匹配。能用固定工作流（Workflow）穩定解決的任務，就不要硬改成高度自主的
+Multi-Agent 架構。</p>
+</blockquote>
+<hr>
+<h2 id="結語由下而上的-ai-工程紀律">結語：由下而上的 AI 工程紀律</h2>
+<p>這五個層次並非彼此取代，而是<strong>由下而上逐層累加</strong>的關係。一套成熟的生產級
+AI 系統，往往以 Graph 作為流程骨架，在關鍵節點內透過 Loop
+守住輸出品質，透過 Harness 與 MCP 安全操作外部工具，透過 Context
+精準注入知識，而每一次底層模型呼叫，依然仰賴紮實的 Prompt 與 Schema
+設計。</p>
+<p>實務導入時，建議遵循<strong>「先做對底層，再往上擴展」</strong>的原則：先把
+Layer 1 的結構化輸出與 Layer 4 的基礎評估建立起來，再視業務需求逐步引入
+RAG、工具呼叫與圖形編排，才能在開發效率、推論成本與系統穩定度之間取得最佳平衡。</p>
+<hr>
+<h2 id="參考文獻">參考文獻</h2>
+<ol type="1">
+<li>Anthropic Engineering. <em>Building Effective Agents</em>.
+https://www.anthropic.com/research/building-effective-agents</li>
+<li>Model Context Protocol (MCP). <em>Official Documentation &amp;
+Specification</em>. https://modelcontextprotocol.io/</li>
+<li>Pydantic. <em>Pydantic Official Documentation</em>.
+https://docs.pydantic.dev/latest/</li>
+<li>OpenAI Platform. <em>Structured Outputs Guide</em>.
+https://platform.openai.com/docs/guides/structured-outputs</li>
+<li>LangChain. <em>LangGraph — Stateful Multi-Actor Applications with
+LLMs</em>. https://www.langchain.com/langgraph</li>
+<li>Lewis, P., Perez, E., Piktus, A., et al. (2020).
+<em>Retrieval-Augmented Generation for Knowledge-Intensive NLP
+Tasks</em>. arXiv:2005.11401. https://arxiv.org/abs/2005.11401</li>
+<li>Liu, N. F., Lin, K., Hewitt, J., et al. (2023). <em>Lost in the
+Middle: How Language Models Use Long Contexts</em>. arXiv:2307.03172.
+https://arxiv.org/abs/2307.03172</li>
+</ol>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/Prompt-Engineering/" rel="tag"># Prompt Engineering</a>
+              <a href="/tags/AI-Engineering/" rel="tag"># AI Engineering</a>
+              <a href="/tags/Context-Engineering/" rel="tag"># Context Engineering</a>
+              <a href="/tags/RAG/" rel="tag"># RAG</a>
+              <a href="/tags/MCP/" rel="tag"># MCP</a>
+              <a href="/tags/LangGraph/" rel="tag"># LangGraph</a>
+              <a href="/tags/Agent/" rel="tag"># Agent</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/12/21/2026/December/RTX-5090-%E9%9B%B2%E7%AB%AF%E7%AE%97%E5%8A%9B%E5%87%BA%E7%A7%9F%E5%B9%B3%E5%8F%B0%E7%B6%9C%E5%90%88%E8%A9%95%E6%AF%94%EF%BC%9A%E6%B7%A8%E5%88%A9%E6%BD%A4%E3%80%81%E7%A9%A9%E5%AE%9A%E5%BA%A6%E8%88%87%E5%87%BA%E9%87%91%E6%94%BB%E7%95%A5/" rel="prev" title="RTX 5090 雲端算力出租平台綜合評比：淨利潤、穩定度與出金攻略">
+                  <i class="fa fa-angle-left"></i> RTX 5090 雲端算力出租平台綜合評比：淨利潤、穩定度與出金攻略
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2026/12/27/2026/December/%E7%8F%BE%E4%BB%A3%E7%B6%B2%E8%B7%AF%E6%94%BB%E6%93%8A%E5%85%A8%E6%99%AF%E8%A7%A3%E6%9E%90%EF%BC%9A8-%E5%A4%A7%E9%A1%9E%E5%88%A5%E3%80%8140-%E7%A8%AE%E5%A8%81%E8%84%85%E7%9A%84%E9%81%8B%E4%BD%9C%E5%8E%9F%E7%90%86%E8%88%87%E9%98%B2%E7%A6%A6%E5%AF%A6%E6%88%B0/" rel="next" title="現代網路攻擊全景解析：8 大類別、40 種威脅的運作原理與防禦實戰">
+                  現代網路攻擊全景解析：8 大類別、40 種威脅的運作原理與防禦實戰 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">利醬</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="總字數">711k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="所需總閱讀時間">21:32</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="回到頂端">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<div class="mwg-scroll-progress" aria-hidden="true"></div>
+
+</body>
+</html>
