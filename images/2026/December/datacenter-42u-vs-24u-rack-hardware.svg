@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" width="1120" height="760" role="img" aria-label="標準資料中心 42U 機櫃 vs. 邊緣微型 24U 機櫃由上而下硬體設備佈局圖">
+  <defs>
+    <style>
+      .f { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Segoe UI", sans-serif; }
+      .h1 { font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .h2 { font-size: 16px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 12.5px; fill: #475569; }
+      .utxt { font-size: 13px; font-weight: 700; fill: #ffffff; }
+      .usub { font-size: 11px; fill: #e2e8f0; }
+      .ulbl { font-size: 11.5px; font-weight: 700; fill: #64748b; }
+      .rule-t { font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .rule-s { font-size: 11.5px; fill: #475569; }
+    </style>
+  </defs>
+
+  <rect width="1120" height="760" rx="16" fill="#f8fafc"/>
+  <text x="560" y="40" text-anchor="middle" class="f h1">標準資料中心機櫃（42U）vs. 邊緣微型機櫃（24U）實體設備佈局圖</text>
+  <text x="560" y="64" text-anchor="middle" class="f sub">遵循「上輕下重、冷熱通道分離、網路在上／運算居中／供電壓底」機房工程鐵律</text>
+
+  <!-- LEFT: 42U Standard DC Rack -->
+  <rect x="44" y="88" width="490" height="580" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+  <text x="289" y="118" text-anchor="middle" class="f h2">標準資料中心機櫃（19 吋 42U）</text>
+  <text x="289" y="138" text-anchor="middle" class="f sub">高密度骨幹網路 × 多節點運算 × 雙迴路冗餘供電</text>
+
+  <!-- Rack frame -->
+  <rect x="92" y="154" width="414" height="496" rx="8" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+
+  <!-- 42U Units (top to bottom) -->
+  <text x="82" y="182" text-anchor="end" class="f ulbl">U42</text>
+  <rect x="104" y="164" width="390" height="36" rx="5" fill="#0284c7"/>
+  <text x="118" y="186" class="f utxt">1. Patch Panel 配線架 &amp; 理線槽</text>
+  <text x="482" y="186" text-anchor="end" class="f usub">光纖／Cat6A 進線</text>
+
+  <text x="82" y="226" text-anchor="end" class="f ulbl">U38</text>
+  <rect x="104" y="206" width="390" height="38" rx="5" fill="#dc2626"/>
+  <text x="118" y="229" class="f utxt">2. 次世代防火牆（NGFW HA 雙機）</text>
+  <text x="482" y="229" text-anchor="end" class="f usub">邊界安全防護</text>
+
+  <text x="82" y="272" text-anchor="end" class="f ulbl">U34</text>
+  <rect x="104" y="250" width="390" height="42" rx="5" fill="#2563eb"/>
+  <text x="118" y="275" class="f utxt">3. 核心／ToR 交換器（10G/100G）</text>
+  <text x="482" y="275" text-anchor="end" class="f usub">L2/L3 骨幹轉送</text>
+
+  <text x="82" y="346" text-anchor="end" class="f ulbl">U28–16</text>
+  <rect x="104" y="298" width="390" height="96" rx="5" fill="#4f46e5"/>
+  <text x="118" y="330" class="f utxt">4. 機架式伺服器叢集（1U/2U/4U GPU）</text>
+  <text x="118" y="352" class="f usub">虛擬化節點・Kubernetes Worker・AI 推論運算</text>
+  <text x="118" y="374" class="f usub">（前吸冷風、後排熱風・居中維持最佳散熱）</text>
+
+  <text x="82" y="432" text-anchor="end" class="f ulbl">U14</text>
+  <rect x="104" y="400" width="390" height="58" rx="5" fill="#0d9488"/>
+  <text x="118" y="425" class="f utxt">5. 企業級 SAN / NAS 儲存陣列</text>
+  <text x="118" y="445" class="f usub">RAID 10/6・NVMe 快取・備份與共享卷</text>
+
+  <text x="82" y="486" text-anchor="end" class="f ulbl">U10</text>
+  <rect x="104" y="464" width="390" height="36" rx="5" fill="#64748b"/>
+  <text x="118" y="486" class="f utxt">6. KVM Console 機架螢幕與帶外管理</text>
+  <text x="482" y="486" text-anchor="end" class="f usub">IPMI / iDRAC</text>
+
+  <text x="82" y="532" text-anchor="end" class="f ulbl">側掛</text>
+  <rect x="104" y="506" width="390" height="40" rx="5" fill="#d97706"/>
+  <text x="118" y="530" class="f utxt">7. 智慧型雙迴路 PDU（A/B 電源分配）</text>
+  <text x="482" y="530" text-anchor="end" class="f usub">電流監控・遠端重啟</text>
+
+  <text x="82" y="600" text-anchor="end" class="f ulbl">U1–6</text>
+  <rect x="104" y="552" width="390" height="86" rx="5" fill="#334155" stroke="#94a3b8" stroke-width="1"/>
+  <text x="118" y="586" class="f utxt">8. 機架式不斷電系統（Online UPS ＋ 電池模組）</text>
+  <text x="118" y="608" class="f usub">置於最底層降低機櫃重心、防傾倒，支援市電斷電安全關機</text>
+
+  <!-- RIGHT: 24U Edge / Micro DC Rack -->
+  <rect x="586" y="88" width="490" height="580" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+  <text x="831" y="118" text-anchor="middle" class="f h2">邊緣／微型資料中心機櫃（24U Edge DC）</text>
+  <text x="831" y="138" text-anchor="middle" class="f sub">分公司／門市／工廠現場・靜音整合 × PoE 供電 × 遠端監控</text>
+
+  <!-- Rack frame -->
+  <rect x="634" y="154" width="414" height="496" rx="8" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+
+  <text x="624" y="182" text-anchor="end" class="f ulbl">U24</text>
+  <rect x="646" y="164" width="390" height="40" rx="5" fill="#0284c7"/>
+  <text x="660" y="188" class="f utxt">1. 24-Port Patch Panel ＆ 光纖終端盒</text>
+
+  <text x="624" y="232" text-anchor="end" class="f ulbl">U21</text>
+  <rect x="646" y="212" width="390" height="44" rx="5" fill="#dc2626"/>
+  <text x="660" y="238" class="f utxt">2. SD-WAN 路由器 ＋ 邊緣 NGFW 防火牆</text>
+  <text x="1024" y="238" text-anchor="end" class="f usub">雙 WAN / 5G 備援</text>
+
+  <text x="624" y="288" text-anchor="end" class="f ulbl">U18</text>
+  <rect x="646" y="264" width="390" height="50" rx="5" fill="#2563eb"/>
+  <text x="660" y="286" class="f utxt">3. PoE+ 存取交換器（供電 AP／攝影機）</text>
+  <text x="660" y="304" class="f usub">一條網路線同時傳輸資料與電力（802.3at/bt）</text>
+
+  <text x="624" y="366" text-anchor="end" class="f ulbl">U14</text>
+  <rect x="646" y="322" width="390" height="84" rx="5" fill="#4f46e5"/>
+  <text x="660" y="354" class="f utxt">4. 邊緣運算節點（Edge AI / 超融合主機）</text>
+  <text x="660" y="376" class="f usub">現場低延遲推論・IoT 資料過濾・本地容器服務</text>
+
+  <text x="624" y="446" text-anchor="end" class="f ulbl">U10</text>
+  <rect x="646" y="414" width="390" height="62" rx="5" fill="#0d9488"/>
+  <text x="660" y="441" class="f utxt">5. 本地 NAS 備份與異地同步節點</text>
+  <text x="660" y="461" class="f usub">監視影像暫存・斷網期間本地資料緩衝</text>
+
+  <text x="624" y="514" text-anchor="end" class="f ulbl">U6</text>
+  <rect x="646" y="484" width="390" height="54" rx="5" fill="#7c3aed"/>
+  <text x="660" y="508" class="f utxt">6. 環境溫溼度／門禁感測 ＋ 智慧 PDU</text>
+  <text x="660" y="528" class="f usub">無人機房過熱告警・遠端冷重啟設備</text>
+
+  <text x="624" y="596" text-anchor="end" class="f ulbl">U1–4</text>
+  <rect x="646" y="546" width="390" height="92" rx="5" fill="#334155" stroke="#94a3b8" stroke-width="1"/>
+  <text x="660" y="582" class="f utxt">7. 輕量機架式 UPS（防斷電與穩壓）</text>
+  <text x="660" y="604" class="f usub">置底壓重・保護邊緣儲存與網路不斷線</text>
+
+  <!-- Bottom 4 Engineering Rules Bar -->
+  <rect x="44" y="684" width="1032" height="58" rx="10" fill="#e2e8f0"/>
+  <text x="72" y="708" class="f rule-t">機櫃佈局四大鐵律：</text>
+  <text x="210" y="708" class="f rule-s">① 上輕下重（UPS／電池必放最底層）　② 網路進線置頂縮短跳線　③ 強弱電左右分離防干擾　④ 空槽加裝盲板防熱風回流</text>
+  <text x="210" y="728" class="f rule-s">維護標配：每條跳線雙端標籤（Labeling）＋ 雙迴路 PDU（A/B Feed）確保單側電源故障零中斷</text>
+</svg>
