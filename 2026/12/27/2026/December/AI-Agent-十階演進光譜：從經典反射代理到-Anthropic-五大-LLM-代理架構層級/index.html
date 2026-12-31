@@ -17,6 +17,7 @@
 
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.css" integrity="sha256-mdaMxrItEW6hMIVJJNPKuX0B7KCSJQVEv3mVY4N2we4=" crossorigin="anonymous">
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"leonicehot.github.io","root":"/","images":"/images","scheme":"Mist","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":false,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜尋...","empty":"我們無法找到任何有關 ${query} 的搜索結果","hits_time":"找到 ${hits} 個搜索結果（用時 ${time} 毫秒）","hits":"找到 ${hits} 個搜索結果"}}</script><script src="/js/config.js" defer></script>
 
@@ -29,10 +30,12 @@
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="https://leonicehot.github.io/images/2026/December/10-tiers-of-ai-agents.svg">
 <meta property="article:published_time" content="2026-12-27T11:46:00.000Z">
-<meta property="article:modified_time" content="2026-12-27T11:40:28.201Z">
+<meta property="article:modified_time" content="2026-12-31T04:20:00.000Z">
 <meta property="article:author" content="利醬">
 <meta property="article:tag" content="AI Agent">
 <meta property="article:tag" content="Agentic AI">
+<meta property="article:tag" content="RPA">
+<meta property="article:tag" content="Conversational AI">
 <meta property="article:tag" content="Anthropic">
 <meta property="article:tag" content="Workflow">
 <meta property="article:tag" content="Orchestrator">
@@ -61,6 +64,7 @@
 
 
   
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fancyapps-ui/6.1.14/fancybox/fancybox.umd.js" integrity="sha256-QnJV4HT5r8i89ovZGRD86iynZqHerEbT2xt69vDM36I=" crossorigin="anonymous" defer></script>
 <script src="/js/utils.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
 
   
@@ -69,6 +73,7 @@
   <script src="/js/third-party/tags/mermaid.js" defer></script>
 
 
+  <script src="/js/third-party/fancybox.js" defer></script>
 
 
 
@@ -169,7 +174,10 @@ Model）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" hre
 Agent）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#tier-9%E7%B7%A8%E6%8E%92%E8%80%85%E8%88%87%E5%B7%A5%E4%BD%9C%E8%80%85orchestrator-workers"><span class="nav-number">3.4.</span> <span class="nav-text">Tier
 9：編排者與工作者（Orchestrator &amp; Workers）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#tier-10%E7%94%9F%E6%88%90%E8%80%85%E8%88%87%E8%A9%95%E4%BC%B0%E8%80%85generator-evaluator"><span class="nav-number">3.5.</span> <span class="nav-text">Tier
 10：生成者與評估者（Generator &amp; Evaluator）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#ai-agent-%E5%8D%81%E9%9A%8E%E6%BC%94%E9%80%B2%E5%85%89%E8%AD%9C%E5%AE%8C%E6%95%B4%E6%AF%94%E8%BC%83%E8%A1%A8"><span class="nav-number">4.</span> <span class="nav-text">AI Agent
-十階演進光譜完整比較表</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%9E%B6%E6%A7%8B%E9%81%B8%E5%9E%8B%E9%BB%83%E9%87%91%E5%8E%9F%E5%89%87%E8%88%87%E5%B7%A5%E7%A8%8B%E5%AF%A6%E8%B8%90%E5%BB%BA%E8%AD%B0"><span class="nav-number">5.</span> <span class="nav-text">架構選型黃金原則與工程實踐建議</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">6.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
+十階演進光譜完整比較表</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%A9%AB%E5%90%91%E5%85%A8%E6%99%AF%E5%B0%8D%E6%AF%94%E5%82%B3%E7%B5%B1-ai%E5%B0%8D%E8%A9%B1%E5%BC%8F-airpa-%E8%88%87-agentic-aiai-agent"><span class="nav-number">5.</span> <span class="nav-text">橫向全景對比：傳統
+AI、對話式 AI、RPA 與 Agentic AI（AI Agent）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%80%E5%8F%A5%E8%A9%B1%E7%9C%8B%E6%87%82%E5%9B%9B%E5%A4%A7%E5%85%B8%E7%AF%84%E7%9A%84%E6%9C%AC%E8%B3%AA%E5%B7%AE%E7%95%B0"><span class="nav-number">5.1.</span> <span class="nav-text">1.
+一句話看懂四大典範的本質差異</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9B%9B%E5%A4%A7%E6%8A%80%E8%A1%93%E6%A0%B8%E5%BF%83%E7%B6%AD%E5%BA%A6%E5%AE%8C%E6%95%B4%E5%B0%8D%E7%85%A7%E8%A1%A8"><span class="nav-number">5.2.</span> <span class="nav-text">2. 四大技術核心維度完整對照表</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BC%81%E6%A5%AD%E5%AF%A6%E5%8B%99%E6%9C%80%E4%BD%B3%E8%A7%A3%E6%B7%B7%E5%90%88%E8%87%AA%E5%8B%95%E5%8C%96hybrid-automation"><span class="nav-number">5.3.</span> <span class="nav-text">3.
+企業實務最佳解：混合自動化（Hybrid Automation）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%9E%B6%E6%A7%8B%E9%81%B8%E5%9E%8B%E9%BB%83%E9%87%91%E5%8E%9F%E5%89%87%E8%88%87%E5%B7%A5%E7%A8%8B%E5%AF%A6%E8%B8%90%E5%BB%BA%E8%AD%B0"><span class="nav-number">6.</span> <span class="nav-text">架構選型黃金原則與工程實踐建議</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%83%E8%80%83%E6%96%87%E7%8D%BB"><span class="nav-number">7.</span> <span class="nav-text">參考文獻</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -193,7 +201,7 @@ Agent）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" hre
       </div>
       <div class="site-state-item site-state-tags">
           <a href="/tags/">
-        <span class="site-state-item-count">934</span>
+        <span class="site-state-item-count">936</span>
         <span class="site-state-item-name">標籤</span></a>
       </div>
   </nav>
@@ -265,9 +273,15 @@ Agent）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" hre
         <i class="far fa-calendar"></i>
       </span>
       <span class="post-meta-item-text">發表於</span>
-      
 
-      <time title="創建時間：2026-12-27 19:46:00 / 修改時間：19:40:28" itemprop="dateCreated datePublished" datetime="2026-12-27T19:46:00+08:00">2026-12-27</time>
+      <time title="創建時間：2026-12-27 19:46:00" itemprop="dateCreated datePublished" datetime="2026-12-27T19:46:00+08:00">2026-12-27</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新於</span>
+      <time title="修改時間：2026-12-31 12:20:00" itemprop="dateModified" datetime="2026-12-31T12:20:00+08:00">2026-12-31</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -294,14 +308,14 @@ Agent）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" hre
         <i class="far fa-file-lines"></i>
       </span>
       <span class="post-meta-item-text">文章字數：</span>
-      <span>4.8k</span>
+      <span>6.7k</span>
     </span>
     <span class="post-meta-item" title="所需閱讀時間">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">所需閱讀時間 &asymp;</span>
-      <span>9 分鐘</span>
+      <span>12 分鐘</span>
     </span>
 </div>
 
@@ -520,6 +534,114 @@ Evaluator（生成與評估）</td>
 </tr>
 </tbody>
 </table>
+<h2 id="橫向全景對比傳統-ai對話式-airpa-與-agentic-aiai-agent">橫向全景對比：傳統
+AI、對話式 AI、RPA 與 Agentic AI（AI Agent）</h2>
+<p>除了縱向理解 AI Agent 自身的十階演進，企業在做自動化與 AI
+導入選型時，最常面臨的實務問題是：<strong>「我們到底該買 RPA、接對話式
+AI（Chatbot）、訓練傳統 AI 模型，還是打造 Agentic AI（AI
+Agent）？」</strong>
+這四類技術並非單純的新舊淘汰關係，而是各自擁有截然不同的能力邊界與風險模型。</p>
+<h3 id="一句話看懂四大典範的本質差異">1.
+一句話看懂四大典範的本質差異</h3>
+<ul>
+<li><strong>傳統 AI（Traditional / Predictive
+AI）</strong>：專精於單一、定義明確的<strong>預測與分類任務</strong>（如詐欺偵測、需求預測、垃圾郵件過濾、推薦排序），仰賴歷史標記資料訓練模型，本身不具備跨任務規劃或自然語言推理能力。</li>
+<li><strong>對話式 AI（Conversational AI / GenAI
+Chatbot）——「有大腦、沒手腳」</strong>：以大型語言模型為核心，擅長自然語言理解、摘要、寫作與單／多輪問答；但它停留在「提供建議與文字輸出」，無法主動跨系統執行動作，最終仍需由人類將產出複製貼上至企業系統。</li>
+<li><strong>RPA（Robotic Process
+Automation，規則式自動化）——「有手腳、沒大腦」</strong>：透過預先寫死的
+<code>If-Then</code> 腳本或 UI
+操作錄製，在格式固定的系統介面中高速重播重複性動作（如批次拋單、資料搬運、固定欄位填表）。只要欄位位置微調、版面改版或遇到非預期格式的文件（如格式各異的供應商發票），流程就會立刻報錯中斷。</li>
+<li><strong>Agentic AI / AI Agent（代理型
+AI）——「大腦與手腳並用」</strong>：以<strong>達成目標為導向（Goal-Driven）</strong>，結合
+LLM 推理能力與外部工具／API 操作權限，透過「<strong>感知 → 推理 → 規劃 →
+執行 → 反思</strong>」的閉環自主拆解複雜任務。面對非結構化文件（多元
+PDF、圖片、語音）與突發例外時，能動態調整策略並跨系統協同作業，相當於具備應變能力的數位員工。</li>
+</ul>
+<h3 id="四大技術核心維度完整對照表">2. 四大技術核心維度完整對照表</h3>
+<table>
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">比較維度</th>
+<th style="text-align: left;">傳統 AI（Traditional AI）</th>
+<th style="text-align: left;">對話式 AI（Conversational AI）</th>
+<th style="text-align: left;">RPA（規則式自動化）</th>
+<th style="text-align: left;">Agentic AI / AI Agent（AI 代理）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>核心運作邏輯</strong></td>
+<td style="text-align: left;">統計／機器學習推論與分類預測</td>
+<td style="text-align: left;">依據提示詞與語境生成回答</td>
+<td style="text-align: left;">嚴格重播預先寫死的腳本與規則</td>
+<td style="text-align: left;">理解目標、自主規劃步驟並調用工具</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>系統操作能力</strong></td>
+<td style="text-align: left;">僅輸出分數／預測結果供系統串接</td>
+<td style="text-align: left;">僅能對話與輸出文字，無操作權</td>
+<td style="text-align: left;">可透過 UI 模擬或 API 操作系統</td>
+<td style="text-align: left;">可透過 MCP／API／瀏覽器主動操作跨系統</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>適用資料型態</strong></td>
+<td style="text-align: left;">結構化表格、特徵向量或單一模態</td>
+<td style="text-align: left;">文字、語音等非結構化內容</td>
+<td style="text-align: left;">高度結構化、欄位格式固定的資料</td>
+<td style="text-align: left;">結構化與非結構化皆可（多模態文件、語音、DB）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>例外與變動應變</strong></td>
+<td style="text-align: left;">需重新蒐集資料與重新訓練模型</td>
+<td style="text-align: left;">透過語言能力重新詮釋回答</td>
+<td style="text-align: left;">版面微調或格式異常即立刻卡關報錯</td>
+<td style="text-align: left;">具語意理解與錯誤反思能力，可動態重試與改道</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>結果可預測性</strong></td>
+<td style="text-align: left;">高（模型固定時輸入輸出穩定）</td>
+<td style="text-align: left;">中（具機率性，可能產生幻覺）</td>
+<td style="text-align: left;">極高（100% 確定性，路徑完全一致）</td>
+<td style="text-align: left;">中低（具自主變異性，須設護欄與停止條件）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>主要失敗風險</strong></td>
+<td style="text-align: left;">資料漂移（Data Drift）導致準度下降</td>
+<td style="text-align: left;">錯在「說錯話」，較容易被人類察覺</td>
+<td style="text-align: left;">錯在「規則過期」，維護成本隨 UI
+改版上升</td>
+<td style="text-align: left;">錯在「做錯事」（誤刪／誤寄／費用失控），須嚴控權限與
+HITL</td>
+</tr>
+</tbody>
+</table>
+<h3 id="企業實務最佳解混合自動化hybrid-automation">3.
+企業實務最佳解：混合自動化（Hybrid Automation）</h3>
+<p>在製造業、金融業與電商營運的真實場域中，<strong>AI Agent
+並不會全面取代 RPA，兩者反而是最佳拍檔</strong>：</p>
+<ol type="1">
+<li><strong>高頻、固定、要求 100% 確定性的底層作業交給
+RPA</strong>：例如每日數萬筆格式一致的 ERP 帳務拋轉或法規報表上傳，用
+RPA 執行不僅單位成本極低，且零幻覺風險。</li>
+<li><strong>非結構化輸入、例外判斷與跨系統協調交給 AI
+Agent</strong>：例如客戶寄來格式五花八門的退換貨信件與發票照片，先由 AI
+Agent 讀懂語意、抽取關鍵欄位、比對 CRM／ERP
+歷史紀錄並判斷是否符合退費政策。</li>
+<li><strong>「AI Agent 當大腦 ＋ RPA 當手腳」協同落地</strong>：由 AI
+Agent 處理前端模糊需求與異常分診，將整理好的標準結構化參數交由底層 RPA
+或確定性 API
+執行寫入；凡涉及金流、刪改核心資料或低信心度判斷，則強制觸發
+<strong>人機審批（Human-in-the-Loop, HITL）</strong>
+與最小權限隔離，兼顧效率、成本與企業資安合規。</li>
+</ol>
 <h2 id="架構選型黃金原則與工程實踐建議">架構選型黃金原則與工程實踐建議</h2>
 <p>在生產環境中設計代理系統時，請務必恪守以下三條工程紀律：</p>
 <ol type="1">
@@ -550,6 +672,16 @@ Agents SDK Documentation</a></li>
 Official Documentation</a></li>
 <li><a target="_blank" rel="noopener" href="https://google.github.io/adk-docs/">Google Agent
 Development Kit (ADK) Documentation</a></li>
+<li><a target="_blank" rel="noopener" href="https://velocitycurve.ai/blog/what-is-ai-agent-and-comparison-with-rpa-and-conversational-ai">VelocityCurve:
+What is AI Agent and Comparison with RPA and Conversational AI</a></li>
+<li><a target="_blank" rel="noopener" href="https://agentai.tw/guides/ai-agent-vs-rpa/">AgentAI.tw: AI
+Agent vs. RPA 完整比較指南</a></li>
+<li><a target="_blank" rel="noopener" href="https://technine.io/zh-hk/blog/ai-agent-vs-traditional-ai">TechNine:
+AI Agent vs. Traditional AI（AI 代理與傳統 AI 的差異）</a></li>
+<li><a target="_blank" rel="noopener" href="https://app.ai.com.tw/blog/rpa-vs-ai-agent">AI.com.tw: RPA
+vs. AI Agent 企業自動化選型解析</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.ecloudedge.com/what-is-agentic-ai/">eCloudEdge:
+What is Agentic AI?</a></li>
 </ul>
 
     </div>
@@ -562,6 +694,8 @@ Development Kit (ADK) Documentation</a></li>
           <div class="post-tags">
               <a href="/tags/AI-Agent/" rel="tag"># AI Agent</a>
               <a href="/tags/Agentic-AI/" rel="tag"># Agentic AI</a>
+              <a href="/tags/RPA/" rel="tag"># RPA</a>
+              <a href="/tags/Conversational-AI/" rel="tag"># Conversational AI</a>
               <a href="/tags/Anthropic/" rel="tag"># Anthropic</a>
               <a href="/tags/Workflow/" rel="tag"># Workflow</a>
               <a href="/tags/Orchestrator/" rel="tag"># Orchestrator</a>
@@ -616,7 +750,7 @@ Development Kit (ADK) Documentation</a></li>
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="所需總閱讀時間">32:14</span>
+    <span title="所需總閱讀時間">32:17</span>
   </span>
 </div>
   <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 強力驅動

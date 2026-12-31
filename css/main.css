@@ -1448,7 +1448,7 @@ pre code {
   vertical-align: middle;
 }
 .links-of-author a::before {
-  background: #ff7eff;
+  background: #fe8198;
   display: inline-block;
   margin-right: 3px;
   transform: translateY(-2px);
@@ -3069,5 +3069,45 @@ background:linear-gradient(to right, var(--content-bg-color) 30%, transparent) 
 
 .use-motion .animated {
   animation: none;
+}
+}
+
+/* 8. Image Framing, Contrast & Mobile Readability */
+.post-body img {
+display: block;
+margin: 1.25rem auto 1.5rem;
+max-inline-size: 100%;
+block-size: auto;
+border-radius: 10px;
+border: 1px solid rgb(15 23 42 / 0.14);
+box-shadow: 0 4px 16px rgb(15 23 42 / 0.08);
+cursor: zoom-in;
+transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.post-body img[src$=".svg"] {
+background-color: #ffffff;
+padding: 6px;
+box-sizing: border-box;
+}
+
+@media (prefers-color-scheme: dark) {
+.post-body img {
+  border-color: rgb(255 255 255 / 0.2);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.45);
+}
+}
+
+@media (max-width: 767px) {
+.post-body img {
+  inline-size: 100%;
+  margin: 1rem auto 1.25rem;
+  border-radius: 8px;
+  border-width: 1.5px;
+  box-shadow: 0 6px 18px rgb(15 23 42 / 0.12);
+}
+
+.post-body img[src$=".svg"] {
+  padding: 4px;
 }
 }
